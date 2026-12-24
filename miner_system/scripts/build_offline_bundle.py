@@ -45,7 +45,7 @@ def collect():
         'stgcn_work/model_variants.py', 'stgcn_work/tuning_v3/model_tuning.py', 'stgcn_work/tuning_v3/augment_tuning.py',
         'mlp_work/model_mlp.py',
         'rtmpose-m_simcc-crowdpose_pt-aic-coco_210e-256x192-e6192cac_20230224.pth',
-        'DEVELOPMENT_WORKFLOW.md', 'OFFLINE_README.md'
+        'DEVELOPMENT_WORKFLOW.md', 'OFFLINE_README.md', 'README.md', 'docs/REPRODUCTION_GUIDE.md'
     ]
     for s in singles:
         p = WORKSPACE / s

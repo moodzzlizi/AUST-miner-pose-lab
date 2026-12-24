@@ -78,9 +78,12 @@ await ev('(()=>{const s=document.getElementById("devlogScroller"); s.style.scrol
 await ev('document.getElementById("code").scrollIntoView({block:"start"});'); await delay(350);
 let cn=JSON.parse(await ev('JSON.stringify({active:document.querySelector(".top-link.is-active")?.textContent.trim()})'));
 check('scroll spy activates 核心代码展示',cn.active==='核心代码展示',cn.active);
-console.log('CODE',await ev('JSON.stringify({placeholder:document.querySelector(".code-placeholder")?.innerText.slice(0,220),links:document.querySelectorAll("#code a").length})'));
-let codeRepo=JSON.parse(await ev('JSON.stringify({repoLinks:[...document.querySelectorAll("#code a")].map(a=>a.href).filter(h=>h.includes("github.com/moodzzlizi/AUST-miner-pose-lab")), stale:["待补充","等待 GitHub","链接预留"].some(s=>document.querySelector("#code").innerText.includes(s))})'));
-check('code section links the real GitHub repository and has no stale placeholder',codeRepo.repoLinks.length>=1&&codeRepo.stale===false,JSON.stringify(codeRepo));
+let codeRepo=JSON.parse(await ev('JSON.stringify({repoLinks:[...document.querySelectorAll("#code .repo-slots a")].map(a=>a.href), externalAttrs:[...document.querySelectorAll("#code .repo-slots a")].every(a=>a.target==="_blank"&&a.rel.includes("noopener")), codeAnchors:document.querySelectorAll("#code a").length, stale:["待补充","等待 GitHub","链接预留"].some(s=>document.querySelector("#code").innerText.includes(s))})'));
+const expectedDirs=['miner_system/miner_demo/vision','miner_system/miner_demo/classifiers','miner_system/miner_demo/frontend','stgcn_work/tuning_v3','mlp_work','research_v2/final'];
+const expectedRepoLinks=expectedDirs.map(p=>'https://github.com/moodzzlizi/AUST-miner-pose-lab/tree/main/'+p).sort();
+check('code section exposes six real GitHub tree links for core directories',JSON.stringify(codeRepo.repoLinks.slice().sort())===JSON.stringify(expectedRepoLinks)&&codeRepo.externalAttrs,JSON.stringify(codeRepo));
+check('code section has no stale GitHub placeholder and has its repo button',codeRepo.stale===false&&codeRepo.codeAnchors===7,JSON.stringify({anchors:codeRepo.codeAnchors,stale:codeRepo.stale}));
+console.log('CODE',JSON.stringify(codeRepo));
 await snap('site_code.png');
 
 await ev('document.getElementById("api-docs").scrollIntoView({block:"start"});'); await delay(350);
@@ -139,7 +142,7 @@ await snap('site_mobile_home.png');
 drainEvents(); console.log('ERRORS_COUNT',consoleErrors.length); console.log('ERRORS',consoleErrors.slice(0,20).join(' ||| '));
 let failed=checks.filter(c=>!c.ok);
 console.log('SITE_CHECKS',checks.length-failed.length+'/'+checks.length,'failed',failed.length);
-let report={generated_at:new Date().toISOString(),url:'http://127.0.0.1:8000/',checks,console_errors:consoleErrors,page_initial:initial,github:initial.githubTop,responsive:t1024,mobile:t390,doc_results:docResults,copy:{button:cbtn.text,buttons_copied:cbtn.copied,copied_bytes:copystate.len,clipboard_match:clipboardMatch},download_status:dh.status,download_bytes:Number(dh.headers.get('content-length'))};
+let report={generated_at:new Date().toISOString(),url:'http://127.0.0.1:8000/',code_dirs:codeRepo.repoLinks,checks,console_errors:consoleErrors,page_initial:initial,github:initial.githubTop,responsive:t1024,mobile:t390,doc_results:docResults,copy:{button:cbtn.text,buttons_copied:cbtn.copied,copied_bytes:copystate.len,clipboard_match:clipboardMatch},download_status:dh.status,download_bytes:Number(dh.headers.get('content-length'))};
 fs.writeFileSync(path.join(OUT,'site_qa_report.json'),JSON.stringify(report,null,2));
 await send('Browser.close').catch(()=>{}); ws.close(); await delay(500); try{child.kill();}catch(e){}
 process.exit(failed.length||consoleErrors.length?1:0);

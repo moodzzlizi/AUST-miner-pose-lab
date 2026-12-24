@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Validate the final offline ZIP: CRC, file hashes, extracted relocation and a real photo inference."""
 from __future__ import annotations
-import hashlib, json, shutil, subprocess, sys, time, zipfile
+import hashlib, json, re, shutil, subprocess, sys, time, zipfile
 from pathlib import Path
 
 ROOT = Path("D:/kuangshan")
@@ -16,7 +16,7 @@ def sha256_file(p: Path) -> str:
         while (b := f.read(4 * 1024 * 1024)): h.update(b)
     return h.hexdigest()
 
-report = {"schema": "miner-offline-verification-v1", "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "zip_path": ZIP.as_posix(), "assertions": [], "ok": False}
+report = {"schema": "miner-offline-verification-v2", "package_version": "v1.1.0", "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "zip_path": ZIP.as_posix(), "assertions": [], "ok": False}
 def check(name, cond, detail=None): report["assertions"].append({"name": name, "ok": bool(cond), "detail": detail})
 
 def main():
@@ -33,9 +33,15 @@ def main():
         check("manifest file list plus manifest equals archive entries", len(entries) + 1 == len(names) and len(entries) == summary["files"], f"{len(entries)} + 1 = {len(names)}")
         byname = {e["path"]: e for e in entries}
         check("all archive members are relative safe paths", all(not Path(n).is_absolute() and ".." not in Path(n).parts and "\\" not in n for n in names))
-        for n in ["OFFLINE_MANIFEST.json", "miner_system/README.md", "miner_system/DEMO_REPORT.md", "miner_system/OFFLINE_README.md", "miner_system/miner_demo/frontend/site.js", "miner_system/miner_demo/frontend/styles.css", "miner_system/miner_demo/api.py", "miner_system/start_demo.ps1", "miner_system/.torch_home/hub/checkpoints/fasterrcnn_mobilenet_v3_large_fpn-fb6a3cc7.pth", "rtmpose-m_simcc-crowdpose_pt-aic-coco_210e-256x192-e6192cac_20230224.pth"]:
+        for n in ["OFFLINE_MANIFEST.json", "miner_system/README.md", "miner_system/DEMO_REPORT.md", "miner_system/OFFLINE_README.md", "miner_system/miner_demo/frontend/site.js", "miner_system/miner_demo/frontend/styles.css", "miner_system/miner_demo/api.py", "miner_system/start_demo.ps1", "miner_system/.torch_home/hub/checkpoints/fasterrcnn_mobilenet_v3_large_fpn-fb6a3cc7.pth", "rtmpose-m_simcc-crowdpose_pt-aic-coco_210e-256x192-e6192cac_20230224.pth", "docs/REPRODUCTION_GUIDE.md", "README.md"]:
             check("critical archive file exists: " + n, n in names)
         check("archive contains no runtime jobs or download itself", not any(n.startswith("miner_system/runtime/") or n.endswith("miner_demo_offline_20261225.zip") for n in names))
+        guide = zf.read("docs/REPRODUCTION_GUIDE.md").decode("utf-8")
+        index_html = zf.read("miner_system/miner_demo/frontend/index.html").decode("utf-8")
+        tree_links = sorted(set(re.findall(r'https://github\.com/moodzzlizi/AUST-miner-pose-lab/tree/main/[A-Za-z0-9_./-]+', index_html)))
+        expected_tree = sorted('https://github.com/moodzzlizi/AUST-miner-pose-lab/tree/main/'+p for p in ['miner_system/miner_demo/vision','miner_system/miner_demo/classifiers','miner_system/miner_demo/frontend','stgcn_work/tuning_v3','mlp_work','research_v2/final'])
+        check("refreshed zip contains guide with model and dataset references", all(k in guide for k in ["RTMPose: Real-Time", "Spatial Temporal Graph Convolutional Networks", "Rosenblatt", "CrowdPose", "DsLMF+"]))
+        check("refreshed zip HTML has six real GitHub directory links and no placeholder", tree_links == expected_tree and not any(s in index_html for s in ["待补充", "等待 GitHub", "链接预留"]), str(tree_links))
         if SMOKE.exists(): shutil.rmtree(SMOKE)
         SMOKE.mkdir()
         zf.extractall(SMOKE)

@@ -1,100 +1,154 @@
 {
-  "schema": "miner-site-update-final-manifest-v1",
-  "generated_at": "2026-12-24T18:49:58.062Z",
+  "schema": "miner-site-update-final-manifest-v2",
+  "generated_at": "2026-12-24T19:42:12.352Z",
+  "version": "v1.1.0",
   "files": {
     "README.md": {
-      "bytes": 13389,
-      "sha256": "5394cdcbd57479ccb41f2c6b5c81cf315d0aeab868678b8afce8da26e2c3151b"
+      "bytes": 12044,
+      "sha256": "edf4403fb434097ae63d0d389de1d0422b9b547eb29cf2d13151e8d5a9403848"
     },
-    "DEMO_REPORT.md": {
-      "bytes": 13248,
-      "sha256": "1373f4a62f96411c1dc9a2f3d0650ccc2e0708acffda2e7dc0b1f395ae0f3a2d"
+    "docs/REPRODUCTION_GUIDE.md": {
+      "bytes": 30681,
+      "sha256": "cd311f6098a19c5ffceaa7402a535f4ffa8286d7d5f7d2d7d46fdde575a8fe94"
     },
-    "miner_demo/frontend/index.html": {
-      "bytes": 46444,
-      "sha256": "02dd5b815b18fb3d7db3d0e6ed5ee90156f70b8513168ee3ec2016338f31b68b"
+    "docs/EXPERIMENT_LOG.md": {
+      "bytes": 46944,
+      "sha256": "c895167a1ea4dc243fefff8a4c5a961fd6731adeacda1adc61f56540af4e1af4"
     },
-    "miner_demo/frontend/site.css": {
-      "bytes": 30046,
-      "sha256": "439f49fb2c7e6a8290701e262ad3422329c551ccc2a808c3666d90c90212f0ca"
+    "docs/assets/README.md": {
+      "bytes": 856,
+      "sha256": "e929f198befbe960aa7f03ed6e7892ced95dd3deefd3cd06aac8ca11949865fd"
     },
-    "miner_demo/frontend/site.js": {
-      "bytes": 10642,
-      "sha256": "dd02945e5ab6b863a223657cee4b766574de827ff8b0dbe73bd7f5198f37133d"
+    "docs/verification/README.md": {
+      "bytes": 1550,
+      "sha256": "e83a4b544eedfe3855963d30c12f5abc1e8e17ac9abd127e3d98b089a6f4d35e"
     },
-    "miner_demo/frontend/downloads/miner_demo_offline_20261225.zip": {
-      "bytes": 339373595,
-      "sha256": "0eb8a58dc8c16a0fa67f244185867a041711d3acf5ac37681a3c1a10202832a9"
-    },
-    "runtime/qa/site_qa_report.json": {
-      "bytes": 6949,
-      "sha256": "6cfc26a77f0253e145491c5be70b670c00e5ce363cd4dc02577d9fcad6654b1a"
-    },
-    "runtime/offline_bundle_summary.json": {
+    "docs/verification/offline_bundle_summary.json": {
       "bytes": 514,
-      "sha256": "62aeed9966f0480add2b183eda4d8695a158e2f0b1abab4101ed7e15a7dbcb5a"
+      "sha256": "742805ab209ad21e6125fc7e7beedaff38a95c82cb4bb029d009eccf69c20c65"
     },
-    "runtime/offline_bundle_verification.json": {
-      "bytes": 8268,
-      "sha256": "d0fd172a9bba376949408acdd76ed77705d252379e6019147f0332a2e8208ef0"
+    "docs/verification/offline_bundle_verification.json": {
+      "bytes": 9356,
+      "sha256": "81d3bf7e47ed5712111083837e4d06bb3fd515f07197d45d83e371753e42c021"
     },
-    "runtime/acceptance_summary.json": {
-      "bytes": 14522,
-      "sha256": "700e393aeb816ee9ee4d56f739e94d95fa838b120068bb13d51bf04c67705760"
+    "docs/verification/site_qa_report.json": {
+      "bytes": 8200,
+      "sha256": "2940d46ea9073afadd9aeac0c8c2e21dfb5036abc26daee4870734711e9e41c4"
+    },
+    "docs/verification/frontend_qa_stdout.log": {
+      "bytes": 4500,
+      "sha256": "686e0d20d850da16c729300068255a72b9d811e8a20e3fa02270febc7ad89ad5"
+    },
+    "miner_system/README.md": {
+      "bytes": 13750,
+      "sha256": "369a855ae8d046ccb17e343277cfa8b0c324a3952050ef4ce655f776bf00971f"
+    },
+    "miner_system/DEMO_REPORT.md": {
+      "bytes": 13443,
+      "sha256": "1e213a2285067ae46bbeee63bcb9c9efae24d12278f3c7f3364768f24f57cedd"
+    },
+    "miner_system/OFFLINE_README.md": {
+      "bytes": 5471,
+      "sha256": "f0683fa6057e397daaaa0ab810cffe0c2ecbca4734808d6a1ea56be0bca113d6"
+    },
+    "OFFLINE_README.md": {
+      "bytes": 5471,
+      "sha256": "f0683fa6057e397daaaa0ab810cffe0c2ecbca4734808d6a1ea56be0bca113d6"
+    },
+    "miner_system/miner_demo/frontend/index.html": {
+      "bytes": 47235,
+      "sha256": "e8295eaa80d97d7ee81862fa09b18b77b0e3149c92d594d19eade02546788921"
+    },
+    "miner_system/miner_demo/frontend/site.css": {
+      "bytes": 30251,
+      "sha256": "f623d976bd3d3c5359c45639e28d4eb3251fe31d4c797631f2e845a2a83c79b4"
+    },
+    "miner_system/scripts/build_offline_bundle.py": {
+      "bytes": 4750,
+      "sha256": "3f2a2ced92103681ddeb46bf10b50887cec0e048149df41f63c4bb4311052c73"
+    },
+    "miner_system/runtime/qa_site_cdp.mjs": {
+      "bytes": 18510,
+      "sha256": "b4c2b088b5d1e3b0818f125ea7d3f0096671b41cbc1269215bc97723a720017d"
+    },
+    "miner_system/runtime/verify_offline_bundle.py": {
+      "bytes": 9429,
+      "sha256": "d0876061e2d0fa3b1a3eb818891add30e551d9057b3bbac294023c927a202851"
+    },
+    "miner_system/miner_demo/frontend/downloads/miner_demo_offline_20261225.zip": {
+      "bytes": 339395257,
+      "sha256": "97de74b0e6dd4e49eb1dd44f80aa973e9e9aba8acf43dcdc2535a21f2fd67cc6"
     }
   },
   "screenshots": [
     {
       "name": "site_home.png",
-      "bytes": 405974,
-      "sha256": "db1adddb9e1e57397b3fe326fa47e1571cf683a7d17e439caf51f7e200524788"
+      "bytes": 406253,
+      "sha256": "dc28886e7628a18317ae76f65aaeaa8ebcdbfaf2a22c79072637e2a8287b63ec"
     },
     {
       "name": "site_devlog_01.png",
-      "bytes": 517617,
-      "sha256": "19d188d812df6ac03abae6241d4328202e75ad241abe1edbd4d5a412ded53e86"
+      "bytes": 517782,
+      "sha256": "4d5c0e82d8d319e52ac505bf62836bce6e405133c052634be9b82b9b92960848"
     },
     {
       "name": "site_devlog_framework.png",
-      "bytes": 534347,
-      "sha256": "0b6cfde3b269438d23e647dad67d0ca53d7583b42a104173390b507cb2b60eb6"
+      "bytes": 534479,
+      "sha256": "574a65f5c7d1b14de319245de117eb1996aaf8b3808f79c5176d84f424d83a6c"
     },
     {
       "name": "site_devlog_metrics.png",
-      "bytes": 532823,
-      "sha256": "145dae4e647c53b66ec96ec9229a175f87d57950840335138f87059c3cc96e57"
+      "bytes": 532961,
+      "sha256": "e560e184a75b582624464c3a70cae36e02bb5c602ddb8fb063432b7cd6031ea5"
     },
     {
       "name": "site_code.png",
-      "bytes": 324196,
-      "sha256": "fc323099d493697eda980e7c0f94a3c86a52bbf6543a18c288a3ab74d3123b69"
+      "bytes": 325175,
+      "sha256": "37b7cb02033cb0553d48b06011f9eca6c9b466a39264628e2be85c79197fc813"
     },
     {
       "name": "site_api_docs.png",
-      "bytes": 228617,
-      "sha256": "27f158703509414d5d05a59f530b9d0d1f23b21aad4f2ac6fa5e9b10295893bd"
+      "bytes": 228755,
+      "sha256": "1e591743ba1063beb1820cf321ed622ae4c2b5e8e367e6d0e0737f2b5992626a"
     },
     {
       "name": "site_download.png",
-      "bytes": 335601,
-      "sha256": "4ef49c74c36a81a2b2b19152819dece616f224309b2001d61c2745d688472f6d"
+      "bytes": 335896,
+      "sha256": "bb59e9234a12ee95e62e8d93a4bde92ea4e38bdc057e1e1638effd573ce896ca"
     },
     {
       "name": "site_mobile_home.png",
-      "bytes": 137168,
-      "sha256": "02d2f26ad1b3eb74d451b3cec57839fe0f031b7fbc7f59360eed600b108a0f9a"
+      "bytes": 137354,
+      "sha256": "a4a275e1f851adb575fac10fce84e2b6ff0d96a68ab8c86a239e81a4b6ecf305"
+    },
+    {
+      "name": "frontend_home.png",
+      "bytes": 406253,
+      "sha256": "dc28886e7628a18317ae76f65aaeaa8ebcdbfaf2a22c79072637e2a8287b63ec"
+    },
+    {
+      "name": "frontend_photo_result.png",
+      "bytes": 564307,
+      "sha256": "6eba8d6fa321e48d487673773f6b24161094026abaf2770da8da9f6fd18da502"
+    },
+    {
+      "name": "frontend_video_result.png",
+      "bytes": 564376,
+      "sha256": "78a7eca5d94e21a48d0f3045b13023136dc72d9c3662fb3012217fdf8186892b"
     }
   ],
   "final_checks": {
     "health": true,
     "openapi_paths": true,
     "zip_head_status": 200,
-    "zip_head_bytes": 339373595,
+    "zip_head_bytes": 339395257,
     "zip_head_matches": true,
     "site_qa_ok": true,
     "offline_verify_ok": true,
     "extract_cleaned": true,
     "docs_site_sections": true,
-    "zip_sha_matches": true
+    "zip_sha_matches": true,
+    "github_directory_links": true,
+    "console_errors_zero": true
   }
 }

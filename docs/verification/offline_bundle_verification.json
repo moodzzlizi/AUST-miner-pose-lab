@@ -1,6 +1,7 @@
 {
-  "schema": "miner-offline-verification-v1",
-  "generated_utc": "2026-12-24T18:13:33Z",
+  "schema": "miner-offline-verification-v2",
+  "package_version": "v1.1.0",
+  "generated_utc": "2026-12-24T19:30:01Z",
   "zip_path": "D:/kuangshan/miner_system/miner_demo/frontend/downloads/miner_demo_offline_20261225.zip",
   "assertions": [
     {
@@ -16,7 +17,7 @@
     {
       "name": "manifest file list plus manifest equals archive entries",
       "ok": true,
-      "detail": "6486 + 1 = 6487"
+      "detail": "6488 + 1 = 6489"
     },
     {
       "name": "all archive members are relative safe paths",
@@ -74,9 +75,29 @@
       "detail": null
     },
     {
+      "name": "critical archive file exists: docs/REPRODUCTION_GUIDE.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "critical archive file exists: README.md",
+      "ok": true,
+      "detail": null
+    },
+    {
       "name": "archive contains no runtime jobs or download itself",
       "ok": true,
       "detail": null
+    },
+    {
+      "name": "refreshed zip contains guide with model and dataset references",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "refreshed zip HTML has six real GitHub directory links and no placeholder",
+      "ok": true,
+      "detail": "['https://github.com/moodzzlizi/AUST-miner-pose-lab/tree/main/miner_system/miner_demo/classifiers', 'https://github.com/moodzzlizi/AUST-miner-pose-lab/tree/main/miner_system/miner_demo/frontend', 'https://github.com/moodzzlizi/AUST-miner-pose-lab/tree/main/miner_system/miner_demo/vision', 'https://github.com/moodzzlizi/AUST-miner-pose-lab/tree/main/mlp_work', 'https://github.com/moodzzlizi/AUST-miner-pose-lab/tree/main/research_v2/final', 'https://github.com/moodzzlizi/AUST-miner-pose-lab/tree/main/stgcn_work/tuning_v3']"
     },
     {
       "name": "all extracted files match OFFLINE_MANIFEST sha256",
@@ -130,8 +151,8 @@
     }
   ],
   "ok": true,
-  "zip_bytes": 339373595,
-  "zip_sha256": "0eb8a58dc8c16a0fa67f244185867a041711d3acf5ac37681a3c1a10202832a9",
+  "zip_bytes": 339395257,
+  "zip_sha256": "97de74b0e6dd4e49eb1dd44f80aa973e9e9aba8acf43dcdc2535a21f2fd67cc6",
   "config_probe": {
     "returncode": 0,
     "stdout": "{\"module\": \"D:\\\\kuangshan\\\\_offline_smoke\\\\miner_system\\\\miner_demo\\\\config.py\", \"cfg\": {\"detector_backend\": \"torchvision_fasterrcnn_mobilenet_v3_large_fpn\", \"pose_config\": \"D:/kuangshan/_offline_smoke/third_party/mmpose-main/mmpose-main/configs/body_2d_keypoint/rtmpose/crowdpose/rtmpose-m_8xb64-210e_crowdpose-256x192.py\", \"pose_ckpt\": \"D:/kuangshan/_offline_smoke/rtmpose-m_simcc-crowdpose_pt-aic-coco_210e-256x192-e6192cac_20230224.pth\", \"mlp0\": \"D:/kuangshan/_offline_smoke/research_v2/final/deliverables/mlp_alpha035_refit_seed42_final.pth\", \"stgcn0\": \"D:/kuangshan/_offline_smoke/research_v2/final/deliverables/stgcn_D97_seed42_fold0_best.pth\", \"fold_meta0\": \"D:/kuangshan/_offline_smoke/stgcn_work/tuning_v3/folds/fold0/dataset_meta.json\", \"vendor\": \"D:/kuangshan/_offline_smoke/miner_system/.vendor\", \"torch_home\": \"D:/kuangshan/_offline_smoke/miner_system/.torch_home\", \"mlp_work\": \"D:/kuangshan/_offline_smoke/mlp_work\", \"stgcn_tuning\": \"D:/kuangshan/_offline_smoke/stgcn_work/tuning_v3\", \"demo_samples\": \"D:/kuangshan/_offline_smoke/demo_samples\"}}\n",
@@ -139,18 +160,18 @@
   },
   "metadata_probe": {
     "returncode": 0,
-    "elapsed_s": 13.13,
+    "elapsed_s": 20.69,
     "stdout_tail": "metadata JSON: D:\\kuangshan\\_offline_smoke\\miner_system\\runtime\\offline_smoke_metadata.json\n",
     "stderr_tail": "D:\\kuangshan\\_offline_smoke\\miner_system\\.vendor\\mmdet\\models\\backbones\\trident_resnet.py:244: SyntaxWarning: invalid escape sequence '\\ '\n  \\ stage3(b2) /\nD:\\kuangshan\\_offline_smoke\\miner_system\\.vendor\\mmdet\\models\\dense_heads\\free_anchor_retina_head.py:290: SyntaxWarning: invalid escape sequence '\\i'\n  :math:`FL((1 - P_{a_{j} \\in A_{+}}) * (1 - P_{j}^{bg}))`.\nD:\\kuangshan\\_offline_smoke\\miner_system\\.vendor\\mmpose\\datasets\\datasets\\utils.py:102: UserWarning: The metainfo config file \"configs/_base_/datasets/crowdpose.py\" does not exist. A matched config file \"D:\\kuangshan\\_offline_smoke\\miner_system\\.vendor\\mmpose\\.mim\\configs\\_base_\\datasets\\crowdpose.py\" will be used instead.\n  warnings.warn(\n"
   },
   "photo_probe": {
     "returncode": 0,
-    "elapsed_s": 10.7,
-    "stdout_tail": "照片 | status=completed | 2 人 | 514.4 ms\n  人员 0: 俯身 [stoop] 36.4% | 关键点均conf 0.246 | 提示危险分 36.6 (中（演示）)\n  人员 1: 行走 [walking] 77.5% | 关键点均conf 0.604 | 提示危险分 18.4 (低（演示）)\nJSON: D:\\kuangshan\\_offline_smoke\\miner_system\\runtime\\offline_smoke_photo.json\n",
+    "elapsed_s": 12.74,
+    "stdout_tail": "照片 | status=completed | 2 人 | 1137.8 ms\n  人员 0: 俯身 [stoop] 36.4% | 关键点均conf 0.246 | 提示危险分 36.6 (中（演示）)\n  人员 1: 行走 [walking] 77.5% | 关键点均conf 0.604 | 提示危险分 18.4 (低（演示）)\nJSON: D:\\kuangshan\\_offline_smoke\\miner_system\\runtime\\offline_smoke_photo.json\n",
     "stderr_tail": "D:\\kuangshan\\_offline_smoke\\miner_system\\.vendor\\mmpose\\datasets\\datasets\\utils.py:102: UserWarning: The metainfo config file \"configs/_base_/datasets/crowdpose.py\" does not exist. A matched config file \"D:\\kuangshan\\_offline_smoke\\miner_system\\.vendor\\mmpose\\.mim\\configs\\_base_\\datasets\\crowdpose.py\" will be used instead.\n  warnings.warn(\nD:\\kuangshan\\_offline_smoke\\miner_system\\.vendor\\mmdet\\models\\layers\\se_layer.py:158: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n  with torch.cuda.amp.autocast(enabled=False):\nD:\\kuangshan\\_offline_smoke\\miner_system\\.vendor\\mmdet\\models\\backbones\\csp_darknet.py:118: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n  with torch.cuda.amp.autocast(enabled=False):\n"
   },
   "elapsed_s": 0,
-  "passed": 25,
-  "total": 25,
+  "passed": 29,
+  "total": 29,
   "extract_dir_removed_after_success": true
 }

@@ -8,6 +8,7 @@
 **课程设计**：矿工姿态估计与不安全行为识别系统设计（AUST）  
 **完整实验记录与开发过程**：[docs/EXPERIMENT_LOG.md](docs/EXPERIMENT_LOG.md)（推荐先看这一篇，约 2.9 万字，含负结果、调试与取舍）  
 **演示与部署说明**：[miner_system/DEMO_REPORT.md](miner_system/DEMO_REPORT.md) · [miner_system/README.md](miner_system/README.md)
+**复现说明指南**：[docs/REPRODUCTION_GUIDE.md](docs/REPRODUCTION_GUIDE.md)（三模型引用、原论文与数据集、环境安装、数据→训练→推理复现步骤）
 
 ## 能做什么
 
@@ -35,7 +36,7 @@ cd miner_system
 & 'D:\anaconda3.5\envs\stgcn\python.exe' -m miner_demo.cli video --input 'D:\kuangshan\demo_samples\videos\video_10_p28_655-678.mp4' --out video_result.json
 ~~~
 
-**全新克隆注意**：仓库包含最终权重、数据特征、源码和报告；体积大的 .vendor（MMPose 依赖隔离区）与检测器缓存 .torch_home 不随 Git 提交。新机器请按 [miner_system/README.md](miner_system/README.md) 安装，或使用团队交付的离线 zip（323.6 MiB，包含 .vendor、检测器/RTMPose/分类权重、样例与启动脚本，不含约 5GB 的 Python/Conda 环境本体）。离线包不在 Git 中，已以 5 个分卷附件发布在 **[GitHub Release v1.0.0](https://github.com/moodzzlizi/AUST-miner-pose-lab/releases/tag/v1.0.0)**（miner_demo_offline_20261225.zip.part001 … part005，合计 339,373,595 字节）。下载全部 5 卷到同一目录后，按 Release 页面的 copy /b 命令按序合并；合并后的 SHA-256 为 0eb8a58d…（完整值与分卷校验见 Release）。
+**全新克隆注意**：仓库包含最终权重、数据特征、源码和报告；体积大的 .vendor（MMPose 依赖隔离区）与检测器缓存 .torch_home 不随 Git 提交。新机器请按 [miner_system/README.md](miner_system/README.md) 安装，或使用团队交付的离线 zip（323.7 MiB，包含 .vendor、检测器/RTMPose/分类权重、样例、启动脚本与复现指南，不含约 5GB 的 Python/Conda 环境本体）。离线包不在 Git 中，已以 5 个分卷附件发布在 **[GitHub Release v1.1.0](https://github.com/moodzzlizi/AUST-miner-pose-lab/releases/tag/v1.1.0)**（miner_demo_offline_20261225.zip.part001 … part005，合计 339,395,257 字节）。下载全部 5 卷到同一目录后，按 Release 页面的 copy /b 命令按序合并；合并后的 SHA-256 为 97de74b0…（完整值与分卷校验见 Release）。
 
 **验收样本**：[demo_samples/](demo_samples/) 有 20 张照片 + 20 个 H.264 24 帧视频，均为本课题 DsLMF miner_behavior 同源数据的展示样例，**不是独立测试集，不报准确率**。每项来自不同 clip，来源与 hash 在 manifest。
 
@@ -82,12 +83,13 @@ cd miner_system
 │  ├─ stgcn_dslmf_v2/                  # 1936 窗×4×8×14×1；元数据、划分
 │  ├─ stgcn_dslmf_v1/                  # 历史 v1（已废弃，仅追溯）
 │  └─ mlp_dslmf_v1/                    # 28284 实例×56 维；153 clip 划分
+├─ docs/REPRODUCTION_GUIDE.md       # 复现说明：三模型引用、数据来源、环境与复现命令
 ├─ docs/EXPERIMENT_LOG.md             # 全部实验记录、负结果、调试修正（主文档）
 ├─ docs/assets/                        # 页面与结果截图
 ├─ research_v2/
 │  ├─ protocol/ error_audit/ data_recovery/ postprocess/   # 三折协议、误差、数据恢复、拒绝的 TTA
 │  ├─ mlp/ stgcn/                      # 三折训练/采样代码与报告、关键 OOF
-│  └─ final/                           # 最终报告、manifest、12 个最终权重
+│  └─ final/                           # 最终报告、manifest、12 个部署权重（另有1个历史对照）
 ├─ stgcn_work/                         # 第一轮 B0/C1/C2/调参代码与报告；tuning_v3
 ├─ mlp_work/                           # 初版 MLP 代码、数据构建与报告
 ├─ third_party/st-gcn/                 # 官方 STGCN 基线源码（14 点 CrowdPose graph 扩展）
@@ -103,7 +105,7 @@ cd miner_system
 ## API / 验证
 
 - **API**：GET /api/v1/health、/metadata、/model-card、/jobs、/jobs/{id}、/jobs/{id}/result、/jobs/{id}/input；POST /api/v1/analyze/image 与 /video 接收 multipart（字段 file，最大 100 MiB）；刷新 /docs 可看 OpenAPI。页面“API 调用文档”有可直接复制的 httpx/curl 示例。
-- **验证**：CPU 单测 11/11；真实输出校验 169/169；官网式前端无头 Edge CDP QA 36/36、console error 0；离线包校验 25/25。验收的详细数字和截图说明在 [DEMO_REPORT.md](miner_system/DEMO_REPORT.md)；[docs/verification/](docs/verification/) 收录了 QA 报告。
+- **验证**：CPU 单测 11/11；真实输出校验 169/169；官网式前端无头 Edge CDP QA 37/37、console error 0；离线包校验 29/29。验收的详细数字和截图说明在 [DEMO_REPORT.md](miner_system/DEMO_REPORT.md)；[docs/verification/](docs/verification/) 收录了 QA 报告。
 - **限制**：只在本机 GPU 实测；没有独立标注的检测/关键点/跟踪精度；标注来自 CrowdPose→DsLMF 伪标注而非人工关键点真值；样本都为同一矿道场景，不保证其他矿井/镜头；风险权重未由安全负责人确认。不得把本原型用作生产系统的唯一安全判据。
 
 ## 课程设计与团队

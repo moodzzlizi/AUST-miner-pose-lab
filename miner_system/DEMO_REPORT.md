@@ -13,7 +13,7 @@
 - 支持同源网页、上传 API、命令行 CLI（image / video / metadata / serve）和 start_demo.ps1。验收样本独立放在 D:/kuangshan/demo_samples（20 张照片、20 段视频，含来源清单）。
 
 **证据**：单测 11/11；CLI 结果 JSON 结构/概率/风险/窗口一致性验证 169/169；真实照片/视频都经网页 CDP、HTTP 与 CLI 跑通；启动脚本实跑后 /、/docs、/api/v1/health、照片/视频 POST 均 200。
-  重构后官网交互 QA 36/36 通过（`runtime/qa/site_qa_report.json`，console errors 0）；详见第 8 节。
+  重构后官网交互 QA 37/37 通过（`runtime/qa/site_qa_report.json`，console errors 0）；详见第 8 节。
 
 **边界**：本系统是课程设计演示，不是安全告警产品。20 个样例可能来自训练/调参的 clip，只用于工程验收，**不能据此报准确率或独立泛化**。
 
@@ -56,11 +56,11 @@
 | CLI 照片 | photo_12_p24_10.jpg，completed，2 人；P0 俯身36.4%，mean kp conf 0.246，risk36.6中；P1 行走77.5%，kp conf0.604，risk18.4低。内部耗时 535.512 ms；detect355.389 + pose167.289 + classify11.896；峰值allocated444.13 MiB，reserved546 MiB。CLI总wall11.11 s含首次初始化。 |
 | CLI 视频 | video_10_p28_655-678.mp4，completed，24帧/13轨/15窗；2/24帧未检测到人（有warning）；主轨track1的16-23窗站立78.1% risk14.39，最佳窗10-17站立88.8% risk11.5。内部耗时2748.112 ms，114.505 ms/帧，8.73帧/s。decode52.491 + detect1040.988 + track4.04 + pose777.623 + classify779.347。峰值allocated452.32 MiB，reserved546 MiB。 |
 | 结果一致性校验 | runtime/validate_demo_outputs.py 对两个真实结果做 169 项：有限数、概率和、argmax、risk公式和级界、14点结构、valid count、窗口跨度、同轨8帧、按track存在性重算窗口数。169/169 PASS（runtime/validation_checks.json）。 |
-| 前端真实浏览器 | 原上传流：无头 Edge CDP 首页→注入真实照片→分析→canvas856×480/2人→切人；切视频→注入→15窗口/24帧→点窗；模型卡/健康/警告/技术区可读。重构后又跑官网 QA 36/36：5 个导航与滚动高亮、6 章框内滚动及键盘、5 个 API 标签与真实复制、下载 HEAD 200、1024/390px 无页面横向溢出、console errors 0。 |
+| 前端真实浏览器 | 原上传流：无头 Edge CDP 首页→注入真实照片→分析→canvas856×480/2人→切人；切视频→注入→15窗口/24帧→点窗；模型卡/健康/警告/技术区可读。重构后又跑官网 QA 37/37：5 个导航与滚动高亮、6 章框内滚动及键盘、5 个 API 标签与真实复制、下载 HEAD 200、1024/390px 无页面横向溢出、console errors 0。 |
 | 启动脚本 | start_demo.ps1 -Port 8000 实跑成功；/ 与 /docs 200，健康状态从未加载变为加载后CUDA；第一次POST照片8.391s含懒加载，随后该结果内部wall555.847 ms；视频POST wall2335.972 ms、10.274帧/s、97.332ms/帧、峰值452.32 MiB（这次比CLI那次快，是运行波动，不是保证）。 |
 
 浏览器截图：runtime/qa/frontend_home.png、frontend_photo_result.png、frontend_video_result.png。结果：runtime/cli_acceptance/photo_result.json、video_result.json。示例来自 demo_samples/manifest.json 中预先记录的选择，未改动源图/源视频。
-官网式界面截图（2026-12-25 晚）：runtime/qa/site_home.png、site_devlog_01.png、site_devlog_framework.png、site_devlog_metrics.png、site_code.png、site_api_docs.png、site_download.png、site_mobile_home.png；站点 QA 36/36 通过。旧上传流的3张截图为 frontend_home/photo_result/video_result.png。
+官网式界面截图（2026-12-25 晚）：runtime/qa/site_home.png、site_devlog_01.png、site_devlog_framework.png、site_devlog_metrics.png、site_code.png、site_api_docs.png、site_download.png、site_mobile_home.png；站点 QA 37/37 通过。旧上传流的3张截图为 frontend_home/photo_result/video_result.png。
 
 **性能口径**：这些是上传后某段24帧视频的实际端到端流水线读数，含解码、检测、RTMPose、跟踪、分类、序列化前置；不是检测单模型、不是全体模型平均、也不是实时摄像头 FPS。模型卡中的 MLP 0.2144 ms/样本和 STGCN 3.438 ms/窗只是历史同结构单模型分类器前向，不含其他阶段/集成/IO，不能直接当当前 ensemble 成绩。每次 job 的 timings_ms 和 performance 才是本次读数。
 
@@ -97,8 +97,8 @@
 - 顶部通栏导航：开发日志 / 核心代码展示 / API 调用文档 / 软件下载 / GitHub 链接；#home 第一屏仍是照片或视频输入。
 - #devlog 为固定高度的框内滚动六章，含团队分工、第2章系统架构图、第3章数据处理与模型选择、第4章 STGCN/MLP 接口与预封装、第5章指标提升表（仅历史 CV/OOF 数字，注有 G5 未过等限制）、第6章技术难点；左侧节点/上一章下一章/进度与滚动同步并支持键盘。
 - #api-docs 有快速开始、照片分析、视频分析、响应字段、错误码 5 个标签；base URL 自动为 origin；复制按钮经 CDP 真实点击并校验剪贴板。 #code 现已接入真实 GitHub 仓库链接（目录入口保留，不虚构源码片段）；#download 与 GitHub 仓库卡并排，离线 zip 已建并 HEAD 200。
-- 无头 Edge CDP：36/36 checks、console_errors 0；响应式 1024px 和 390px 无页面横向溢出（390px 的顶部导航自身可横滚，不是专门移动端设计）。报告 runtime/qa/site_qa_report.json，截图 runtime/qa/site_*.png。
-- 离线包：miner_demo/frontend/downloads/miner_demo_offline_20261225.zip，约324 MiB；由 scripts/build_offline_bundle.py 按 allowlist 打包 .vendor、使用中的权重、必要训练/推理代码、demo_samples 与启动脚本，并写 OFFLINE_MANIFEST.json。**不含**约5 GB 的 Python/Conda 环境、训练数据或 runtime。解压和启动步骤见 OFFLINE_README.md；load_config 自动把路径重定位到解压根；包内副本没有 zip 自身，所以副本的下载入口404是预期。大小/sha/文件条数见 runtime/offline_bundle_summary.json（zip 外）。同一离线包已在 GitHub Release v1.0.0 以 5 个分卷附件发布（part001–part005），请全部下载并按 Release 页面 copy /b 命令按序合并；合并后 SHA-256 0eb8a58d…。
+- 无头 Edge CDP：37/37 checks、console_errors 0；响应式 1024px 和 390px 无页面横向溢出（390px 的顶部导航自身可横滚，不是专门移动端设计）。报告 runtime/qa/site_qa_report.json，截图 runtime/qa/site_*.png。
+- 离线包：miner_demo/frontend/downloads/miner_demo_offline_20261225.zip，约324 MiB；由 scripts/build_offline_bundle.py 按 allowlist 打包 .vendor、使用中的权重、必要训练/推理代码、demo_samples 与启动脚本，并写 OFFLINE_MANIFEST.json。**不含**约5 GB 的 Python/Conda 环境、训练数据或 runtime。解压和启动步骤见 OFFLINE_README.md；load_config 自动把路径重定位到解压根；包内副本没有 zip 自身，所以副本的下载入口404是预期。大小/sha/文件条数见 runtime/offline_bundle_summary.json（zip 外）。同一离线包已在 GitHub Release v1.1.0 以 5 个分卷附件发布（part001–part005），请全部下载并按 Release 页面 copy /b 命令按序合并；合并后 SHA-256 97de74b0…。
 - 此次改造不涉及新训练、不改变模型权重、训练数据或任何历史指标口径；官网 QA 不是精度测试。
 
 补充（最终 CDP 复测）：在已加载的同一启动服务上再次走照片/视频页面：照片端到端 246 ms；视频端到端 12.58 帧/s；24帧/13轨/15窗，页面无横向溢出，console error=0。与上表数字不同是同机运行波动；这些是单次读数，不能当性能保证。

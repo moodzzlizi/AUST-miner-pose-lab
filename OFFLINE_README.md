@@ -20,7 +20,7 @@
 
 ## 2. 包里有什么
 
-- `miner_system/miner_demo/`：FastAPI 服务、CLI、检测→RTMPose→MLP / STGCN 两条推理链路、在线跟踪、危险分、同源长滚动官网前端（含六章开发日志、API 文档页、下载/ GitHub 占位）。
+- `miner_system/miner_demo/`：FastAPI 服务、CLI、检测→RTMPose→MLP / STGCN 两条推理链路、在线跟踪、危险分、同源长滚动官网前端（含六章开发日志、API 文档页、核心代码目录与 GitHub 入口）。
 - `miner_system/.vendor/`：离线准备好的 MMPose / MMEngine / mmcv-lite / MMDetection 等第三方 Python 代码（Python 侧依赖，不需要联网下载）。
 - `miner_system/.torch_home/`：推理使用的 Faster R-CNN MobileNetV3-Large FPN 检测器权重。
 - `research_v2/final/deliverables/`：实际使用的 12 个分类权重：3 个 MLP（照片单帧）与 9 个 D97 STGCN（视频时序，3 seeds × 3 folds）。
@@ -28,6 +28,7 @@
 - `rtmpose-m_simcc-crowdpose_pt-aic-coco_210e-256x192-e6192cac_20230224.pth`：RTMPose-M 权重。
 - `demo_samples/`：20 张照片 + 20 段 24 帧 H.264 视频及来源 manifest；来自 DsLMF miner_behavior 子集，**可能含训练 clip，仅用于演示/工程验收，不是独立测试**。
 - `miner_system/README.md`、`DEMO_REPORT.md`、`OFFLINE_MANIFEST.json`：说明、实测记录、本包逐文件大小和 SHA256。
+- `docs/REPRODUCTION_GUIDE.md`、`README.md`：三个模型的引用与原论文、数据来源地址、环境安装与复现步骤（v1.1.0 刷新版随包附带）。
 
 ## 3. 包里故意不含什么
 
@@ -35,7 +36,7 @@
 - 不含训练用的原始 DsLMF 图像/标注与 CrowdPose 全量数据、训练日志、CV 网格、tensorboard 等训练产物；不改变或覆盖已有研究数据。
 - 未打包 `miner_system/runtime/` 的验收日志和上传作业；每次运行会重新生成。
 - 解压后的离线副本不包含当前这个 zip 自身，所以副本页面“软件下载”的 `HEAD` 请求会指向不存在的文件；**请从原站点（D:/kuangshan/miner_system 下）下载**。如需再生成下载包，可用 `miner_system/scripts/build_offline_bundle.py`。
-- GitHub 链接是**故意留空的占位**，没有编造仓库 URL；等团队提供正式地址后填入即可。
+- GitHub 仓库：<https://github.com/moodzzlizi/AUST-miner-pose-lab> 。页面的「打开 GitHub 仓库」和核心代码展示目录链接直接指向该仓库；本离线包不含 `.git` 历史，完整 commit 记录看在线仓库/Release。
 
 ## 4. 两条推理链路与边界
 

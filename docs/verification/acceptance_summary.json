@@ -86,20 +86,21 @@
     "engine": "headless Microsoft Edge via CDP",
     "console_errors": 0,
     "page_overflow": false,
-    "latest_photo_wall_ms": 246,
-    "latest_video_fps_end_to_end": 12.58,
+    "latest_photo_wall_ms": 1364,
+    "latest_video_fps_end_to_end": 6.92,
     "screenshots": [
       "miner_system/runtime/qa/frontend_home.png",
       "miner_system/runtime/qa/frontend_photo_result.png",
       "miner_system/runtime/qa/frontend_video_result.png"
     ],
-    "log": "miner_system/runtime/qa/cdp_qa_stdout.log"
+    "log": "miner_system/runtime/qa/cdp_qa_stdout.log",
+    "measurement_note": "Single local observation from the post-link-refresh CDP run (first request after starting the server; timing varies with warmup). Not an SLA."
   },
   "limitations": [
     "20 photo/video samples are demo acceptance samples from DsLMF; may overlap training and are not a held-out benchmark.",
     "all CV/OOF metrics are historical model selection results, not this ensemble evaluation.",
     "risk weights are unvalidated heuristics; not an alarm or safety decision.",
-    "官网式重构不改变模型/指标；站点 QA 36/36 只是交互检查。390px 顶部导航自身可横滚；离线包不含约5GB Python/Conda 环境，解压后需同版本环境/按 OFFLINE_README。"
+    "官网式重构不改变模型/指标；站点 QA 37/37 只是交互检查。390px 顶部导航自身可横滚；离线包不含约5GB Python/Conda 环境，解压后需同版本环境/按 OFFLINE_README。"
   ],
   "weights": [
     {
@@ -166,13 +167,13 @@
   "artifacts": [
     {
       "path": "miner_system/README.md",
-      "bytes": 13389,
-      "sha256": "5394cdcbd57479ccb41f2c6b5c81cf315d0aeab868678b8afce8da26e2c3151b"
+      "bytes": 13750,
+      "sha256": "369a855ae8d046ccb17e343277cfa8b0c324a3952050ef4ce655f776bf00971f"
     },
     {
       "path": "miner_system/DEMO_REPORT.md",
-      "bytes": 13248,
-      "sha256": "1373f4a62f96411c1dc9a2f3d0650ccc2e0708acffda2e7dc0b1f395ae0f3a2d"
+      "bytes": 13443,
+      "sha256": "1e213a2285067ae46bbeee63bcb9c9efae24d12278f3c7f3364768f24f57cedd"
     },
     {
       "path": "miner_system/start_demo.ps1",
@@ -231,8 +232,8 @@
     },
     {
       "path": "miner_system/miner_demo/frontend/index.html",
-      "bytes": 46444,
-      "sha256": "02dd5b815b18fb3d7db3d0e6ed5ee90156f70b8513168ee3ec2016338f31b68b"
+      "bytes": 47235,
+      "sha256": "e8295eaa80d97d7ee81862fa09b18b77b0e3149c92d594d19eade02546788921"
     },
     {
       "path": "miner_system/miner_demo/frontend/app.js",
@@ -306,23 +307,23 @@
     },
     {
       "path": "miner_system/runtime/qa/frontend_home.png",
-      "bytes": 405974,
-      "sha256": "db1adddb9e1e57397b3fe326fa47e1571cf683a7d17e439caf51f7e200524788"
+      "bytes": 406253,
+      "sha256": "dc28886e7628a18317ae76f65aaeaa8ebcdbfaf2a22c79072637e2a8287b63ec"
     },
     {
       "path": "miner_system/runtime/qa/frontend_photo_result.png",
-      "bytes": 616213,
-      "sha256": "bbb98607532baf9e87503f3fba18b558be2d670651927b011899a1e0ad705988"
+      "bytes": 564307,
+      "sha256": "6eba8d6fa321e48d487673773f6b24161094026abaf2770da8da9f6fd18da502"
     },
     {
       "path": "miner_system/runtime/qa/frontend_video_result.png",
-      "bytes": 588567,
-      "sha256": "6ab23a3fa7f284ad997b8409378f89ad71c3aad9c7075c9cf9b15ff52ee2082d"
+      "bytes": 564376,
+      "sha256": "78a7eca5d94e21a48d0f3045b13023136dc72d9c3662fb3012217fdf8186892b"
     },
     {
       "path": "miner_system/runtime/qa/cdp_qa_stdout.log",
-      "bytes": 4404,
-      "sha256": "29b7873144d8fa92e2b5f192bc33a9dc2dbad37c41890f76f61e3a8bbef164f4"
+      "bytes": 4500,
+      "sha256": "686e0d20d850da16c729300068255a72b9d811e8a20e3fa02270febc7ad89ad5"
     },
     {
       "path": "miner_system/runtime/unit_tests.log",
@@ -348,9 +349,14 @@
       "path": "miner_system/scripts/prepare_demo_samples.py",
       "bytes": 13804,
       "sha256": "d134fdafdb314e8f55eb31e5977551e9f6509ec0ea098f8f54cec163f64d03d3"
+    },
+    {
+      "path": "docs/REPRODUCTION_GUIDE.md",
+      "bytes": 30681,
+      "sha256": "cd311f6098a19c5ffceaa7402a535f4ffa8286d7d5f7d2d7d46fdde575a8fe94"
     }
   ],
-  "site_updated_at": "2026-12-24T18:49:50.030Z",
+  "site_updated_at": "2026-12-24T19:33:28.107Z",
   "site_frontend": {
     "design": "same-origin official-style long-scrolling page; sticky 5-item top navigation; upload stays first screen",
     "files": [
@@ -362,15 +368,15 @@
     "api_doc_tabs": 5,
     "qa_script": "miner_system/runtime/qa_site_cdp.mjs",
     "qa_report": "miner_system/runtime/qa/site_qa_report.json",
-    "qa_checks_passed": 36,
-    "qa_checks_total": 36,
+    "qa_checks_passed": 37,
+    "qa_checks_total": 37,
     "console_errors": 0,
     "copy": {
       "button": "已复制 ✓",
       "clipboard_match": true
     },
     "download_head_status": 200,
-    "download_bytes": 339373595,
+    "download_bytes": 339395257,
     "responsive": "1024 and 390px: no page horizontal overflow; 390px top nav scrolls internally; not a dedicated mobile design",
     "screenshots": [
       "site_home.png",
@@ -382,27 +388,38 @@
       "site_download.png",
       "site_mobile_home.png"
     ],
-    "scope": "site interaction QA only; not an accuracy test"
+    "scope": "site interaction QA only; not an accuracy test",
+    "github_directory_link_count": 6,
+    "github_directory_links": [
+      "https://github.com/moodzzlizi/AUST-miner-pose-lab/tree/main/miner_system/miner_demo/vision",
+      "https://github.com/moodzzlizi/AUST-miner-pose-lab/tree/main/miner_system/miner_demo/classifiers",
+      "https://github.com/moodzzlizi/AUST-miner-pose-lab/tree/main/miner_system/miner_demo/frontend",
+      "https://github.com/moodzzlizi/AUST-miner-pose-lab/tree/main/stgcn_work/tuning_v3",
+      "https://github.com/moodzzlizi/AUST-miner-pose-lab/tree/main/mlp_work",
+      "https://github.com/moodzzlizi/AUST-miner-pose-lab/tree/main/research_v2/final"
+    ]
   },
   "offline_bundle": {
     "path": "miner_system/miner_demo/frontend/downloads/miner_demo_offline_20261225.zip",
-    "bytes": 339373595,
-    "sha256": "0eb8a58dc8c16a0fa67f244185867a041711d3acf5ac37681a3c1a10202832a9",
-    "file_count": 6487,
-    "uncompressed_bytes": 481773933,
-    "build_seconds": 24.11,
+    "bytes": 339395257,
+    "sha256": "97de74b0e6dd4e49eb1dd44f80aa973e9e9aba8acf43dcdc2535a21f2fd67cc6",
+    "file_count": 6489,
+    "uncompressed_bytes": 481819358,
+    "build_seconds": 73.41,
     "builder": "miner_system/scripts/build_offline_bundle.py",
     "summary": "miner_system/runtime/offline_bundle_summary.json",
     "verification_report": "miner_system/runtime/offline_bundle_verification.json",
-    "verification_passed": 25,
-    "verification_total": 25,
+    "verification_passed": 29,
+    "verification_total": 29,
     "verification_ok": true,
     "zip_crc_ok": true,
     "extracted_copy_checks": [
       "all extracted files match OFFLINE_MANIFEST sha256",
       "config paths relocalized under extracted root",
       "metadata CLI from extracted copy succeeds (CUDA)",
-      "one real photo inference from extracted copy succeeds, status completed, 2 persons"
+      "one real photo inference from extracted copy succeeds, status completed, 2 persons",
+      "zip contains guide with model and dataset references",
+      "zip HTML has six real GitHub directory links and no placeholder"
     ],
     "extract_dir_removed_after_success": true,
     "not_included": [
@@ -410,7 +427,8 @@
       "training datasets/runs",
       "runtime QA outputs",
       "download itself inside itself"
-    ]
+    ],
+    "package_version": "v1.1.0"
   },
-  "evidence_rehashed_at": "2026-12-24T18:49:50.030Z"
+  "evidence_rehashed_at": "2026-12-24T19:39:12.031Z"
 }

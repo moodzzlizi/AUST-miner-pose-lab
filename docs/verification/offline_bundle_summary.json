@@ -1,16 +1,16 @@
 {
-  "generated_utc": "2026-12-24T18:06:56Z",
+  "generated_utc": "2026-12-24T19:29:43Z",
   "path": "D:/kuangshan/miner_system/miner_demo/frontend/downloads/miner_demo_offline_20261225.zip",
-  "bytes": 339373595,
-  "sha256": "0eb8a58dc8c16a0fa67f244185867a041711d3acf5ac37681a3c1a10202832a9",
-  "file_count": 6487,
-  "uncompressed_bytes": 481773933,
-  "build_seconds": 24.11,
+  "bytes": 339395257,
+  "sha256": "97de74b0e6dd4e49eb1dd44f80aa973e9e9aba8acf43dcdc2535a21f2fd67cc6",
+  "file_count": 6489,
+  "uncompressed_bytes": 481819358,
+  "build_seconds": 73.41,
   "not_included": [
     "Python runtime / conda env",
     "training datasets/runs",
     "runtime QA outputs",
     "download itself inside itself"
   ],
-  "files": 6486
+  "files": 6488
 }

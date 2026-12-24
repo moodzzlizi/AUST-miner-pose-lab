@@ -105,7 +105,7 @@ D:/kuangshan/demo_samples 含 20 张原图 + 20 段 24 帧 H.264 视频（编码
 - 单测 11/11 通过：miner_demo/tests/test_core.py。
 - CLI 与 HTTP 真实验收产物：runtime/cli_acceptance、runtime/qa、runtime/validation_checks.json、DEMO_REPORT.md。
 - 同源前端用无头 Edge + CDP 真实上传/点击验证：首页、照片结果、视频结果及 console 错误检查（最终 0 个错误）；截图在 runtime/qa/。
-  重构后另行跑了官网交互 QA：36/36 通过（导航、框内章节滚动、API 标签/复制、下载 HEAD、1024/390px 无页面横向溢出），console errors 0；报告 runtime/qa/site_qa_report.json。
+  重构后另行跑了官网交互 QA：37/37 通过（导航、框内章节滚动、API 标签/复制、下载 HEAD、1024/390px 无页面横向溢出），console errors 0；报告 runtime/qa/site_qa_report.json。
 - 启动脚本已验证：python 3.12.13 + torch 2.13.0+cu126 + torchvision 0.28.0+cu126（已改用 CUDA 构建），CUDA True，设备 NVIDIA RTX 4070 Laptop GPU。MMPose 依赖放在 .vendor，检测权重缓存在 .torch_home。
 
 ## 7. 目录
@@ -139,7 +139,7 @@ D:/kuangshan/demo_samples 含 20 张原图 + 20 段 24 帧 H.264 视频（编码
 - #home 是第一屏：照片/视频模式切换、拖拽或选择文件、分析按钮、骨架/框叠加、概率、置信度和演示危险分。
 - #devlog：6 章放在固定高度的框内独立滚动；左侧节点 / 01–06 进度 / 上一章 / 下一章与框内滚动同步，支持键盘。第2章是系统架构图（张子怡）、第3章胡柳青、第4章徐从东、第5章章舒彤、第6章技术难点。
 - #api-docs：快速开始 / 照片分析 / 视频分析 / 响应字段 / 错误码 5 个标签；base URL 自动为当前 origin；代码块带复制。字段以 /openapi.json 为准。
-- #code：已接入真实 GitHub 仓库链接 https://github.com/moodzzlizi/AUST-miner-pose-lab，展示核心模块目录入口，不虚构源码片段。顶部 GitHub 菜单与下载区 GitHub 卡也指向该仓库；页脚保留 #github 卡内锚点。
-- #download：与 GitHub 卡并排。miner_demo/frontend/downloads/miner_demo_offline_20261225.zip 是约324 MiB的直接下载包，包含 .vendor、所有权重、必要训练代码、20+20 样例与启动脚本；**不含**约5 GB的 Python/Conda 环境、训练数据和 runtime。解压与启动看 OFFLINE_README.md，load_config 会把绝对路径重定位到解压根。zip 由 scripts/build_offline_bundle.py 构建，大小/hash/文件清单记录在 runtime/offline_bundle_summary.json（不在 zip 内）。包里的副本没有该 zip 自身，副本上的下载链接会404，这是预期。GitHub Release v1.0.0 也以 5 个分卷附件提供该包：下载全部分卷并按 Release 页面的 copy /b 命令按序合并（合并后 SHA-256 0eb8a58d…）。
-- 官网交互用无头 Edge + CDP 实测36/36通过，console errors 0：导航/滚动高亮、章节框内滚动与键盘、标签切换、点击复制（剪贴板内容一致）、下载 HEAD 200、1024px与390px无页面横向溢出。脚本 runtime/qa_site_cdp.mjs，报告 runtime/qa/site_qa_report.json，截图 runtime/qa/site_*.png。390px 的顶部导航自身可横向滑动（页面不溢出），不是专门的移动端设计。
+- #code：已接入真实 GitHub 仓库链接 https://github.com/moodzzlizi/AUST-miner-pose-lab；六个主要目录（vision / classifiers / frontend / stgcn_work tuning_v3 / mlp_work / research_v2 final）分别链接到仓库内 tree/main 目录，不虚构源码片段。顶部 GitHub 菜单与下载区 GitHub 卡也指向该仓库；页脚保留 #github 卡内锚点。
+- #download：与 GitHub 卡并排。miner_demo/frontend/downloads/miner_demo_offline_20261225.zip 是约324 MiB的直接下载包，包含 .vendor、所有权重、必要训练代码、20+20 样例与启动脚本；**不含**约5 GB的 Python/Conda 环境、训练数据和 runtime。解压与启动看 OFFLINE_README.md，load_config 会把绝对路径重定位到解压根。zip 由 scripts/build_offline_bundle.py 构建，大小/hash/文件清单记录在 runtime/offline_bundle_summary.json（不在 zip 内）。包里的副本没有该 zip 自身，副本上的下载链接会404，这是预期。GitHub Release v1.1.0 也以 5 个分卷附件提供该包（包内随附 docs/REPRODUCTION_GUIDE.md）：下载全部分卷并按 Release 页面的 copy /b 命令按序合并（合计 339,395,257 字节，合并后 SHA-256 97de74b0…）。
+- 官网交互用无头 Edge + CDP 实测37/37通过，console errors 0：导航/滚动高亮、章节框内滚动与键盘、标签切换、点击复制（剪贴板内容一致）、下载 HEAD 200、1024px与390px无页面横向溢出。脚本 runtime/qa_site_cdp.mjs，报告 runtime/qa/site_qa_report.json，截图 runtime/qa/site_*.png。390px 的顶部导航自身可横向滑动（页面不溢出），不是专门的移动端设计。
 - 此次只改前端/文档/离线交付，不改模型、训练数据、权重或指标口径。

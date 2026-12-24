@@ -1,6 +1,6 @@
 # AUST Miner Pose Lab：实验全记录与开发过程
 
-**版本**：v1.0（2026-12-25）  
+**版本**：v1.1（2026-12-25）
 **项目**：矿工姿态估计与不安全行为识别课程设计  
 **仓库**：<https://github.com/moodzzlizi/AUST-miner-pose-lab>  
 **定位**：课程设计 / 原型 Demo，不是生产级安全告警系统
@@ -16,7 +16,7 @@
   1. **照片输入**：人体检测 → RTMPose-M 14 点 → 56 维单帧骨架特征 → MLP M0 × 3 种子 softmax 平均 → 8 类行为概率 + 演示风险分。
   2. **视频输入**：逐帧人体检测 → RTMPose-M → IoU/姿态一致性匹配的在线跟踪 → 同轨 8 帧窗 → STGCN D97 × 9（3 seed × 3 fold）softmax 平均 → 8 类行为 + 演示风险分；叠加逐帧骨架显示。
   3. **网页**：同源 FastAPI + 原生 HTML/CSS/JS/Canvas；官网式长滚动首页、六章内滚动开发日志、核心代码入口、API 文档、离线下载与 GitHub 链接。照片/视频上传始终在第一屏。
-  4. **离线交付**：323.6 MiB 离线 zip（vendor + 检测器/RTMPose/最终权重 + 前端 + 样例）；不装 conda 本体。
+  4. **离线交付**：323.7 MiB 离线 zip（vendor + 检测器/RTMPose/最终权重 + 前端 + 样例）；不装 conda 本体。
 - **最终权重**：照片 MLP α=0.35 全量 refit 3 个种子；视频 D97 的 3 seed × 3 fold 9 个最佳折模型。均在 research_v2/final/deliverables/。
 - **可复现数字的源**：[FINAL_REPORT.md](../research_v2/final/FINAL_REPORT.md)、[final_summary.json](../research_v2/final/final_summary.json)、[DEMO_REPORT.md](../miner_system/DEMO_REPORT.md)。
 
@@ -333,3 +333,10 @@ miner_system/miner_demo/
 - 照片没有时间轴，直接给单帧分类而不是 STGCN；给定视频若不足 8 个同轨连续帧，系统显式返回 insufficient_temporal。
 - 本机只有 RTX 4070 Laptop 8GB 的单机实测；不同 GPU/并发下 FPS 需重测，不构成 SLA。
 - GitHub Release v1.0.0 已发布离线包 5 个分卷附件（part001–part005，合计 339,373,595 B）；各分卷 SHA-256、合并命令及完整压缩包 SHA-256 见 Release 页面。仓库社交 preview、LICENSE 等仍可按需补充。
+
+## 13. v1.1.0（2026-12-25）：复现指南、GitHub 目录链接与刷新离线包
+
+- 新增 [docs/REPRODUCTION_GUIDE.md](REPRODUCTION_GUIDE.md)：三个模型的原始论文与正式引用、MLP M0 为本项目自建而非论文原版、CrowdPose/DsLMF+ 论文与官方数据地址、数据许可边界、环境与依赖安装、从原始数据到 MLP/STGCN/Demo 的复现命令、结果口径与限制。
+- 官网 #code 的六个目录入口已接入真实 GitHub 仓库目录链接（vision、classifiers、frontend、stgcn_work/tuning_v3、mlp_work、research_v2/final）；顶部 GitHub 菜单、下载区 GitHub 卡、根 README 与两份 OFFLINE_README 均指向 <https://github.com/moodzzlizi/AUST-miner-pose-lab>，不再保留仓库链接占位。
+- 同一路径的离线包刷新为 v1.1.0：339,395,257 字节，SHA-256 97de74b0e6dd4e49eb1dd44f80aa973e9e9aba8acf43dcdc2535a21f2fd67cc6，6,489 个条目，解压后 481,819,358 字节；包含新增的指南/README 与刷新后的 HTML。离线验证 29/29，官网 CDP 验收 37/37、console errors 0；1024px/390px 无页面横向溢出。
+- 新的 **GitHub Release v1.1.0**：<https://github.com/moodzzlizi/AUST-miner-pose-lab/releases/tag/v1.1.0>。请使用 v1.1.0 的 5 个分卷和随附指南；v1.0.0 及其旧包哈希只作历史记录，不再是当前下载。

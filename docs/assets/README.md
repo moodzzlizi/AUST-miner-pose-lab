@@ -6,7 +6,7 @@
 - site_devlog_01.png：开发日志首章
 - site_devlog_framework.png：第 2 章框架图
 - site_devlog_metrics.png：第 5 章指标提升
-- site_code.png：核心代码占位（仓库链接已补）
+- site_code.png：核心代码目录入口（六个 GitHub tree 链接）
 - site_api_docs.png：API 文档/照片分析标签
 - site_download.png：GitHub 链接与离线包并排
 - site_mobile_home.png：390px 移动端首页
