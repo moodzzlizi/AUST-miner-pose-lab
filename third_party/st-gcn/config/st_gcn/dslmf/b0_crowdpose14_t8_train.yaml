@@ -1,0 +1,44 @@
+# DsLMF+ CrowdPose-14 ST-GCN baseline B0 (minimal official-style config).
+# Input: data/stgcn_dslmf_v2, shape (N, 4, T=8, V=14, M=1); channels are
+# [x_std, y_std, confidence, valid_mask]; 8 behavior classes.
+# T=8 is compatible with the unmodified official Model: the 9-frame temporal
+# kernels + two stride-2 temporal stages give 8 -> 4 -> 2 before global
+# pooling. Do NOT reuse kinetics-style window_size/random_choose settings.
+# Graph: layout 'crowdpose14' (14 nodes, center=13 neck), official uniform
+# adjacency (single spatial kernel, self links included).
+
+work_dir: ./work_dir/recognition/dslmf/b0_crowdpose14_t8/ST_GCN
+
+# feeder
+feeder: feeder.feeder.Feeder
+train_feeder_args:
+  data_path: D:/kuangshan/data/stgcn_dslmf_v2/train_data.npy
+  label_path: D:/kuangshan/data/stgcn_dslmf_v2/train_label.pkl
+test_feeder_args:
+  data_path: D:/kuangshan/data/stgcn_dslmf_v2/val_data.npy
+  label_path: D:/kuangshan/data/stgcn_dslmf_v2/val_label.pkl
+
+# model
+model: net.st_gcn.Model
+model_args:
+  in_channels: 4
+  num_class: 8
+  dropout: 0.5
+  edge_importance_weighting: True
+  graph_args:
+    layout: 'crowdpose14'
+    strategy: 'uniform'
+
+# optim
+optimizer: SGD
+nesterov: True
+weight_decay: 0.0001
+base_lr: 0.1
+step: [30, 60]
+
+# training
+device: [0]
+batch_size: 32
+test_batch_size: 32
+num_epoch: 80
+show_topk: [1, 5]
