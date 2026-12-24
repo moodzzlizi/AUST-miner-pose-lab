@@ -1,0 +1,30 @@
+{
+  "variant": "B0+augment",
+  "epochs": 24,
+  "weights": [
+    {
+      "seed": 42,
+      "epoch": 24,
+      "checkpoint": "D:\\kuangshan\\stgcn_work\\tuning_v3\\deliverables\\stgcn_AUG_all97_seed42_epoch24_last.pth",
+      "bytes": 10610301,
+      "sha256": "57486573b810400c81be50d1bbf8e586213c455c855daa7c058beedae87faf15",
+      "source_checkpoint": "D:\\kuangshan\\stgcn_work\\tuning_v3\\refit_all97_runs\\AUG\\seed42\\last_model.pth"
+    },
+    {
+      "seed": 43,
+      "epoch": 24,
+      "checkpoint": "D:\\kuangshan\\stgcn_work\\tuning_v3\\deliverables\\stgcn_AUG_all97_seed43_epoch24_last.pth",
+      "bytes": 10610301,
+      "sha256": "dfde71c10861513dde70fc4b460b802fc24ccdd54889ed27d4508e346be2bb11",
+      "source_checkpoint": "D:\\kuangshan\\stgcn_work\\tuning_v3\\refit_all97_runs\\AUG\\seed43\\last_model.pth"
+    },
+    {
+      "seed": 44,
+      "epoch": 24,
+      "checkpoint": "D:\\kuangshan\\stgcn_work\\tuning_v3\\deliverables\\stgcn_AUG_all97_seed44_epoch24_last.pth",
+      "bytes": 10610301,
+      "sha256": "9d3a166db95b728a92de0cf9d292fa0378978fb8bc14de16a67bf058ca6ee5e6",
+      "source_checkpoint": "D:\\kuangshan\\stgcn_work\\tuning_v3\\refit_all97_runs\\AUG\\seed44\\last_model.pth"
+    }
+  ]
+}
