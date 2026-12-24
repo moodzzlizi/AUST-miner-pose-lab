@@ -1,0 +1,545 @@
+{
+  "schema_version": "stgcn-dslmf-v2",
+  "source_skeleton_dir": "D:\\kuangshan\\rtmpose_skeleton\\rtmpose_skeleton",
+  "source_labels_dir": "D:\\kuangshan\\miner_behavior _data2023_yolo\\labels",
+  "class_names": [
+    "walking",
+    "sitting",
+    "standing",
+    "operation",
+    "stoop",
+    "lean_against",
+    "tumble",
+    "climb_over"
+  ],
+  "keypoint_names": [
+    "left_shoulder",
+    "right_shoulder",
+    "left_elbow",
+    "right_elbow",
+    "left_wrist",
+    "right_wrist",
+    "left_hip",
+    "right_hip",
+    "left_knee",
+    "right_knee",
+    "left_ankle",
+    "right_ankle",
+    "top_head",
+    "neck"
+  ],
+  "skeleton_edges": [
+    [
+      13,
+      12
+    ],
+    [
+      13,
+      0
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      13,
+      1
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      0,
+      6
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      7,
+      1
+    ],
+    [
+      6,
+      8
+    ],
+    [
+      8,
+      10
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      9,
+      11
+    ]
+  ],
+  "topology_source": "RTMPose-M-Skeleton-v1.0 teammate document, 14 recommended links (neck=13 root); intentionally differs from official CrowdPose 15-link list",
+  "num_classes": 8,
+  "num_keypoints": 14,
+  "T": 8,
+  "stride": 4,
+  "M": 1,
+  "channels": [
+    "x_std",
+    "y_std",
+    "confidence",
+    "valid_mask"
+  ],
+  "input_shape_NCTVM": [
+    null,
+    4,
+    8,
+    14,
+    1
+  ],
+  "iou_threshold": 0.3,
+  "ambiguity_margin": 0.05,
+  "pose_weight_in_tracking_cost": 0.1,
+  "track_pose_confidence_for_xy_distance_only": 0.3,
+  "coordinate_normalization": {
+    "bbox_center": "cx,cy=(x1+x2)/2,(y1+y2)/2",
+    "scale": "sqrt((x2-x1)*(y2-y1))",
+    "after_bbox": "x=(px-cx)/scale; y=(py-cy)/scale",
+    "standardization_train_only": {
+      "mean_x": 0.005545861268873466,
+      "std_x": 0.19146462250119972,
+      "mean_y": -0.1158415234714433,
+      "std_y": 0.4783559249288934
+    },
+    "invalid_xy": "set to 0 AFTER standardization; not used by gating",
+    "standardization_scope": {
+      "fit_split": "train",
+      "fold_id": 1,
+      "valid_rule": "valid_mask > 0.5",
+      "ddof": 0,
+      "n_valid_points": 145216,
+      "statistics": "fold-train-only refit on raw coordinates recovered by inverting the v2 train-only standardization",
+      "filled_note": "invalid positions remain exactly 0 in x,y,confidence,valid_mask; validation x/y use these fold-train stats, not a val refit"
+    }
+  },
+  "valid_mask_definition": "finite x/y/conf AND 0<=x<W AND 0<=y<H AND 0<=conf<=1; invalid entries are set to 0 in x,y,confidence,valid_mask. Confidence outside [0,1] is invalid and NOT clipped; low but in-range confidence stays valid.",
+  "label_rule": "strict v2: every one of T frames in a window has the same behavior_id; mixed-label windows rejected. No majority vote or purity threshold.",
+  "gap_policy": "strict v2: every adjacent pair of window frame_ids differs by exactly +1 on the same track; any gap breaks the window. No interpolation and no compressed time axis. Tracking links only adjacent available sorted frames.",
+  "clip_identity_assumption": "clip_id/frame_id are parsed from filename; no official metadata/timestamps were supplied, so these are filename-based assumptions, not verified original video identity.",
+  "split_rule": {
+    "method": "fixed 3-fold clip-grouped cross-validation",
+    "seed": 20261224,
+    "num_folds": 3,
+    "fold_id": 1,
+    "cv_manifest": "../../cv_folds.json",
+    "clip_grouping": "all windows of a clip share exactly one fold",
+    "val_rule": "val = all windows of the clips assigned to this fold",
+    "train_rule": "train = all windows of the other two folds (complement over all 1936 windows / all 97 clips)",
+    "assignment_selection": "deterministic seeded constrained search using only per-clip per-class window counts; no model metrics; old v2 split not used",
+    "note": "this split_rule and split_summary describe the CV fold and replace the original v2 train/val/test split in this fold directory"
+  },
+  "split_summary": {
+    "train": {
+      "windows": 1297,
+      "clips": 65,
+      "clip_ids": [
+        "numeric",
+        "p102",
+        "p107",
+        "p11",
+        "p112",
+        "p115",
+        "p12",
+        "p14",
+        "p145",
+        "p146",
+        "p148",
+        "p149",
+        "p15",
+        "p152",
+        "p154",
+        "p158",
+        "p159",
+        "p160",
+        "p161",
+        "p168",
+        "p172",
+        "p176",
+        "p177",
+        "p18",
+        "p180",
+        "p182",
+        "p187",
+        "p188",
+        "p196",
+        "p197",
+        "p198",
+        "p199",
+        "p200",
+        "p201",
+        "p202",
+        "p203",
+        "p204",
+        "p208",
+        "p211",
+        "p212",
+        "p215",
+        "p216",
+        "p218",
+        "p221",
+        "p222",
+        "p223",
+        "p235",
+        "p24",
+        "p26",
+        "p27",
+        "p28",
+        "p30",
+        "p4",
+        "p6",
+        "p63",
+        "p70",
+        "p72",
+        "p75",
+        "p76",
+        "p77",
+        "p78",
+        "p79",
+        "p8",
+        "zt1",
+        "zt5"
+      ],
+      "class_window_counts": [
+        140,
+        247,
+        591,
+        31,
+        40,
+        195,
+        44,
+        9
+      ],
+      "class_clip_coverage": [
+        35,
+        17,
+        38,
+        3,
+        10,
+        28,
+        2,
+        3
+      ],
+      "mean_valid_ratio": 0.999669566830949,
+      "mean_conf": 0.4025394650852579
+    },
+    "val": {
+      "windows": 639,
+      "clips": 32,
+      "clip_ids": [
+        "p122",
+        "p13",
+        "p151",
+        "p169",
+        "p174",
+        "p184",
+        "p189",
+        "p19",
+        "p205",
+        "p206",
+        "p209",
+        "p210",
+        "p213",
+        "p214",
+        "p217",
+        "p219",
+        "p22",
+        "p224",
+        "p29",
+        "p3",
+        "p31",
+        "p32",
+        "p36",
+        "p5",
+        "p61",
+        "p62",
+        "p64",
+        "p68",
+        "p71",
+        "p82",
+        "p84",
+        "zt2"
+      ],
+      "class_window_counts": [
+        72,
+        127,
+        305,
+        3,
+        21,
+        101,
+        8,
+        2
+      ],
+      "class_clip_coverage": [
+        14,
+        12,
+        22,
+        2,
+        7,
+        16,
+        1,
+        2
+      ],
+      "mean_valid_ratio": 0.9995947904616641,
+      "mean_conf": 0.4411518812669275
+    }
+  },
+  "split_grouping_disjoint_verified": true,
+  "n_windows": 1936,
+  "n_tracks": 1908,
+  "n_track_links": 26376,
+  "ambiguous_track_links_broken": 29,
+  "cleaning_audit": {
+    "json_files_seen": 24709,
+    "files_used": 24704,
+    "instances_used": 28284,
+    "instances_dropped": 0,
+    "excluded_bad_original_label": 1,
+    "excluded_status": 4
+  },
+  "weird_values_audit": {
+    "nonfinite_keypoint_values": 0,
+    "oob_keypoints": 111,
+    "conf_gt1_value": 50,
+    "conf_gt1_instance": 45
+  },
+  "excluded_files_count": 5,
+  "excluded_files": [
+    {
+      "file": "p61-1292.json",
+      "reason": "bad_original_label: 'utf-8' codec can't decode byte 0xb4 in position 0: invalid start byte"
+    },
+    {
+      "file": "p61-593.json",
+      "reason": "status=no_valid_bbox",
+      "invalid_label_lines": [
+        {
+          "line": 1,
+          "reason": "包含非数字内容"
+        }
+      ]
+    },
+    {
+      "file": "p68-38.json",
+      "reason": "status=no_valid_bbox",
+      "invalid_label_lines": [
+        {
+          "line": 1,
+          "reason": "字段数量不是5"
+        },
+        {
+          "line": 2,
+          "reason": "字段数量不是5"
+        }
+      ]
+    },
+    {
+      "file": "p68-66.json",
+      "reason": "status=no_valid_bbox",
+      "invalid_label_lines": [
+        {
+          "line": 1,
+          "reason": "字段数量不是5"
+        },
+        {
+          "line": 2,
+          "reason": "字段数量不是5"
+        }
+      ]
+    },
+    {
+      "file": "p70-11.json",
+      "reason": "status=no_valid_bbox",
+      "invalid_label_lines": [
+        {
+          "line": 1,
+          "reason": "字段数量不是5"
+        }
+      ]
+    }
+  ],
+  "windows_rejected_gap": 1876,
+  "windows_rejected_mixed_label": 1354,
+  "windows_rejected_zero_valid": 0,
+  "short_tracks_skipped": 1050,
+  "confidence_observed_range_valid_only": [
+    0.0,
+    0.9991986155509949
+  ],
+  "valid_ratio_summary": {
+    "min": 0.9553571343421936,
+    "mean": 0.9996448859941861,
+    "max": 1.0
+  },
+  "per_point_mask_summary": {
+    "valid_fraction": 0.9996448755264282,
+    "n_valid": 216755,
+    "n_invalid": 77
+  },
+  "notes": [
+    "Pseudo-labels from RTMPose have no keypoint ground truth; this is training data for ST-GCN, not keypoint accuracy evidence.",
+    "track_id is derived by bbox/pose matching, not ground-truth identity; ambiguous assignments are conservatively not linked.",
+    "old train/val split is retained only as source reference and is NOT used for this split.",
+    "confidence is a continuous reliability feature; low-confidence valid nodes are retained and invalid-mask entries are zeroed."
+  ],
+  "cv_fold_schema": "stgcn-dslmf-v2-cvfold-v1",
+  "cv_fold": {
+    "fold_id": 1,
+    "num_folds": 3,
+    "seed": 20261224,
+    "cv_manifest": "../../cv_folds.json",
+    "fold_info": "fold_info.json",
+    "n_train_windows": 1297,
+    "n_val_windows": 639,
+    "train_clips": [
+      "numeric",
+      "p102",
+      "p107",
+      "p11",
+      "p112",
+      "p115",
+      "p12",
+      "p14",
+      "p145",
+      "p146",
+      "p148",
+      "p149",
+      "p15",
+      "p152",
+      "p154",
+      "p158",
+      "p159",
+      "p160",
+      "p161",
+      "p168",
+      "p172",
+      "p176",
+      "p177",
+      "p18",
+      "p180",
+      "p182",
+      "p187",
+      "p188",
+      "p196",
+      "p197",
+      "p198",
+      "p199",
+      "p200",
+      "p201",
+      "p202",
+      "p203",
+      "p204",
+      "p208",
+      "p211",
+      "p212",
+      "p215",
+      "p216",
+      "p218",
+      "p221",
+      "p222",
+      "p223",
+      "p235",
+      "p24",
+      "p26",
+      "p27",
+      "p28",
+      "p30",
+      "p4",
+      "p6",
+      "p63",
+      "p70",
+      "p72",
+      "p75",
+      "p76",
+      "p77",
+      "p78",
+      "p79",
+      "p8",
+      "zt1",
+      "zt5"
+    ],
+    "val_clips": [
+      "p122",
+      "p13",
+      "p151",
+      "p169",
+      "p174",
+      "p184",
+      "p189",
+      "p19",
+      "p205",
+      "p206",
+      "p209",
+      "p210",
+      "p213",
+      "p214",
+      "p217",
+      "p219",
+      "p22",
+      "p224",
+      "p29",
+      "p3",
+      "p31",
+      "p32",
+      "p36",
+      "p5",
+      "p61",
+      "p62",
+      "p64",
+      "p68",
+      "p71",
+      "p82",
+      "p84",
+      "zt2"
+    ],
+    "train_standardization": {
+      "mean_x": 0.005545861268873466,
+      "std_x": 0.19146462250119972,
+      "mean_y": -0.1158415234714433,
+      "std_y": 0.4783559249288934,
+      "ddof": 0,
+      "n_valid_points": 145216
+    },
+    "val_standardization_observed": {
+      "mean_x": -0.03730131802540319,
+      "std_x": 0.8932764266292528,
+      "mean_y": 0.04523887575195604,
+      "std_y": 0.9427467580955595,
+      "ddof": 0,
+      "n_valid_points": 71539
+    },
+    "index_convention": {
+      "global_window_index": "0..1935; row i of concat(v2 train_data.npy, val_data.npy, test_data.npy) == row i of the v2 windows_metadata.jsonl (file is already in train -> val -> test order)",
+      "source_split_offsets": {
+        "train": 0,
+        "val": 1380,
+        "test": 1647
+      },
+      "source_split_sizes": {
+        "train": 1380,
+        "val": 267,
+        "test": 289
+      },
+      "fold_arrays_order": "per-fold train_data.npy / val_data.npy rows follow that fold's train_window_indices / val_window_indices order",
+      "note": "all indices in cv_folds.json and fold_info.json are global v2 indices, never fold-relative row positions"
+    },
+    "source_v2_split_ignored_for_selection": true
+  }
+}

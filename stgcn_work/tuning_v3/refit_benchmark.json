@@ -1,0 +1,103 @@
+{
+  "input_shape": [
+    1,
+    4,
+    8,
+    14,
+    1
+  ],
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "torch": "2.13.0+cu126",
+  "cuda": "12.6",
+  "measure": "torch.cuda.Event timing around forward-only calls, inference_mode, warmup excluded; cudnn.benchmark=True",
+  "scope": "ST-GCN classifier only; excludes detection, RTMPose, tracking, window assembly, decoding, UI",
+  "checkpoints": "final last-epoch (epoch 24) full-97-clip refits, not best_model",
+  "records": [
+    {
+      "seed": 42,
+      "checkpoint": "D:\\kuangshan\\stgcn_work\\tuning_v3\\deliverables\\stgcn_AUG_all97_seed42_epoch24_last.pth",
+      "epoch": 24,
+      "parameters": 2631328,
+      "batch": {
+        "1": {
+          "mean_latency_ms_per_batch": 3.421358947753906,
+          "latency_ms_per_window": 3.421358947753906,
+          "windows_per_second": 292.28152183695653,
+          "warmup_calls": 50,
+          "timed_calls": 200,
+          "gpu_peak_allocated_mib": 165.13916015625
+        },
+        "32": {
+          "mean_latency_ms_per_batch": 3.1914492797851564,
+          "latency_ms_per_window": 0.09973278999328614,
+          "windows_per_second": 10026.792593161372,
+          "warmup_calls": 20,
+          "timed_calls": 100,
+          "gpu_peak_allocated_mib": 186.02001953125
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "checkpoint": "D:\\kuangshan\\stgcn_work\\tuning_v3\\deliverables\\stgcn_AUG_all97_seed43_epoch24_last.pth",
+      "epoch": 24,
+      "parameters": 2631328,
+      "batch": {
+        "1": {
+          "mean_latency_ms_per_batch": 3.5094680786132812,
+          "latency_ms_per_window": 3.5094680786132812,
+          "windows_per_second": 284.9434665310124,
+          "warmup_calls": 50,
+          "timed_calls": 200,
+          "gpu_peak_allocated_mib": 21.7568359375
+        },
+        "32": {
+          "mean_latency_ms_per_batch": 3.160719299316406,
+          "latency_ms_per_window": 0.09877247810363769,
+          "windows_per_second": 10124.277725934377,
+          "warmup_calls": 20,
+          "timed_calls": 100,
+          "gpu_peak_allocated_mib": 30.8955078125
+        }
+      }
+    },
+    {
+      "seed": 44,
+      "checkpoint": "D:\\kuangshan\\stgcn_work\\tuning_v3\\deliverables\\stgcn_AUG_all97_seed44_epoch24_last.pth",
+      "epoch": 24,
+      "parameters": 2631328,
+      "batch": {
+        "1": {
+          "mean_latency_ms_per_batch": 3.3843695068359376,
+          "latency_ms_per_window": 3.3843695068359376,
+          "windows_per_second": 295.47601051839774,
+          "warmup_calls": 50,
+          "timed_calls": 200,
+          "gpu_peak_allocated_mib": 21.7568359375
+        },
+        "32": {
+          "mean_latency_ms_per_batch": 3.1952178955078123,
+          "latency_ms_per_window": 0.09985055923461914,
+          "windows_per_second": 10014.966442504316,
+          "warmup_calls": 20,
+          "timed_calls": 100,
+          "gpu_peak_allocated_mib": 30.8955078125
+        }
+      }
+    }
+  ],
+  "aggregate": {
+    "1": {
+      "mean_ms_per_window": 3.4383988444010414,
+      "mean_wps": 290.90033296212226,
+      "min_ms": 3.3843695068359376,
+      "max_ms": 3.5094680786132812
+    },
+    "32": {
+      "mean_ms_per_window": 0.09945194244384765,
+      "mean_wps": 10055.345587200021,
+      "min_ms": 0.09877247810363769,
+      "max_ms": 0.09985055923461914
+    }
+  }
+}

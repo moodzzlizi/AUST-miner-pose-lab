@@ -1,0 +1,279 @@
+{
+  "format": "stgcn-dslmf-v2-formal-results-v1",
+  "created_at": "2026-12-24T18:30:00+08:00",
+  "status": {
+    "runs_completed": 9,
+    "epochs_per_run": 30,
+    "history_rows": 270,
+    "best_checkpoints": 9,
+    "eval_test_files": 9,
+    "no_active_training_worker": true,
+    "training_interrupted": false
+  },
+  "data": {
+    "data_dir": "D:/kuangshan/data/stgcn_dslmf_v2/",
+    "windows": 1936,
+    "train_windows": 1380,
+    "val_windows": 267,
+    "test_windows": 289,
+    "clip_counts": [
+      67,
+      15,
+      15
+    ],
+    "T": 8,
+    "stride": 4,
+    "V": 14,
+    "input_shape": [
+      1380,
+      4,
+      8,
+      14,
+      1
+    ],
+    "class_names": [
+      "walking",
+      "sitting",
+      "standing",
+      "operation",
+      "stoop",
+      "lean_against",
+      "tumble",
+      "climb_over"
+    ],
+    "train_counts": [
+      171,
+      241,
+      654,
+      30,
+      48,
+      221,
+      8,
+      7
+    ],
+    "val_counts": [
+      21,
+      68,
+      112,
+      2,
+      11,
+      43,
+      8,
+      2
+    ],
+    "test_counts": [
+      20,
+      65,
+      130,
+      2,
+      2,
+      32,
+      36,
+      2
+    ]
+  },
+  "protocol": {
+    "epochs": 30,
+    "batch_size": 32,
+    "optimizer": "AdamW",
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "class_weighting": "none",
+    "loss": "unweighted CE",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "selection": "best val Macro-F1, exact tie lower val loss",
+    "test_policy": "all nine val-selected best checkpoints evaluated once; not used for selection"
+  },
+  "variants": {
+    "B0": {
+      "params": 2631328,
+      "val_acc_mean": 0.6491885143570537,
+      "val_acc_sd": 0.0021623605587626485,
+      "val_macro_f1_mean": 0.41170255102470943,
+      "val_macro_f1_sd": 0.014925568597702098,
+      "test_acc_mean": 0.627450980392157,
+      "test_acc_sd": 0.005285554434781842,
+      "test_macro_f1_mean": 0.3342965704158314,
+      "test_macro_f1_sd": 0.015124955284231332,
+      "test_class_f1_mean": [
+        0.6074332171893148,
+        0.7716605217150474,
+        0.7670213784606742,
+        0,
+        0,
+        0.40603522373939277,
+        0.12222222222222223,
+        0
+      ],
+      "benchmark_batch1_ms": 3.372667032877604,
+      "benchmark_batch32_windows_per_s": 10175.064355908846
+    },
+    "C1": {
+      "params": 2631328,
+      "val_acc_mean": 0.6254681647940075,
+      "val_acc_sd": 0.04051181208386504,
+      "val_macro_f1_mean": 0.40032125867047563,
+      "val_macro_f1_sd": 0.03838568962807595,
+      "test_acc_mean": 0.6309111880046135,
+      "test_acc_sd": 0.017756406364868093,
+      "test_macro_f1_mean": 0.32286300650210964,
+      "test_macro_f1_sd": 0.007326967458373317,
+      "test_class_f1_mean": [
+        0.6083333333333333,
+        0.7728808321404091,
+        0.776736529242401,
+        0,
+        0,
+        0.3903154805575935,
+        0.0346378767431399,
+        0
+      ],
+      "benchmark_batch1_ms": 5.92324930826823,
+      "benchmark_batch32_windows_per_s": 5295.7490588164665
+    },
+    "C2": {
+      "params": 2631328,
+      "val_acc_mean": 0.6242197253433209,
+      "val_acc_sd": 0.034799899787181926,
+      "val_macro_f1_mean": 0.3995205865226617,
+      "val_macro_f1_sd": 0.01652214992915103,
+      "test_acc_mean": 0.5905420991926182,
+      "test_acc_sd": 0.03634590831969719,
+      "test_macro_f1_mean": 0.29120787591554637,
+      "test_macro_f1_sd": 0.011628928650297445,
+      "test_class_f1_mean": [
+        0.43887200270179,
+        0.742741000094954,
+        0.7461529425956889,
+        0,
+        0,
+        0.3843532022828155,
+        0.017543859649122806,
+        0
+      ],
+      "benchmark_batch1_ms": 6.08968526204427,
+      "benchmark_batch32_windows_per_s": 5302.162353292736
+    }
+  },
+  "per_run": [
+    {
+      "variant": "B0",
+      "seed": 42,
+      "best_epoch": 16,
+      "val_acc": 0.651685393258427,
+      "val_macro_f1": 0.4079080397612886,
+      "test_acc": 0.6332179930795848,
+      "test_macro_f1": 0.34069728610868805,
+      "total_time_s": 41.43478920008056
+    },
+    {
+      "variant": "B0",
+      "seed": 43,
+      "best_epoch": 30,
+      "val_acc": 0.6479400749063671,
+      "val_macro_f1": 0.39904048451668617,
+      "test_acc": 0.6262975778546713,
+      "test_macro_f1": 0.31702363635484976,
+      "total_time_s": 43.85020450002048
+    },
+    {
+      "variant": "B0",
+      "seed": 44,
+      "best_epoch": 26,
+      "val_acc": 0.6479400749063671,
+      "val_macro_f1": 0.4281591287961536,
+      "test_acc": 0.6228373702422145,
+      "test_macro_f1": 0.34516878878395635,
+      "total_time_s": 38.564054299960844
+    },
+    {
+      "variant": "C1",
+      "seed": 42,
+      "best_epoch": 21,
+      "val_acc": 0.6704119850187266,
+      "val_macro_f1": 0.4446386704846766,
+      "test_acc": 0.6505190311418685,
+      "test_macro_f1": 0.33032302926529405,
+      "total_time_s": 167.43316190002952
+    },
+    {
+      "variant": "C1",
+      "seed": 43,
+      "best_epoch": 30,
+      "val_acc": 0.5917602996254682,
+      "val_macro_f1": 0.3788231780663052,
+      "test_acc": 0.615916955017301,
+      "test_macro_f1": 0.31567676922864646,
+      "total_time_s": 167.54830560006667
+    },
+    {
+      "variant": "C1",
+      "seed": 44,
+      "best_epoch": 25,
+      "val_acc": 0.6142322097378277,
+      "val_macro_f1": 0.3775019274604452,
+      "test_acc": 0.6262975778546713,
+      "test_macro_f1": 0.32258922101238835,
+      "total_time_s": 167.37832020001952
+    },
+    {
+      "variant": "C2",
+      "seed": 42,
+      "best_epoch": 17,
+      "val_acc": 0.5842696629213483,
+      "val_macro_f1": 0.38302375135990985,
+      "test_acc": 0.5916955017301038,
+      "test_macro_f1": 0.2868109760223586,
+      "total_time_s": 168.99056870001368
+    },
+    {
+      "variant": "C2",
+      "seed": 43,
+      "best_epoch": 25,
+      "val_acc": 0.6404494382022472,
+      "val_macro_f1": 0.3994700728179568,
+      "test_acc": 0.6262975778546713,
+      "test_macro_f1": 0.3043941570881226,
+      "total_time_s": 168.50585640000645
+    },
+    {
+      "variant": "C2",
+      "seed": 44,
+      "best_epoch": 26,
+      "val_acc": 0.6479400749063671,
+      "val_macro_f1": 0.41606793539011844,
+      "test_acc": 0.5536332179930796,
+      "test_macro_f1": 0.2824184946361579,
+      "total_time_s": 167.97476110002026
+    }
+  ],
+  "recommended_single_checkpoint": {
+    "variant": "B0",
+    "seed": 44,
+    "selection": "best variant by mean val Macro-F1, then best seed within B0 by val Macro-F1; never test-selected",
+    "path": "D:/kuangshan/stgcn_work/runs/formal_v2/B0_seed44/best_model.pth",
+    "sha256": "7f84f734b4c9f4c8d19f43e6686a6efd07d08a091637f15577ff9fa3c86fe5f9",
+    "best_epoch": 26,
+    "val_acc": 0.6479400749063671,
+    "val_macro_f1": 0.4281591287961536,
+    "test_acc": 0.6228373702422145,
+    "test_macro_f1": 0.34516878878395635
+  },
+  "test_evaluation_manifest": "D:/kuangshan/stgcn_work/runs/formal_v2/test_evaluation_manifest.json",
+  "inference_benchmark": "D:/kuangshan/stgcn_work/inference_benchmark.json",
+  "benchmark_scope": "ST-GCN classifier only; excludes detector, RTMPose, tracking, window assembly; measured after AC power confirmed",
+  "wall_clock": {
+    "first_training_start_to_last_training_done_s": 379.753,
+    "sequential_phase_s": 145.822,
+    "switch_overhead_s": 53.675,
+    "concurrent_six_worker_job_wall_s": 180.256,
+    "concurrent_orchestrator_elapsed_s": 179.34,
+    "note": "training-time wall clock may be affected by battery power limits; use for scheduling only"
+  },
+  "benchmark_note": "benchmark_batch1_ms and benchmark_batch32_windows_per_s are arithmetic means over all three seeds after AC power was confirmed; table memory max excludes seed42 initialization peak and footnote documents it",
+  "benchmark_updated_at": "2026-12-24T18:29:00+08:00"
+}

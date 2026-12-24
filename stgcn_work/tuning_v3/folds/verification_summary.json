@@ -1,0 +1,2343 @@
+{
+  "schema": "stgcn-dslmf-v2-cv-verification-summary-v1",
+  "generated_at_utc": "2026-12-24T11:18:22Z",
+  "all_checks_passed": true,
+  "num_checks": 290,
+  "cv_manifest": "D:\\kuangshan\\stgcn_work\\tuning_v3\\cv_folds.json",
+  "verification_duration_seconds": 5.7,
+  "checks": [
+    {
+      "name": "cv.schema",
+      "passed": true,
+      "detail": "stgcn-dslmf-v2-cv-folds-v1"
+    },
+    {
+      "name": "cv.num_folds",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "cv.seed",
+      "passed": true,
+      "detail": 20261224
+    },
+    {
+      "name": "cv.folds_len",
+      "passed": true,
+      "detail": 3
+    },
+    {
+      "name": "cv.fold_ids",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "source.rows_1936",
+      "passed": true,
+      "detail": 1936
+    },
+    {
+      "name": "source.clips_97",
+      "passed": true,
+      "detail": 97
+    },
+    {
+      "name": "source.rows_equal_concat_arrays",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "source.index_in_split_sequential",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "source.window_id_order_equal",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "source.label_order_equal",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "source.valid_ratio_matches_mask",
+      "passed": true,
+      "detail": {
+        "max_abs_diff": 2.5544847792602354e-08
+      }
+    },
+    {
+      "name": "source.class_names",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "source.channels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "source.dims",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "source.split.train.class_counts",
+      "passed": true,
+      "detail": [
+        171,
+        241,
+        654,
+        30,
+        48,
+        221,
+        8,
+        7
+      ]
+    },
+    {
+      "name": "source.split.val.class_counts",
+      "passed": true,
+      "detail": [
+        21,
+        68,
+        112,
+        2,
+        11,
+        43,
+        8,
+        2
+      ]
+    },
+    {
+      "name": "source.split.test.class_counts",
+      "passed": true,
+      "detail": [
+        20,
+        65,
+        130,
+        2,
+        2,
+        32,
+        36,
+        2
+      ]
+    },
+    {
+      "name": "source.total_class_window_counts",
+      "passed": true,
+      "detail": [
+        212,
+        374,
+        896,
+        34,
+        61,
+        296,
+        52,
+        11
+      ]
+    },
+    {
+      "name": "fold0.val_sorted_unique",
+      "passed": true,
+      "detail": {
+        "n_val": 650
+      }
+    },
+    {
+      "name": "fold0.train_sorted_unique",
+      "passed": true,
+      "detail": {
+        "n_train": 1286
+      }
+    },
+    {
+      "name": "fold0.indices_in_range",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.train_is_complement",
+      "passed": true,
+      "detail": {
+        "n_train": 1286
+      }
+    },
+    {
+      "name": "fold0.train_disjoint_val",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.n_train_matches",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.val_sorted_unique",
+      "passed": true,
+      "detail": {
+        "n_val": 639
+      }
+    },
+    {
+      "name": "fold1.train_sorted_unique",
+      "passed": true,
+      "detail": {
+        "n_train": 1297
+      }
+    },
+    {
+      "name": "fold1.indices_in_range",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.train_is_complement",
+      "passed": true,
+      "detail": {
+        "n_train": 1297
+      }
+    },
+    {
+      "name": "fold1.train_disjoint_val",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.n_train_matches",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.val_sorted_unique",
+      "passed": true,
+      "detail": {
+        "n_val": 647
+      }
+    },
+    {
+      "name": "fold2.train_sorted_unique",
+      "passed": true,
+      "detail": {
+        "n_train": 1289
+      }
+    },
+    {
+      "name": "fold2.indices_in_range",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.train_is_complement",
+      "passed": true,
+      "detail": {
+        "n_train": 1289
+      }
+    },
+    {
+      "name": "fold2.train_disjoint_val",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.n_train_matches",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "cv.val_folds_pairwise_disjoint",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "cv.val_folds_union_all_1936",
+      "passed": true,
+      "detail": {
+        "union": 1936
+      }
+    },
+    {
+      "name": "cv.clips.all_97_accounted",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "cv.clips.no_clip_crosses_fold",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "cv.clip_to_fold_consistent",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.val_clips_match_indices",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.train_clips_complement",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.clips_disjoint",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.n_clips_match",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.val_clips_match_indices",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.train_clips_complement",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.clips_disjoint",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.n_clips_match",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.val_clips_match_indices",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.train_clips_complement",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.clips_disjoint",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.n_clips_match",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "cv.val_clips_partition",
+      "passed": true,
+      "detail": {
+        "n": 97
+      }
+    },
+    {
+      "name": "cv.constraint.zt_distinct_folds",
+      "passed": true,
+      "detail": {
+        "zt1": 0,
+        "zt2": 1,
+        "zt5": 2
+      }
+    },
+    {
+      "name": "cv.constraint.zt_fixed_mapping",
+      "passed": true,
+      "detail": {
+        "zt1": 0,
+        "zt2": 1,
+        "zt5": 2
+      }
+    },
+    {
+      "name": "fold0.val_class_window_counts",
+      "passed": true,
+      "detail": [
+        70,
+        123,
+        295,
+        3,
+        20,
+        97,
+        36,
+        6
+      ]
+    },
+    {
+      "name": "fold0.train_class_window_counts",
+      "passed": true,
+      "detail": [
+        142,
+        251,
+        601,
+        31,
+        41,
+        199,
+        16,
+        5
+      ]
+    },
+    {
+      "name": "fold0.all_classes_nonzero_val",
+      "passed": true,
+      "detail": [
+        70,
+        123,
+        295,
+        3,
+        20,
+        97,
+        36,
+        6
+      ]
+    },
+    {
+      "name": "fold0.all_classes_nonzero_train",
+      "passed": true,
+      "detail": [
+        142,
+        251,
+        601,
+        31,
+        41,
+        199,
+        16,
+        5
+      ]
+    },
+    {
+      "name": "fold0.counts_sum_to_global",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.val_class_clip_counts",
+      "passed": true,
+      "detail": [
+        21,
+        9,
+        17,
+        2,
+        7,
+        19,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "fold0.train_class_clip_counts",
+      "passed": true,
+      "detail": [
+        28,
+        20,
+        43,
+        3,
+        10,
+        25,
+        2,
+        4
+      ]
+    },
+    {
+      "name": "fold1.val_class_window_counts",
+      "passed": true,
+      "detail": [
+        72,
+        127,
+        305,
+        3,
+        21,
+        101,
+        8,
+        2
+      ]
+    },
+    {
+      "name": "fold1.train_class_window_counts",
+      "passed": true,
+      "detail": [
+        140,
+        247,
+        591,
+        31,
+        40,
+        195,
+        44,
+        9
+      ]
+    },
+    {
+      "name": "fold1.all_classes_nonzero_val",
+      "passed": true,
+      "detail": [
+        72,
+        127,
+        305,
+        3,
+        21,
+        101,
+        8,
+        2
+      ]
+    },
+    {
+      "name": "fold1.all_classes_nonzero_train",
+      "passed": true,
+      "detail": [
+        140,
+        247,
+        591,
+        31,
+        40,
+        195,
+        44,
+        9
+      ]
+    },
+    {
+      "name": "fold1.counts_sum_to_global",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.val_class_clip_counts",
+      "passed": true,
+      "detail": [
+        14,
+        12,
+        22,
+        2,
+        7,
+        16,
+        1,
+        2
+      ]
+    },
+    {
+      "name": "fold1.train_class_clip_counts",
+      "passed": true,
+      "detail": [
+        35,
+        17,
+        38,
+        3,
+        10,
+        28,
+        2,
+        3
+      ]
+    },
+    {
+      "name": "fold2.val_class_window_counts",
+      "passed": true,
+      "detail": [
+        70,
+        124,
+        296,
+        28,
+        20,
+        98,
+        8,
+        3
+      ]
+    },
+    {
+      "name": "fold2.train_class_window_counts",
+      "passed": true,
+      "detail": [
+        142,
+        250,
+        600,
+        6,
+        41,
+        198,
+        44,
+        8
+      ]
+    },
+    {
+      "name": "fold2.all_classes_nonzero_val",
+      "passed": true,
+      "detail": [
+        70,
+        124,
+        296,
+        28,
+        20,
+        98,
+        8,
+        3
+      ]
+    },
+    {
+      "name": "fold2.all_classes_nonzero_train",
+      "passed": true,
+      "detail": [
+        142,
+        250,
+        600,
+        6,
+        41,
+        198,
+        44,
+        8
+      ]
+    },
+    {
+      "name": "fold2.counts_sum_to_global",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.val_class_clip_counts",
+      "passed": true,
+      "detail": [
+        14,
+        8,
+        21,
+        1,
+        3,
+        9,
+        1,
+        2
+      ]
+    },
+    {
+      "name": "fold2.train_class_clip_counts",
+      "passed": true,
+      "detail": [
+        35,
+        21,
+        39,
+        4,
+        14,
+        35,
+        2,
+        3
+      ]
+    },
+    {
+      "name": "cv.constraint.operation_clips_every_fold",
+      "passed": true,
+      "detail": [
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "name": "cv.constraint.climb_over_clips_every_fold",
+      "passed": true,
+      "detail": [
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "cv.constraint.operation_clips_spread",
+      "passed": true,
+      "detail": [
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "name": "cv.constraint.climb_over_clips_spread",
+      "passed": true,
+      "detail": [
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "cv.constraint.operation_windows_every_fold",
+      "passed": true,
+      "detail": [
+        3,
+        3,
+        28
+      ]
+    },
+    {
+      "name": "cv.constraint.climb_over_windows_every_fold",
+      "passed": true,
+      "detail": [
+        6,
+        2,
+        3
+      ]
+    },
+    {
+      "name": "cv.balance.fold_val_sizes",
+      "passed": true,
+      "detail": {
+        "sizes": [
+          650,
+          639,
+          647
+        ],
+        "target": 645.3333333333334,
+        "max_abs_dev": 6.333333333333371
+      }
+    },
+    {
+      "name": "cv.balance.fold_clip_counts",
+      "passed": true,
+      "detail": [
+        33,
+        32,
+        32
+      ]
+    },
+    {
+      "name": "cv.search.seed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "cv.search.no_model_metrics",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "cv.search.no_old_split",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "cv.search.only_clip_class_window_counts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "cv.search.config_matches",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "cv.search.best_objective_consistent",
+      "passed": true,
+      "detail": {
+        "total": 8.944355378136986,
+        "class_window_imbalance": 8.714149086069167,
+        "total_window_imbalance": 0.10020661157024792,
+        "clip_count_imbalance": 0.02061855670103093,
+        "rare_clip_imbalance": 0.4
+      }
+    },
+    {
+      "name": "standardization.inverse_old_train_stats",
+      "passed": true,
+      "detail": {
+        "mean_x": -2.0781479215421783e-09,
+        "std_x": -6.313996908646757e-09,
+        "mean_y": -7.225188641823976e-10,
+        "std_y": -1.32724526924477e-08
+      }
+    },
+    {
+      "name": "standardization.old_forward_formula_recovers_v2_exactly",
+      "passed": true,
+      "detail": {
+        "x": 0.0,
+        "y": 0.0
+      }
+    },
+    {
+      "name": "fold0.dir_exists",
+      "passed": true,
+      "detail": "D:\\kuangshan\\stgcn_work\\tuning_v3\\folds\\fold0"
+    },
+    {
+      "name": "fold0.required_files",
+      "passed": true,
+      "detail": {
+        "train_data.npy": true,
+        "val_data.npy": true,
+        "train_label.pkl": true,
+        "val_label.pkl": true,
+        "dataset_meta.json": true,
+        "windows_metadata.jsonl": true,
+        "split_manifest.json": true,
+        "fold_info.json": true
+      }
+    },
+    {
+      "name": "fold0.no_test_files",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.folder_has_no_test_artifact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.train_shape",
+      "passed": true,
+      "detail": [
+        1286,
+        4,
+        8,
+        14,
+        1
+      ]
+    },
+    {
+      "name": "fold0.val_shape",
+      "passed": true,
+      "detail": [
+        650,
+        4,
+        8,
+        14,
+        1
+      ]
+    },
+    {
+      "name": "fold0.dtype_float32",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.labels_dtype",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.finite",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.names_match_global",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.labels_match_global",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.names_count_matches_arrays",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.label_range",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.confidence_mask_unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.valid_mask_equals_source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.invalid_all_four_channels_zero",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.standardization.manifest_matches_train_recompute",
+      "passed": true,
+      "detail": {
+        "diffs": {
+          "mean_x": 0.0,
+          "std_x": 0.0,
+          "mean_y": 0.0,
+          "std_y": 0.0
+        },
+        "n_valid_points": 143970
+      }
+    },
+    {
+      "name": "fold0.standardization.not_old_global_stats",
+      "passed": true,
+      "detail": {
+        "max_abs_diff_vs_old": 0.006280369807839609
+      }
+    },
+    {
+      "name": "fold0.standardization.not_all_data_stats",
+      "passed": true,
+      "detail": {
+        "max_abs_diff_vs_all": 0.002656079410856979
+      }
+    },
+    {
+      "name": "fold0.standardization.train_observed_mean_0",
+      "passed": true,
+      "detail": {
+        "mean_x": -4.4993006756505016e-11,
+        "mean_y": -2.6184142099566884e-10
+      }
+    },
+    {
+      "name": "fold0.standardization.train_observed_std_1",
+      "passed": true,
+      "detail": {
+        "std_x": 0.9999999997967106,
+        "std_y": 1.0000000001756055
+      }
+    },
+    {
+      "name": "fold0.standardization.val_observed_matches_manifest",
+      "passed": true,
+      "detail": {
+        "mean_x": 0.0,
+        "std_x": 0.0,
+        "mean_y": 0.0,
+        "std_y": 0.0
+      }
+    },
+    {
+      "name": "fold0.standardization.recompute_train_matches",
+      "passed": true,
+      "detail": {
+        "max_abs_err": 0.0
+      }
+    },
+    {
+      "name": "fold0.standardization.recompute_val_matches",
+      "passed": true,
+      "detail": {
+        "max_abs_err": 0.0
+      }
+    },
+    {
+      "name": "fold0.standardization.inverse_roundtrip",
+      "passed": true,
+      "detail": {
+        "train_x": 4.438743572698911e-08,
+        "train_y": 5.619044474158841e-08,
+        "val_x": 4.342438142401761e-08,
+        "val_y": 5.613384645997144e-08
+      }
+    },
+    {
+      "name": "fold0.meta.class_names",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.meta.basic_fields",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.meta.cv_fold_schema",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.meta.cv_fold_id",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.meta.standardization_4keys",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.meta.standardization_equals_fold_stats",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.meta.standardization_scope",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.meta.split_summary_keys",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.meta.split_summary_train",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.meta.split_summary_val",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.meta.split_rule_fold",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.meta.split_grouping_verified",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.meta.cv_fold_counts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.meta.cv_fold_stats",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.windows_metadata.n_rows",
+      "passed": true,
+      "detail": 1936
+    },
+    {
+      "name": "fold0.windows_metadata.global_index_order",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.windows_metadata.split_order",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.windows_metadata.index_in_split",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.windows_metadata.window_ids",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.windows_metadata.labels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.windows_metadata.original_refs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.windows_metadata.cv_fold_id",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.split_manifest.schema",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.split_manifest.clip_to_split",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.split_manifest.clip_to_fold",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.split_manifest.clips",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.split_manifest.window_counts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.split_manifest.class_counts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.split_manifest.clip_counts_table",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.split_manifest.disjoint_verified",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.fold_info.schema",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.fold_info.indices",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.fold_info.clips",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.fold_info.counts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.fold_info.stats",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.fold_info.files",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.file_sha256.matches_fold_info",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.file_sha256.matches_cv_manifest",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.dir_exists",
+      "passed": true,
+      "detail": "D:\\kuangshan\\stgcn_work\\tuning_v3\\folds\\fold1"
+    },
+    {
+      "name": "fold1.required_files",
+      "passed": true,
+      "detail": {
+        "train_data.npy": true,
+        "val_data.npy": true,
+        "train_label.pkl": true,
+        "val_label.pkl": true,
+        "dataset_meta.json": true,
+        "windows_metadata.jsonl": true,
+        "split_manifest.json": true,
+        "fold_info.json": true
+      }
+    },
+    {
+      "name": "fold1.no_test_files",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.folder_has_no_test_artifact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.train_shape",
+      "passed": true,
+      "detail": [
+        1297,
+        4,
+        8,
+        14,
+        1
+      ]
+    },
+    {
+      "name": "fold1.val_shape",
+      "passed": true,
+      "detail": [
+        639,
+        4,
+        8,
+        14,
+        1
+      ]
+    },
+    {
+      "name": "fold1.dtype_float32",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.labels_dtype",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.finite",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.names_match_global",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.labels_match_global",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.names_count_matches_arrays",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.label_range",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.confidence_mask_unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.valid_mask_equals_source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.invalid_all_four_channels_zero",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.standardization.manifest_matches_train_recompute",
+      "passed": true,
+      "detail": {
+        "diffs": {
+          "mean_x": 0.0,
+          "std_x": 0.0,
+          "mean_y": 0.0,
+          "std_y": 0.0
+        },
+        "n_valid_points": 145216
+      }
+    },
+    {
+      "name": "fold1.standardization.not_old_global_stats",
+      "passed": true,
+      "detail": {
+        "max_abs_diff_vs_old": 0.011323873881166457
+      }
+    },
+    {
+      "name": "fold1.standardization.not_all_data_stats",
+      "passed": true,
+      "detail": {
+        "max_abs_diff_vs_all": 0.008752169214149619
+      }
+    },
+    {
+      "name": "fold1.standardization.train_observed_mean_0",
+      "passed": true,
+      "detail": {
+        "mean_x": 1.0011656750190581e-10,
+        "mean_y": -6.017944362315344e-11
+      }
+    },
+    {
+      "name": "fold1.standardization.train_observed_std_1",
+      "passed": true,
+      "detail": {
+        "std_x": 0.999999999621835,
+        "std_y": 0.9999999996605293
+      }
+    },
+    {
+      "name": "fold1.standardization.val_observed_matches_manifest",
+      "passed": true,
+      "detail": {
+        "mean_x": 0.0,
+        "std_x": 0.0,
+        "mean_y": 0.0,
+        "std_y": 0.0
+      }
+    },
+    {
+      "name": "fold1.standardization.recompute_train_matches",
+      "passed": true,
+      "detail": {
+        "max_abs_err": 0.0
+      }
+    },
+    {
+      "name": "fold1.standardization.recompute_val_matches",
+      "passed": true,
+      "detail": {
+        "max_abs_err": 0.0
+      }
+    },
+    {
+      "name": "fold1.standardization.inverse_roundtrip",
+      "passed": true,
+      "detail": {
+        "train_x": 4.55548818667495e-08,
+        "train_y": 5.697518656866407e-08,
+        "val_x": 4.564217448432828e-08,
+        "val_y": 5.70169725877534e-08
+      }
+    },
+    {
+      "name": "fold1.meta.class_names",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.meta.basic_fields",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.meta.cv_fold_schema",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.meta.cv_fold_id",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.meta.standardization_4keys",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.meta.standardization_equals_fold_stats",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.meta.standardization_scope",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.meta.split_summary_keys",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.meta.split_summary_train",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.meta.split_summary_val",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.meta.split_rule_fold",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.meta.split_grouping_verified",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.meta.cv_fold_counts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.meta.cv_fold_stats",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.windows_metadata.n_rows",
+      "passed": true,
+      "detail": 1936
+    },
+    {
+      "name": "fold1.windows_metadata.global_index_order",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.windows_metadata.split_order",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.windows_metadata.index_in_split",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.windows_metadata.window_ids",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.windows_metadata.labels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.windows_metadata.original_refs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.windows_metadata.cv_fold_id",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.split_manifest.schema",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.split_manifest.clip_to_split",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.split_manifest.clip_to_fold",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.split_manifest.clips",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.split_manifest.window_counts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.split_manifest.class_counts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.split_manifest.clip_counts_table",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.split_manifest.disjoint_verified",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.fold_info.schema",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.fold_info.indices",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.fold_info.clips",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.fold_info.counts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.fold_info.stats",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.fold_info.files",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.file_sha256.matches_fold_info",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.file_sha256.matches_cv_manifest",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.dir_exists",
+      "passed": true,
+      "detail": "D:\\kuangshan\\stgcn_work\\tuning_v3\\folds\\fold2"
+    },
+    {
+      "name": "fold2.required_files",
+      "passed": true,
+      "detail": {
+        "train_data.npy": true,
+        "val_data.npy": true,
+        "train_label.pkl": true,
+        "val_label.pkl": true,
+        "dataset_meta.json": true,
+        "windows_metadata.jsonl": true,
+        "split_manifest.json": true,
+        "fold_info.json": true
+      }
+    },
+    {
+      "name": "fold2.no_test_files",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.folder_has_no_test_artifact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.train_shape",
+      "passed": true,
+      "detail": [
+        1289,
+        4,
+        8,
+        14,
+        1
+      ]
+    },
+    {
+      "name": "fold2.val_shape",
+      "passed": true,
+      "detail": [
+        647,
+        4,
+        8,
+        14,
+        1
+      ]
+    },
+    {
+      "name": "fold2.dtype_float32",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.labels_dtype",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.finite",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.names_match_global",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.labels_match_global",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.names_count_matches_arrays",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.label_range",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.confidence_mask_unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.valid_mask_equals_source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.invalid_all_four_channels_zero",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.standardization.manifest_matches_train_recompute",
+      "passed": true,
+      "detail": {
+        "diffs": {
+          "mean_x": 0.0,
+          "std_x": 0.0,
+          "mean_y": 0.0,
+          "std_y": 0.0
+        },
+        "n_valid_points": 144324
+      }
+    },
+    {
+      "name": "fold2.standardization.not_old_global_stats",
+      "passed": true,
+      "detail": {
+        "max_abs_diff_vs_old": 0.012490328738043677
+      }
+    },
+    {
+      "name": "fold2.standardization.not_all_data_stats",
+      "passed": true,
+      "detail": {
+        "max_abs_diff_vs_all": 0.011210565995374733
+      }
+    },
+    {
+      "name": "fold2.standardization.train_observed_mean_0",
+      "passed": true,
+      "detail": {
+        "mean_x": -2.114034616951469e-10,
+        "mean_y": 5.897687851606441e-12
+      }
+    },
+    {
+      "name": "fold2.standardization.train_observed_std_1",
+      "passed": true,
+      "detail": {
+        "std_x": 0.9999999997001805,
+        "std_y": 0.99999999966908
+      }
+    },
+    {
+      "name": "fold2.standardization.val_observed_matches_manifest",
+      "passed": true,
+      "detail": {
+        "mean_x": 0.0,
+        "std_x": 0.0,
+        "mean_y": 0.0,
+        "std_y": 0.0
+      }
+    },
+    {
+      "name": "fold2.standardization.recompute_train_matches",
+      "passed": true,
+      "detail": {
+        "max_abs_err": 0.0
+      }
+    },
+    {
+      "name": "fold2.standardization.recompute_val_matches",
+      "passed": true,
+      "detail": {
+        "max_abs_err": 0.0
+      }
+    },
+    {
+      "name": "fold2.standardization.inverse_roundtrip",
+      "passed": true,
+      "detail": {
+        "train_x": 4.193350311432198e-08,
+        "train_y": 5.457124441221595e-08,
+        "val_x": 4.204069248281428e-08,
+        "val_y": 5.462024610380922e-08
+      }
+    },
+    {
+      "name": "fold2.meta.class_names",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.meta.basic_fields",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.meta.cv_fold_schema",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.meta.cv_fold_id",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.meta.standardization_4keys",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.meta.standardization_equals_fold_stats",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.meta.standardization_scope",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.meta.split_summary_keys",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.meta.split_summary_train",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.meta.split_summary_val",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.meta.split_rule_fold",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.meta.split_grouping_verified",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.meta.cv_fold_counts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.meta.cv_fold_stats",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.windows_metadata.n_rows",
+      "passed": true,
+      "detail": 1936
+    },
+    {
+      "name": "fold2.windows_metadata.global_index_order",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.windows_metadata.split_order",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.windows_metadata.index_in_split",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.windows_metadata.window_ids",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.windows_metadata.labels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.windows_metadata.original_refs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.windows_metadata.cv_fold_id",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.split_manifest.schema",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.split_manifest.clip_to_split",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.split_manifest.clip_to_fold",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.split_manifest.clips",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.split_manifest.window_counts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.split_manifest.class_counts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.split_manifest.clip_counts_table",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.split_manifest.disjoint_verified",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.fold_info.schema",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.fold_info.indices",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.fold_info.clips",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.fold_info.counts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.fold_info.stats",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.fold_info.files",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.file_sha256.matches_fold_info",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.file_sha256.matches_cv_manifest",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.train_eval.load_split.train_contract",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold0.train_eval.load_split.val_contract",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.train_eval.load_split.train_contract",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold1.train_eval.load_split.val_contract",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.train_eval.load_split.train_contract",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fold2.train_eval.load_split.val_contract",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "cv.no_test_data_npy_or_label_pkl_under_folds",
+      "passed": true,
+      "detail": {
+        "n_files": 25
+      }
+    }
+  ],
+  "folds": [
+    {
+      "fold_id": 0,
+      "n_train_windows": 1286,
+      "n_val_windows": 650,
+      "n_train_clips": 64,
+      "n_val_clips": 33,
+      "train_class_window_counts": [
+        142,
+        251,
+        601,
+        31,
+        41,
+        199,
+        16,
+        5
+      ],
+      "val_class_window_counts": [
+        70,
+        123,
+        295,
+        3,
+        20,
+        97,
+        36,
+        6
+      ],
+      "train_class_clip_counts": [
+        28,
+        20,
+        43,
+        3,
+        10,
+        25,
+        2,
+        4
+      ],
+      "val_class_clip_counts": [
+        21,
+        9,
+        17,
+        2,
+        7,
+        19,
+        1,
+        1
+      ],
+      "train_standardization": {
+        "mean_x": 0.0031584547231362095,
+        "std_x": 0.18642111842787287,
+        "mean_y": -0.10604316688051778,
+        "std_y": 0.47170858440332547,
+        "ddof": 0,
+        "n_valid_points": 143970
+      },
+      "train_observed_mean_std": {
+        "mean_x": -4.4993006756505016e-11,
+        "std_x": 0.9999999997967106,
+        "mean_y": -2.6184142099566884e-10,
+        "std_y": 1.0000000001756055
+      },
+      "val_standardization_observed": {
+        "mean_x": 0.0004834045389589009,
+        "std_x": 0.9771352281813682,
+        "mean_y": -0.01676851160079647,
+        "std_y": 0.9865575924581044,
+        "ddof": 0,
+        "n_valid_points": 72785
+      },
+      "inverse_roundtrip_max_abs_err": {
+        "train_x": 4.438743572698911e-08,
+        "train_y": 5.619044474158841e-08,
+        "val_x": 4.342438142401761e-08,
+        "val_y": 5.613384645997144e-08
+      },
+      "recompute_max_abs_err": {
+        "train_x": 0.0,
+        "train_y": 0.0,
+        "val_x": 0.0,
+        "val_y": 0.0
+      },
+      "n_valid_points_train": 143970,
+      "file_sha256": {
+        "train_data.npy": "a80ce4e92e4b18b5629b281b501ed4b434aec68d30c11d1fcbc965a9ab1b4c81",
+        "val_data.npy": "03a6defd00eebecb051f6424682c8c3887b514b4584c03f9772d60974bc2c9a9",
+        "train_label.pkl": "0f99e2c19b2b492bf639cf09060a8319c8f7c52717db92b88c620a34ebb4e09c",
+        "val_label.pkl": "50e616c556a3951901e793785475cfaf8e2f0af7bd0d04cf0d06fb0f20e02288",
+        "dataset_meta.json": "411fc897422faacc6150bb55d153c03504d4f00a0f9a18615e09aa5fa3422958",
+        "windows_metadata.jsonl": "21df091cdad19b8e7607bc6971ac632e4a0cc30f906292de630c128bedabb74d",
+        "split_manifest.json": "ca97f1a9ff2040aca2ee9288da86b818591aae32c38d04caac04d86c99e1395d",
+        "fold_info.json": "332c4954252015ac8dd809bb722f76493c1aa4d9801b5ee99dbe10e8fb0ec148"
+      }
+    },
+    {
+      "fold_id": 1,
+      "n_train_windows": 1297,
+      "n_val_windows": 639,
+      "n_train_clips": 65,
+      "n_val_clips": 32,
+      "train_class_window_counts": [
+        140,
+        247,
+        591,
+        31,
+        40,
+        195,
+        44,
+        9
+      ],
+      "val_class_window_counts": [
+        72,
+        127,
+        305,
+        3,
+        21,
+        101,
+        8,
+        2
+      ],
+      "train_class_clip_counts": [
+        35,
+        17,
+        38,
+        3,
+        10,
+        28,
+        2,
+        3
+      ],
+      "val_class_clip_counts": [
+        14,
+        12,
+        22,
+        2,
+        7,
+        16,
+        1,
+        2
+      ],
+      "train_standardization": {
+        "mean_x": 0.005545861268873466,
+        "std_x": 0.19146462250119972,
+        "mean_y": -0.1158415234714433,
+        "std_y": 0.4783559249288934,
+        "ddof": 0,
+        "n_valid_points": 145216
+      },
+      "train_observed_mean_std": {
+        "mean_x": 1.0011656750190581e-10,
+        "std_x": 0.999999999621835,
+        "mean_y": -6.017944362315344e-11,
+        "std_y": 0.9999999996605293
+      },
+      "val_standardization_observed": {
+        "mean_x": -0.03730131802540319,
+        "std_x": 0.8932764266292528,
+        "mean_y": 0.04523887575195604,
+        "std_y": 0.9427467580955595,
+        "ddof": 0,
+        "n_valid_points": 71539
+      },
+      "inverse_roundtrip_max_abs_err": {
+        "train_x": 4.55548818667495e-08,
+        "train_y": 5.697518656866407e-08,
+        "val_x": 4.564217448432828e-08,
+        "val_y": 5.70169725877534e-08
+      },
+      "recompute_max_abs_err": {
+        "train_x": 0.0,
+        "train_y": 0.0,
+        "val_x": 0.0,
+        "val_y": 0.0
+      },
+      "n_valid_points_train": 145216,
+      "file_sha256": {
+        "train_data.npy": "71139005ad1a252b7ce02e89c6c310e0eed07efa49a948af6bf7756411ceffdf",
+        "val_data.npy": "1cf4cb63daf32d8d4d5aa844f4b65224c847fa5285e3265fcf52586c654d3ee9",
+        "train_label.pkl": "99ec4c54d6e72c168579fc06ffec09864d80613301a3144f1d297f8ac5e14ada",
+        "val_label.pkl": "2e4dffdf62316c13fcf29152d561bababe62f34cbe3d9910f7e49878c6ba16e1",
+        "dataset_meta.json": "1e27e026edf7f5005a0bec353b53c3a6ad751e416ee8cbd1b07245c34384acaf",
+        "windows_metadata.jsonl": "fadfaa8b8dfe3ebe446ebafddb3018e719f834efb9efbf41d7a15441e5ace27b",
+        "split_manifest.json": "3309e281de1951d26015f75a4ff0c2a1fbf7f67d88856cf86aac2304880ea38a",
+        "fold_info.json": "8636debb2f6acaa3549f1b3baf560b28fd543680e97655a2255573ba30994a6b"
+      }
+    },
+    {
+      "fold_id": 2,
+      "n_train_windows": 1289,
+      "n_val_windows": 647,
+      "n_train_clips": 65,
+      "n_val_clips": 32,
+      "train_class_window_counts": [
+        142,
+        250,
+        600,
+        6,
+        41,
+        198,
+        44,
+        8
+      ],
+      "val_class_window_counts": [
+        70,
+        124,
+        296,
+        28,
+        20,
+        98,
+        8,
+        3
+      ],
+      "train_class_clip_counts": [
+        35,
+        21,
+        39,
+        4,
+        14,
+        35,
+        2,
+        3
+      ],
+      "val_class_clip_counts": [
+        14,
+        8,
+        21,
+        1,
+        3,
+        9,
+        1,
+        2
+      ],
+      "train_standardization": {
+        "mean_x": 0.000847187529367006,
+        "std_x": 0.1767469692075867,
+        "mean_y": -0.10416239053488419,
+        "std_y": 0.45839318971936904,
+        "ddof": 0,
+        "n_valid_points": 144324
+      },
+      "train_observed_mean_std": {
+        "mean_x": -2.114034616951469e-10,
+        "std_x": 0.9999999997001805,
+        "mean_y": 5.897687851606441e-12,
+        "std_y": 0.99999999966908
+      },
+      "val_standardization_observed": {
+        "mean_x": 0.03964532632372366,
+        "std_x": 1.1335677722262365,
+        "mean_y": -0.029618390391405933,
+        "std_y": 1.0712515107524956,
+        "ddof": 0,
+        "n_valid_points": 72431
+      },
+      "inverse_roundtrip_max_abs_err": {
+        "train_x": 4.193350311432198e-08,
+        "train_y": 5.457124441221595e-08,
+        "val_x": 4.204069248281428e-08,
+        "val_y": 5.462024610380922e-08
+      },
+      "recompute_max_abs_err": {
+        "train_x": 0.0,
+        "train_y": 0.0,
+        "val_x": 0.0,
+        "val_y": 0.0
+      },
+      "n_valid_points_train": 144324,
+      "file_sha256": {
+        "train_data.npy": "7f5bb1b4aa7b32e69f5261991e3f7afe75be1aa7bc612d4cc0fda304f17c4e9a",
+        "val_data.npy": "cb9cd6ee562bca8510653a82460afd7a9d24262ab2572e4420eee50295860b91",
+        "train_label.pkl": "481928a2eb0453d6ff4733454d4d57fc75e293960cada9e685c0cdeb9e33b766",
+        "val_label.pkl": "2429ad1fef4a2073b1795cae61401cb2f3f00193c2d7605337475a9a1d938fc0",
+        "dataset_meta.json": "ffb3af7154d4c8d8d82098ae9ae44d979181f1daaef3dfd1cc26dace55956eca",
+        "windows_metadata.jsonl": "a05e83797573cfee2f8cd086175341df1ee0e5144352a456bef7ece98de14080",
+        "split_manifest.json": "9467f553a837fd2675418fbc60504c6d9e67fbd8ed93e558c8c87457c0787864",
+        "fold_info.json": "f4ad6e1db5f2c151fee3274a1a7b2eda861e4db6ba3da732c566832b36bfb21b"
+      }
+    }
+  ],
+  "global": {
+    "n_windows": 1936,
+    "n_clips": 97,
+    "class_window_counts_total": [
+      212,
+      374,
+      896,
+      34,
+      61,
+      296,
+      52,
+      11
+    ],
+    "fold_val_sizes": [
+      650,
+      639,
+      647
+    ],
+    "fold_clip_counts": [
+      33,
+      32,
+      32
+    ],
+    "val_fold_size_target": 645.3333333333334,
+    "max_abs_val_size_deviation": 6.333333333333371,
+    "zt_fold_map": {
+      "zt1": 0,
+      "zt2": 1,
+      "zt5": 2
+    },
+    "operation_clip_counts_per_fold": [
+      2,
+      2,
+      1
+    ],
+    "climb_over_clip_counts_per_fold": [
+      1,
+      2,
+      2
+    ],
+    "operation_window_counts_per_fold": [
+      3,
+      3,
+      28
+    ],
+    "climb_over_window_counts_per_fold": [
+      6,
+      2,
+      3
+    ],
+    "old_v2_split_window_counts_by_cv_fold": [
+      {
+        "train": 470,
+        "val": 139,
+        "test": 41
+      },
+      {
+        "train": 343,
+        "val": 80,
+        "test": 216
+      },
+      {
+        "train": 567,
+        "val": 48,
+        "test": 32
+      }
+    ],
+    "tsne_note": "old v2 split composition is diagnostic only; it was not used by the search",
+    "source_alignment": {
+      "n_rows": 1936,
+      "n_clips": 97,
+      "row_order": "train -> val -> test, index_in_split ascending",
+      "rows_equal_concat_arrays": true,
+      "index_in_split_sequential": true,
+      "window_id_order_equal": true,
+      "label_order_equal": true,
+      "valid_ratio_vs_mask_max_abs_diff": 2.5544847792602354e-08,
+      "split_offsets": {
+        "train": 0,
+        "val": 1380,
+        "test": 1647
+      },
+      "split_sizes": {
+        "train": 1380,
+        "val": 267,
+        "test": 289
+      },
+      "split_class_window_counts": {
+        "train": [
+          171,
+          241,
+          654,
+          30,
+          48,
+          221,
+          8,
+          7
+        ],
+        "val": [
+          21,
+          68,
+          112,
+          2,
+          11,
+          43,
+          8,
+          2
+        ],
+        "test": [
+          20,
+          65,
+          130,
+          2,
+          2,
+          32,
+          36,
+          2
+        ]
+      }
+    },
+    "source_sha256": {
+      "dataset_meta.json": "bc77e3fe9abf4970aff0844d0c28c531daad88cdb2d27a3fa02c0c5b9951f888",
+      "split_manifest.json": "cf1b695d76fe6fb478aa444381eefddc38ed4c2769586a3c81af013300e69e83",
+      "windows_metadata.jsonl": "ba48a4583f5c66bd192c3fdac0dc67aaf91414c49a59a880e28d95e3e37dfa5f",
+      "train_data.npy": "9e03e6c93094f5b18d1e5bda94b6aa8f6ed3c2e84f093a375c6a40a260ff99a9",
+      "val_data.npy": "1ee6650e524e3f82c4735ebca50d8fb624393cd76d4d40e43ae02f1fed35b917",
+      "test_data.npy": "964d0b06421fce4fe4c01746d67c472c75c49a68acec1eec909a63ecf1d23bf7",
+      "train_label.pkl": "15402eeceb22dac7523a42e2e7642eb17f3761f45cb2c3557cc90479f7139af3",
+      "val_label.pkl": "35d151dbbf80f01bf9b0b67292339885c96e43c5ac701175d55840f8dfa432fd",
+      "test_label.pkl": "23b015951cc587256d6784a3e5944ccc1d591765d03157b3d6384968ea7835b8"
+    },
+    "cv_manifest_sha256": "f391b580043c73bb6e9ecb1cb4965c0ec6c1a4a6f8b01a601ac9c12ca785dbe1",
+    "source_v2_train_only_stats": {
+      "mean_x": 0.0024687598925083876,
+      "std_x": 0.18014074862003326,
+      "mean_y": -0.10823754966259003,
+      "std_y": 0.4708835184574127
+    },
+    "inverse_old_train_stats_recomputed": {
+      "mean_x": 0.002468757814360466,
+      "std_x": 0.18014074230603636,
+      "mean_y": -0.10823755038510889,
+      "std_y": 0.47088350518496
+    },
+    "all_data_stats_for_contrast": {
+      "mean_x": 0.0031887153917995264,
+      "std_x": 0.1850007623314412,
+      "mean_y": -0.10869924629137476,
+      "std_y": 0.4696037557147438
+    }
+  },
+  "limitations": [
+    "Clip identity is filename-based, inherited from v2; no independent video identity was available.",
+    "Class imbalance is structurally constrained by whole-clip grouping: tumble has only 3 clips (zt1=36, zt2=8, zt5=8 windows) and operation has 5 clips including numeric with 295 windows (28 of the 34 operation windows). The hard zt spread forces tumble [36,8,8]; the best achievable operation window split is [28,3,3] and climb_over is [6,2,3].",
+    "Fold totals are 650/639/647 windows (clip counts 33/32/32) rather than exactly 645.33 each; this is due to indivisible clip sizes and is within 1% of the target.",
+    "The fold assignment is a deterministic heuristic optimum (24 seeded restarts + local polish) of a label-count-only objective, not a proven global optimum.",
+    "The old v2 test split has already been looked at; this CV provides an internal clip-grouped estimate for tuning, but there is no longer a pristine held-out test set. Report CV-only selection and note the limitation.",
+    "Per-fold validation mean/std are intentionally not 0/1 because validation is standardized with train-fold statistics; train-fold valid-point mean is ~0 and std (ddof=0) is ~1 to floating precision.",
+    "Inversion of v2 standardization and re-standardization use float32 stored data; inverse round-trip error is < 1e-5 (measured and recorded per fold)."
+  ],
+  "commands": {
+    "build_and_verify": "D:/anaconda3.5/envs/stgcn/python.exe build_cv_folds.py",
+    "verify_only": "D:/anaconda3.5/envs/stgcn/python.exe build_cv_folds.py --verify-only"
+  }
+}

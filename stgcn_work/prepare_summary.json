@@ -1,0 +1,270 @@
+{
+  "audit": {
+    "json_files_seen": 24709,
+    "files_used": 24704,
+    "instances_used": 28284,
+    "instances_dropped": 0,
+    "excluded_bad_original_label": 1,
+    "excluded_status": 4
+  },
+  "weird": {
+    "oob_keypoints": 111,
+    "conf_gt1_value": 50,
+    "conf_gt1_instance": 45
+  },
+  "excluded": [
+    {
+      "file": "p61-1292.json",
+      "reason": "bad_original_label: 'utf-8' codec can't decode byte 0xb4 in position 0: invalid start byte"
+    },
+    {
+      "file": "p61-593.json",
+      "reason": "status=no_valid_bbox",
+      "invalid_label_lines": [
+        {
+          "line": 1,
+          "reason": "包含非数字内容"
+        }
+      ]
+    },
+    {
+      "file": "p68-38.json",
+      "reason": "status=no_valid_bbox",
+      "invalid_label_lines": [
+        {
+          "line": 1,
+          "reason": "字段数量不是5"
+        },
+        {
+          "line": 2,
+          "reason": "字段数量不是5"
+        }
+      ]
+    },
+    {
+      "file": "p68-66.json",
+      "reason": "status=no_valid_bbox",
+      "invalid_label_lines": [
+        {
+          "line": 1,
+          "reason": "字段数量不是5"
+        },
+        {
+          "line": 2,
+          "reason": "字段数量不是5"
+        }
+      ]
+    },
+    {
+      "file": "p70-11.json",
+      "reason": "status=no_valid_bbox",
+      "invalid_label_lines": [
+        {
+          "line": 1,
+          "reason": "字段数量不是5"
+        }
+      ]
+    }
+  ],
+  "tracks": 1908,
+  "track_links": 26376,
+  "ambig_links": 29,
+  "purity_rejected": 759,
+  "zero_valid_rejected": 0,
+  "n_windows": 1221,
+  "split_summary": {
+    "train": {
+      "windows": 602,
+      "clips": 60,
+      "clip_ids": [
+        "p10",
+        "p100",
+        "p107",
+        "p11",
+        "p112",
+        "p12",
+        "p122",
+        "p145",
+        "p146",
+        "p15",
+        "p152",
+        "p154",
+        "p158",
+        "p160",
+        "p161",
+        "p168",
+        "p172",
+        "p174",
+        "p176",
+        "p177",
+        "p180",
+        "p182",
+        "p184",
+        "p188",
+        "p189",
+        "p197",
+        "p198",
+        "p199",
+        "p200",
+        "p201",
+        "p202",
+        "p203",
+        "p205",
+        "p209",
+        "p210",
+        "p211",
+        "p213",
+        "p214",
+        "p215",
+        "p216",
+        "p217",
+        "p218",
+        "p220",
+        "p221",
+        "p222",
+        "p223",
+        "p224",
+        "p235",
+        "p24",
+        "p27",
+        "p32",
+        "p5",
+        "p6",
+        "p61",
+        "p62",
+        "p71",
+        "p76",
+        "p82",
+        "p84",
+        "zt5"
+      ],
+      "class_window_counts": [
+        63,
+        102,
+        315,
+        0,
+        19,
+        100,
+        3,
+        0
+      ],
+      "mean_valid_ratio": 0.6979932951921926,
+      "mean_purity": 0.9218230897009967
+    },
+    "val": {
+      "windows": 188,
+      "clips": 13,
+      "clip_ids": [
+        "p151",
+        "p204",
+        "p206",
+        "p208",
+        "p212",
+        "p29",
+        "p31",
+        "p4",
+        "p64",
+        "p72",
+        "p77",
+        "p8",
+        "zt1"
+      ],
+      "class_window_counts": [
+        15,
+        63,
+        67,
+        1,
+        2,
+        24,
+        15,
+        1
+      ],
+      "mean_valid_ratio": 0.6025835870903857,
+      "mean_purity": 0.9491356382978723
+    },
+    "test": {
+      "windows": 431,
+      "clips": 13,
+      "clip_ids": [
+        "numeric",
+        "p102",
+        "p14",
+        "p159",
+        "p169",
+        "p187",
+        "p219",
+        "p28",
+        "p30",
+        "p63",
+        "p68",
+        "p9",
+        "zt2"
+      ],
+      "class_window_counts": [
+        24,
+        62,
+        231,
+        12,
+        11,
+        85,
+        4,
+        2
+      ],
+      "mean_valid_ratio": 0.5916784051157482,
+      "mean_purity": 0.9399651972157773
+    }
+  },
+  "split_selection": {
+    "method": "deterministic randomized sequence-level split search",
+    "seed_of_rng": 0,
+    "attempt": 13160,
+    "attempts": 20000,
+    "n_val_clips": 13,
+    "n_test_clips": 13,
+    "missing_val_test_class_slots": 0,
+    "thin_val_test_class_slots": 2,
+    "split_window_counts_by_class": [
+      [
+        63,
+        102,
+        315,
+        0,
+        19,
+        100,
+        3,
+        0
+      ],
+      [
+        15,
+        63,
+        67,
+        1,
+        2,
+        24,
+        15,
+        1
+      ],
+      [
+        24,
+        62,
+        231,
+        12,
+        11,
+        85,
+        4,
+        2
+      ]
+    ],
+    "target_fractions": [
+      0.7,
+      0.15,
+      0.15
+    ]
+  },
+  "standardization": {
+    "mean_x": 0.0022866083309054375,
+    "std_x": 0.14521756768226624,
+    "mean_y": -0.07779896259307861,
+    "std_y": 0.42329394817352295
+  }
+}

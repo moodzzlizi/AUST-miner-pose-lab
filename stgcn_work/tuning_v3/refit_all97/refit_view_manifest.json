@@ -1,0 +1,45 @@
+{
+  "format": "stgcn-refit-all97-view-v1",
+  "created_utc": "2026-12-24T11:45:27.973455+00:00",
+  "source_dir": "D:/kuangshan/data/stgcn_dslmf_v2",
+  "rows": 1936,
+  "clips": 97,
+  "class_counts": [
+    212,
+    374,
+    896,
+    34,
+    61,
+    296,
+    52,
+    11
+  ],
+  "name_order_hash": "622985fe647c24809763296f08276ce88103ee70d7b1c2051e932b438abb8ca1",
+  "files": {
+    "train_data.npy": {
+      "bytes": 3469440,
+      "sha256": "14b8f8f0eafb10cd9925cb4b4d957a86300ed7f64a0eca2be123a9dcc6771230"
+    },
+    "train_label.pkl": {
+      "bytes": 48784,
+      "sha256": "34c0d9f19cf1f7d56abbf5bc76c1cc9292b4c2edbd570bcb16da5e10503544db"
+    },
+    "val_data.npy": {
+      "bytes": 3469440,
+      "sha256": "14b8f8f0eafb10cd9925cb4b4d957a86300ed7f64a0eca2be123a9dcc6771230"
+    },
+    "val_label.pkl": {
+      "bytes": 48784,
+      "sha256": "34c0d9f19cf1f7d56abbf5bc76c1cc9292b4c2edbd570bcb16da5e10503544db"
+    },
+    "dataset_meta.json": {
+      "bytes": 10644,
+      "sha256": "3b7bdeeb3f6bc4c1ae186d869b515be721deffc58ae39c866cb84e825ec0b23c"
+    }
+  },
+  "warnings": [
+    "This is a final-refit view, not an evaluation dataset.",
+    "Validation arrays duplicate the training arrays solely for the trainer interface; all metrics on this view are fit diagnostics.",
+    "Use last_model.pth (epoch 24) for the full-data model; best_model.pth is not a held-out selection."
+  ]
+}

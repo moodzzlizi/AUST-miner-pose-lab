@@ -1,0 +1,50 @@
+{
+  "created_at_utc": "2026-12-24T09:47:14.692Z",
+  "algorithm": "sha256",
+  "files": {
+    "D:\\kuangshan\\data\\stgcn_dslmf_v2\\train_data.npy": {
+      "bytes": 2473088,
+      "sha256": "9e03e6c93094f5b18d1e5bda94b6aa8f6ed3c2e84f093a375c6a40a260ff99a9"
+    },
+    "D:\\kuangshan\\data\\stgcn_dslmf_v2\\val_data.npy": {
+      "bytes": 478592,
+      "sha256": "1ee6650e524e3f82c4735ebca50d8fb624393cd76d4d40e43ae02f1fed35b917"
+    },
+    "D:\\kuangshan\\data\\stgcn_dslmf_v2\\test_data.npy": {
+      "bytes": 518016,
+      "sha256": "964d0b06421fce4fe4c01746d67c472c75c49a68acec1eec909a63ecf1d23bf7"
+    },
+    "D:\\kuangshan\\data\\stgcn_dslmf_v2\\train_label.pkl": {
+      "bytes": 35215,
+      "sha256": "15402eeceb22dac7523a42e2e7642eb17f3761f45cb2c3557cc90479f7139af3"
+    },
+    "D:\\kuangshan\\data\\stgcn_dslmf_v2\\val_label.pkl": {
+      "bytes": 6504,
+      "sha256": "35d151dbbf80f01bf9b0b67292339885c96e43c5ac701175d55840f8dfa432fd"
+    },
+    "D:\\kuangshan\\data\\stgcn_dslmf_v2\\test_label.pkl": {
+      "bytes": 7109,
+      "sha256": "23b015951cc587256d6784a3e5944ccc1d591765d03157b3d6384968ea7835b8"
+    },
+    "D:\\kuangshan\\data\\stgcn_dslmf_v2\\dataset_meta.json": {
+      "bytes": 9684,
+      "sha256": "bc77e3fe9abf4970aff0844d0c28c531daad88cdb2d27a3fa02c0c5b9951f888"
+    },
+    "D:\\kuangshan\\data\\stgcn_dslmf_v2\\split_manifest.json": {
+      "bytes": 13098,
+      "sha256": "cf1b695d76fe6fb478aa444381eefddc38ed4c2769586a3c81af013300e69e83"
+    },
+    "D:\\kuangshan\\stgcn_work\\prepare_data.py": {
+      "bytes": 28200,
+      "sha256": "6dbb7eab7418f40d0dcaa595df9e753f7ca11b5547d59c6f62574d7c744c1dc4"
+    },
+    "D:\\kuangshan\\stgcn_work\\model_variants.py": {
+      "bytes": 14523,
+      "sha256": "2fe48972d70f11027ddcf03eedc0a6d1b8ac71a33df3a5a67099c673af6223b7"
+    },
+    "D:\\kuangshan\\stgcn_work\\train_eval.py": {
+      "bytes": 61532,
+      "sha256": "dac1c175961f8b555cea25ab34ebb5c1b42f555f073926ecf8e5b4e5eb0132a9"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "stgcn_tuning_delivery_final_v1",
+  "created_utc": "2026-12-24T11:51:01.188Z",
+  "selected_config": "AUG",
+  "selection_basis": "highest 3-seed pooled out-of-fold Macro-F1",
+  "cv": {
+    "NB0": {
+      "macro_f1": 0.3643879112885045,
+      "macro_f1_sd": 0.008987288371337518,
+      "accuracy": 0.5848829201101928,
+      "accuracy_sd": 0.006721494936619556
+    },
+    "AUG": {
+      "macro_f1": 0.37976780104002916,
+      "macro_f1_sd": 0.01293158659694806,
+      "accuracy": 0.6136363636363636,
+      "accuracy_sd": 0.014646122808634074
+    }
+  },
+  "recommended_seed": 44,
+  "refit_epochs": 24,
+  "models": [
+    {
+      "seed": 42,
+      "epoch": 24,
+      "checkpoint": "D:\\kuangshan\\stgcn_work\\tuning_v3\\deliverables\\stgcn_AUG_all97_seed42_epoch24_last.pth",
+      "bytes": 10610301,
+      "sha256": "57486573b810400c81be50d1bbf8e586213c455c855daa7c058beedae87faf15",
+      "source_checkpoint": "D:\\kuangshan\\stgcn_work\\tuning_v3\\refit_all97_runs\\AUG\\seed42\\last_model.pth"
+    },
+    {
+      "seed": 43,
+      "epoch": 24,
+      "checkpoint": "D:\\kuangshan\\stgcn_work\\tuning_v3\\deliverables\\stgcn_AUG_all97_seed43_epoch24_last.pth",
+      "bytes": 10610301,
+      "sha256": "dfde71c10861513dde70fc4b460b802fc24ccdd54889ed27d4508e346be2bb11",
+      "source_checkpoint": "D:\\kuangshan\\stgcn_work\\tuning_v3\\refit_all97_runs\\AUG\\seed43\\last_model.pth"
+    },
+    {
+      "seed": 44,
+      "epoch": 24,
+      "checkpoint": "D:\\kuangshan\\stgcn_work\\tuning_v3\\deliverables\\stgcn_AUG_all97_seed44_epoch24_last.pth",
+      "bytes": 10610301,
+      "sha256": "9d3a166db95b728a92de0cf9d292fa0378978fb8bc14de16a67bf058ca6ee5e6",
+      "source_checkpoint": "D:\\kuangshan\\stgcn_work\\tuning_v3\\refit_all97_runs\\AUG\\seed44\\last_model.pth"
+    }
+  ]
+}
