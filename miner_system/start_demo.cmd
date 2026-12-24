@@ -1,0 +1,4 @@
+@echo off
+cd /d "%~dp0"
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0start_demo.ps1" -Port 8000 -OpenBrowser
+exit /b %errorlevel%

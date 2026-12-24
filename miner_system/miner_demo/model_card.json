@@ -1,0 +1,79 @@
+{
+  "schema": "miner_demo_model_card_v1",
+  "title": "矿工姿态与行为识别 · 演示模型卡",
+  "updated": "2026-12-25",
+  "note": "指标为课程研究阶段同源数据的分组交叉验证结果；不是新的独立测试，也不是全部集成成员合并后的实测成绩。MLP与STGCN的样本单位、划分和支持数不同，不能横向排名。",
+  "data": {
+    "source": "DsLMF miner_behavior（原始YOLO标注）+ RTMPose-M伪骨架（无人工关键点真值）",
+    "clips": 153,
+    "images": 24704,
+    "instances": 28284,
+    "stgcn_windows": 7195,
+    "stgcn_clips": 97,
+    "mlp_instances": 28284,
+    "classes": [
+      "walking",
+      "sitting",
+      "standing",
+      "operation",
+      "stoop",
+      "lean_against",
+      "tumble",
+      "climb_over"
+    ]
+  },
+  "photo": {
+    "name": "MLP M0 + α=0.35 稀有类训练过采样（三seed refit集成推理）",
+    "input": "56维 = 14点 × (x_std,y_std,confidence,valid_mask)",
+    "architecture": "56→128→64→8 (ReLU/BN/Dropout), M0 baseline",
+    "params_per_model": 16456,
+    "ensemble_members": 3,
+    "cv_3seed": {
+      "accuracy": 0.5769457408193089,
+      "pooled_macro_f1": 0.42902090462254155,
+      "mean_fold_macro_f1": 0.42162622894362123,
+      "protocol": "153 clip分组3折OOF；每折best权重；3seed"
+    },
+    "baseline_3seed": {
+      "pooled_macro_f1": 0.39236850654380206,
+      "mean_fold_macro_f1": 0.39462115784121804,
+      "accuracy": 0.5865624852684675
+    },
+    "note": "全量refit的拟合指标不是泛化成绩。",
+    "source": "research_v2/final/final_summary.json"
+  },
+  "video": {
+    "name": "STGCN B0 D97 (dense all-start windows) + horizontal-flip augmentation",
+    "input": "(4,8,14,1) = x_std,y_std,confidence,valid_mask",
+    "architecture": "官方STGCN B0，CrowdPose14骨架图，T=8",
+    "params_per_model": 2631328,
+    "ensemble_members": 9,
+    "ensemble_scope": "3 seeds × 3 fold-specific checkpoints，每个成员用自己fold-train标准化；不是新集成评估",
+    "cv_3seed": {
+      "accuracy": 0.6538800092656937,
+      "pooled_macro_f1": 0.39566362299009145,
+      "mean_fold_macro_f1": 0.3952237797383961,
+      "windows": 7195,
+      "protocol": "97 clip分组3折；D97同源重叠窗（3.72×）"
+    },
+    "baseline_3seed": {
+      "accuracy": 0.6086170952050035,
+      "pooled_macro_f1": 0.34881682816570203,
+      "mean_fold_macro_f1": 0.34760371663118766
+    },
+    "note": "用户按综合指标优先选择了D97；未通过原预注册稀有类门槛G5（operation/tumble/climb_over）。旧test不作为选择依据。",
+    "source": "research_v2/final/final_summary.json"
+  },
+  "speed_reference": {
+    "note": "以下是历史同结构单模型CUDA事件benchmark，仅分类器前向，不含检测/RTMPose/跟踪/窗口/API。当前9模型/3模型集成端到端以每次job返回的timings_ms为准。",
+    "mlp_m0_ms_per_sample_batch1": 0.2144,
+    "stgcn_ms_per_window_batch1": 3.438
+  },
+  "limitations": [
+    "照片仅单帧MLP，无时间轴，不执行STGCN/跟踪。",
+    "视频需同轨连续T=8帧；检测漏检、关键点低质量与跟踪断轨会影响结果。",
+    "危险分=100×Σ p_c w_c 为演示启发式权重，未经安全负责人确认。",
+    "关键点置信度是模型分数，不是定位精度；无人工关键点GT，不能报PCK/OKS。",
+    "稀有类绝对F1低，不可自动告警或用于安全裁定。"
+  ]
+}

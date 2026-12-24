@@ -1,0 +1,25 @@
+{
+  "videos": 20,
+  "photos": 20,
+  "video_dominant_counts": {
+    "walking": 2,
+    "sitting": 3,
+    "standing": 7,
+    "operation": 1,
+    "stoop": 2,
+    "lean_against": 2,
+    "tumble": 2,
+    "climb_over": 1
+  },
+  "video_clips_unique": 20,
+  "photo_clips_unique": 20,
+  "photo_dominant_counts": {
+    "standing": 7,
+    "walking": 7,
+    "sitting": 3,
+    "stoop": 1,
+    "lean_against": 2
+  },
+  "elapsed_s": 33.0,
+  "manifest_sha256": "fd1a9e38e693ee282c0010b58a033b6903ce486c644e402ffd8b84b857dd6c73"
+}

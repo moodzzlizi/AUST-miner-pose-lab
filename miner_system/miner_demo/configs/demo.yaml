@@ -1,0 +1,63 @@
+project: miner_safety_demo
+device: cuda
+# 最小演示使用真实训练过的模型，不再训练；这里的权重值和风险阈值只是演示配置。
+detector:
+  backend: torchvision_fasterrcnn_mobilenet_v3_large_fpn
+  # full-resolution FPN 默认输入短边800/max1333；weights_default由torchvision解析；缓存 miner_system/.torch_home
+  score_threshold: 0.30
+  max_persons: 8
+  # 检测器内建NMS为IoU 0.5；额外去除重叠/包含的重复人框（演示阈值，非重新训练参数）。
+  nms_iou: 0.30
+  containment: 0.80
+pose:
+  backend: mmpose_rtmpose_m_crowdpose_256x192
+  config: D:/kuangshan/third_party/mmpose-main/mmpose-main/configs/body_2d_keypoint/rtmpose/crowdpose/rtmpose-m_8xb64-210e_crowdpose-256x192.py
+  checkpoint: D:/kuangshan/rtmpose-m_simcc-crowdpose_pt-aic-coco_210e-256x192-e6192cac_20230224.pth
+classification:
+  class_names: [walking, sitting, standing, operation, stoop, lean_against, tumble, climb_over]
+  mlp_checkpoints:
+    - D:/kuangshan/research_v2/final/deliverables/mlp_alpha035_refit_seed42_final.pth
+    - D:/kuangshan/research_v2/final/deliverables/mlp_alpha035_refit_seed43_final.pth
+    - D:/kuangshan/research_v2/final/deliverables/mlp_alpha035_refit_seed44_final.pth
+  stgcn_checkpoints:
+    - D:/kuangshan/research_v2/final/deliverables/stgcn_D97_seed42_fold0_best.pth
+    - D:/kuangshan/research_v2/final/deliverables/stgcn_D97_seed42_fold1_best.pth
+    - D:/kuangshan/research_v2/final/deliverables/stgcn_D97_seed42_fold2_best.pth
+    - D:/kuangshan/research_v2/final/deliverables/stgcn_D97_seed43_fold0_best.pth
+    - D:/kuangshan/research_v2/final/deliverables/stgcn_D97_seed43_fold1_best.pth
+    - D:/kuangshan/research_v2/final/deliverables/stgcn_D97_seed43_fold2_best.pth
+    - D:/kuangshan/research_v2/final/deliverables/stgcn_D97_seed44_fold0_best.pth
+    - D:/kuangshan/research_v2/final/deliverables/stgcn_D97_seed44_fold1_best.pth
+    - D:/kuangshan/research_v2/final/deliverables/stgcn_D97_seed44_fold2_best.pth
+  stgcn_fold_meta:
+    - D:/kuangshan/stgcn_work/tuning_v3/folds/fold0/dataset_meta.json
+    - D:/kuangshan/stgcn_work/tuning_v3/folds/fold1/dataset_meta.json
+    - D:/kuangshan/stgcn_work/tuning_v3/folds/fold2/dataset_meta.json
+  window_T: 8
+  window_stride: 1
+  window_keypoint_count: 14
+risk:
+  # 演示启发式权重，不是从伤害数据学习，也未经安全负责人确认。w 为 0..1。
+  weights:
+    walking: 0.20
+    sitting: 0.15
+    standing: 0.10
+    operation: 0.45
+    stoop: 0.40
+    lean_against: 0.35
+    tumble: 0.95
+    climb_over: 0.85
+  thresholds: {low: 25, medium: 50, high: 75}
+  # 所有分数只能辅助复核，不构成安全告警或安全裁定。
+  disclaimer: 演示启发式，不是已验证的安全评估，不可自动告警。
+limits:
+  photo_use: 检测+RTMPose+单帧 MLP（M0 3seed集成）
+  video_use: 检测+RTMPose+在线跟踪+T8/步长1 窗口+STGCN D97 9模型平均
+  source_fps: 源 DsLMF 没有官方 FPS/时间戳；demo 视频固定以 8 fps 回放编码。
+paths:
+  demo_samples: D:/kuangshan/demo_samples
+  jobs: D:/kuangshan/miner_system/runtime/jobs
+  torch_home: D:/kuangshan/miner_system/.torch_home
+  vendor: D:/kuangshan/miner_system/.vendor
+  mlp_work: D:/kuangshan/mlp_work
+  stgcn_tuning: D:/kuangshan/stgcn_work/tuning_v3

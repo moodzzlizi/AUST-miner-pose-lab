@@ -1,0 +1,19 @@
+# Reference runtime for the offline miner demo (tested on Windows x64 + RTX 4070 Laptop).
+# The actual Python environment is NOT inside the archive. Use --extra-index-url for CUDA wheels.
+# Runtime also relies on bundled miner_system/.vendor (do not install a second mmpose/mmcv/mmdet globally).
+--extra-index-url https://download.pytorch.org/whl/cu126
+torch==2.13.0+cu126
+torchvision==0.28.0+cu126
+numpy==2.5.1
+scipy==1.18.0
+pillow==12.3.0
+PyYAML==6.0.3
+fastapi==0.168.4
+uvicorn==0.58.0
+python-multipart==0.0.37
+httpx==0.29.0
+scikit-learn==1.9.1
+onnxruntime==1.32.0
+h5py==3.16.0
+imageio-ffmpeg==0.8.2
+# Bundled under miner_system/.vendor (informational; do not pip-install at top level): mmpose==1.3.2, mmcv-lite==2.1.0, mmdet==3.3.0, mmengine==0.10.7, opencv-python-headless==5.1.0.95

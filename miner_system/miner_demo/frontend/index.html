@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="矿工姿态与行为识别：照片用单帧 MLP，视频用 STGCN 时序模型。官网式课程设计演示。">
+  <title>矿工姿态与行为识别 · MINER POSE LAB</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/site.css">
+  <script src="/static/app.js" defer></script>
+  <script src="/static/site.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <header class="site-header site-topbar">
+    <a class="brand" href="#home" aria-label="矿工姿态与行为识别 · 首页">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span class="brand-text"><strong>MINER POSE LAB</strong><small>矿工姿态与行为识别</small></span>
+    </a>
+    <nav class="top-nav" aria-label="主要导航">
+      <a class="top-link" href="#devlog">开发日志</a>
+      <a class="top-link" href="#code">核心代码展示</a>
+      <a class="top-link" href="#api-docs">API 调用文档</a>
+      <a class="top-link" href="#download">软件下载</a>
+      <a class="top-link top-link-external" href="https://github.com/moodzzlizi/AUST-miner-pose-lab" target="_blank" rel="noopener noreferrer" title="在新标签页打开 GitHub 仓库">GitHub 链接</a>
+    </nav>
+    <div class="header-tags">
+      <span id="healthChip" class="chip chip-idle" role="status">正在检查服务…</span>
+      <span class="chip chip-warn topbar-warn">课程演示 · 非安全告警</span>
+    </div>
+  </header>
+
+  <nav class="section-rail" aria-label="页内章节进度">
+    <a href="#home" data-section-rail="home"><span>01</span><i>首页</i></a>
+    <a href="#devlog" data-section-rail="devlog"><span>02</span><i>开发日志</i></a>
+    <a href="#code" data-section-rail="code"><span>03</span><i>核心代码</i></a>
+    <a href="#api-docs" data-section-rail="api-docs"><span>04</span><i>API 文档</i></a>
+    <a href="#download" data-section-rail="download"><span>05</span><i>下载</i></a>
+  </nav>
+
+  <main>
+    <section id="home" class="site-section home-section" aria-labelledby="homeTitle">
+      <div class="shell">
+        <div class="home-mark"><span>01</span> 首页 · 在线体验</div>
+        <div class="hero hero-home">
+          <div class="hero-copy">
+            <p class="eyebrow">COURSE DESIGN · TWO-STAGE PIPELINE</p>
+            <h1 id="homeTitle">让每一帧姿态，<span>被读懂。</span></h1>
+            <p class="hero-lede">上传一张井下照片或一段短视频。系统先识别人体并估计 14 个骨架关键点，再按输入类型调用单帧 MLP 或时序 STGCN，返回行为概率和一份独立的提示危险分。</p>
+            <div class="hero-actions">
+              <a class="hero-action" href="#devlog">阅读开发日志 <span aria-hidden="true">↓</span></a>
+              <a class="hero-action hero-action-quiet" href="#api-docs">查看 API 调用文档 <span aria-hidden="true">↗</span></a>
+            </div>
+            <p class="hero-proof"><span>RTMPose-M</span><span>MLP M0</span><span>STGCN B0</span><span>FastAPI</span><span>HTML / Canvas</span></p>
+          </div>
+          <div class="hero-stats" aria-label="系统概览">
+            <div class="hero-stat"><b>14</b><span>RTMPose 关键点</span></div>
+            <div class="hero-stat"><b>8</b><span>行为类别</span></div>
+            <div class="hero-stat"><b>2</b><span>独立行为入口</span></div>
+          </div>
+        </div>
+
+        <div class="control-layout">
+          <section class="panel upload-panel" aria-labelledby="uploadTitle">
+            <div class="mode-tabs" role="tablist" aria-label="输入类型">
+              <button id="modePhoto" class="mode-tab is-active" type="button" role="tab" aria-selected="true" data-mode="photo"><span>照片</span><small>单帧 MLP</small></button>
+              <button id="modeVideo" class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="video"><span>视频</span><small>STGCN 时序</small></button>
+            </div>
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow" id="uploadKicker">PHOTO · SINGLE-FRAME</p>
+                <h2 id="uploadTitle">上传一张井下照片</h2>
+              </div>
+              <span class="model-chip" id="uploadModelChip">MLP M0 × 3</span>
+            </div>
+            <p class="sub" id="uploadHelp">人物检测 → RTMPose 14 点 → 56 维骨架特征 → 单帧行为分类。照片没有时间轴，不执行 STGCN。</p>
+            <label id="dropZone" class="drop-zone" for="fileInput">
+              <span class="drop-icon" aria-hidden="true">＋</span>
+              <strong id="dropTitle">拖入照片，或点击选择</strong>
+              <span class="hint" id="fileHint">JPG / PNG / WEBP · 最大 100 MiB</span>
+              <span id="fileChosen" class="file-chosen">尚未选择文件</span>
+              <input id="fileInput" type="file" hidden aria-describedby="uploadHelp fileHint">
+            </label>
+            <div class="button-row">
+              <button id="analyzeBtn" class="btn btn-primary" type="button" disabled>开始分析 <span aria-hidden="true">→</span></button>
+              <button id="clearBtn" class="btn" type="button">重置</button>
+            </div>
+            <div id="busyBox" class="busy" hidden aria-live="polite">
+              <div class="spinner" aria-hidden="true"></div>
+              <div><strong id="busyTitle">正在分析…</strong><span id="busyText">请稍候，模型首次加载可能需要数秒。</span></div>
+            </div>
+            <div id="errorBox" class="alert alert-error" hidden role="alert"></div>
+            <p class="privacy"><span aria-hidden="true">●</span> 文件只保存在本机 <code>runtime/jobs</code>，不发送到云端。</p>
+          </section>
+
+          <aside class="panel guide-panel" aria-label="处理流程">
+            <p class="eyebrow">HOW IT WORKS</p>
+            <h2>两条输入，两类模型</h2>
+            <div class="guide-item">
+              <span class="guide-num">01</span>
+              <div><b>照片 → 单帧 MLP</b><p>人体检测 → RTMPose → 56 维骨架特征 → 三 seed M0 集成 → 行为概率与提示分。</p></div>
+            </div>
+            <div class="guide-item">
+              <span class="guide-num">02</span>
+              <div><b>视频 → STGCN</b><p>逐帧检测与姿态 → IoU/姿态匹配跟踪 → 同轨 T=8 连续窗 → 九成员集成。</p></div>
+            </div>
+            <div class="guide-note">危险分 = 100 × Σ p<sub>c</sub> w<sub>c</sub>，是配置化的演示启发式，不是伤害概率、安全裁定或真实告警。</div>
+            <div class="guide-paths">
+              <span>照片</span><code>快速单帧</code>
+              <span>视频</span><code>需要 8 帧同轨连续</code>
+            </div>
+          </aside>
+        </div>
+
+        <section id="resultArea" class="result-area" hidden aria-live="polite" aria-label="分析结果"></section>
+        <section id="modelSnapshot" class="model-snapshot" aria-label="模型卡"></section>
+
+        <div class="home-next"><a href="#devlog">继续下滚 · 阅读六章开发日志 <span aria-hidden="true">↓</span></a></div>
+      </div>
+    </section>
+
+    <section id="devlog" class="site-section devlog-section" aria-labelledby="devlogHeading">
+      <div class="shell">
+        <header class="section-head">
+          <div>
+            <p class="section-index"><span>02</span> / DEVELOPMENT LOG</p>
+            <h2 id="devlogHeading">开发日志：从一张骨架图，<br>到一套能运行的软件。</h2>
+          </div>
+          <p class="section-lead">六个章节，按“搭建 → 数据 → 训练 → 调优 → 复盘”的路径记录课程设计。右侧是一块可独立滚动的阅读窗口；点击左侧节点，或直接在框内滚动切换章节。</p>
+        </header>
+
+        <div class="devlog-shell">
+          <aside class="devlog-rail" aria-label="开发日志章节导航">
+            <div class="rail-head"><span>CHAPTERS</span><b id="devlogProgress">01 / 06</b></div>
+            <ol class="devlog-nodes">
+              <li><button class="devlog-node is-active" type="button" data-chapter="0" aria-current="step"><span class="node-num">01</span><span class="node-copy"><b>框架初步搭建</b><small>团队 · 数据 · 分工</small></span></button></li>
+              <li><button class="devlog-node" type="button" data-chapter="1"><span class="node-num">02</span><span class="node-copy"><b>系统细节与框架图</b><small>张子怡</small></span></button></li>
+              <li><button class="devlog-node" type="button" data-chapter="2"><span class="node-num">03</span><span class="node-copy"><b>数据处理与模型开发</b><small>胡柳青</small></span></button></li>
+              <li><button class="devlog-node" type="button" data-chapter="3"><span class="node-num">04</span><span class="node-copy"><b>MLP / STGCN 调试</b><small>徐从东</small></span></button></li>
+              <li><button class="devlog-node" type="button" data-chapter="4"><span class="node-num">05</span><span class="node-copy"><b>指标提升</b><small>章舒彤</small></span></button></li>
+              <li><button class="devlog-node" type="button" data-chapter="5"><span class="node-num">06</span><span class="node-copy"><b>技术难点与取舍</b><small>团队复盘</small></span></button></li>
+            </ol>
+            <div class="devlog-controls">
+              <button id="devlogPrev" class="devlog-step" type="button" disabled>↑ 上一章</button>
+              <button id="devlogNext" class="devlog-step" type="button">下一章 ↓</button>
+            </div>
+            <p class="devlog-hint">右侧章节框内滚动 / 触控板滑动<br>左侧节点同步高亮</p>
+          </aside>
+
+          <div id="devlogScroller" class="devlog-scroller" tabindex="0" aria-label="开发日志章节，可在框内上下滚动">
+            <article class="devlog-chapter" data-chapter="0" aria-labelledby="devlogTitle0">
+              <div class="chapter-head">
+                <div><p class="chapter-kicker">CHAPTER 01 · 共同起点</p><h3 id="devlogTitle0">先把问题拆成能协作的四段</h3></div>
+                <span class="owner-chip">团队协作</span>
+              </div>
+              <p class="chapter-lead">四名成员共同商议课题主题和推进步骤，从“姿态估计 → 行为分类”的两级 pipeline 出发，把数据、模型、系统与迭代拆成能分别验收的工作。</p>
+              <div class="phase-grid">
+                <div class="phase-card"><span>01 · DATA</span><h4>数据与分工</h4><p>下载并核对 CrowdPose 与 DsLMF：14 点骨架、8 类行为、文件名序列关系、标注质量与划分。</p></div>
+                <div class="phase-card"><span>02 · MODEL</span><h4>模型训练与调试</h4><p>先训练 RTMPose-M，再对 DsLMF 做骨架伪标注；并行实现单帧 MLP 与时序 STGCN。</p></div>
+                <div class="phase-card"><span>03 · BUILD</span><h4>软件搭建与封装</h4><p>统一输入、输出与模型接口，封装 FastAPI / CLI，并把网页的骨架、概率与结果图片接起来。</p></div>
+                <div class="phase-card"><span>04 · IMPROVE</span><h4>系统改进提升</h4><p>误差审计 → clip 分组三折 CV → 过采样与增强 → 同折复验，更新模型卡并记录剩余风险。</p></div>
+              </div>
+              <div class="team-line"><span>开发成员</span><b>张子怡 · 胡柳青 · 徐从东 · 章舒彤</b><i>数据 → 模型 → 软件 → 指标，一条可复查的链路。</i></div>
+              <blockquote class="chapter-quote">“先做能跑通的最小垂直切片，后续每一项都当作可单独复验的附加任务。”</blockquote>
+            </article>
+
+            <article class="devlog-chapter" data-chapter="1" aria-labelledby="devlogTitle1">
+              <div class="chapter-head">
+                <div><p class="chapter-kicker">CHAPTER 02 · 系统细节</p><h3 id="devlogTitle1">一张图看懂：前端、后端与数据流</h3></div>
+                <span class="owner-chip">开发人员 · 张子怡</span>
+              </div>
+              <p class="chapter-lead">对课题的理解：把像素变成人体、把人体变成 14 点骨架、把骨架交给行为分类器，最后回到页面上做可视化。前端负责交互与展示，后端负责推理与落盘，两者只通过 JSON 约定通信。</p>
+
+              <figure class="framework-figure" aria-label="矿工姿态与行为识别软件运行框架图">
+                <div class="arch-topline">
+                  <div class="arch-node arch-node-input"><small>01 · 输入</small><b>照片 / 视频</b><span>multipart · file</span></div>
+                  <span class="arch-arrow" aria-hidden="true">→</span>
+                  <div class="arch-node"><small>02 · 前端</small><b>HTML / CSS / JS / Canvas</b><span>上传 · 播放 · 骨架叠加</span></div>
+                  <span class="arch-arrow" aria-hidden="true">↔</span>
+                  <div class="arch-node"><small>03 · 后端</small><b>FastAPI /api/v1</b><span>接口 · job 结果落盘</span></div>
+                </div>
+                <div class="arch-branches">
+                  <div class="arch-path arch-path-photo">
+                    <div class="arch-path-head"><span>PHOTO</span><strong>单帧 → MLP</strong></div>
+                    <div class="arch-flow"><span>Faster R-CNN</span><i>→</i><span>RTMPose-M · 14 点</span><i>→</i><span>56 维特征</span><i>→</i><span>MLP M0 × 3</span></div>
+                  </div>
+                  <div class="arch-path arch-path-video">
+                    <div class="arch-path-head"><span>VIDEO</span><strong>时序 → STGCN</strong></div>
+                    <div class="arch-flow"><span>逐帧检测 / 姿态</span><i>→</i><span>IoU 跟踪</span><i>→</i><span>T=8 同轨窗</span><i>→</i><span>STGCN × 9</span></div>
+                  </div>
+                </div>
+                <div class="arch-output"><span>统一 JSON 输出</span><b>行为概率 · 逐点置信度 · 14 点骨架 · 逐帧轨迹 · 演示提示危险分</b></div>
+              </figure>
+              <p class="figure-caption">图 01 · 课题理解与软件运行原理。感知模型与前端解耦；页面只消费接口返回的 JSON。</p>
+
+              <div class="arch-notes">
+                <div><span>输入</span><p>照片或带扩展名的视频文件。照片走单帧 MLP；视频逐帧检测并组成 T=8 同轨连续窗后走 STGCN。</p></div>
+                <div><span>输出</span><p><code>photo.persons[]</code> 或 <code>video.frames[]</code> / <code>window_predictions[]</code>：类别、8 类概率、逐点置信度、bbox 与提示危险分。</p></div>
+              </div>
+            </article>
+
+            <article class="devlog-chapter" data-chapter="2" aria-labelledby="devlogTitle2">
+              <div class="chapter-head">
+                <div><p class="chapter-kicker">CHAPTER 03 · DATA &amp; MODELS</p><h3 id="devlogTitle2">三个模型，各管一段</h3></div>
+                <span class="owner-chip">开发人员 · 胡柳青</span>
+              </div>
+              <p class="chapter-lead">选择标准是能否接住矿山场景的数据：RTMPose 把像素变成 14 个点，STGCN 读同一个人一段时间内的骨架，MLP 只读一帧；没有时间轴的照片不会假装是视频。</p>
+
+              <div class="model-why-grid">
+                <div class="model-why"><header><span>01</span><h4>RTMPose-M</h4></header><p><b>为什么</b>：CrowdPose 有 14 点官方配置，top-down 先框人再取点，SimCC 同时给出坐标和逐点置信度，适合作为统一关键点入口。</p><p><b>做什么</b>：在 CrowdPose 上训练 / 微调，再用它对 DsLMF 的候选框做推理，产出伪标注。</p><em>14 点 · SimCC · 256×192</em></div>
+                <div class="model-why"><header><span>02</span><h4>STGCN</h4></header><p><b>为什么</b>：骨架天然是图，固定邻接矩阵能显式利用 14 个关节的解剖连接；时间卷积处理一段同一人的姿势变化。</p><p><b>做什么</b>：视频行为主模型；输入同一 track 的 T=8 连续窗，输出 8 类概率。</p><em>2,631,328 参数 / 成员 · B0 · 9 权重集成</em></div>
+                <div class="model-why"><header><span>03</span><h4>MLP M0</h4></header><p><b>为什么</b>：单张照片没有时间轴；把 14 个带置信度的归一化点展成 56 维，极轻量地完成单帧行为分类。</p><p><b>做什么</b>：照片专用：56 → 128 → 64 → 8；不代替视频 STGCN。</p><em>16,456 参数 / 成员 · 3 权重集成</em></div>
+              </div>
+
+              <div class="pseudo-box">
+                <div class="pseudo-head"><span>RTMPose → DsLMF 伪标注</span><b>伪标注 ≠ ground truth</b></div>
+                <ol class="pseudo-steps">
+                  <li><span>1</span><p><b>训练</b>：用 CrowdPose 的 14 点标注训练 / 微调 RTMPose-M，权重冻结后再做推理。</p></li>
+                  <li><span>2</span><p><b>输入框</b>：读 DsLMF 的 YOLO 框，转为 top-down 的 xyxy 候选框，逐实例估计 14 点 + confidence。</p></li>
+                  <li><span>3</span><p><b>产出</b>：24,709 张图生成骨架 JSON；排除 4 个 no_valid_bbox 与 1 个标签异常文件后，保留 24,704 图 / 28,284 个有效行为实例。</p></li>
+                  <li><span>4</span><p><b>清洗</b>：valid = 有限值 + 图内坐标 + confidence∈[0,1]；越界点记 mask=0、不插值；conf 只表达不确定性。</p></li>
+                </ol>
+              </div>
+              <p class="chapter-note">域差异是事实：CrowdPose 是日常场景，DsLMF 是井下监控；没有人工关键点真值，因此不能报 PCK / OKS，也不把 RTMPose 的置信度叫做“正确率”。</p>
+            </article>
+
+            <article class="devlog-chapter" data-chapter="3" aria-labelledby="devlogTitle3">
+              <div class="chapter-head">
+                <div><p class="chapter-kicker">CHAPTER 04 · TRAINING INTERFACE</p><h3 id="devlogTitle3">把标注框变成模型吃得下的张量</h3></div>
+                <span class="owner-chip">开发人员 · 徐从东</span>
+              </div>
+              <p class="chapter-lead">把 STGCN、MLP 真正接上，关键不是“喂坐标”，而是让人物可追踪、窗口不掺假、标准化只从训练集来。</p>
+
+              <div class="pipeline-list">
+                <div class="pipe-item"><span>1</span><div><h4>跨帧跟踪</h4><p>IoU ≥ 0.30 + 0.10 × 姿态距离，匈牙利匹配；被抢配或余量 &lt; 0.05 就断链。掉一帧即新 track；不跨 clip、不跨轨拼接。</p></div></div>
+                <div class="pipe-item"><span>2</span><div><h4>STGCN 的接口</h4><p>同一 track 连续 T=8 帧、步长 4、窗内行为标签一致 → float32 <code>(N, 4, 8, 14, 1)</code>：x_std、y_std、confidence、valid_mask。严格窗 1,936 个 / 97 clips；最终 D97 dense 7,195 窗 / 同 97 clips。</p></div></div>
+                <div class="pipe-item"><span>3</span><div><h4>MLP 的接口</h4><p>每个实例一帧：14 × (x_std, y_std, confidence, valid_mask) = 56 维；28,284 实例；按 clip 分组三折（107 / 23 / 23 clips），每折重拟合训练统计量。</p></div></div>
+              </div>
+
+              <div class="weight-grid">
+                <div class="weight-card"><span>01 / POSE</span><h4>RTMPose-M</h4><b>CrowdPose · 14 点</b><small>检测器与姿态权重分开；软件里再组合。</small></div>
+                <div class="weight-card"><span>02 / PHOTO</span><h4>MLP M0</h4><b>16,456 参数 / 成员</b><small>α=0.35 重采样 · 3 seeds → 3 个权重（全量 refit，仅作最终部署）</small></div>
+                <div class="weight-card"><span>03 / VIDEO</span><h4>STGCN B0</h4><b>2,631,328 参数 / 成员</b><small>D97 + augment · 3 seeds × 3 folds → 9 个权重；每个 fold 带自己的训练集标准化统计。</small></div>
+              </div>
+
+              <div class="encap-line"><span>后续软件的预封装</span><code>detector → pose → tracker → preprocess → MLP / STGCN → risk → FastAPI / CLI</code></div>
+              <p class="chapter-note">旧 train / val 有 139 / 153 个 clip 混合，是序列泄漏；后来全部按 clip 重划三折，旧 test 也不再用来选参。窗口和样本都去重到 track / clip 级别记录，不把同一段的重叠窗当作独立证据。</p>
+            </article>
+
+            <article class="devlog-chapter" data-chapter="4" aria-labelledby="devlogTitle4">
+              <div class="chapter-head">
+                <div><p class="chapter-kicker">CHAPTER 05 · METRICS</p><h3 id="devlogTitle4">先修口径，再看提升</h3></div>
+                <span class="owner-chip">开发人员 · 章舒彤</span>
+              </div>
+              <p class="chapter-lead">初训暴露了过拟合与稀有类欠学习。我们冻结旧 test，只按 clip 分组三折 CV 的同折基线比较；下列数字是 OOF（每折只由其余两折训练），不是独立测试，也不是 demo 集成复测。</p>
+
+              <div class="diag-grid">
+                <div><span>STGCN 过拟合</span><b>84.64 / 72.78</b><small>训练折 Acc / Macro-F1</small><em>OOF 61.36 / 37.98 → 差 34.80pp (F1)</em></div>
+                <div><span>MLP 初训</span><b>70.24 / 61.27</b><small>train Acc / Macro-F1</small><em>val 61.67 / 38.83 → 明显过拟合</em></div>
+                <div><span>长尾数据</span><b>9 · 6 · 26</b><small>operation / tumble / climb_over 的 clip 数</small><em>少数类少且跨折不稳</em></div>
+              </div>
+
+              <div class="gain-grid">
+                <div class="gain-card"><p><span>措施 A</span><b>STGCN：只训练时增强</b></p><small>左右镜像 + 左右关键点互换；坐标抖动 σ=.01；5% 有效关节四通道清零。D97 把所有起点作为窗口：7,195 窗 / 97 clips（3.72× 重叠，不是新独立样本）。</small></div>
+                <div class="gain-card"><p><span>措施 B</span><b>MLP：α=.35 类重采样</b></p><small>只对每折训练集：有放回采样、w<sub>c</sub> ∝ n<sub>c</sub><sup>−.35</sup>、num_samples = n_train；验证分布始终不动。</small></div>
+                <div class="gain-card gain-neg"><p><span>已试未晋级</span><b>只保留有证据的改动</b></p><small>label smoothing .05/.10、dropout .3、weight decay 5e-4、mild class weights、C1/C2 置信度门控、左右翻转 TTA：没有稳定增益或负收益。</small></div>
+              </div>
+
+              <div class="table-scroll" tabindex="0" aria-label="最终模型与同折基线指标表">
+                <table class="metric-table">
+                  <thead><tr><th>最终候选（3 seeds 均值）</th><th>Acc</th><th>Macro-F1<br><small>pooled OOF</small></th><th>mean-fold F1</th><th>同折基线 → Δ</th></tr></thead>
+                  <tbody>
+                    <tr><th>MLP M0 · α0.35</th><td><b>57.69</b><small>−0.96pp</small></td><td><b>42.90</b><small>+3.67pp</small></td><td>42.16<small>+2.70pp</small></td><td>58.66 / 39.24 / 39.46</td></tr>
+                    <tr><th>STGCN D97 · AUG</th><td><b>65.39</b><small>+4.53pp</small></td><td><b>39.57</b><small>+4.68pp</small></td><td>39.52<small>+4.76pp</small></td><td>60.86 / 34.88 / 34.76</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="metric-foot">单位：%。两行任务和数据口径不同，不能直接横比。STGCN 的 D97 是用户按“综合指标优先”选用的最终候选，未通过原预注册 G5 稀有类门；MLP seed44 的 Acc 门限也差 0.064pp 内未过。不得把这组 OOF 数字当成 demo 集成或独立测试成绩。</p>
+              <p class="rare-line"><span>稀有类 F1 · MLP α.35（3seed 均值）</span><b>operation 19.72 → 30.69</b><b>tumble 13.91 → 24.46</b><b>climb_over 0.41 → 9.51</b></p>
+
+              <div class="course-check">
+                <h4>课程设计要求的指标 · 当前交付对照</h4>
+                <div class="req-chips"><span>Accuracy</span><span>Macro-F1</span><span>逐类 P/R/F1</span><span>混淆矩阵</span><span>参数量</span><span>FPS / 显存</span><span>训练日志 + 权重</span><span>API / CLI</span></div>
+                <p><b>已交付</b>：分类 Acc / Macro-F1 / 逐类指标 / 混淆矩阵；参数 16,456（MLP 每成员）/ 2,631,328（STGCN 每成员）；单模型前向历史参考 0.214 ms / 3.438 ms 每窗（bs1）；演示端到端单次实测约 8.7–12.6 FPS（24 帧样本，随负载变化）。</p>
+                <p class="req-gap"><b>未完成或不可报</b>：检测 mAP、关键点 PCK / OKS（无关键点真值）、跟踪 MOTA / IDF1（无身份真值）。旧 test 已参与过历史选参，不再称作独立测试。</p>
+              </div>
+            </article>
+
+            <article class="devlog-chapter" data-chapter="5" aria-labelledby="devlogTitle5">
+              <div class="chapter-head">
+                <div><p class="chapter-kicker">CHAPTER 06 · RETROSPECTIVE</p><h3 id="devlogTitle5">技术难点：我们接受的那些限制</h3></div>
+                <span class="owner-chip">团队复盘</span>
+              </div>
+              <p class="chapter-lead">复盘不是把问题藏起来，而是把边界写进系统。下面这些取舍，直接决定了今天的指标和界面里能说什么、不能说什么。</p>
+              <div class="difficulty-list">
+                <article><span>01</span><div><h4>域差异：CrowdPose ≠ 井下</h4><p>CrowdPose 是日常场景标注，和井下强光、遮挡、粉尘、监控视角不同；跨域后关键点质量下降，不能把 CrowdPose 的高分当作矿山场景的成绩。</p></div></article>
+                <article><span>02</span><div><h4>没有更好的矿山数据替代</h4><p>为了保留矿山场景，团队评估后继续用 DsLMF，而没有换成其他公开数据；代价是第二个行为模型受限于数据规模、长尾类别与短 clip。</p></div></article>
+                <article><span>03</span><div><h4>第二模型的监督来自伪标注</h4><p>RTMPose 在 CrowdPose 上学到的姿态被用来给 DsLMF 打点，误差会沿“伪标注 → 行为模型”传递；没有人工关键点真值，不能报 PCK / OKS，也不能说标注是完美的。</p></div></article>
+                <article><span>04</span><div><h4>流程过半，放弃 YOLOv7 端到端两层路线</h4><p>开发进程过半时只能放弃原 YOLOv7 端到端两层数据处理方式，改走可替换的 RTMPose + 跟踪 + 分类模块链路；这一步带来了返工，也让后续权重、接口和评估口径更清楚。</p></div></article>
+                <article><span>05</span><div><h4>短窗与稀有类的客观上限</h4><p>T=8 连续、同 track、窗内标签一致才形成训练窗：153 个 clip 中仅有 97 个产生 1,936 个严格窗。operation 等稀有类数量很少，过采样只能重复，不能制造新的独立证据。</p></div></article>
+              </div>
+              <div class="retro-banner"><span>RETRO</span><b>结果有边界，系统才可以被信任。</b><i>演示 ≠ 安全告警系统。所有模型卡、指标与风险提示都按此口径呈现。</i></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="code" class="site-section code-section" aria-labelledby="codeHeading">
+      <div class="shell">
+        <header class="section-head">
+          <div><p class="section-index"><span>03</span> / CODE PREVIEW</p><h2 id="codeHeading">核心代码展示</h2></div>
+          <p class="section-lead">核心代码已上传到 GitHub。下方列出仓库内的主要模块目录，点击即可查看源码、实现与版本记录。</p>
+        </header>
+        <div class="code-placeholder" role="group" aria-label="GitHub 仓库模块入口">
+          <div class="code-placeholder-mark" aria-hidden="true">&lt;/&gt;</div>
+          <p class="eyebrow">REPOSITORY PREVIEW · PUBLIC</p>
+          <h3>核心代码仓库已接入</h3>
+          <p>完整源码、实验记录与最终权重都在 GitHub。本页展示仓库入口，不复制源码内容。</p>
+          <div class="repo-slots" aria-label="仓库主要代码目录">
+            <span>miner_system / miner_demo / vision</span>
+            <span>miner_system / miner_demo / classifiers</span>
+            <span>miner_system / miner_demo / frontend</span>
+            <span>stgcn_work / tuning_v3</span>
+            <span>mlp_work</span>
+            <span>research_v2 / final</span>
+          </div>
+          <div class="placeholder-tag"><a class="repo-link-inline" href="https://github.com/moodzzlizi/AUST-miner-pose-lab" target="_blank" rel="noopener noreferrer">打开 GitHub 仓库 · moodzzlizi/AUST-miner-pose-lab ↗</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="api-docs" class="site-section docs-section" aria-labelledby="apiHeading">
+      <div class="shell">
+        <header class="section-head">
+          <div><p class="section-index"><span>04</span> / API DOCS</p><h2 id="apiHeading">API 调用文档</h2></div>
+          <p class="section-lead">已完成 FastAPI 封装。上传一个文件、拿到一份 JSON；不需要先学模型内部。下面是可直接复制的调用示例。</p>
+        </header>
+
+        <div class="docs-root">
+          <div class="docs-basebar"><span>BASE URL</span><code data-api-base>http://127.0.0.1:8000</code><span class="docs-auth"><i></i> 本地 Demo · 未启用鉴权，勿暴露公网</span></div>
+
+          <div class="docs-tabs" role="tablist" aria-label="API 文档章节">
+            <button class="doc-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="doc-overview" id="tab-overview" data-doc="overview">快速开始</button>
+            <button class="doc-tab" type="button" role="tab" aria-selected="false" aria-controls="doc-photo" id="tab-photo" data-doc="photo">照片分析</button>
+            <button class="doc-tab" type="button" role="tab" aria-selected="false" aria-controls="doc-video" id="tab-video" data-doc="video">视频分析</button>
+            <button class="doc-tab" type="button" role="tab" aria-selected="false" aria-controls="doc-response" id="tab-response" data-doc="response">响应字段</button>
+            <button class="doc-tab" type="button" role="tab" aria-selected="false" aria-controls="doc-errors" id="tab-errors" data-doc="errors">错误码</button>
+          </div>
+
+          <div class="doc-panes">
+            <section class="doc-pane" data-doc-pane="overview" id="doc-overview" role="tabpanel" aria-labelledby="tab-overview">
+              <div class="doc-callout"><b>调用三件事</b><p>读取 <code>BASE URL</code> → <code>GET /api/v1/health</code> 确认服务就绪 → <code>POST /api/v1/analyze/image</code> 或 <code>/video</code> 提交 multipart 的 <code>file</code> 字段。接口返回 job_id 与 result；长视频是同步请求，默认超时请设为 ≥120 秒。</p></div>
+              <h3 class="doc-h3">端点总览</h3>
+              <div class="endpoint-scroll" tabindex="0"><table class="endpoint-table"><thead><tr><th>方法</th><th>路径</th><th>用途</th></tr></thead><tbody>
+                <tr><td>GET</td><td><code>/api/v1/health</code></td><td>服务状态、设备、模型是否已加载</td></tr>
+                <tr><td>GET</td><td><code>/api/v1/metadata</code></td><td>类别、关键点、模型与限制</td></tr>
+                <tr><td>GET</td><td><code>/api/v1/model-card</code></td><td>模型卡：CV 指标与边界说明</td></tr>
+                <tr><td>POST</td><td><code>/api/v1/analyze/image</code></td><td>照片 → 单帧 MLP</td></tr>
+                <tr><td>POST</td><td><code>/api/v1/analyze/video</code></td><td>短视频 → STGCN</td></tr>
+                <tr><td>GET</td><td><code>/api/v1/jobs/{job_id}/result</code></td><td>读取已保存的结果 JSON</td></tr>
+                <tr><td>GET</td><td><code>/docs</code></td><td>Swagger 交互测试页</td></tr>
+              </tbody></table></div>
+              <div class="code-wrap"><div class="code-head"><span>启动与健康检查 · bash</span><button class="copy-btn" type="button" data-copy="code-overview">复制</button></div><pre class="code-block" id="code-overview"><code># 在 D:\kuangshan\miner_system 下启动
+powershell -ExecutionPolicy Bypass -File .\start_demo.ps1 -Port 8000
+# 浏览器访问 http://127.0.0.1:8000/
+curl http://127.0.0.1:8000/api/v1/health
+curl http://127.0.0.1:8000/api/v1/model-card</code></pre></div>
+            </section>
+
+            <section class="doc-pane" data-doc-pane="photo" id="doc-photo" role="tabpanel" aria-labelledby="tab-photo" hidden>
+              <div class="doc-endpoint"><span>POST</span><code>/api/v1/analyze/image</code><em>multipart/form-data</em></div>
+              <p>上传一张照片。服务端会做 人体检测 → RTMPose 14 点 → 单帧 MLP。字段只有 <code>file</code>；支持 JPG / PNG / WEBP 等图片格式，最大 100 MiB。照片没有时间轴，因此不会执行 STGCN。</p>
+              <div class="doc-callout"><b>照片的状态值</b><p><code>completed</code> 表示有人物且至少一个实例得到了行为；<code>partial</code> 表示有检测但关键点不足或没有有效行为；<code>no_person</code> 表示未检测到人体。</p></div>
+              <div class="code-wrap"><div class="code-head"><span>Python · httpx</span><button class="copy-btn" type="button" data-copy="code-photo">复制</button></div><pre class="code-block" id="code-photo"><code>import httpx
+
+with open("photo_12_p24_10.jpg", "rb") as f:
+    r = httpx.post(
+        "http://127.0.0.1:8000/api/v1/analyze/image",
+        files={"file": ("photo.jpg", f, "image/jpeg")},
+        timeout=120,
+    )
+data = r.json()
+result = data["result"]
+print(result["status"], len(result["photo"]["persons"]))
+
+for p in result["photo"]["persons"]:
+    b = p.get("behavior")
+    print(p["person_id"], b["name_cn"] if b else None,
+          b["probability"] if b else None, p["risk"]["score"] if p.get("risk") else None)</code></pre></div>
+              <div class="code-wrap"><div class="code-head"><span>curl · 示例</span><button class="copy-btn" type="button" data-copy="code-photo-curl">复制</button></div><pre class="code-block" id="code-photo-curl"><code>curl -X POST "http://127.0.0.1:8000/api/v1/analyze/image" ^
+  -F "file=@D:/kuangshan/demo_samples/photos/photo_12_p24_10.jpg"</code></pre></div>
+            </section>
+
+            <section class="doc-pane" data-doc-pane="video" id="doc-video" role="tabpanel" aria-labelledby="tab-video" hidden>
+              <div class="doc-endpoint"><span>POST</span><code>/api/v1/analyze/video</code><em>multipart/form-data</em></div>
+              <p>上传一段短视频。服务端逐帧做人检测与姿态估计，用 IoU + 姿态距离跟踪，再取同一 track 的 T=8 连续窗口做 STGCN 分类。字段同样只有 <code>file</code>，最大 100 MiB。</p>
+              <div class="doc-callout"><b>视频的状态值</b><p><code>completed</code> 表示至少形成一个 T=8 同轨窗；<code>insufficient_temporal</code> 表示有骨架但时序窗口不足；<code>no_person</code> 表示没有人体。窗口出现前的逐帧 person 字段中，<code>behavior</code> 可以是 <code>null</code>。</p></div>
+              <div class="code-wrap"><div class="code-head"><span>Python · httpx</span><button class="copy-btn" type="button" data-copy="code-video">复制</button></div><pre class="code-block" id="code-video"><code>import httpx
+
+with open("video_10_p28_655-678.mp4", "rb") as f:
+    r = httpx.post(
+        "http://127.0.0.1:8000/api/v1/analyze/video",
+        files={"file": ("video.mp4", f, "video/mp4")},
+        timeout=180,
+    )
+result = r.json()["result"]
+print(result["status"], len(result["video"]["window_predictions"]))
+for w in result["video"]["window_predictions"][-3:]:
+    print(w["track_id"], w["window_end_frame"], w["name_cn"], w["probability"])</code></pre></div>
+              <div class="doc-callout"><b>时间轴说明</b><p>Demo 把上传的视频按容器帧率读取并回放（离线样例以 8 fps 编码）。DsLMF 原始数据没有官方 FPS 与时间戳；编码帧率只是演示时基，不是源视频的真实帧率。</p></div>
+            </section>
+
+            <section class="doc-pane" data-doc-pane="response" id="doc-response" role="tabpanel" aria-labelledby="tab-response" hidden>
+              <h3 class="doc-h3">核心响应字段</h3>
+              <div class="field-grid">
+                <div><code>job_id</code><span>12 位十六进制任务号；结果保存到 <code>runtime/jobs/&lt;job_id&gt;/result.json</code>。</span></div>
+                <div><code>result.mode</code><span><code>photo</code> 或 <code>video</code>；与 status、timings 一起构成统一外壳。</span></div>
+                <div><code>result.photo.persons[]</code><span><code>bbox</code>、<code>detection_score</code>、<code>keypoints</code>（14 × [x,y,confidence,valid]）、<code>keypoint_quality</code>、<code>behavior</code>、<code>risk</code>。</span></div>
+                <div><code>result.video.frames[]</code><span>每帧的 <code>index</code>、<code>timestamp_s</code>、<code>persons</code>；persons 带 <code>track_id</code> 与逐点骨架，暂时没有窗口时 behavior 为 null。</span></div>
+                <div><code>window_predictions[]</code><span>同轨 T=8 窗口：起止帧、<code>name</code>、<code>probability</code>、8 维 <code>probabilities</code>（顺序为 class_names）、<code>risk_score</code>。</span></div>
+                <div><code>behavior.probabilities</code><span>8 类顺序：walking, sitting, standing, operation, stoop, lean_against, tumble, climb_over。</span></div>
+                <div><code>behavior.probability</code><span>模型 softmax 概率，未经校准；不是危险分数，也不是置信度。</span></div>
+                <div><code>risk</code><span>演示规则分：100 × Σ p<sub>c</sub> w<sub>c</sub>，<code>validated=false</code>。与逐点 confidence、行为概率分开显示。</span></div>
+                <div><code>timings_ms</code><span>decode / detect / pose / track / classify 等阶段耗时；<code>performance</code> 还有 wall、端到端 FPS 与 GPU 峰值显存。</span></div>
+              </div>
+              <div class="code-wrap"><div class="code-head"><span>响应结构 · 节选</span><button class="copy-btn" type="button" data-copy="code-response">复制</button></div><pre class="code-block" id="code-response"><code>{
+  "job_id": "3cd0f317390f",
+  "result": {
+    "mode": "video",
+    "status": "completed",
+    "video": {
+      "frames": [ { "index": 0, "timestamp_s": 0.0, "persons": [] } ],
+      "tracks": [ { "track_id": 1, "first_frame": 2, "last_frame": 23, "windows": 15 } ],
+      "window_predictions": [
+        { "track_id": 1, "window_start_frame": 2, "window_end_frame": 9,
+          "name": "standing", "name_cn": "站立",
+          "probability": 0.8723,
+          "probabilities": [ "8 个数，和为 1" ],
+          "risk_score": 11.852, "risk_level": "low" }
+      ]
+    },
+    "timings_ms": { "detect": 1040.988, "pose": 777.623, "classify": 779.347 },
+    "performance": { "fps_end_to_end": 8.733 }
+  }
+}</code></pre></div>
+            </section>
+
+            <section class="doc-pane" data-doc-pane="errors" id="doc-errors" role="tabpanel" aria-labelledby="tab-errors" hidden>
+              <h3 class="doc-h3">HTTP 状态与错误</h3>
+              <div class="endpoint-scroll" tabindex="0"><table class="endpoint-table"><thead><tr><th>HTTP</th><th>场景 / JSON</th></tr></thead><tbody>
+                <tr><td>200</td><td>请求已完成；也请继续检查 <code>result.status</code>（例如 <code>no_person</code> 不是 HTTP 错误）。</td></tr>
+                <tr><td>400</td><td>空文件，或推理失败：<code>{"detail":"image inference failed: ..."}</code></td></tr>
+                <tr><td>413</td><td>上传文件超过 100 MiB。</td></tr>
+                <tr><td>415</td><td>文件扩展名不在允许集合：图片 jpg/jpeg/png/bmp/webp；视频 mp4/avi/mov/mkv/webm。</td></tr>
+                <tr><td>404</td><td>任务或结果不存在。</td></tr>
+                <tr><td>422</td><td>multipart 字段不符合 FastAPI 的参数要求（缺 <code>file</code> 等）。</td></tr>
+              </tbody></table></div>
+              <div class="doc-callout"><b>边界提醒</b><p>当前是本地单机 Demo：没有登录、API Key 或限流；推理请求串行。不要把端口暴露到公网。演示危险分不等同于安全告警。</p></div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="download" class="site-section download-section" aria-labelledby="downloadHeading">
+      <div class="shell">
+        <header class="section-head">
+          <div><p class="section-index"><span>05</span> / OPEN SOURCE &amp; DOWNLOAD</p><h2 id="downloadHeading">开源与离线下载</h2></div>
+          <p class="section-lead">课程设计软件以离线包交付，不依赖上线服务器。左侧是开源 GitHub 仓库，右侧是离线工程包，两者并排。</p>
+        </header>
+        <div class="download-grid">
+          <article id="github" class="download-card github-card">
+            <div class="card-topline"><span class="open-badge open-badge-soft">OPEN SOURCE</span><span class="card-index">A / GITHUB</span></div>
+            <div class="github-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="48" height="48"><path fill="currentColor" d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.57.1.78-.25.78-.55v-1.93c-3.17.69-3.84-1.36-3.84-1.36-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.69.08-.69 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.67 1.24 3.32.95.1-.74.4-1.24.72-1.52-2.53-.29-5.2-1.27-5.2-5.63 0-1.24.44-2.26 1.17-3.06-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.17a10.9 10.9 0 0 1 5.72 0c2.18-1.48 3.14-1.17 3.14-1.17.62 1.57.23 2.73.11 3.02.73.8 1.17 1.82 1.17 3.06 0 4.37-2.67 5.33-5.22 5.62.41.36.78 1.05.78 2.12v3.14c0 .3.2.66.79.55A11.4 11.4 0 0 0 12 .8Z"/></svg></div>
+            <h3>GitHub · AUST Miner Pose Lab</h3>
+            <p>课程设计完整源码、实验记录、最终权重与演示材料已开源托管在 GitHub。</p>
+            <div class="github-placeholder"><span>github.com/</span><b>moodzzlizi/AUST-miner-pose-lab</b></div>
+            <a class="btn btn-primary" href="https://github.com/moodzzlizi/AUST-miner-pose-lab" target="_blank" rel="noopener noreferrer">打开 GitHub 仓库 <span aria-hidden="true">↗</span></a>
+          </article>
+
+          <article class="download-card software-card">
+            <div class="card-topline"><span class="open-badge">OFFLINE RELEASE</span><span class="card-index">B / DOWNLOAD</span></div>
+            <p class="eyebrow">MINER POSE LAB · LOCAL BUNDLE</p>
+            <h3>矿工姿态与行为识别<br>完整离线工程包</h3>
+            <p>包含前端、FastAPI 服务、检测 / 姿态 / 跟踪 / 分类封装、已训练权重、验收样例和启动脚本。解压后使用本机 <code>stgcn</code> 环境即可运行。</p>
+            <a id="downloadLink" class="btn btn-primary download-btn" href="/static/downloads/miner_demo_offline_20261225.zip" download>下载离线软件包 <span aria-hidden="true">↓</span></a>
+            <div class="download-meta"><span>文件</span><code>miner_demo_offline_20261225.zip</code><span>大小</span><b id="downloadSize">约 324 MiB</b><span>目标</span><b>Windows · 本机离线</b></div>
+            <details class="download-details"><summary>包内有什么 / 怎么启动</summary><p>视频与图片示例在 <code>demo_samples/</code>；模型权重在 <code>research_v2/final/deliverables/</code>；<code>miner_system/</code> 内包含页面、服务、依赖缓存与启动脚本。</p><p>解压到 <code>D:/kuangshan</code> 后运行 <code>start_demo.cmd</code>，或执行 <code>start_demo.ps1 -Port 8000 -OpenBrowser</code>。详细说明见包内 <code>README_OFFLINE.md</code>。</p></details>
+            <p class="download-note">离线包不包含 Python / Conda 环境本体：本机已有 <code>D:/anaconda3.5/envs/stgcn</code>；换机器请按包内说明准备环境。仅课程演示，非安全告警系统。</p>
+          </article>
+        </div>
+        <div class="download-foot"><span>验证与诚实说明</span><p>页面保留模型卡的适用范围：单帧 MLP 与视频 STGCN 的 OOF 口径不同，指标不能直接横比；Demo 集成没有另做为独立评估。危险分是配置化的演示启发式，未经安全负责人确认。</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer site-footer-big">
+    <div class="shell footer-inner">
+      <div><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">M</span><span class="brand-text"><strong>MINER POSE LAB</strong><small>矿工姿态与行为识别</small></span></a><p>课程设计 · 从像素到骨架，从骨架到行为，再到可复查的演示。</p></div>
+      <nav aria-label="页脚导航"><a href="#devlog">开发日志</a><a href="#code">核心代码展示</a><a href="#api-docs">API 调用文档</a><a href="#download">软件下载</a><a href="#github">GitHub 链接</a></nav>
+      <p class="footer-legal">课程研究演示 · 非安全告警系统<br>© 2026 MINER POSE LAB</p>
+    </div>
+  </footer>
+</body>
+</html>
