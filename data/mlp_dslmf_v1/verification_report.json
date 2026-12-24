@@ -1,0 +1,756 @@
+{
+  "dataset": "mlp_dslmf_v1",
+  "build_version": "mlp_dslmf_v1.0.0",
+  "verification_script": "mlp_work/verify_mlp_dataset.py",
+  "generated_utc": "2026-12-24T11:47:09Z",
+  "elapsed_seconds": 141.76,
+  "verification": {
+    "status": "PASS",
+    "all_passed": true,
+    "n_checks": 74,
+    "n_passed": 74,
+    "n_failed": 0,
+    "failed_checks": []
+  },
+  "independent_recompute": {
+    "n_samples": 28284,
+    "features_shape": [
+      28284,
+      56
+    ],
+    "features_dtype": "float32",
+    "labels_dtype": "int64",
+    "n_images": 24704,
+    "n_clips": 153,
+    "class_counts_overall": [
+      6631,
+      3390,
+      10952,
+      523,
+      1487,
+      4634,
+      359,
+      308
+    ],
+    "class_clip_counts_overall": [
+      133,
+      47,
+      108,
+      9,
+      55,
+      80,
+      6,
+      26
+    ],
+    "split_sample_counts": {
+      "train": 19855,
+      "val": 4243,
+      "test": 4186
+    },
+    "split_clip_counts": {
+      "train": 107,
+      "val": 23,
+      "test": 23
+    },
+    "split_class_counts": {
+      "train": [
+        4814,
+        2181,
+        7634,
+        427,
+        1137,
+        3414,
+        63,
+        185
+      ],
+      "val": [
+        856,
+        675,
+        1676,
+        46,
+        200,
+        637,
+        84,
+        69
+      ],
+      "test": [
+        961,
+        534,
+        1642,
+        50,
+        150,
+        583,
+        212,
+        54
+      ]
+    },
+    "split_class_clip_counts": {
+      "train": [
+        95,
+        29,
+        66,
+        5,
+        36,
+        51,
+        2,
+        14
+      ],
+      "val": [
+        17,
+        10,
+        21,
+        2,
+        10,
+        14,
+        2,
+        5
+      ],
+      "test": [
+        21,
+        8,
+        21,
+        2,
+        9,
+        15,
+        2,
+        7
+      ]
+    },
+    "valid_points": 395815,
+    "invalid_points": 161,
+    "valid_point_fraction": 0.999593409701598,
+    "invalid_point_audit": {
+      "total_points": 395976,
+      "nonfinite_points": 0,
+      "x_out_of_bounds_points": 46,
+      "y_out_of_bounds_points": 65,
+      "x_or_y_out_of_bounds_points": 111,
+      "conf_gt1_points": 50,
+      "conf_lt0_points": 0,
+      "invalid_union_points": 161,
+      "invalid_instances": 123,
+      "conf_gt1_instances": 45
+    },
+    "standardization_recomputed": {
+      "n_points": 277863,
+      "n_samples": 19855,
+      "mean_x": 0.0009866577909566881,
+      "std_x": 0.18440833372765947,
+      "mean_y": -0.11909850187276706,
+      "std_y": 0.48463969433935117,
+      "ddof": 0
+    },
+    "max_abs_feature_diff_vs_recompute": 0.0,
+    "features_exact_equal_recompute": true,
+    "source_split_frame_level_mixed_clips": 139,
+    "v2_subset": {
+      "n_clips": 97,
+      "n_samples": 27425,
+      "n_images": 23891,
+      "per_split": {
+        "train": {
+          "n_clips": 67,
+          "n_samples": 19584,
+          "n_images": 17333,
+          "class_counts": [
+            4622,
+            2181,
+            7585,
+            427,
+            1126,
+            3396,
+            63,
+            184
+          ]
+        },
+        "val": {
+          "n_clips": 15,
+          "n_samples": 3903,
+          "n_images": 3269,
+          "class_counts": [
+            792,
+            647,
+            1483,
+            44,
+            187,
+            600,
+            84,
+            66
+          ]
+        },
+        "test": {
+          "n_clips": 15,
+          "n_samples": 3938,
+          "n_images": 3289,
+          "class_counts": [
+            873,
+            512,
+            1591,
+            50,
+            130,
+            527,
+            205,
+            50
+          ]
+        }
+      }
+    }
+  },
+  "prior_statistics_check": {
+    "all_counts_match_previous_scan": true,
+    "matching": {
+      "samples": 28284,
+      "images": 24704,
+      "clips": 153,
+      "class_counts": [
+        6631,
+        3390,
+        10952,
+        523,
+        1487,
+        4634,
+        359,
+        308
+      ],
+      "valid_points": 395815,
+      "invalid_points": 161,
+      "invalid_audit": {
+        "total_points": 395976,
+        "nonfinite_points": 0,
+        "x_out_of_bounds_points": 46,
+        "y_out_of_bounds_points": 65,
+        "x_or_y_out_of_bounds_points": 111,
+        "conf_gt1_points": 50,
+        "conf_lt0_points": 0,
+        "invalid_union_points": 161,
+        "invalid_instances": 123,
+        "conf_gt1_instances": 45
+      }
+    },
+    "differences_from_v2": [
+      "Unit differs: v2 counts 1936 windows; mlp counts 28284 per-instance single-frame samples.",
+      "v2 covers 97 window clips (67/15/15); mlp uses all 153 clips (107/23/23). The 97 v2 clips keep their exact v2 fold; 56 additional clips were assigned 40 train / 8 val / 8 test.",
+      "The 97-clip subset has 27425 mlp samples (train/val/test 19584/3903/3938), v2 has 1936 windows (1380/267/289) on the same clips. Counts differ by unit (instances vs windows).",
+      "mlp adds 40/8/8 clips, so mlp split class counts differ from v2 window class counts; both are reported in manifest.json and here.",
+      "Standardization values differ because v2 fit its window-point train set; mlp fit all valid points of the 107-clip train split.",
+      "Keypoint/cleaning audits match v2 exactly: 24704 files, 28284 instances, 5 excluded files, 0 nonfinite, 111 oob = 46 x + 65 y (union 111), 50 conf>1 values in 45 instances."
+    ],
+    "standardization": {
+      "v2_train_only": {
+        "mean_x": 0.0024687598925083876,
+        "std_x": 0.18014074862003326,
+        "mean_y": -0.10823754966259003,
+        "std_y": 0.4708835184574127
+      },
+      "mlp_train_only": {
+        "mean_x": 0.0009866577909566885,
+        "std_x": 0.18440833372765947,
+        "mean_y": -0.11909850187276706,
+        "std_y": 0.48463969433935117
+      },
+      "comparable": false,
+      "reason": "different train-point population: v2 fit window-sampled points of its 67-clip train fold; mlp fit all valid points of its 107-clip train split (adds 40 clips). Counts agree but these statistics are not expected to match."
+    },
+    "v2_window_comparison": {
+      "v2": {
+        "clips": 97,
+        "windows": 1936,
+        "windows_per_split": {
+          "train": 1380,
+          "val": 267,
+          "test": 289
+        },
+        "classes_are_window_counts": {
+          "train": [
+            171,
+            241,
+            654,
+            30,
+            48,
+            221,
+            8,
+            7
+          ],
+          "val": [
+            21,
+            68,
+            112,
+            2,
+            11,
+            43,
+            8,
+            2
+          ],
+          "test": [
+            20,
+            65,
+            130,
+            2,
+            2,
+            32,
+            36,
+            2
+          ]
+        }
+      },
+      "mlp_on_same_97_clips": {
+        "clips": 97,
+        "samples": 27425,
+        "samples_per_split": {
+          "train": 19584,
+          "val": 3903,
+          "test": 3938
+        },
+        "class_counts": {
+          "train": [
+            4622,
+            2181,
+            7585,
+            427,
+            1126,
+            3396,
+            63,
+            184
+          ],
+          "val": [
+            792,
+            647,
+            1483,
+            44,
+            187,
+            600,
+            84,
+            66
+          ],
+          "test": [
+            873,
+            512,
+            1591,
+            50,
+            130,
+            527,
+            205,
+            50
+          ]
+        }
+      },
+      "note": "unit differs (per-instance single frame vs multi-frame windows); folds match exactly on the 97 shared clips. 56 added clips are outside v2."
+    }
+  },
+  "v2_alignment_check": {
+    "v2_clips": 97,
+    "v2_found_in_mlp": 97,
+    "same_fold_verified": true,
+    "mlp_clips": 153,
+    "extra_clips": 56,
+    "extra_val_clips": [
+      "p10",
+      "p100",
+      "p191",
+      "p220",
+      "p44",
+      "p52",
+      "p67",
+      "p83"
+    ],
+    "extra_test_clips": [
+      "p123",
+      "p153",
+      "p167",
+      "p21",
+      "p33",
+      "p74",
+      "p9",
+      "zt4"
+    ],
+    "extra_train_clip_count": 40,
+    "extra_samples": {
+      "train": 271,
+      "val": 340,
+      "test": 248
+    },
+    "same_fold_definition": "for every sample whose clip_id is one of the 97 v2 window clips: splits.json split == stgcn_dslmf_v2.split_manifest.clip_to_split[clip_id]"
+  },
+  "risks": [
+    "RTMPose keypoints are pseudo-labels, not human ground truth; label noise propagates.",
+    "Source folder split is frame-level and leaks across clips (mixed clips = 139/153); it was NOT used. Use splits.json / samples.split.",
+    "97 of 153 clips keep the exact v2 clip fold for same-fold comparison; 56 new clips (40 train/8 val/8 test) are not in v2. Filter with in_v2_window_clips for strict v2 comparison.",
+    "Rare classes are still thin in val/test: class_clip_counts val=[17, 10, 21, 2, 10, 14, 2, 5], test=[21, 8, 21, 2, 9, 15, 2, 7] (operation/tumble/climb_over). Metrics on these classes have high variance.",
+    "Standardization is fit on the 107-clip train split only; it differs from v2 standardization and must be refit if the split changes.",
+    "161 invalid keypoints (123 instances, none fully invalid) are zero-filled; model must rely on mask channel. Valid low-confidence points are kept (min confidence 0.00882832).",
+    "v2 and mlp units differ (1936 windows vs 28284 single-frame instances; 27425 mlp rows fall in the 97 v2 clips). Same-fold comparison must account for the unit difference.",
+    "No model was trained; no accuracy/F1 is claimed."
+  ],
+  "checks": [
+    {
+      "name": "artifacts_present",
+      "passed": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "features_shape_dtype",
+      "passed": true,
+      "detail": "shape=(28284, 56) dtype=float32"
+    },
+    {
+      "name": "labels_shape_dtype",
+      "passed": true,
+      "detail": "shape=(28284,) dtype=int64"
+    },
+    {
+      "name": "samples_line_count",
+      "passed": true,
+      "detail": "n=28284"
+    },
+    {
+      "name": "features_all_finite",
+      "passed": true,
+      "detail": "finite=True min=-5.56447 max=5.79916"
+    },
+    {
+      "name": "labels_range",
+      "passed": true,
+      "detail": "unique=[0, 1, 2, 3, 4, 5, 6, 7] counts=[6631, 3390, 10952, 523, 1487, 4634, 359, 308]"
+    },
+    {
+      "name": "splits_json_plain_lists",
+      "passed": true,
+      "detail": "keys=['train', 'val', 'test']"
+    },
+    {
+      "name": "splits_sorted_disjoint_cover",
+      "passed": true,
+      "detail": "union=0..28283, sizes={'train': 19855, 'val': 4243, 'test': 4186}"
+    },
+    {
+      "name": "samples_required_fields_and_row_index",
+      "passed": true,
+      "detail": "fields=20"
+    },
+    {
+      "name": "samples_clip_frame_parse",
+      "passed": true,
+      "detail": "clips=153"
+    },
+    {
+      "name": "samples_keys_unique",
+      "passed": true,
+      "detail": "duplicates=0 unique=28284"
+    },
+    {
+      "name": "samples_split_labels_consistent",
+      "passed": true,
+      "detail": "all rows"
+    },
+    {
+      "name": "no_clip_crosses_split",
+      "passed": true,
+      "detail": "crossing clips=[]"
+    },
+    {
+      "name": "split_clip_counts",
+      "passed": true,
+      "detail": "clips={'train': 107, 'val': 23, 'test': 23}"
+    },
+    {
+      "name": "clips_rows_contiguous",
+      "passed": true,
+      "detail": "non-contiguous=[]"
+    },
+    {
+      "name": "all_153_clips_used",
+      "passed": true,
+      "detail": "n=153"
+    },
+    {
+      "name": "samples_row_order_canonical",
+      "passed": true,
+      "detail": "sorted by (split, clip_id, frame_id, instance_index); row 0=0000005..."
+    },
+    {
+      "name": "checksums_sha256_match",
+      "passed": true,
+      "detail": "7 files verified"
+    },
+    {
+      "name": "raw_source_counts_24709_used_24704",
+      "passed": true,
+      "detail": "raw=24709 used=24704 excluded=5"
+    },
+    {
+      "name": "excluded_files_exact",
+      "passed": true,
+      "detail": "excluded=['p61-1292.json', 'p61-593.json', 'p68-38.json', 'p68-66.json', 'p70-11.json']"
+    },
+    {
+      "name": "excluded_files_reason_verified",
+      "passed": true,
+      "detail": "4 status=no_valid_bbox + 1 undecodable YOLO label"
+    },
+    {
+      "name": "sample_paths_cover_all_used_files",
+      "passed": true,
+      "detail": "json_paths=24704 label_paths=24704"
+    },
+    {
+      "name": "source_instances_scanned_28284",
+      "passed": true,
+      "detail": "scanned=28284 matched=28284"
+    },
+    {
+      "name": "source_meta_checks",
+      "passed": true,
+      "detail": "all source JSONs consistent"
+    },
+    {
+      "name": "samples_keyset_equals_source_instances",
+      "passed": true,
+      "detail": "samples=28284 source=28284"
+    },
+    {
+      "name": "samples_metadata_matches_source",
+      "passed": true,
+      "detail": "28284 rows: bbox/W/H/valid_count/invalid_joint_indices/source_split/behavior"
+    },
+    {
+      "name": "labels_match_source_json_and_yolo",
+      "passed": true,
+      "detail": "labels==JSON behavior_id: True; YOLO class mismatch=0; bbox_norm max_abs_diff=0; files=24704 lines=28284"
+    },
+    {
+      "name": "source_split_is_frame_level_not_used",
+      "passed": true,
+      "detail": "clips appearing in BOTH source train and val folders: 139 / 153 (source_split is provenance, not the modeling split)"
+    },
+    {
+      "name": "standardization_train_only_matches_recompute",
+      "passed": true,
+      "detail": "n_points=277863 mean_x=0.0009866577909566881 std_x=0.18440833372765947 mean_y=-0.11909850187276706 std_y=0.48463969433935117 (ddof=0)"
+    },
+    {
+      "name": "standardization_expected_constants",
+      "passed": true,
+      "detail": "expected values match"
+    },
+    {
+      "name": "mask_channel_binary",
+      "passed": true,
+      "detail": "unique=[0.0, 1.0] shape=(28284, 14)"
+    },
+    {
+      "name": "mask_matches_valid_definition",
+      "passed": true,
+      "detail": "valid=395815 invalid=161 mask_equal=True"
+    },
+    {
+      "name": "invalid_points_all_four_channels_zero",
+      "passed": true,
+      "detail": "invalid points=161; all zero=True"
+    },
+    {
+      "name": "valid_points_nonzero_mask_only",
+      "passed": true,
+      "detail": "valid mask all 1"
+    },
+    {
+      "name": "features_match_independent_recompute",
+      "passed": true,
+      "detail": "max_abs_diff=0; allclose(atol=1e-6,rtol=1e-6)=True; exact_equal=True"
+    },
+    {
+      "name": "feature_channels_normalization_exact",
+      "passed": true,
+      "detail": "max_abs_diff x=2.38303e-07 y=1.19188e-07 conf=0"
+    },
+    {
+      "name": "train_standardized_mean0_std1",
+      "passed": true,
+      "detail": "train valid x mean=4.16e-11 std=1.00000000; y mean=7.8e-11 std=1.00000000"
+    },
+    {
+      "name": "confidence_valid_range_kept",
+      "passed": true,
+      "detail": "valid conf count=395815 min=0.00882832 max=0.999916 mean=0.4146; low-conf(<0.1) retained=10564"
+    },
+    {
+      "name": "conf_gt1_not_clipped",
+      "passed": true,
+      "detail": "conf_gt1 source points=50, feature conf max=0.999916 (invalid points zeroed)"
+    },
+    {
+      "name": "overall_stats_match_meta_exact",
+      "passed": true,
+      "detail": "overall exact JSON match"
+    },
+    {
+      "name": "per_split_stats_match_meta_exact",
+      "passed": true,
+      "detail": "exact JSON match for train/val/test"
+    },
+    {
+      "name": "expected_overall_counts",
+      "passed": true,
+      "detail": "n=28284 images=24704 clips=153 class_counts=[6631, 3390, 10952, 523, 1487, 4634, 359, 308] class_clip_counts=[133, 47, 108, 9, 55, 80, 6, 26]"
+    },
+    {
+      "name": "expected_split_count_vectors",
+      "passed": true,
+      "detail": "sizes={'train': 19855, 'val': 4243, 'test': 4186}"
+    },
+    {
+      "name": "every_class_present_each_split",
+      "passed": true,
+      "detail": "all 8 classes have >=1 sample and >=1 clip in train, val and test; rare clip coverage: {'train': {'operation': 5, 'tumble': 2, 'climb_over': 14}, 'val': {'operation': 2, 'tumble': 2, 'climb_over': 5}, 'test': {'operation': 2, 'tumble': 2, 'climb_over': 7}}"
+    },
+    {
+      "name": "invalid_point_audit_exact",
+      "passed": true,
+      "detail": "actual={'total_points': 395976, 'nonfinite_points': 0, 'x_out_of_bounds_points': 46, 'y_out_of_bounds_points': 65, 'x_or_y_out_of_bounds_points': 111, 'conf_gt1_points': 50, 'conf_lt0_points': 0, 'invalid_union_points': 161, 'invalid_instances': 123, 'conf_gt1_instances': 45}"
+    },
+    {
+      "name": "invalid_counters_vs_recompute_exact",
+      "passed": true,
+      "detail": "scanned invalid=161 instances=123 x_oob=46 y_oob=65 conf_gt1=50"
+    },
+    {
+      "name": "bbox_audit_exact",
+      "passed": true,
+      "detail": "bbox_audit={'instances': 28284, 'bbox_nonfinite': 0, 'bbox_oob': 0, 'bbox_degenerate': 0, 'bbox_bad_shape': 0}"
+    },
+    {
+      "name": "label_audit_exact",
+      "passed": true,
+      "detail": "label_audit={'files_checked': 24704, 'label_lines': 28284, 'label_line_count_mismatch_files': 0, 'label_class_mismatch': 0, 'label_bbox_norm_mismatch': 0, 'label_bbox_norm_max_abs_diff': 0.0}"
+    },
+    {
+      "name": "manifest_split_counts",
+      "passed": true,
+      "detail": "exact match"
+    },
+    {
+      "name": "manifest_class_counts",
+      "passed": true,
+      "detail": "exact match"
+    },
+    {
+      "name": "manifest_class_clip_counts",
+      "passed": true,
+      "detail": "exact match"
+    },
+    {
+      "name": "manifest_class_image_counts",
+      "passed": true,
+      "detail": "exact match"
+    },
+    {
+      "name": "manifest_class_by_split",
+      "passed": true,
+      "detail": "exact match"
+    },
+    {
+      "name": "manifest_per_class",
+      "passed": true,
+      "detail": "exact match"
+    },
+    {
+      "name": "manifest_overall",
+      "passed": true,
+      "detail": "exact match"
+    },
+    {
+      "name": "v2_subset_per_split_matches_expected",
+      "passed": true,
+      "detail": "per_split_samples={'train': 19584, 'val': 3903, 'test': 3938} per_split_images={'train': 17333, 'val': 3269, 'test': 3289}"
+    },
+    {
+      "name": "manifest_v2_window_subset",
+      "passed": true,
+      "detail": "exact match"
+    },
+    {
+      "name": "manifest_split_clips",
+      "passed": true,
+      "detail": "exact match"
+    },
+    {
+      "name": "manifest_clip_to_split",
+      "passed": true,
+      "detail": "exact match"
+    },
+    {
+      "name": "manifest_clip_stats",
+      "passed": true,
+      "detail": "exact match"
+    },
+    {
+      "name": "v2_metadata_97_clips_1936_windows",
+      "passed": true,
+      "detail": "clips=97 windows=1936 folds={'train': 67, 'val': 15, 'test': 15}"
+    },
+    {
+      "name": "v2_alignment_clip_map_matches_v2",
+      "passed": true,
+      "detail": "97 clip->split entries identical"
+    },
+    {
+      "name": "v2_alignment_fold_reused",
+      "passed": true,
+      "detail": "mlp_split_for_v2_clips == v2 clip_to_split for all 97"
+    },
+    {
+      "name": "v2_same_fold_sample_level",
+      "passed": true,
+      "detail": "every one of 27425 samples in the 97 v2 clips has mlp split == v2 split"
+    },
+    {
+      "name": "v2_flags_non_v2_clips_null",
+      "passed": true,
+      "detail": "56 added clips flagged false / null"
+    },
+    {
+      "name": "v2_flags_v2_clips_true",
+      "passed": true,
+      "detail": "27425 samples in v2 clips flagged true"
+    },
+    {
+      "name": "v2_subset_clip_count",
+      "passed": true,
+      "detail": "clips=97 samples=27425 images=23891"
+    },
+    {
+      "name": "v2_alignment_by_split",
+      "passed": true,
+      "detail": "exact match"
+    },
+    {
+      "name": "v2_alignment_clip_table_matches_rows",
+      "passed": true,
+      "detail": "153 clips, ordered (split,clip), ranges partition 0..28283"
+    },
+    {
+      "name": "prior_v2_cleaning_and_keypoint_audit_match",
+      "passed": true,
+      "detail": "v2 files_used=24704 instances=28284; invalid audit same (111 oob = 46 x + 65 y; 50 conf>1 in 45 inst)"
+    },
+    {
+      "name": "v2_standardization_difference_expected_and_explained",
+      "passed": true,
+      "detail": "v2 train-only={'mean_x': 0.0024687598925083876, 'std_x': 0.18014074862003326, 'mean_y': -0.10823754966259003, 'std_y': 0.4708835184574127}; mlp train-only={'mean_x': 0.0009866577909566885, 'std_x': 0.18440833372765947, 'mean_y': -0.11909850187276706, 'std_y': 0.48463969433935117}; NOT comparable: different train point population (window-sampled 67-clip vs all valid points of 107-clip train split)"
+    },
+    {
+      "name": "v2_comparison_counts_consistent",
+      "passed": true,
+      "detail": "difference reasons recorded (unit, 97 vs 153 clips, 27425 vs 1936, standardization)"
+    },
+    {
+      "name": "prior_scan_counts_reproduced_exactly",
+      "passed": true,
+      "detail": "28284 samples / 24704 images / 153 clips / class_counts [6631,3390,10952,523,1487,4634,359,308] / 395815 valid + 161 invalid"
+    },
+    {
+      "name": "prior_v2_window_counts_preserved",
+      "passed": true,
+      "detail": "v2 windows train/val/test = 1380/267/289; 97 clips; used only for fold alignment"
+    }
+  ]
+}

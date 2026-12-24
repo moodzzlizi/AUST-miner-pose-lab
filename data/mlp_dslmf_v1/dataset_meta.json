@@ -1,0 +1,773 @@
+{
+  "schema_version": "mlp_dslmf_v1",
+  "build_version": "mlp_dslmf_v1.0.0",
+  "dataset_name": "mlp_dslmf_v1",
+  "created_utc": "2026-12-24T11:35:00Z",
+  "description": "Per-instance single-frame MLP dataset built from cleaned RTMPose skeleton JSON + original YOLO labels (T=1).",
+  "task": "single-frame skeleton behavior classification (8 classes, 14 keypoints, per-instance)",
+  "n_samples": 28284,
+  "num_samples": 28284,
+  "num_classes": 8,
+  "class_names": [
+    "walking",
+    "sitting",
+    "standing",
+    "operation",
+    "stoop",
+    "lean_against",
+    "tumble",
+    "climb_over"
+  ],
+  "num_joints": 14,
+  "num_keypoints": 14,
+  "keypoint_names": [
+    "left_shoulder",
+    "right_shoulder",
+    "left_elbow",
+    "right_elbow",
+    "left_wrist",
+    "right_wrist",
+    "left_hip",
+    "right_hip",
+    "left_knee",
+    "right_knee",
+    "left_ankle",
+    "right_ankle",
+    "top_head",
+    "neck"
+  ],
+  "keypoint_order_note": "faithful to RTMPose JSON instance keypoints[14][3]; 0 left_shoulder ... 13 neck",
+  "num_channels": 4,
+  "channels": [
+    "x_std",
+    "y_std",
+    "confidence",
+    "valid_mask"
+  ],
+  "feature_dim": 56,
+  "T": 1,
+  "feature_layout": "row = concat over joints j=0..13 of (x_std_j, y_std_j, confidence_j, valid_mask_j); flat index = j*4 + c; reshape (N,14,4)",
+  "sample_unit": "one RTMPose instance (person) in one frame/image",
+  "valid_mask_definition": "valid = isfinite(x) & isfinite(y) & isfinite(conf) & 0<=x<W & 0<=y<H & 0<=conf<=1; invalid joint -> all four channels 0 (never clipped); conf>1 invalid, low-conf in-range points kept as valid",
+  "valid_mask_rule_details": {
+    "rule": "isfinite(x) and isfinite(y) and isfinite(conf) and 0 <= x < W and 0 <= y < H and 0 <= conf <= 1",
+    "image_bounds": "W=image_width, H=image_height from the source JSON",
+    "invalid_channel_values": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "no_clipping": true,
+    "confidence_gt_1": "invalid, NOT clipped",
+    "confidence_lt_0": "invalid",
+    "low_confidence": "valid points with 0<=conf<=1 retained with their confidence",
+    "mask_channel": "channel index 3 (flat index j*4+3)"
+  },
+  "coordinate_normalization": {
+    "bbox": "instance bbox_xyxy [x1,y1,x2,y2] (pixels)",
+    "bbox_center": "cx=(x1+x2)/2, cy=(y1+y2)/2",
+    "bbox_scale": "sqrt((x2-x1)*(y2-y1))",
+    "x_norm": "(px-cx)/bbox_scale",
+    "y_norm": "(py-cy)/bbox_scale",
+    "invalid_xy": "invalid points remain 0 after standardization; raw normalized values exist only for valid points",
+    "bbox_audit": {
+      "instances": 28284,
+      "bbox_nonfinite": 0,
+      "bbox_oob": 0,
+      "bbox_degenerate": 0,
+      "bbox_bad_shape": 0
+    }
+  },
+  "standardization": {
+    "fit_split": "train",
+    "fit_on": "valid points only (valid_mask==1) of rows in splits.json['train']",
+    "scope": "global scalar per axis over all joints and all valid train points",
+    "formula": "x_std=(x_norm-mean_x)/std_x ; y_std=(y_norm-mean_y)/std_y",
+    "applied_to": [
+      "train",
+      "val",
+      "test"
+    ],
+    "ddof": 0,
+    "n_points": 277863,
+    "n_samples": 19855,
+    "mean_x": 0.0009866577909566885,
+    "std_x": 0.18440833372765947,
+    "mean_y": -0.11909850187276706,
+    "std_y": 0.48463969433935117,
+    "mean": [
+      0.0009866577909566885,
+      -0.11909850187276706
+    ],
+    "std": [
+      0.18440833372765947,
+      0.48463969433935117
+    ],
+    "confidence_channel": "raw confidence for valid points (not standardized, not clipped); 0 for invalid",
+    "invalid_points": "remain all-zero in x_std,y_std,confidence,valid_mask after standardization",
+    "note": "fit uses the clip-grouped 107-clip train split (includes 40 clips added to v2); never val/test clips"
+  },
+  "source": {
+    "skeleton_dir": "rtmpose_skeleton/rtmpose_skeleton/{train,val}/*.json",
+    "label_dir": "miner_behavior _data2023_yolo/labels/{train,val}/<stem>.txt",
+    "n_raw_json": 24709,
+    "n_used_files": 24704,
+    "n_used_images": 24704,
+    "n_used_clips": 153,
+    "n_instances": 28284,
+    "source_split_field": "source_split is the original JSON folder (train/val); it is frame-level and intentionally NOT used as the modeling split (same clip appears in both folders). Use split from splits.json."
+  },
+  "cleaning": {
+    "raw_json_files": 24709,
+    "excluded_files": 5,
+    "used_files": 24704,
+    "instances_used": 28284,
+    "instances_dropped": 0,
+    "excluded": [
+      {
+        "file": "p61-1292.json",
+        "reason": "bad_original_label_utf8"
+      },
+      {
+        "file": "p61-593.json",
+        "reason": "status_no_valid_bbox"
+      },
+      {
+        "file": "p68-38.json",
+        "reason": "status_no_valid_bbox"
+      },
+      {
+        "file": "p68-66.json",
+        "reason": "status_no_valid_bbox"
+      },
+      {
+        "file": "p70-11.json",
+        "reason": "status_no_valid_bbox"
+      }
+    ],
+    "excluded_source_split": "train (all 5)",
+    "matching_v2_cleaning_audit": true
+  },
+  "excluded_files": [
+    {
+      "file": "p61-1292.json",
+      "reason": "bad_original_label_utf8"
+    },
+    {
+      "file": "p61-593.json",
+      "reason": "status_no_valid_bbox"
+    },
+    {
+      "file": "p68-38.json",
+      "reason": "status_no_valid_bbox"
+    },
+    {
+      "file": "p68-66.json",
+      "reason": "status_no_valid_bbox"
+    },
+    {
+      "file": "p70-11.json",
+      "reason": "status_no_valid_bbox"
+    }
+  ],
+  "split_seed": 20261224,
+  "split_design": {
+    "group_key": "clip_id",
+    "no_clip_crosses_split": true,
+    "all_clips_used": 153,
+    "v2_fold_reused": {
+      "n_clips": 97,
+      "clips_train": 67,
+      "clips_val": 15,
+      "clips_test": 15,
+      "rule": "clip_to_split from data/stgcn_dslmf_v2/split_manifest.json applied verbatim",
+      "why": "allows same-fold comparison on the 97 v2 window clips; no clip moved relative to v2"
+    },
+    "added_clips": {
+      "count": 56,
+      "val": [
+        "p10",
+        "p100",
+        "p191",
+        "p220",
+        "p44",
+        "p52",
+        "p67",
+        "p83"
+      ],
+      "test": [
+        "p123",
+        "p153",
+        "p167",
+        "p21",
+        "p33",
+        "p74",
+        "p9",
+        "zt4"
+      ],
+      "train_count": 40,
+      "rule": "deterministic constrained enumeration over the 56 non-v2 clips",
+      "search": {
+        "candidate_pool": "4 rare-coverage clips (p44, zt4, p123, p74; between them cover operation/tumble/climb_over) + 12 largest remaining clips by instance count",
+        "enumerated": "all 8/8 partitions of the 16-clip pool (12870), filtered to p44 in val and zt4 in test",
+        "objective": "1000 * sum|sample_fraction - (0.70,0.15,0.15)| + 10 * mean|split class share - overall class share| + 1 * mean over classes|split class fraction - 0.70/0.15/0.15|",
+        "constraints": [
+          "all 153 clips used",
+          "all 8 classes present in each split",
+          "p44 in val",
+          "zt4 in test"
+        ],
+        "model_metrics_used": false,
+        "rng": "none: deterministic exhaustive enumeration; split_seed is recorded for provenance only",
+        "split_seed": 20261224
+      }
+    },
+    "final_clip_counts": {
+      "train": 107,
+      "val": 23,
+      "test": 23
+    },
+    "final_sample_counts": {
+      "train": 19855,
+      "val": 4243,
+      "test": 4186
+    },
+    "sample_fractions": {
+      "train": 0.7019869891104511,
+      "val": 0.15001414227124876,
+      "test": 0.1479988686183001
+    },
+    "clip_fractions": {
+      "train": 0.6993464052287581,
+      "val": 0.1503267973856209,
+      "test": 0.1503267973856209
+    },
+    "class_coverage": {
+      "note": "every class has >0 samples and >0 distinct clips in train, val and test",
+      "class_clip_counts": {
+        "train": [
+          95,
+          29,
+          66,
+          5,
+          36,
+          51,
+          2,
+          14
+        ],
+        "val": [
+          17,
+          10,
+          21,
+          2,
+          10,
+          14,
+          2,
+          5
+        ],
+        "test": [
+          21,
+          8,
+          21,
+          2,
+          9,
+          15,
+          2,
+          7
+        ]
+      },
+      "class_sample_counts": {
+        "train": [
+          4814,
+          2181,
+          7634,
+          427,
+          1137,
+          3414,
+          63,
+          185
+        ],
+        "val": [
+          856,
+          675,
+          1676,
+          46,
+          200,
+          637,
+          84,
+          69
+        ],
+        "test": [
+          961,
+          534,
+          1642,
+          50,
+          150,
+          583,
+          212,
+          54
+        ]
+      }
+    },
+    "rare_class_added_clip_coverage": {
+      "val": {
+        "operation": {
+          "added_clip_count": 1,
+          "added_sample_count": 2,
+          "added_clip_ids": [
+            "p44"
+          ]
+        },
+        "tumble": {
+          "added_clip_count": 0,
+          "added_sample_count": 0,
+          "added_clip_ids": []
+        },
+        "climb_over": {
+          "added_clip_count": 2,
+          "added_sample_count": 3,
+          "added_clip_ids": [
+            "p220",
+            "p44"
+          ]
+        }
+      },
+      "test": {
+        "operation": {
+          "added_clip_count": 0,
+          "added_sample_count": 0,
+          "added_clip_ids": []
+        },
+        "tumble": {
+          "added_clip_count": 1,
+          "added_sample_count": 7,
+          "added_clip_ids": [
+            "zt4"
+          ]
+        },
+        "climb_over": {
+          "added_clip_count": 2,
+          "added_sample_count": 4,
+          "added_clip_ids": [
+            "p123",
+            "p74"
+          ]
+        }
+      }
+    }
+  },
+  "split_summary": {
+    "train": {
+      "n_clips": 107,
+      "n_samples": 19855,
+      "n_images": 17591,
+      "class_counts": [
+        4814,
+        2181,
+        7634,
+        427,
+        1137,
+        3414,
+        63,
+        185
+      ],
+      "class_clip_counts": [
+        95,
+        29,
+        66,
+        5,
+        36,
+        51,
+        2,
+        14
+      ]
+    },
+    "val": {
+      "n_clips": 23,
+      "n_samples": 4243,
+      "n_images": 3592,
+      "class_counts": [
+        856,
+        675,
+        1676,
+        46,
+        200,
+        637,
+        84,
+        69
+      ],
+      "class_clip_counts": [
+        17,
+        10,
+        21,
+        2,
+        10,
+        14,
+        2,
+        5
+      ]
+    },
+    "test": {
+      "n_clips": 23,
+      "n_samples": 4186,
+      "n_images": 3521,
+      "class_counts": [
+        961,
+        534,
+        1642,
+        50,
+        150,
+        583,
+        212,
+        54
+      ],
+      "class_clip_counts": [
+        21,
+        8,
+        21,
+        2,
+        9,
+        15,
+        2,
+        7
+      ]
+    }
+  },
+  "stats": {
+    "overall": {
+      "n_samples": 28284,
+      "n_images": 24704,
+      "n_clips": 153,
+      "class_counts": [
+        6631,
+        3390,
+        10952,
+        523,
+        1487,
+        4634,
+        359,
+        308
+      ],
+      "class_clip_counts": [
+        133,
+        47,
+        108,
+        9,
+        55,
+        80,
+        6,
+        26
+      ],
+      "class_image_counts": [
+        6444,
+        3220,
+        10017,
+        518,
+        1475,
+        4487,
+        359,
+        306
+      ],
+      "n_valid_points": 395815,
+      "n_invalid_points": 161,
+      "valid_point_fraction": 0.999593409701598,
+      "mean_valid_joints_per_sample": 13.994307735822373,
+      "min_valid_joints_per_sample": 9,
+      "max_valid_joints_per_sample": 14,
+      "samples_with_invalid_joint": 123,
+      "samples_all_invalid": 0,
+      "confidence_on_valid_points": {
+        "count": 395815,
+        "min": 0.008828317746520042,
+        "max": 0.9999160766601562,
+        "mean": 0.41463913327696655,
+        "std": 0.20255237953239255
+      }
+    },
+    "per_split": {
+      "train": {
+        "n_samples": 19855,
+        "n_images": 17591,
+        "n_clips": 107,
+        "class_counts": [
+          4814,
+          2181,
+          7634,
+          427,
+          1137,
+          3414,
+          63,
+          185
+        ],
+        "class_clip_counts": [
+          95,
+          29,
+          66,
+          5,
+          36,
+          51,
+          2,
+          14
+        ],
+        "class_image_counts": [
+          4660,
+          2085,
+          6829,
+          422,
+          1126,
+          3322,
+          63,
+          184
+        ],
+        "n_valid_points": 277863,
+        "n_invalid_points": 107,
+        "valid_point_fraction": 0.9996150663740692,
+        "mean_valid_joints_per_sample": 13.994610929236968,
+        "min_valid_joints_per_sample": 9,
+        "max_valid_joints_per_sample": 14,
+        "samples_with_invalid_joint": 82,
+        "samples_all_invalid": 0,
+        "confidence_on_valid_points": {
+          "count": 277863,
+          "min": 0.018744051456451416,
+          "max": 0.9999160766601562,
+          "mean": 0.419965690360883,
+          "std": 0.20106383295363756
+        }
+      },
+      "val": {
+        "n_samples": 4243,
+        "n_images": 3592,
+        "n_clips": 23,
+        "class_counts": [
+          856,
+          675,
+          1676,
+          46,
+          200,
+          637,
+          84,
+          69
+        ],
+        "class_clip_counts": [
+          17,
+          10,
+          21,
+          2,
+          10,
+          14,
+          2,
+          5
+        ],
+        "class_image_counts": [
+          839,
+          634,
+          1608,
+          46,
+          200,
+          626,
+          84,
+          68
+        ],
+        "n_valid_points": 59363,
+        "n_invalid_points": 39,
+        "valid_point_fraction": 0.9993434564492778,
+        "mean_valid_joints_per_sample": 13.990808390289889,
+        "min_valid_joints_per_sample": 11,
+        "max_valid_joints_per_sample": 14,
+        "samples_with_invalid_joint": 32,
+        "samples_all_invalid": 0,
+        "confidence_on_valid_points": {
+          "count": 59363,
+          "min": 0.008828317746520042,
+          "max": 0.9985434412956238,
+          "mean": 0.38934346621030025,
+          "std": 0.2058431457409331
+        }
+      },
+      "test": {
+        "n_samples": 4186,
+        "n_images": 3521,
+        "n_clips": 23,
+        "class_counts": [
+          961,
+          534,
+          1642,
+          50,
+          150,
+          583,
+          212,
+          54
+        ],
+        "class_clip_counts": [
+          21,
+          8,
+          21,
+          2,
+          9,
+          15,
+          2,
+          7
+        ],
+        "class_image_counts": [
+          945,
+          501,
+          1580,
+          50,
+          149,
+          539,
+          212,
+          54
+        ],
+        "n_valid_points": 58589,
+        "n_invalid_points": 15,
+        "valid_point_fraction": 0.9997440447751007,
+        "mean_valid_joints_per_sample": 13.99641662685141,
+        "min_valid_joints_per_sample": 11,
+        "max_valid_joints_per_sample": 14,
+        "samples_with_invalid_joint": 9,
+        "samples_all_invalid": 0,
+        "confidence_on_valid_points": {
+          "count": 58589,
+          "min": 0.01974286325275898,
+          "max": 0.9980033040046692,
+          "mean": 0.4150073517662776,
+          "std": 0.20428438552584832
+        }
+      }
+    },
+    "invalid_point_audit": {
+      "total_points": 395976,
+      "nonfinite_points": 0,
+      "x_out_of_bounds_points": 46,
+      "y_out_of_bounds_points": 65,
+      "x_or_y_out_of_bounds_points": 111,
+      "conf_gt1_points": 50,
+      "conf_lt0_points": 0,
+      "invalid_union_points": 161,
+      "invalid_instances": 123,
+      "conf_gt1_instances": 45,
+      "reason_sum_minus_union": 0,
+      "note": "valid = all(x,y,conf finite) & 0<=x<W & 0<=y<H & 0<=conf<=1; invalid joint zeros all 4 channels, never clipped"
+    },
+    "bbox_audit": {
+      "instances": 28284,
+      "bbox_nonfinite": 0,
+      "bbox_oob": 0,
+      "bbox_degenerate": 0,
+      "bbox_bad_shape": 0
+    },
+    "label_audit": {
+      "files_checked": 24704,
+      "label_lines": 28284,
+      "label_line_count_mismatch_files": 0,
+      "label_class_mismatch": 0,
+      "label_bbox_norm_mismatch": 0,
+      "label_bbox_norm_max_abs_diff": 0.0
+    }
+  },
+  "v2_alignment": {
+    "file": "v2_alignment.json",
+    "schema_version": "mlp_dslmf_v1__v2_alignment",
+    "v2_dataset_dir": "data/stgcn_dslmf_v2",
+    "n_v2_window_clips": 97,
+    "n_v2_clips_in_mlp": 97,
+    "n_v2_clips_missing_in_mlp": 0,
+    "same_fold_verified": true,
+    "v2_clip_split_counts": {
+      "train": 67,
+      "val": 15,
+      "test": 15
+    },
+    "v2_clip_subset_samples": 27425,
+    "sample_fields": [
+      "in_v2_window_clips",
+      "v2_clip_split"
+    ],
+    "clip_table_fields": [
+      "clip_id",
+      "mlp_split",
+      "v2_split",
+      "in_v2_window_clips",
+      "mlp_row_start",
+      "mlp_row_end"
+    ],
+    "comparison_summary": [
+      "Unit differs: v2 counts 1936 windows; mlp counts 28284 per-instance single-frame samples.",
+      "v2 covers 97 window clips (67/15/15); mlp uses all 153 clips (107/23/23). The 97 v2 clips keep their exact v2 fold; 56 additional clips were assigned 40 train / 8 val / 8 test.",
+      "The 97-clip subset has 27425 mlp samples (train/val/test 19584/3903/3938), v2 has 1936 windows (1380/267/289) on the same clips. Counts differ by unit (instances vs windows).",
+      "mlp adds 40/8/8 clips, so mlp split class counts differ from v2 window class counts; both are reported in manifest.json and here.",
+      "Standardization values differ because v2 fit its window-point train set; mlp fit all valid points of the 107-clip train split.",
+      "Keypoint/cleaning audits match v2 exactly: 24704 files, 28284 instances, 5 excluded files, 0 nonfinite, 111 oob = 46 x + 65 y (union 111), 50 conf>1 values in 45 instances."
+    ]
+  },
+  "dataset_order": "rows sorted by (split: train<val<test, clip_id, frame_id, instance_index); each split is a contiguous index block; each clip's rows are contiguous (see v2_alignment.clip_table row ranges)",
+  "split_index_ranges": {
+    "train": [
+      0,
+      19854
+    ],
+    "val": [
+      19855,
+      24097
+    ],
+    "test": [
+      24098,
+      28283
+    ]
+  },
+  "files": {
+    "features": {
+      "path": "features.npy",
+      "shape": [
+        28284,
+        56
+      ],
+      "dtype": "float32"
+    },
+    "labels": {
+      "path": "labels.npy",
+      "shape": [
+        28284
+      ],
+      "dtype": "int64"
+    },
+    "samples": {
+      "path": "samples.jsonl",
+      "n_lines": 28284
+    },
+    "splits": {
+      "path": "splits.json",
+      "format": {
+        "train": "int row indices",
+        "val": "int row indices",
+        "test": "int row indices"
+      }
+    },
+    "manifest": {
+      "path": "manifest.json"
+    },
+    "v2_alignment": {
+      "path": "v2_alignment.json"
+    },
+    "checksums": {
+      "path": "checksums.json"
+    }
+  },
+  "build": {
+    "script": "mlp_work/build_mlp_dataset.py",
+    "command": "python mlp_work/build_mlp_dataset.py",
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "created_utc": "2026-12-24T11:35:00Z"
+  },
+  "notes": [
+    "Features are built from RTMPose pseudo-labels, not keypoint ground truth.",
+    "source_split (original folder) is frame-level and leaks across clips; it must NOT be used as the split. Use splits.json / sample.split / sample.clip_id.",
+    "Valid low-confidence points are kept; invalid (including conf>1) joints are four-zero and never clipped.",
+    "Standardization is fit on the train split valid points only; val/test are transformed with train statistics.",
+    "97 v2 window clips keep the exact v2 fold for same-fold comparison; 56 remaining clips are new and assigned 40/8/8. Use in_v2_window_clips to select the 97-clip subset.",
+    "Among the 56 added clips, 4 rare-coverage clips (p44, zt4, p123, p74) plus 12 large clips were used to improve val/test coverage of operation, tumble and climb_over."
+  ]
+}

@@ -1,0 +1,407 @@
+{
+  "schema_version": "stgcn-dslmf-v1",
+  "source_skeleton_dir": "D:\\kuangshan\\rtmpose_skeleton\\rtmpose_skeleton",
+  "source_labels_dir": "D:\\kuangshan\\miner_behavior _data2023_yolo\\labels",
+  "class_names": [
+    "walking",
+    "sitting",
+    "standing",
+    "operation",
+    "stoop",
+    "lean_against",
+    "tumble",
+    "climb_over"
+  ],
+  "keypoint_names": [
+    "left_shoulder",
+    "right_shoulder",
+    "left_elbow",
+    "right_elbow",
+    "left_wrist",
+    "right_wrist",
+    "left_hip",
+    "right_hip",
+    "left_knee",
+    "right_knee",
+    "left_ankle",
+    "right_ankle",
+    "top_head",
+    "neck"
+  ],
+  "skeleton_edges": [
+    [
+      10,
+      8
+    ],
+    [
+      8,
+      6
+    ],
+    [
+      11,
+      9
+    ],
+    [
+      9,
+      7
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      0,
+      6
+    ],
+    [
+      1,
+      7
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      12,
+      13
+    ],
+    [
+      1,
+      13
+    ],
+    [
+      0,
+      13
+    ]
+  ],
+  "num_classes": 8,
+  "num_keypoints": 14,
+  "T": 16,
+  "stride": 8,
+  "M": 1,
+  "channels": [
+    "x_std",
+    "y_std",
+    "confidence",
+    "reliability_mask"
+  ],
+  "input_shape_NCTVM": [
+    null,
+    4,
+    16,
+    14,
+    1
+  ],
+  "confidence_threshold": 0.3,
+  "purity_threshold": 0.75,
+  "iou_threshold": 0.3,
+  "ambiguity_margin": 0.05,
+  "pose_weight_in_tracking_cost": 0.1,
+  "coordinate_normalization": {
+    "bbox_center": "cx,cy=(x1+x2)/2,(y1+y2)/2",
+    "scale": "sqrt((x2-x1)*(y2-y1))",
+    "after_bbox": "x=(px-cx)/scale; y=(py-cy)/scale",
+    "standardization_train_only": {
+      "mean_x": 0.0022866083309054375,
+      "std_x": 0.14521756768226624,
+      "mean_y": -0.07779896259307861,
+      "std_y": 0.42329394817352295
+    },
+    "invalid_xy": "set to 0 AFTER standardization; not used by gating"
+  },
+  "mask_definition": "confidence>=0.3 after clipping to [0,1] AND coordinate inside image; other xy/conf inputs zeroed for mask=0",
+  "label_rule": "majority label in window; tie broken toward centre-frame label; purity=max_count/T must be >=0.75",
+  "gap_policy": "clips sorted by frame number; gaps are not interpolated or discarded; gaps recorded per window (n_gaps,max_gap); tracking only between adjacent available frames in the sorted clip",
+  "split_rule": {
+    "method": "deterministic randomized sequence-level split search",
+    "seed_of_rng": 0,
+    "attempt": 13160,
+    "attempts": 20000,
+    "n_val_clips": 13,
+    "n_test_clips": 13,
+    "missing_val_test_class_slots": 0,
+    "thin_val_test_class_slots": 2,
+    "split_window_counts_by_class": [
+      [
+        63,
+        102,
+        315,
+        0,
+        19,
+        100,
+        3,
+        0
+      ],
+      [
+        15,
+        63,
+        67,
+        1,
+        2,
+        24,
+        15,
+        1
+      ],
+      [
+        24,
+        62,
+        231,
+        12,
+        11,
+        85,
+        4,
+        2
+      ]
+    ],
+    "target_fractions": [
+      0.7,
+      0.15,
+      0.15
+    ]
+  },
+  "split_summary": {
+    "train": {
+      "windows": 602,
+      "clips": 60,
+      "clip_ids": [
+        "p10",
+        "p100",
+        "p107",
+        "p11",
+        "p112",
+        "p12",
+        "p122",
+        "p145",
+        "p146",
+        "p15",
+        "p152",
+        "p154",
+        "p158",
+        "p160",
+        "p161",
+        "p168",
+        "p172",
+        "p174",
+        "p176",
+        "p177",
+        "p180",
+        "p182",
+        "p184",
+        "p188",
+        "p189",
+        "p197",
+        "p198",
+        "p199",
+        "p200",
+        "p201",
+        "p202",
+        "p203",
+        "p205",
+        "p209",
+        "p210",
+        "p211",
+        "p213",
+        "p214",
+        "p215",
+        "p216",
+        "p217",
+        "p218",
+        "p220",
+        "p221",
+        "p222",
+        "p223",
+        "p224",
+        "p235",
+        "p24",
+        "p27",
+        "p32",
+        "p5",
+        "p6",
+        "p61",
+        "p62",
+        "p71",
+        "p76",
+        "p82",
+        "p84",
+        "zt5"
+      ],
+      "class_window_counts": [
+        63,
+        102,
+        315,
+        0,
+        19,
+        100,
+        3,
+        0
+      ],
+      "mean_valid_ratio": 0.6979932951921926,
+      "mean_purity": 0.9218230897009967
+    },
+    "val": {
+      "windows": 188,
+      "clips": 13,
+      "clip_ids": [
+        "p151",
+        "p204",
+        "p206",
+        "p208",
+        "p212",
+        "p29",
+        "p31",
+        "p4",
+        "p64",
+        "p72",
+        "p77",
+        "p8",
+        "zt1"
+      ],
+      "class_window_counts": [
+        15,
+        63,
+        67,
+        1,
+        2,
+        24,
+        15,
+        1
+      ],
+      "mean_valid_ratio": 0.6025835870903857,
+      "mean_purity": 0.9491356382978723
+    },
+    "test": {
+      "windows": 431,
+      "clips": 13,
+      "clip_ids": [
+        "numeric",
+        "p102",
+        "p14",
+        "p159",
+        "p169",
+        "p187",
+        "p219",
+        "p28",
+        "p30",
+        "p63",
+        "p68",
+        "p9",
+        "zt2"
+      ],
+      "class_window_counts": [
+        24,
+        62,
+        231,
+        12,
+        11,
+        85,
+        4,
+        2
+      ],
+      "mean_valid_ratio": 0.5916784051157482,
+      "mean_purity": 0.9399651972157773
+    }
+  },
+  "n_windows": 1221,
+  "n_tracks": 1908,
+  "n_track_links": 26376,
+  "ambiguous_track_links_broken": 29,
+  "cleaning_audit": {
+    "json_files_seen": 24709,
+    "files_used": 24704,
+    "instances_used": 28284,
+    "instances_dropped": 0,
+    "excluded_bad_original_label": 1,
+    "excluded_status": 4
+  },
+  "weird_values_audit": {
+    "oob_keypoints": 111,
+    "conf_gt1_value": 50,
+    "conf_gt1_instance": 45
+  },
+  "excluded_files_count": 5,
+  "excluded_files": [
+    {
+      "file": "p61-1292.json",
+      "reason": "bad_original_label: 'utf-8' codec can't decode byte 0xb4 in position 0: invalid start byte"
+    },
+    {
+      "file": "p61-593.json",
+      "reason": "status=no_valid_bbox",
+      "invalid_label_lines": [
+        {
+          "line": 1,
+          "reason": "包含非数字内容"
+        }
+      ]
+    },
+    {
+      "file": "p68-38.json",
+      "reason": "status=no_valid_bbox",
+      "invalid_label_lines": [
+        {
+          "line": 1,
+          "reason": "字段数量不是5"
+        },
+        {
+          "line": 2,
+          "reason": "字段数量不是5"
+        }
+      ]
+    },
+    {
+      "file": "p68-66.json",
+      "reason": "status=no_valid_bbox",
+      "invalid_label_lines": [
+        {
+          "line": 1,
+          "reason": "字段数量不是5"
+        },
+        {
+          "line": 2,
+          "reason": "字段数量不是5"
+        }
+      ]
+    },
+    {
+      "file": "p70-11.json",
+      "reason": "status=no_valid_bbox",
+      "invalid_label_lines": [
+        {
+          "line": 1,
+          "reason": "字段数量不是5"
+        }
+      ]
+    }
+  ],
+  "windows_rejected_purity": 759,
+  "windows_rejected_zero_valid": 0,
+  "confidence_observed_range": [
+    0.01525567751377821,
+    1.0
+  ],
+  "valid_ratio_range": [
+    0.6457748413085938,
+    1.0
+  ],
+  "notes": [
+    "Pseudo-labels from RTMPose have no keypoint ground truth; this is training data for ST-GCN, not keypoint accuracy evidence.",
+    "track_id is derived from bbox/pose matching, not ground-truth identity; ambiguous assignments are conservatively not linked.",
+    "old train/val split is retained only as source reference and is NOT used for this split."
+  ]
+}

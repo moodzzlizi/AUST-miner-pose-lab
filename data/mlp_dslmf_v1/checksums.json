@@ -1,0 +1,36 @@
+{
+  "dataset_name": "mlp_dslmf_v1",
+  "build_version": "mlp_dslmf_v1.0.0",
+  "created_utc": "2026-12-24T11:35:00Z",
+  "algorithm": "sha256",
+  "files": {
+    "features.npy": {
+      "sha256": "3ab9779f71098f9c88a52ac5da822e3123eb6c2424499ccabde42b436227a7c3",
+      "bytes": 6335744
+    },
+    "labels.npy": {
+      "sha256": "c9be12af5fb7a4f802f52151d5575cddbd032ea9ca9774b868db7b38da639dc7",
+      "bytes": 226400
+    },
+    "samples.jsonl": {
+      "sha256": "780a055b4fcaf4e332fa626d6b4844d1cbd176b023a2af6f7fb9b19ad6a865bf",
+      "bytes": 15866209
+    },
+    "splits.json": {
+      "sha256": "6f73b51dd07ff08cadef8555cb98d06af0a6daa172412509b6c094c38b380be9",
+      "bytes": 328357
+    },
+    "manifest.json": {
+      "sha256": "df5ba61532035e6b1a7d6fa6ea1b4ceb3eff3fecebfce4f027a5b25d57bf17ff",
+      "bytes": 48460
+    },
+    "v2_alignment.json": {
+      "sha256": "aa92820a9cf1db447485255a204c1527e78e5574b204a56015107b211e84460c",
+      "bytes": 69838
+    },
+    "dataset_meta.json": {
+      "sha256": "b99e9ceb109ccf70f41953b6127b5fc17c8e9b20f59ee41877111126755b7889",
+      "bytes": 20689
+    }
+  }
+}
