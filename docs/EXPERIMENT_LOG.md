@@ -332,4 +332,4 @@ miner_system/miner_demo/
 - 图像去噪/低质/遮挡和多人歧义仍会造成错误跟踪与漏检；没有规模化的 ID switch 指标，也没有模型置信校准正式流程。
 - 照片没有时间轴，直接给单帧分类而不是 STGCN；给定视频若不足 8 个同轨连续帧，系统显式返回 insufficient_temporal。
 - 本机只有 RTX 4070 Laptop 8GB 的单机实测；不同 GPU/并发下 FPS 需重测，不构成 SLA。
-- GitHub 原生 Release 附件、仓库社交 preview/许可证/文档引用标签等可以后续补充；本次以 Git 仓库源码/最终权重/实验文档为主。
+- GitHub Release v1.0.0 已发布离线包 5 个分卷附件（part001–part005，合计 339,373,595 B）；各分卷 SHA-256、合并命令及完整压缩包 SHA-256 见 Release 页面。仓库社交 preview、LICENSE 等仍可按需补充。

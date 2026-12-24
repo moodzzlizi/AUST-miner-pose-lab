@@ -35,7 +35,7 @@ cd miner_system
 & 'D:\anaconda3.5\envs\stgcn\python.exe' -m miner_demo.cli video --input 'D:\kuangshan\demo_samples\videos\video_10_p28_655-678.mp4' --out video_result.json
 ~~~
 
-**全新克隆注意**：仓库包含最终权重、数据特征、源码和报告；体积大的 .vendor（MMPose 依赖隔离区）与检测器缓存 .torch_home 不随 Git 提交。新机器请按 [miner_system/README.md](miner_system/README.md) 安装，或使用团队交付的离线 zip（323.6 MiB，包含 .vendor、检测器/RTMPose/分类权重、样例与启动脚本，不含约 5GB 的 Python/Conda 环境本体）。当前离线包不在 Git 中，完整网盘/Release 链接待补充。
+**全新克隆注意**：仓库包含最终权重、数据特征、源码和报告；体积大的 .vendor（MMPose 依赖隔离区）与检测器缓存 .torch_home 不随 Git 提交。新机器请按 [miner_system/README.md](miner_system/README.md) 安装，或使用团队交付的离线 zip（323.6 MiB，包含 .vendor、检测器/RTMPose/分类权重、样例与启动脚本，不含约 5GB 的 Python/Conda 环境本体）。离线包不在 Git 中，已以 5 个分卷附件发布在 **[GitHub Release v1.0.0](https://github.com/moodzzlizi/AUST-miner-pose-lab/releases/tag/v1.0.0)**（miner_demo_offline_20261225.zip.part001 … part005，合计 339,373,595 字节）。下载全部 5 卷到同一目录后，按 Release 页面的 copy /b 命令按序合并；合并后的 SHA-256 为 0eb8a58d…（完整值与分卷校验见 Release）。
 
 **验收样本**：[demo_samples/](demo_samples/) 有 20 张照片 + 20 个 H.264 24 帧视频，均为本课题 DsLMF miner_behavior 同源数据的展示样例，**不是独立测试集，不报准确率**。每项来自不同 clip，来源与 hash 在 manifest。
 

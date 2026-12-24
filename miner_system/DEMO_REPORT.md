@@ -98,7 +98,7 @@
 - #devlog 为固定高度的框内滚动六章，含团队分工、第2章系统架构图、第3章数据处理与模型选择、第4章 STGCN/MLP 接口与预封装、第5章指标提升表（仅历史 CV/OOF 数字，注有 G5 未过等限制）、第6章技术难点；左侧节点/上一章下一章/进度与滚动同步并支持键盘。
 - #api-docs 有快速开始、照片分析、视频分析、响应字段、错误码 5 个标签；base URL 自动为 origin；复制按钮经 CDP 真实点击并校验剪贴板。 #code 现已接入真实 GitHub 仓库链接（目录入口保留，不虚构源码片段）；#download 与 GitHub 仓库卡并排，离线 zip 已建并 HEAD 200。
 - 无头 Edge CDP：36/36 checks、console_errors 0；响应式 1024px 和 390px 无页面横向溢出（390px 的顶部导航自身可横滚，不是专门移动端设计）。报告 runtime/qa/site_qa_report.json，截图 runtime/qa/site_*.png。
-- 离线包：miner_demo/frontend/downloads/miner_demo_offline_20261225.zip，约324 MiB；由 scripts/build_offline_bundle.py 按 allowlist 打包 .vendor、使用中的权重、必要训练/推理代码、demo_samples 与启动脚本，并写 OFFLINE_MANIFEST.json。**不含**约5 GB 的 Python/Conda 环境、训练数据或 runtime。解压和启动步骤见 OFFLINE_README.md；load_config 自动把路径重定位到解压根；包内副本没有 zip 自身，所以副本的下载入口404是预期。大小/sha/文件条数见 runtime/offline_bundle_summary.json（zip 外）。
+- 离线包：miner_demo/frontend/downloads/miner_demo_offline_20261225.zip，约324 MiB；由 scripts/build_offline_bundle.py 按 allowlist 打包 .vendor、使用中的权重、必要训练/推理代码、demo_samples 与启动脚本，并写 OFFLINE_MANIFEST.json。**不含**约5 GB 的 Python/Conda 环境、训练数据或 runtime。解压和启动步骤见 OFFLINE_README.md；load_config 自动把路径重定位到解压根；包内副本没有 zip 自身，所以副本的下载入口404是预期。大小/sha/文件条数见 runtime/offline_bundle_summary.json（zip 外）。同一离线包已在 GitHub Release v1.0.0 以 5 个分卷附件发布（part001–part005），请全部下载并按 Release 页面 copy /b 命令按序合并；合并后 SHA-256 0eb8a58d…。
 - 此次改造不涉及新训练、不改变模型权重、训练数据或任何历史指标口径；官网 QA 不是精度测试。
 
 补充（最终 CDP 复测）：在已加载的同一启动服务上再次走照片/视频页面：照片端到端 246 ms；视频端到端 12.58 帧/s；24帧/13轨/15窗，页面无横向溢出，console error=0。与上表数字不同是同机运行波动；这些是单次读数，不能当性能保证。
