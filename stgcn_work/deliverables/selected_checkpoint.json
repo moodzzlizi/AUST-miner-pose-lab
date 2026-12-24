@@ -1,0 +1,14 @@
+{
+  "path": "D:\\kuangshan\\stgcn_work\\deliverables\\best_model_B0_seed44.pth",
+  "source": "D:\\kuangshan\\stgcn_work\\runs\\formal_v2\\B0_seed44\\best_model.pth",
+  "sha256": "7f84f734b4c9f4c8d19f43e6686a6efd07d08a091637f15577ff9fa3c86fe5f9",
+  "sha256_matches_source": true,
+  "variant": "B0",
+  "seed": 44,
+  "best_epoch": 26,
+  "selected_by": "highest mean val Macro-F1 variant B0, then highest val Macro-F1 seed within B0",
+  "val_macro_f1": 0.4281591287961536,
+  "test_macro_f1": 0.34516878878395635,
+  "test_accuracy": 0.6228373702422145,
+  "note": "test was evaluated once after validation selection; not used for selection"
+}
