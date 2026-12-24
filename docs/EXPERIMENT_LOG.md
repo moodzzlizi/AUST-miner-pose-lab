@@ -265,12 +265,12 @@ miner_system/miner_demo/
 - 环境：D:/anaconda3.5/envs/stgcn/python.exe；Python 3.12.13，torch 2.13.0+cu126、torchvision 0.28.0+cu126、CUDA可用，RTX 4070 Laptop GPU（8GB）。FastAPI/uvicorn/python-multipart、numpy、scipy、PyYAML 等；MMPose 依赖隔离在 miner_system/.vendor。**不能**单纯 pip install 全量 requirements，因为 torchvision 原先 CPU 版 CUDA nms 会 NotImplementedError，已替换 cu126 wheel；外部依赖离线包含。完整版本见 miner_system/requirements-demo.txt 和 README。
 - 启动：cd D:/kuangshan/miner_system 然后 .\start_demo.cmd（Windows PowerShell 调用 start_demo.ps1，自动打开 http://127.0.0.1:8000/）；或 Python -m uvicorn miner_demo.api:app。
 
-### 9.3 实测与验收（不当作全新泛化成绩）
+### 9.3 v1.0.0 阶段实测与验收（历史快照，不当作全新泛化成绩）
 
-- 单元测试 11/11；输出 validator 169/169（概率有限、softmax 和=1、argmax、risk 与阈值公式、14 点、窗口 = 同轨连续 8 帧与 per-frame 存在性 recount）；官网 CDP QA 36/36、console error 0；离线包内部校验 25/25；真实 CLI/HTTP/浏览器 photo 与 video 成功。
+- **v1.0.0 阶段快照（历史）**：单元测试 11/11；输出 validator 169/169（概率有限、softmax 和=1、argmax、risk 与阈值公式、14 点、窗口 = 同轨连续 8 帧与 per-frame 存在性 recount）；当时官网 CDP QA 36/36、console error 0；旧离线包内部校验 25/25；真实 CLI/HTTP/浏览器 photo 与 video 成功。当前 v1.1.0 的 37/37 与 29/29 见第 13 节。
 - 样图 photo_12：2 人（P0 stoop 36.4%、P1 walking 77.5%），首次/再次运行 end-to-end 约 0.25–0.56s，报告值 535.512ms CLI；显存分配峰约 444 MiB。**这是同源数据演示，不报准确率**。
 - video_10：24 帧、13 条 track（多数短噪声 track 无 8 帧）、15 个 window，主轨 T1 帧2–23、15 窗，最新窗索引16–23 判 standing 78.1%，提示风险 14.4；不同次读数 FPS 8.73/8.86/10.15/10.27/12.58，**有依赖热身/GPU 并发的波动**，不是稳定 SLA。峰值 allocated 约452MiB；端到端延迟含解码/检测/姿态/跟踪/分类。
-- 离线包：miner_demo_offline_20261225.zip，339,373,595 B（323.6 MiB），SHA-256 0eb8a58d…（完整在 offline_bundle_summary.json）；6486 文件、**含 .vendor/.torch_home 但不含 conda 本体**、不含 raw 数据/runtime；解压副本在 D:/kuangshan/_offline_smoke 移出后真实 cli metadata/image 成功，同图结果一致；config 自动把 D:/kuangshan 路径调到解压根。离线副本不能下载它自身（zip 指向原站下载目录）。
+- **v1.0.0 历史包**：miner_demo_offline_20261225.zip，339,373,595 B（323.6 MiB），SHA-256 0eb8a58d…（完整在 offline_bundle_summary.json）；6486 文件、**含 .vendor/.torch_home 但不含 conda 本体**、不含 raw 数据/runtime；当前 v1.1.0 的字节数与哈希见第 13 节，勿混用旧包。原包仍保留在 v1.0.0 Release 作历史。解压副本在 D:/kuangshan/_offline_smoke 移出后真实 cli metadata/image 成功，同图结果一致；config 自动把 D:/kuangshan 路径调到解压根。离线副本不能下载它自身（zip 指向原站下载目录）。
 - **截图**：docs/assets 下 site_home/site_devlog_framework/site_devlog_metrics/site_code/site_api_docs/site_download/site_mobile_home 与 frontend_photo_result/frontend_video_result；旧 runtime 未随 Git。截图文件是验收的视觉记录，非独立证据。
 - 浏览器的 1440×908 与 390×844 无页面级横向溢出（390px 时顶栏导航自身可横滚）；无自动登录/持久化/账号系统/RTSP 实时流（首版范围）。
 
@@ -332,7 +332,7 @@ miner_system/miner_demo/
 - 图像去噪/低质/遮挡和多人歧义仍会造成错误跟踪与漏检；没有规模化的 ID switch 指标，也没有模型置信校准正式流程。
 - 照片没有时间轴，直接给单帧分类而不是 STGCN；给定视频若不足 8 个同轨连续帧，系统显式返回 insufficient_temporal。
 - 本机只有 RTX 4070 Laptop 8GB 的单机实测；不同 GPU/并发下 FPS 需重测，不构成 SLA。
-- GitHub Release v1.0.0 已发布离线包 5 个分卷附件（part001–part005，合计 339,373,595 B）；各分卷 SHA-256、合并命令及完整压缩包 SHA-256 见 Release 页面。仓库社交 preview、LICENSE 等仍可按需补充。
+- GitHub Release v1.0.0 历史发布离线包 5 个分卷附件（part001–part005，合计 339,373,595 B）；各分卷 SHA-256、合并命令及完整压缩包 SHA-256 见该 Release 页面。当前版本为 v1.1.0（第 13 节）。仓库社交 preview、LICENSE 等仍可按需补充。
 
 ## 13. v1.1.0（2026-12-25）：复现指南、GitHub 目录链接与刷新离线包
 

@@ -2,6 +2,7 @@
 
 这些文件从本机 D:/kuangshan 的最终运行目录复制而来（2026-12-25，v1.1.0 刷新后），供审阅和复核。它们不是模型泛化成绩，也不是独立测试集成绩。
 
+- `github_release_verification.md` 与 `github_release_v1_1_0_assets.json`：v1.1.0 Release id、tag 提交、7 个附件的 bytes/digest/state 的远端 API 核验；v1.0.0 记录保留为历史。
 - `site_qa_report.json`：官网式首页 37/37 检查，console errors 0，包含六个 GitHub 目录链接与下载 HEAD 200；`site_qa_cdp` 相关脚本使用无头 Edge 与 CDP。`frontend_qa_stdout.log` 是旧上传-结果流程的回归输出。
 - `validation_checks.json`：照片/视频两份真实输出重算 169/169 检查。
 - `unit_tests.log`：CPU 单测 11/11。

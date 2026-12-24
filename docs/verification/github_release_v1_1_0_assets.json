@@ -1,0 +1,202 @@
+{
+  "schema": "miner-github-release-verification-v1",
+  "verified_at": "2026-12-24T19:55:02.984Z",
+  "repository": "moodzzlizi/AUST-miner-pose-lab",
+  "release": {
+    "id": 496546665,
+    "tag_name": "v1.1.0",
+    "target_commitish": "7564a61ecd26342f9efee5e15aadb08360d2f823",
+    "name": "v1.1.0 · 复现指南、GitHub 目录链接与离线软件包",
+    "html_url": "https://github.com/moodzzlizi/AUST-miner-pose-lab/releases/tag/v1.1.0",
+    "api_url": "https://api.github.com/repos/moodzzlizi/AUST-miner-pose-lab/releases/496546665",
+    "draft": false,
+    "prerelease": false,
+    "created_at": "2026-12-24T19:47:39Z",
+    "published_at": "2026-12-24T19:48:39Z",
+    "tag_object_sha1": "8b8060a17fe7028531837e0caf78a7a25d5e9d9f",
+    "peeled_commit_sha1": "7564a61ecd26342f9efee5e15aadb08360d2f823"
+  },
+  "checks": {
+    "expected_asset_count": 7,
+    "remote_asset_count": 7,
+    "asset_names_exact": true,
+    "all_uploaded": true,
+    "all_sizes_match": true,
+    "all_digests_match": true
+  },
+  "checks_detail": [
+    {
+      "name": "miner_demo_offline_20261225.zip.part001",
+      "kind": "zip_part",
+      "bytes": 67879052,
+      "sha256": "acbb8475738f5b757a53189317a1b7de5ac37e4ab1bfe5b6b752a13a61683fe4",
+      "asset_id": 936450402,
+      "state": "uploaded",
+      "remote_digest": "sha256:acbb8475738f5b757a53189317a1b7de5ac37e4ab1bfe5b6b752a13a61683fe4",
+      "size_ok": true,
+      "digest_ok": true
+    },
+    {
+      "name": "miner_demo_offline_20261225.zip.part002",
+      "kind": "zip_part",
+      "bytes": 67879052,
+      "sha256": "e4805b73d3b97ddd6622c8bbe49f4cfd3b2eb763b3517a8bcfc02883187fca40",
+      "asset_id": 936452503,
+      "state": "uploaded",
+      "remote_digest": "sha256:e4805b73d3b97ddd6622c8bbe49f4cfd3b2eb763b3517a8bcfc02883187fca40",
+      "size_ok": true,
+      "digest_ok": true
+    },
+    {
+      "name": "miner_demo_offline_20261225.zip.part003",
+      "kind": "zip_part",
+      "bytes": 67879052,
+      "sha256": "9e0b17889ed08b7a208d8da69d3f66a9c7b4abecd96996bb352bd71d839d6c71",
+      "asset_id": 936458363,
+      "state": "uploaded",
+      "remote_digest": "sha256:9e0b17889ed08b7a208d8da69d3f66a9c7b4abecd96996bb352bd71d839d6c71",
+      "size_ok": true,
+      "digest_ok": true
+    },
+    {
+      "name": "miner_demo_offline_20261225.zip.part004",
+      "kind": "zip_part",
+      "bytes": 67879052,
+      "sha256": "1c2d992ea2ab9b488b5b2e09edc2b9031fef2a8db0360fd76840a5f494cd3751",
+      "asset_id": 936461604,
+      "state": "uploaded",
+      "remote_digest": "sha256:1c2d992ea2ab9b488b5b2e09edc2b9031fef2a8db0360fd76840a5f494cd3751",
+      "size_ok": true,
+      "digest_ok": true
+    },
+    {
+      "name": "miner_demo_offline_20261225.zip.part005",
+      "kind": "zip_part",
+      "bytes": 67879049,
+      "sha256": "5f5d243f6d1311debdd6ec57470cb7f2c03991e06f543790d380330c98d497dd",
+      "asset_id": 936465737,
+      "state": "uploaded",
+      "remote_digest": "sha256:5f5d243f6d1311debdd6ec57470cb7f2c03991e06f543790d380330c98d497dd",
+      "size_ok": true,
+      "digest_ok": true
+    },
+    {
+      "name": "REPRODUCTION_GUIDE.md",
+      "kind": "guide",
+      "bytes": 30681,
+      "sha256": "cd311f6098a19c5ffceaa7402a535f4ffa8286d7d5f7d2d7d46fdde575a8fe94",
+      "asset_id": 936450203,
+      "state": "uploaded",
+      "remote_digest": "sha256:cd311f6098a19c5ffceaa7402a535f4ffa8286d7d5f7d2d7d46fdde575a8fe94",
+      "size_ok": true,
+      "digest_ok": true
+    },
+    {
+      "name": "SHA256SUMS-v1.1.0.txt",
+      "kind": "checksum_manifest",
+      "bytes": 836,
+      "sha256": "86a216ef01beb1c63b11b69fd505b15738bdca89893753bde3951ee39fbf462a",
+      "asset_id": 936450276,
+      "state": "uploaded",
+      "remote_digest": "sha256:86a216ef01beb1c63b11b69fd505b15738bdca89893753bde3951ee39fbf462a",
+      "size_ok": true,
+      "digest_ok": true
+    }
+  ],
+  "assets": [
+    {
+      "id": 936450402,
+      "name": "miner_demo_offline_20261225.zip.part001",
+      "size": 67879052,
+      "state": "uploaded",
+      "digest": "sha256:acbb8475738f5b757a53189317a1b7de5ac37e4ab1bfe5b6b752a13a61683fe4",
+      "content_type": "application/zip",
+      "browser_download_url": "https://github.com/moodzzlizi/AUST-miner-pose-lab/releases/download/v1.1.0/miner_demo_offline_20261225.zip.part001"
+    },
+    {
+      "id": 936452503,
+      "name": "miner_demo_offline_20261225.zip.part002",
+      "size": 67879052,
+      "state": "uploaded",
+      "digest": "sha256:e4805b73d3b97ddd6622c8bbe49f4cfd3b2eb763b3517a8bcfc02883187fca40",
+      "content_type": "application/zip",
+      "browser_download_url": "https://github.com/moodzzlizi/AUST-miner-pose-lab/releases/download/v1.1.0/miner_demo_offline_20261225.zip.part002"
+    },
+    {
+      "id": 936458363,
+      "name": "miner_demo_offline_20261225.zip.part003",
+      "size": 67879052,
+      "state": "uploaded",
+      "digest": "sha256:9e0b17889ed08b7a208d8da69d3f66a9c7b4abecd96996bb352bd71d839d6c71",
+      "content_type": "application/zip",
+      "browser_download_url": "https://github.com/moodzzlizi/AUST-miner-pose-lab/releases/download/v1.1.0/miner_demo_offline_20261225.zip.part003"
+    },
+    {
+      "id": 936461604,
+      "name": "miner_demo_offline_20261225.zip.part004",
+      "size": 67879052,
+      "state": "uploaded",
+      "digest": "sha256:1c2d992ea2ab9b488b5b2e09edc2b9031fef2a8db0360fd76840a5f494cd3751",
+      "content_type": "application/zip",
+      "browser_download_url": "https://github.com/moodzzlizi/AUST-miner-pose-lab/releases/download/v1.1.0/miner_demo_offline_20261225.zip.part004"
+    },
+    {
+      "id": 936465737,
+      "name": "miner_demo_offline_20261225.zip.part005",
+      "size": 67879049,
+      "state": "uploaded",
+      "digest": "sha256:5f5d243f6d1311debdd6ec57470cb7f2c03991e06f543790d380330c98d497dd",
+      "content_type": "application/zip",
+      "browser_download_url": "https://github.com/moodzzlizi/AUST-miner-pose-lab/releases/download/v1.1.0/miner_demo_offline_20261225.zip.part005"
+    },
+    {
+      "id": 936450203,
+      "name": "REPRODUCTION_GUIDE.md",
+      "size": 30681,
+      "state": "uploaded",
+      "digest": "sha256:cd311f6098a19c5ffceaa7402a535f4ffa8286d7d5f7d2d7d46fdde575a8fe94",
+      "content_type": "text/markdown",
+      "browser_download_url": "https://github.com/moodzzlizi/AUST-miner-pose-lab/releases/download/v1.1.0/REPRODUCTION_GUIDE.md"
+    },
+    {
+      "id": 936450276,
+      "name": "SHA256SUMS-v1.1.0.txt",
+      "size": 836,
+      "state": "uploaded",
+      "digest": "sha256:86a216ef01beb1c63b11b69fd505b15738bdca89893753bde3951ee39fbf462a",
+      "content_type": "text/plain",
+      "browser_download_url": "https://github.com/moodzzlizi/AUST-miner-pose-lab/releases/download/v1.1.0/SHA256SUMS-v1.1.0.txt"
+    }
+  ],
+  "offline_zip": {
+    "filename": "miner_demo_offline_20261225.zip",
+    "bytes": 339395257,
+    "sha256": "97de74b0e6dd4e49eb1dd44f80aa973e9e9aba8acf43dcdc2535a21f2fd67cc6",
+    "file_count": 6489,
+    "asset_part_count": 5,
+    "total_asset_bytes": 339426774
+  },
+  "notes": [
+    "Remote sizes and SHA-256 digests come from the authenticated GitHub Release API response for tag v1.1.0.",
+    "The five part digests and sizes equal the local parts.json; concatenation was independently checked to produce the full zip hash.",
+    "The guide and checksum manifest match their tracked local files."
+  ],
+  "direct_download_checks": {
+    "identity_checked_at": "2026-12-24T19:55:02.984Z",
+    "guide": {
+      "http_status": 200,
+      "sha256": "cd311f6098a19c5ffceaa7402a535f4ffa8286d7d5f7d2d7d46fdde575a8fe94",
+      "matches_expected": true
+    },
+    "checksum_manifest": {
+      "http_status": 200,
+      "sha256": "86a216ef01beb1c63b11b69fd505b15738bdca89893753bde3951ee39fbf462a",
+      "matches_expected": true
+    },
+    "part001_head": {
+      "final_http_status": 200,
+      "content_length": 67879052,
+      "matches_expected": true
+    }
+  }
+}
