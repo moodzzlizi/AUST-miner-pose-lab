@@ -1,0 +1,258 @@
+{
+  "generated_at": "2026-12-24T18:46:40.607Z",
+  "url": "http://127.0.0.1:8000/",
+  "checks": [
+    {
+      "name": "top nav has five menu items",
+      "ok": true,
+      "detail": "开发日志 | 核心代码展示 | API 调用文档 | 软件下载 | GitHub 链接"
+    },
+    {
+      "name": "every top nav target exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the GitHub menu item is the real repository URL",
+      "ok": true,
+      "detail": "https://github.com/moodzzlizi/AUST-miner-pose-lab"
+    },
+    {
+      "name": "section rail has five anchors",
+      "ok": true,
+      "detail": "5"
+    },
+    {
+      "name": "devlog scroller is internally scrollable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "initial devlog chapter is 1 / 6",
+      "ok": true,
+      "detail": "0 01 / 06"
+    },
+    {
+      "name": "only overview doc pane visible initially",
+      "ok": true,
+      "detail": "overview"
+    },
+    {
+      "name": "desktop has no horizontal overflow",
+      "ok": true,
+      "detail": "height=5679"
+    },
+    {
+      "name": "scroll spy activates 开发日志 when #devlog is reached",
+      "ok": true,
+      "detail": "{\"active\":\"开发日志\",\"rail\":\"devlog\"}"
+    },
+    {
+      "name": "section rail follows the active section",
+      "ok": true,
+      "detail": "devlog"
+    },
+    {
+      "name": "clicking chapter node scrolls the scroller to chapter 2",
+      "ok": true,
+      "detail": "{\"active\":\"1\",\"cur\":1,\"progress\":\"02 / 06\",\"prev\":false,\"next\":false}"
+    },
+    {
+      "name": "chapter 2 click updates active node, aria-current and progress",
+      "ok": true,
+      "detail": "{\"active\":\"1\",\"cur\":1,\"progress\":\"02 / 06\",\"prev\":false,\"next\":false}"
+    },
+    {
+      "name": "chapter 5 metrics can be reached from the rail and finishes at its top",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "direct scrolling inside the box activates last chapter",
+      "ok": true,
+      "detail": "{\"top\":3660,\"max\":3660,\"active\":\"5\",\"progress\":\"06 / 06\",\"next\":true,\"prev\":false}"
+    },
+    {
+      "name": "devlog previous button steps back one chapter",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "devlog returns to chapter 1 when scrolled to top",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "devlog scroller shares arrow-key navigation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "scroll spy activates 核心代码展示",
+      "ok": true,
+      "detail": "核心代码展示"
+    },
+    {
+      "name": "code section links the real GitHub repository and has no stale placeholder",
+      "ok": true,
+      "detail": "{\"repoLinks\":[\"https://github.com/moodzzlizi/AUST-miner-pose-lab\"],\"stale\":false}"
+    },
+    {
+      "name": "scroll spy activates API 调用文档",
+      "ok": true,
+      "detail": "API 调用文档"
+    },
+    {
+      "name": "API base label equals the serving origin",
+      "ok": true,
+      "detail": "http://127.0.0.1:8000"
+    },
+    {
+      "name": "API docs have five tabs and five panes",
+      "ok": true,
+      "detail": "{\"active\":\"API 调用文档\",\"base\":\"http://127.0.0.1:8000\",\"tabs\":5,\"panes\":5}"
+    },
+    {
+      "name": "API docs tab photo selects exactly its pane",
+      "ok": true,
+      "detail": "{\"vis\":[\"photo\"],\"sel\":\"photo\",\"tabindex\":1}"
+    },
+    {
+      "name": "API docs tab video selects exactly its pane",
+      "ok": true,
+      "detail": "{\"vis\":[\"video\"],\"sel\":\"video\",\"tabindex\":1}"
+    },
+    {
+      "name": "API docs tab response selects exactly its pane",
+      "ok": true,
+      "detail": "{\"vis\":[\"response\"],\"sel\":\"response\",\"tabindex\":1}"
+    },
+    {
+      "name": "API docs tab errors selects exactly its pane",
+      "ok": true,
+      "detail": "{\"vis\":[\"errors\"],\"sel\":\"errors\",\"tabindex\":1}"
+    },
+    {
+      "name": "API docs arrow keys wrap from errors to overview and move focus",
+      "ok": true,
+      "detail": "{\"sel\":\"overview\",\"vis\":[\"overview\"],\"focus\":\"overview\"}"
+    },
+    {
+      "name": "copy button is visible for a real pointer click",
+      "ok": true,
+      "detail": "{\"x\":1328,\"y\":495.5,\"w\":40,\"h\":26,\"top\":482.5,\"bottom\":508.5,\"viewport\":908,\"isVisible\":true}"
+    },
+    {
+      "name": "copy button writes the photo example and shows copied feedback",
+      "ok": true,
+      "detail": "已复制 ✓"
+    },
+    {
+      "name": "clipboard content matches the displayed code block (normalized newlines)",
+      "ok": true,
+      "detail": "536 vs 521"
+    },
+    {
+      "name": "scroll spy activates 软件下载",
+      "ok": true,
+      "detail": "软件下载"
+    },
+    {
+      "name": "GitHub card links the real repository and has no stale placeholder",
+      "ok": true,
+      "detail": "[\"https://github.com/moodzzlizi/AUST-miner-pose-lab\"] stale=false"
+    },
+    {
+      "name": "offline download exists and returns HTTP 200 to HEAD",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "download size label is filled after build",
+      "ok": true,
+      "detail": "323.7 MiB"
+    },
+    {
+      "name": "1024px layout has no horizontal page overflow",
+      "ok": true,
+      "detail": "{\"w\":1024,\"overflow\":false,\"scrollW\":1024}"
+    },
+    {
+      "name": "390px layout has no horizontal page overflow",
+      "ok": true,
+      "detail": "{\"w\":390,\"overflow\":false,\"scrollW\":390,\"navScroll\":400,\"docs\":8319}"
+    }
+  ],
+  "console_errors": [],
+  "page_initial": {
+    "title": "矿工姿态与行为识别 · MINER POSE LAB",
+    "nav": [
+      "开发日志",
+      "核心代码展示",
+      "API 调用文档",
+      "软件下载",
+      "GitHub 链接"
+    ],
+    "navTargets": true,
+    "githubTop": "https://github.com/moodzzlizi/AUST-miner-pose-lab",
+    "railCount": 5,
+    "devlogScrollable": true,
+    "initialNode": "0",
+    "progress": "01 / 06",
+    "docVisible": [
+      "overview"
+    ],
+    "pageHeight": 5679,
+    "overflow": false
+  },
+  "github": "https://github.com/moodzzlizi/AUST-miner-pose-lab",
+  "responsive": {
+    "w": 1024,
+    "overflow": false,
+    "scrollW": 1024
+  },
+  "mobile": {
+    "w": 390,
+    "overflow": false,
+    "scrollW": 390,
+    "navScroll": 400,
+    "docs": 8319
+  },
+  "doc_results": [
+    {
+      "vis": [
+        "photo"
+      ],
+      "sel": "photo",
+      "tabindex": 1
+    },
+    {
+      "vis": [
+        "video"
+      ],
+      "sel": "video",
+      "tabindex": 1
+    },
+    {
+      "vis": [
+        "response"
+      ],
+      "sel": "response",
+      "tabindex": 1
+    },
+    {
+      "vis": [
+        "errors"
+      ],
+      "sel": "errors",
+      "tabindex": 1
+    }
+  ],
+  "copy": {
+    "button": "已复制 ✓",
+    "buttons_copied": true,
+    "clipboard_match": true
+  },
+  "download_status": 200,
+  "download_bytes": 339373595
+}

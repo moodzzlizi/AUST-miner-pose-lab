@@ -1,0 +1,100 @@
+{
+  "schema": "miner-site-update-final-manifest-v1",
+  "generated_at": "2026-12-24T18:49:58.062Z",
+  "files": {
+    "README.md": {
+      "bytes": 13389,
+      "sha256": "5394cdcbd57479ccb41f2c6b5c81cf315d0aeab868678b8afce8da26e2c3151b"
+    },
+    "DEMO_REPORT.md": {
+      "bytes": 13248,
+      "sha256": "1373f4a62f96411c1dc9a2f3d0650ccc2e0708acffda2e7dc0b1f395ae0f3a2d"
+    },
+    "miner_demo/frontend/index.html": {
+      "bytes": 46444,
+      "sha256": "02dd5b815b18fb3d7db3d0e6ed5ee90156f70b8513168ee3ec2016338f31b68b"
+    },
+    "miner_demo/frontend/site.css": {
+      "bytes": 30046,
+      "sha256": "439f49fb2c7e6a8290701e262ad3422329c551ccc2a808c3666d90c90212f0ca"
+    },
+    "miner_demo/frontend/site.js": {
+      "bytes": 10642,
+      "sha256": "dd02945e5ab6b863a223657cee4b766574de827ff8b0dbe73bd7f5198f37133d"
+    },
+    "miner_demo/frontend/downloads/miner_demo_offline_20261225.zip": {
+      "bytes": 339373595,
+      "sha256": "0eb8a58dc8c16a0fa67f244185867a041711d3acf5ac37681a3c1a10202832a9"
+    },
+    "runtime/qa/site_qa_report.json": {
+      "bytes": 6949,
+      "sha256": "6cfc26a77f0253e145491c5be70b670c00e5ce363cd4dc02577d9fcad6654b1a"
+    },
+    "runtime/offline_bundle_summary.json": {
+      "bytes": 514,
+      "sha256": "62aeed9966f0480add2b183eda4d8695a158e2f0b1abab4101ed7e15a7dbcb5a"
+    },
+    "runtime/offline_bundle_verification.json": {
+      "bytes": 8268,
+      "sha256": "d0fd172a9bba376949408acdd76ed77705d252379e6019147f0332a2e8208ef0"
+    },
+    "runtime/acceptance_summary.json": {
+      "bytes": 14522,
+      "sha256": "700e393aeb816ee9ee4d56f739e94d95fa838b120068bb13d51bf04c67705760"
+    }
+  },
+  "screenshots": [
+    {
+      "name": "site_home.png",
+      "bytes": 405974,
+      "sha256": "db1adddb9e1e57397b3fe326fa47e1571cf683a7d17e439caf51f7e200524788"
+    },
+    {
+      "name": "site_devlog_01.png",
+      "bytes": 517617,
+      "sha256": "19d188d812df6ac03abae6241d4328202e75ad241abe1edbd4d5a412ded53e86"
+    },
+    {
+      "name": "site_devlog_framework.png",
+      "bytes": 534347,
+      "sha256": "0b6cfde3b269438d23e647dad67d0ca53d7583b42a104173390b507cb2b60eb6"
+    },
+    {
+      "name": "site_devlog_metrics.png",
+      "bytes": 532823,
+      "sha256": "145dae4e647c53b66ec96ec9229a175f87d57950840335138f87059c3cc96e57"
+    },
+    {
+      "name": "site_code.png",
+      "bytes": 324196,
+      "sha256": "fc323099d493697eda980e7c0f94a3c86a52bbf6543a18c288a3ab74d3123b69"
+    },
+    {
+      "name": "site_api_docs.png",
+      "bytes": 228617,
+      "sha256": "27f158703509414d5d05a59f530b9d0d1f23b21aad4f2ac6fa5e9b10295893bd"
+    },
+    {
+      "name": "site_download.png",
+      "bytes": 335601,
+      "sha256": "4ef49c74c36a81a2b2b19152819dece616f224309b2001d61c2745d688472f6d"
+    },
+    {
+      "name": "site_mobile_home.png",
+      "bytes": 137168,
+      "sha256": "02d2f26ad1b3eb74d451b3cec57839fe0f031b7fbc7f59360eed600b108a0f9a"
+    }
+  ],
+  "final_checks": {
+    "health": true,
+    "openapi_paths": true,
+    "zip_head_status": 200,
+    "zip_head_bytes": 339373595,
+    "zip_head_matches": true,
+    "site_qa_ok": true,
+    "offline_verify_ok": true,
+    "extract_cleaned": true,
+    "docs_site_sections": true,
+    "zip_sha_matches": true
+  }
+}

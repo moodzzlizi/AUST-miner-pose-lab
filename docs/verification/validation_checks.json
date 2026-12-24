@@ -1,0 +1,853 @@
+{
+  "checks_total": 169,
+  "checks_passed": 169,
+  "all_passed": true,
+  "failed": [],
+  "checks": [
+    {
+      "name": "photo: all numeric finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "video: all numeric finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "photo: schema/mode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "photo: completed with 2 persons",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "photo: 8 classes / 14 keypoints / 14 edges",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "photo: risk policy not validated",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "photo p0: 8 probabilities sum to 1",
+      "passed": true,
+      "detail": "1.0000000931322575"
+    },
+    {
+      "name": "photo p0: argmax = class_id",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "photo p0: probability matches vector",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "photo p0: is_temporal false",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "photo p0: risk is weighted probability formula",
+      "passed": true,
+      "detail": "36.562 vs 36.562"
+    },
+    {
+      "name": "photo p0: risk level boundaries",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "photo p0: risk disclaimer present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "photo p0: 14 keypoint tuples of 4",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "photo p0: valid count agrees with mask",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "photo p0: mean keypoint confidence agrees",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "photo p0: valid mean keypoint confidence agrees",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "photo p1: 8 probabilities sum to 1",
+      "passed": true,
+      "detail": "1.000000016472768"
+    },
+    {
+      "name": "photo p1: argmax = class_id",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "photo p1: probability matches vector",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "photo p1: is_temporal false",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "photo p1: risk is weighted probability formula",
+      "passed": true,
+      "detail": "18.382 vs 18.382"
+    },
+    {
+      "name": "photo p1: risk level boundaries",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "photo p1: risk disclaimer present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "photo p1: 14 keypoint tuples of 4",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "photo p1: valid count agrees with mask",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "photo p1: mean keypoint confidence agrees",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "photo p1: valid mean keypoint confidence agrees",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "video: schema/mode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "video: completed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "video: 24 frames at 8 fps",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "video: T=8 stride=1",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "video: 24 frame indices and timestamps",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "video: 15 window predictions",
+      "passed": true,
+      "detail": "15"
+    },
+    {
+      "name": "video: 13 tracks",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "video: every frame has at least keypoints structure",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 0: 8 probabilities sum to 1",
+      "passed": true,
+      "detail": "1.000000012521923"
+    },
+    {
+      "name": "window 0: argmax = class_id",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 0: probability equals vector",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 0: T=8 span",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 0: all frame indices in bounds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 0: track is present across all 8 frames",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 0: risk equals weighted probability formula",
+      "passed": true,
+      "detail": "11.852 vs 11.852"
+    },
+    {
+      "name": "window 0: risk level agrees",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 1: 8 probabilities sum to 1",
+      "passed": true,
+      "detail": "1.000000004294634"
+    },
+    {
+      "name": "window 1: argmax = class_id",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 1: probability equals vector",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 1: T=8 span",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 1: all frame indices in bounds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 1: track is present across all 8 frames",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 1: risk equals weighted probability formula",
+      "passed": true,
+      "detail": "12.66 vs 12.66"
+    },
+    {
+      "name": "window 1: risk level agrees",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 2: 8 probabilities sum to 1",
+      "passed": true,
+      "detail": "1.0000000333807293"
+    },
+    {
+      "name": "window 2: argmax = class_id",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 2: probability equals vector",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 2: T=8 span",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 2: all frame indices in bounds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 2: track is present across all 8 frames",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 2: risk equals weighted probability formula",
+      "passed": true,
+      "detail": "13.737 vs 13.737"
+    },
+    {
+      "name": "window 2: risk level agrees",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 3: 8 probabilities sum to 1",
+      "passed": true,
+      "detail": "1.0000000147515493"
+    },
+    {
+      "name": "window 3: argmax = class_id",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 3: probability equals vector",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 3: T=8 span",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 3: all frame indices in bounds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 3: track is present across all 8 frames",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 3: risk equals weighted probability formula",
+      "passed": true,
+      "detail": "15.266 vs 15.266"
+    },
+    {
+      "name": "window 3: risk level agrees",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 4: 8 probabilities sum to 1",
+      "passed": true,
+      "detail": "1.0000000577692845"
+    },
+    {
+      "name": "window 4: argmax = class_id",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 4: probability equals vector",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 4: T=8 span",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 4: all frame indices in bounds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 4: track is present across all 8 frames",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 4: risk equals weighted probability formula",
+      "passed": true,
+      "detail": "16.328 vs 16.328"
+    },
+    {
+      "name": "window 4: risk level agrees",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 5: 8 probabilities sum to 1",
+      "passed": true,
+      "detail": "0.9999999748558821"
+    },
+    {
+      "name": "window 5: argmax = class_id",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 5: probability equals vector",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 5: T=8 span",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 5: all frame indices in bounds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 5: track is present across all 8 frames",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 5: risk equals weighted probability formula",
+      "passed": true,
+      "detail": "15.563 vs 15.563"
+    },
+    {
+      "name": "window 5: risk level agrees",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 6: 8 probabilities sum to 1",
+      "passed": true,
+      "detail": "0.9999999669892077"
+    },
+    {
+      "name": "window 6: argmax = class_id",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 6: probability equals vector",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 6: T=8 span",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 6: all frame indices in bounds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 6: track is present across all 8 frames",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 6: risk equals weighted probability formula",
+      "passed": true,
+      "detail": "13.504 vs 13.504"
+    },
+    {
+      "name": "window 6: risk level agrees",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 7: 8 probabilities sum to 1",
+      "passed": true,
+      "detail": "0.9999999755004865"
+    },
+    {
+      "name": "window 7: argmax = class_id",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 7: probability equals vector",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 7: T=8 span",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 7: all frame indices in bounds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 7: track is present across all 8 frames",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 7: risk equals weighted probability formula",
+      "passed": true,
+      "detail": "11.692 vs 11.692"
+    },
+    {
+      "name": "window 7: risk level agrees",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 8: 8 probabilities sum to 1",
+      "passed": true,
+      "detail": "1.000000001057515"
+    },
+    {
+      "name": "window 8: argmax = class_id",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 8: probability equals vector",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 8: T=8 span",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 8: all frame indices in bounds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 8: track is present across all 8 frames",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 8: risk equals weighted probability formula",
+      "passed": true,
+      "detail": "11.475 vs 11.475"
+    },
+    {
+      "name": "window 8: risk level agrees",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 9: 8 probabilities sum to 1",
+      "passed": true,
+      "detail": "0.9999999752963049"
+    },
+    {
+      "name": "window 9: argmax = class_id",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 9: probability equals vector",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 9: T=8 span",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 9: all frame indices in bounds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 9: track is present across all 8 frames",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 9: risk equals weighted probability formula",
+      "passed": true,
+      "detail": "12.824 vs 12.824"
+    },
+    {
+      "name": "window 9: risk level agrees",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 10: 8 probabilities sum to 1",
+      "passed": true,
+      "detail": "1.0000000474828994"
+    },
+    {
+      "name": "window 10: argmax = class_id",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 10: probability equals vector",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 10: T=8 span",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 10: all frame indices in bounds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 10: track is present across all 8 frames",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 10: risk equals weighted probability formula",
+      "passed": true,
+      "detail": "12.613 vs 12.613"
+    },
+    {
+      "name": "window 10: risk level agrees",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 11: 8 probabilities sum to 1",
+      "passed": true,
+      "detail": "0.9999999997507985"
+    },
+    {
+      "name": "window 11: argmax = class_id",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 11: probability equals vector",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 11: T=8 span",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 11: all frame indices in bounds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 11: track is present across all 8 frames",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 11: risk equals weighted probability formula",
+      "passed": true,
+      "detail": "12.836 vs 12.836"
+    },
+    {
+      "name": "window 11: risk level agrees",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 12: 8 probabilities sum to 1",
+      "passed": true,
+      "detail": "1.0000000416257535"
+    },
+    {
+      "name": "window 12: argmax = class_id",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 12: probability equals vector",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 12: T=8 span",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 12: all frame indices in bounds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 12: track is present across all 8 frames",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 12: risk equals weighted probability formula",
+      "passed": true,
+      "detail": "12.538 vs 12.538"
+    },
+    {
+      "name": "window 12: risk level agrees",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 13: 8 probabilities sum to 1",
+      "passed": true,
+      "detail": "0.9999999758802005"
+    },
+    {
+      "name": "window 13: argmax = class_id",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 13: probability equals vector",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 13: T=8 span",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 13: all frame indices in bounds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 13: track is present across all 8 frames",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 13: risk equals weighted probability formula",
+      "passed": true,
+      "detail": "13.162 vs 13.162"
+    },
+    {
+      "name": "window 13: risk level agrees",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 14: 8 probabilities sum to 1",
+      "passed": true,
+      "detail": "1.0000000340332917"
+    },
+    {
+      "name": "window 14: argmax = class_id",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 14: probability equals vector",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 14: T=8 span",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 14: all frame indices in bounds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 14: track is present across all 8 frames",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window 14: risk equals weighted probability formula",
+      "passed": true,
+      "detail": "14.39 vs 14.39"
+    },
+    {
+      "name": "window 14: risk level agrees",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "track 1: window count from frame presence matches",
+      "passed": true,
+      "detail": "observed=15 expected=15 reported=15"
+    },
+    {
+      "name": "track 2: window count from frame presence matches",
+      "passed": true,
+      "detail": "observed=0 expected=0 reported=0"
+    },
+    {
+      "name": "track 3: window count from frame presence matches",
+      "passed": true,
+      "detail": "observed=0 expected=0 reported=0"
+    },
+    {
+      "name": "track 4: window count from frame presence matches",
+      "passed": true,
+      "detail": "observed=0 expected=0 reported=0"
+    },
+    {
+      "name": "track 5: window count from frame presence matches",
+      "passed": true,
+      "detail": "observed=0 expected=0 reported=0"
+    },
+    {
+      "name": "track 6: window count from frame presence matches",
+      "passed": true,
+      "detail": "observed=0 expected=0 reported=0"
+    },
+    {
+      "name": "track 7: window count from frame presence matches",
+      "passed": true,
+      "detail": "observed=0 expected=0 reported=0"
+    },
+    {
+      "name": "track 8: window count from frame presence matches",
+      "passed": true,
+      "detail": "observed=0 expected=0 reported=0"
+    },
+    {
+      "name": "track 9: window count from frame presence matches",
+      "passed": true,
+      "detail": "observed=0 expected=0 reported=0"
+    },
+    {
+      "name": "track 10: window count from frame presence matches",
+      "passed": true,
+      "detail": "observed=0 expected=0 reported=0"
+    },
+    {
+      "name": "track 11: window count from frame presence matches",
+      "passed": true,
+      "detail": "observed=0 expected=0 reported=0"
+    },
+    {
+      "name": "track 12: window count from frame presence matches",
+      "passed": true,
+      "detail": "observed=0 expected=0 reported=0"
+    },
+    {
+      "name": "track 13: window count from frame presence matches",
+      "passed": true,
+      "detail": "observed=0 expected=0 reported=0"
+    }
+  ]
+}

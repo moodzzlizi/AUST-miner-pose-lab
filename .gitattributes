@@ -1,0 +1,14 @@
+# Keep text readable across platforms; mark binary payloads so Git never tries to diff them.
+* text=auto eol=lf
+*.pth binary
+*.pt binary
+*.npy binary
+*.npz binary
+*.pkl binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.pdf binary
+*.docx binary
+*.zip binary

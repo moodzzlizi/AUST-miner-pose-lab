@@ -1,0 +1,416 @@
+{
+  "schema": "miner-demo-acceptance-summary-v1",
+  "generated_at": "2026-12-24T16:56:05.355Z",
+  "status": "accepted_minimum_vertical_slice_and_site_update",
+  "service": {
+    "url": "http://127.0.0.1:8000/",
+    "docs_status": 200,
+    "openapi_application_paths": 10,
+    "started_by": "miner_system/start_demo.ps1 -Port 8000",
+    "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "cuda": true
+  },
+  "unit_tests": {
+    "passed": 11,
+    "total": 11,
+    "exit_code": 0,
+    "log": "miner_system/runtime/unit_tests.log"
+  },
+  "output_validator": {
+    "passed": 169,
+    "total": 169,
+    "all_passed": true,
+    "file": "miner_system/runtime/validation_checks.json"
+  },
+  "cli_acceptance": {
+    "photo": {
+      "result": "miner_system/runtime/cli_acceptance/photo_result.json",
+      "status": "completed",
+      "persons": 2,
+      "wall_ms": 535.512,
+      "peak_allocated_mib": 444.13,
+      "timings_ms": {
+        "detect": 355.389,
+        "pose": 167.289,
+        "classify": 11.896
+      },
+      "cli_wall_s_including_init": 11.11
+    },
+    "video": {
+      "result": "miner_system/runtime/cli_acceptance/video_result.json",
+      "status": "completed",
+      "frames": 24,
+      "tracks": 13,
+      "windows": 15,
+      "wall_ms": 2748.112,
+      "fps_end_to_end": 8.733,
+      "mean_ms_per_frame": 114.505,
+      "peak_allocated_mib": 452.32,
+      "timing_keys": [
+        "decode",
+        "detect",
+        "track",
+        "pose",
+        "classify"
+      ],
+      "warnings": [
+        "2/24 帧未检测到人体，这些帧无骨架/行为输出。"
+      ]
+    }
+  },
+  "http_after_launcher": {
+    "photo": {
+      "http_status": 200,
+      "job_id": "c9556a2852b7",
+      "status": "completed",
+      "persons": 2,
+      "wall_ms": 555.847,
+      "http_request_elapsed_ms_including_lazy_load": 8391,
+      "peak_allocated_mib": 444.13
+    },
+    "video": {
+      "http_status": 200,
+      "job_id": "3cd0f317390f",
+      "status": "completed",
+      "frames": 24,
+      "tracks": 13,
+      "windows": 15,
+      "wall_ms": 2335.972,
+      "fps_end_to_end": 10.274,
+      "mean_ms_per_frame": 97.332,
+      "http_request_elapsed_ms": 2491,
+      "peak_allocated_mib": 452.32
+    }
+  },
+  "browser_qa": {
+    "engine": "headless Microsoft Edge via CDP",
+    "console_errors": 0,
+    "page_overflow": false,
+    "latest_photo_wall_ms": 246,
+    "latest_video_fps_end_to_end": 12.58,
+    "screenshots": [
+      "miner_system/runtime/qa/frontend_home.png",
+      "miner_system/runtime/qa/frontend_photo_result.png",
+      "miner_system/runtime/qa/frontend_video_result.png"
+    ],
+    "log": "miner_system/runtime/qa/cdp_qa_stdout.log"
+  },
+  "limitations": [
+    "20 photo/video samples are demo acceptance samples from DsLMF; may overlap training and are not a held-out benchmark.",
+    "all CV/OOF metrics are historical model selection results, not this ensemble evaluation.",
+    "risk weights are unvalidated heuristics; not an alarm or safety decision.",
+    "官网式重构不改变模型/指标；站点 QA 36/36 只是交互检查。390px 顶部导航自身可横滚；离线包不含约5GB Python/Conda 环境，解压后需同版本环境/按 OFFLINE_README。"
+  ],
+  "weights": [
+    {
+      "path": "research_v2/final/deliverables/mlp_alpha035_refit_seed42_final.pth",
+      "bytes": 83531,
+      "sha256": "22a2ba0834c08837a2b495a8ea1f4c59b2878569b4353344d465fc977f1bead2"
+    },
+    {
+      "path": "research_v2/final/deliverables/mlp_alpha035_refit_seed43_final.pth",
+      "bytes": 83531,
+      "sha256": "86afd78984913f3aa9e126fe97bfe89f63f318a8c4edd7c99bc2d2c8ab6b7b08"
+    },
+    {
+      "path": "research_v2/final/deliverables/mlp_alpha035_refit_seed44_final.pth",
+      "bytes": 83531,
+      "sha256": "4b8f1aaa4652bc7f6d04d9626fab8e42c33b1242849aa7c064aa1bcf0ca50e65"
+    },
+    {
+      "path": "research_v2/final/deliverables/stgcn_D97_seed42_fold0_best.pth",
+      "bytes": 10610365,
+      "sha256": "0fb6adf968fbd7a2985275a61e7909a991dda2e30be3a649bd4c29700e639f2a"
+    },
+    {
+      "path": "research_v2/final/deliverables/stgcn_D97_seed42_fold1_best.pth",
+      "bytes": 10610365,
+      "sha256": "f329415c551414e585eb18620c5a11c820202de82ef04024f2a6c1da4b8340fb"
+    },
+    {
+      "path": "research_v2/final/deliverables/stgcn_D97_seed42_fold2_best.pth",
+      "bytes": 10610365,
+      "sha256": "58ff8a91182ea87ceb80fb328cb7609219aeb532ec2b7eceebab75e65da84972"
+    },
+    {
+      "path": "research_v2/final/deliverables/stgcn_D97_seed43_fold0_best.pth",
+      "bytes": 10610365,
+      "sha256": "f900b0b9d70dd4f5f1136e1a604f82ac1c825791129a6b8229002bb5b9c8b8b8"
+    },
+    {
+      "path": "research_v2/final/deliverables/stgcn_D97_seed43_fold1_best.pth",
+      "bytes": 10610365,
+      "sha256": "1153488dbe382e9430958c726d29f6f9a0c444bd9abdb78e4642a2dbec39a88f"
+    },
+    {
+      "path": "research_v2/final/deliverables/stgcn_D97_seed43_fold2_best.pth",
+      "bytes": 10610365,
+      "sha256": "44adc92b85d1dc3efc754bc8d3309ac5c44645ed7c306ccb11865f1323379617"
+    },
+    {
+      "path": "research_v2/final/deliverables/stgcn_D97_seed44_fold0_best.pth",
+      "bytes": 10610365,
+      "sha256": "a8084678e8a13093f14a6f9e620dd6e4f33dca60586c5a11e36584bd3f734bbc"
+    },
+    {
+      "path": "research_v2/final/deliverables/stgcn_D97_seed44_fold1_best.pth",
+      "bytes": 10610365,
+      "sha256": "bee26415da64cdd7635f417110bd0689d5e469dbc57317f88076dcf2a097b3e0"
+    },
+    {
+      "path": "research_v2/final/deliverables/stgcn_D97_seed44_fold2_best.pth",
+      "bytes": 10610365,
+      "sha256": "1a1d67143e26aeea42a3ebfea9c64025c141f5f512710d6c3e3c951bf63171e1"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "miner_system/README.md",
+      "bytes": 13389,
+      "sha256": "5394cdcbd57479ccb41f2c6b5c81cf315d0aeab868678b8afce8da26e2c3151b"
+    },
+    {
+      "path": "miner_system/DEMO_REPORT.md",
+      "bytes": 13248,
+      "sha256": "1373f4a62f96411c1dc9a2f3d0650ccc2e0708acffda2e7dc0b1f395ae0f3a2d"
+    },
+    {
+      "path": "miner_system/start_demo.ps1",
+      "bytes": 1409,
+      "sha256": "b63982e63ebc704a520239a258a37be10c4ae64573089f6730ba79c5d7762f6a"
+    },
+    {
+      "path": "miner_system/start_demo.cmd",
+      "bytes": 147,
+      "sha256": "aebdcc6a2f14167f65bd71a46276423bd0e26af7b2b63fb63cb1ae15eb228e1a"
+    },
+    {
+      "path": "miner_system/miner_demo/api.py",
+      "bytes": 7176,
+      "sha256": "e6c6c8f2d947fff6351efea104f590253d9bb1d80ffa74f3b48acd4f0abbab38"
+    },
+    {
+      "path": "miner_system/miner_demo/cli.py",
+      "bytes": 8744,
+      "sha256": "6782177f989b35b21804dae70991d21266ed7f969fb9ccf09f413cb85a24b71f"
+    },
+    {
+      "path": "miner_system/miner_demo/config.py",
+      "bytes": 1362,
+      "sha256": "c979c15362bd0e7827396112532fdd3c3f33d9a8400fd5b31a05001b60665f3a"
+    },
+    {
+      "path": "miner_system/miner_demo/pipeline.py",
+      "bytes": 17902,
+      "sha256": "800606da9d1eebf2c058585b7ae79bd19f82040e0460f777348430fa2c894b8d"
+    },
+    {
+      "path": "miner_system/miner_demo/preprocess.py",
+      "bytes": 3841,
+      "sha256": "e0f5c62f588e5bf2b72694ff707b8754594f3aebe749fd311404bde2b6e72d3e"
+    },
+    {
+      "path": "miner_system/miner_demo/risk.py",
+      "bytes": 1935,
+      "sha256": "6f51c4cf52258f51f1be91b919df71f7f572abba437b7637246cd4a6f9c0ed3c"
+    },
+    {
+      "path": "miner_system/miner_demo/tracker.py",
+      "bytes": 3809,
+      "sha256": "6a6edb37334dad57e6fc61ebbddaa530c975a91ab0703d4979a318448d53a40d"
+    },
+    {
+      "path": "miner_system/miner_demo/model_card.json",
+      "bytes": 3456,
+      "sha256": "74ace2fc07581c1225da884b09b8812bdac60b6df5fc3eef8245aa563e55b18e"
+    },
+    {
+      "path": "miner_system/miner_demo/configs/demo.yaml",
+      "bytes": 3287,
+      "sha256": "5fa9c9458bc1c797d873836a51fb0c0347a1e7cbcc489209774b3ebb753903b2"
+    },
+    {
+      "path": "miner_system/miner_demo/frontend/index.html",
+      "bytes": 46444,
+      "sha256": "02dd5b815b18fb3d7db3d0e6ed5ee90156f70b8513168ee3ec2016338f31b68b"
+    },
+    {
+      "path": "miner_system/miner_demo/frontend/app.js",
+      "bytes": 46819,
+      "sha256": "1378aa7a3058e50b94ca9a22849f4071d34ecb0db823d829ea22b0120e13fb3a"
+    },
+    {
+      "path": "miner_system/miner_demo/frontend/styles.css",
+      "bytes": 25280,
+      "sha256": "59a267b833f6be7a1dec58ed904ba85f8acc74eaaee218a61a2c64f3b2efe1ad"
+    },
+    {
+      "path": "miner_system/miner_demo/frontend/favicon.svg",
+      "bytes": 198,
+      "sha256": "00a04e03a6b7a21f04b88cc3673f8839c5eafd0f0a820a9623f4ce5a47a10bb0"
+    },
+    {
+      "path": "miner_system/miner_demo/vision/detector.py",
+      "bytes": 4481,
+      "sha256": "f77f307b2cb7fec352f339b84c503ef51496dc5a56e4a23f117d866cef90c28e"
+    },
+    {
+      "path": "miner_system/miner_demo/vision/pose.py",
+      "bytes": 1893,
+      "sha256": "0ee490144b0cc3b0258772a6516142ee788b5598be58f865ffd6b7035acf766a"
+    },
+    {
+      "path": "miner_system/miner_demo/vision/mmpose_bootstrap.py",
+      "bytes": 1831,
+      "sha256": "2a3a8d3af79e530c32c8fe6ad1da087df313ba8f9835afd5aca0f50637103803"
+    },
+    {
+      "path": "miner_system/miner_demo/classifiers/mlp_classifier.py",
+      "bytes": 2523,
+      "sha256": "5a726239dbd762d2a24e3909656655566b1c13121453ba8bfb5df11f79b9f469"
+    },
+    {
+      "path": "miner_system/miner_demo/classifiers/stgcn_classifier.py",
+      "bytes": 3578,
+      "sha256": "a5ed9e056afeb1a4f8615f2a1f859f147016fb7224269049f76d75d6d4826865"
+    },
+    {
+      "path": "miner_system/miner_demo/tests/test_core.py",
+      "bytes": 8315,
+      "sha256": "b8d2b8161f280f4df7884ee9523fe4c77e715a2f065c0cdfff5ef55824e16fa1"
+    },
+    {
+      "path": "miner_system/runtime/cli_acceptance/photo_result.json",
+      "bytes": 9061,
+      "sha256": "46455a09fa03b1f50b8bf3c410621f820ec888dcd53e8d3d4233f02f3216cea0"
+    },
+    {
+      "path": "miner_system/runtime/cli_acceptance/video_result.json",
+      "bytes": 152101,
+      "sha256": "bf51f4cbaa4e150964e6111bb74d9da403f545569156ff3055dc7f16e61f6ccc"
+    },
+    {
+      "path": "miner_system/runtime/validation_checks.json",
+      "bytes": 20077,
+      "sha256": "4707aca891c8b801164809581f60f963d706de9b52961eebde779f27a88d65d0"
+    },
+    {
+      "path": "miner_system/runtime/validate_demo_outputs.py",
+      "bytes": 6756,
+      "sha256": "27ec3539c766f09c54646bddc85e08f32d7ea86a55e6c72d8dd9b4dcd932219a"
+    },
+    {
+      "path": "miner_system/runtime/qa_frontend_cdp.mjs",
+      "bytes": 8515,
+      "sha256": "a040a87f8c1d7ac3ecd34a3aebec3e33b57bf06a3b55a416875ad716eed0f8d5"
+    },
+    {
+      "path": "miner_system/runtime/qa/frontend_home.png",
+      "bytes": 405974,
+      "sha256": "db1adddb9e1e57397b3fe326fa47e1571cf683a7d17e439caf51f7e200524788"
+    },
+    {
+      "path": "miner_system/runtime/qa/frontend_photo_result.png",
+      "bytes": 616213,
+      "sha256": "bbb98607532baf9e87503f3fba18b558be2d670651927b011899a1e0ad705988"
+    },
+    {
+      "path": "miner_system/runtime/qa/frontend_video_result.png",
+      "bytes": 588567,
+      "sha256": "6ab23a3fa7f284ad997b8409378f89ad71c3aad9c7075c9cf9b15ff52ee2082d"
+    },
+    {
+      "path": "miner_system/runtime/qa/cdp_qa_stdout.log",
+      "bytes": 4404,
+      "sha256": "29b7873144d8fa92e2b5f192bc33a9dc2dbad37c41890f76f61e3a8bbef164f4"
+    },
+    {
+      "path": "miner_system/runtime/unit_tests.log",
+      "bytes": 1578,
+      "sha256": "eb72716e7bbf388be6e0a3df41c057e3988271fc3f54bc2763e63b7ff141a9fd"
+    },
+    {
+      "path": "demo_samples/manifest.json",
+      "bytes": 56735,
+      "sha256": "fd1a9e38e693ee282c0010b58a033b6903ce486c644e402ffd8b84b857dd6c73"
+    },
+    {
+      "path": "demo_samples/manifest.csv",
+      "bytes": 6407,
+      "sha256": "a5a4c568ae08b09d6aa0b396ce5b9e857b7b3d9794a72ba2fc99e6a901bfb67c"
+    },
+    {
+      "path": "demo_samples/README.md",
+      "bytes": 5610,
+      "sha256": "9dd40dad257b89a504fa2f7b80e2a2f20a98c73c0084cf6e2c76ffd6000e9803"
+    },
+    {
+      "path": "miner_system/scripts/prepare_demo_samples.py",
+      "bytes": 13804,
+      "sha256": "d134fdafdb314e8f55eb31e5977551e9f6509ec0ea098f8f54cec163f64d03d3"
+    }
+  ],
+  "site_updated_at": "2026-12-24T18:49:50.030Z",
+  "site_frontend": {
+    "design": "same-origin official-style long-scrolling page; sticky 5-item top navigation; upload stays first screen",
+    "files": [
+      "miner_system/miner_demo/frontend/index.html",
+      "miner_system/miner_demo/frontend/site.css",
+      "miner_system/miner_demo/frontend/site.js"
+    ],
+    "devlog_chapters": 6,
+    "api_doc_tabs": 5,
+    "qa_script": "miner_system/runtime/qa_site_cdp.mjs",
+    "qa_report": "miner_system/runtime/qa/site_qa_report.json",
+    "qa_checks_passed": 36,
+    "qa_checks_total": 36,
+    "console_errors": 0,
+    "copy": {
+      "button": "已复制 ✓",
+      "clipboard_match": true
+    },
+    "download_head_status": 200,
+    "download_bytes": 339373595,
+    "responsive": "1024 and 390px: no page horizontal overflow; 390px top nav scrolls internally; not a dedicated mobile design",
+    "screenshots": [
+      "site_home.png",
+      "site_devlog_01.png",
+      "site_devlog_framework.png",
+      "site_devlog_metrics.png",
+      "site_code.png",
+      "site_api_docs.png",
+      "site_download.png",
+      "site_mobile_home.png"
+    ],
+    "scope": "site interaction QA only; not an accuracy test"
+  },
+  "offline_bundle": {
+    "path": "miner_system/miner_demo/frontend/downloads/miner_demo_offline_20261225.zip",
+    "bytes": 339373595,
+    "sha256": "0eb8a58dc8c16a0fa67f244185867a041711d3acf5ac37681a3c1a10202832a9",
+    "file_count": 6487,
+    "uncompressed_bytes": 481773933,
+    "build_seconds": 24.11,
+    "builder": "miner_system/scripts/build_offline_bundle.py",
+    "summary": "miner_system/runtime/offline_bundle_summary.json",
+    "verification_report": "miner_system/runtime/offline_bundle_verification.json",
+    "verification_passed": 25,
+    "verification_total": 25,
+    "verification_ok": true,
+    "zip_crc_ok": true,
+    "extracted_copy_checks": [
+      "all extracted files match OFFLINE_MANIFEST sha256",
+      "config paths relocalized under extracted root",
+      "metadata CLI from extracted copy succeeds (CUDA)",
+      "one real photo inference from extracted copy succeeds, status completed, 2 persons"
+    ],
+    "extract_dir_removed_after_success": true,
+    "not_included": [
+      "Python runtime / conda env",
+      "training datasets/runs",
+      "runtime QA outputs",
+      "download itself inside itself"
+    ]
+  },
+  "evidence_rehashed_at": "2026-12-24T18:49:50.030Z"
+}

@@ -1,0 +1,53 @@
+# Local Python / tooling caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.venv/
+venv/
+
+# Large local-only dependencies and caches (see README for setup / offline bundle)
+miner_system/.vendor/
+miner_system/.torch_home/
+miner_system/runtime/
+miner_system/miner_demo/frontend/downloads/
+.vscode/
+~
+%SystemDrive%
+
+# Raw datasets and archives are not redistributed in this repository
+crowdpose/
+crowdpose_annotations/
+miner_behavior _data2023_yolo/
+rtmpose_skeleton/
+*.7z
+mmpose-main.zip
+third_party/st-gcn-master.zip
+*_preview_photos.jpg
+*_preview_videos.jpg
+
+# Large intermediate training runs (reports / summary JSON stay in Git)
+stgcn_work/runs/
+stgcn_work/agent_training/
+stgcn_work/integration_smoke_v2/
+stgcn_work/tuning_v3/cv_grid1/
+stgcn_work/tuning_v3/cv_grid2/
+stgcn_work/tuning_v3/refit_all97_runs/
+stgcn_work/tuning_v3/smoke/
+stgcn_work/tuning_v3/__pycache__/
+
+research_v2/stgcn/dense_d97/
+research_v2/stgcn/dense_d97_sampling/
+research_v2/stgcn/runs/
+research_v2/stgcn/smoke/
+research_v2/stgcn/__pycache__/
+research_v2/data_recovery/candidate_windows/
+research_v2/mlp/_smoke/
+research_v2/mlp/__pycache__/
+
+# Local logs/scratch that are not evidence
+*.tmp
+*.bak
+*.log.tmp
