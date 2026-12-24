@@ -1,0 +1,42 @@
+{
+  "locked_before_test": true,
+  "locked_at_utc": "2026-12-24T14:11:06.391Z",
+  "selection_basis": "Validation only. Variant chosen by highest mean best-epoch val Macro-F1 across seeds 42,43,44; seed chosen by highest val Macro-F1 within that variant.",
+  "variants": {
+    "M0": {
+      "n_seeds": 3,
+      "val_acc_mean": null,
+      "val_acc_sample_sd": 0,
+      "val_macro_f1_mean": null,
+      "val_macro_f1_sample_sd": 0,
+      "val_loss_mean": null,
+      "seeds": [],
+      "best_epochs": []
+    },
+    "M1": {
+      "n_seeds": 3,
+      "val_acc_mean": null,
+      "val_acc_sample_sd": 0,
+      "val_macro_f1_mean": null,
+      "val_macro_f1_sample_sd": 0,
+      "val_loss_mean": null,
+      "seeds": [],
+      "best_epochs": []
+    }
+  },
+  "selected_variant": "M0",
+  "selected_seed": 43,
+  "selected_checkpoint": "D:\\kuangshan\\mlp_work\\runs\\formal_v1\\M0_seed43\\best_model.pth",
+  "selected_best_epoch": 55,
+  "selected_val_macro_f1": 0.39543596757493243,
+  "selected_val_acc": 0.6123026160735329,
+  "evaluated_models": [
+    "M0_seed42",
+    "M0_seed43",
+    "M0_seed44",
+    "M1_seed42",
+    "M1_seed43",
+    "M1_seed44"
+  ],
+  "test_used_for_selection": false
+}

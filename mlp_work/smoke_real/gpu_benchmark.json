@@ -1,0 +1,41 @@
+{
+  "status": "ran",
+  "device": "cuda",
+  "device_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "total_memory_bytes": 8585216000,
+  "torch": "2.13.0+cu126",
+  "torch_cuda": "12.6",
+  "batch_size": 256,
+  "forward_iters": 20,
+  "train_step_iters": 10,
+  "variants": {
+    "M0": {
+      "params": 16456,
+      "params_bytes": 67376,
+      "allocated_after_model_bytes": 67179008,
+      "eval_batch_ms": 0.5056,
+      "eval_per_sample_ms": 0.001975,
+      "eval_batch1_ms": 0.3892,
+      "train_step_ms": 2.4967,
+      "train_step_per_sample_ms": 0.009753,
+      "eval_peak_memory_allocated_bytes": 67509760,
+      "train_peak_memory_allocated_bytes": 68099584,
+      "train_peak_memory_reserved_bytes": 69206016,
+      "train_step_loss": 1.9305130243301392
+    },
+    "M1": {
+      "params": 4009,
+      "params_bytes": 16556,
+      "allocated_after_model_bytes": 67264000,
+      "eval_batch_ms": 0.9797,
+      "eval_per_sample_ms": 0.003827,
+      "eval_batch1_ms": 1.1438,
+      "train_step_ms": 3.1139,
+      "train_step_per_sample_ms": 0.012164,
+      "eval_peak_memory_allocated_bytes": 68310016,
+      "train_peak_memory_allocated_bytes": 69156352,
+      "train_peak_memory_reserved_bytes": 71303168,
+      "train_step_loss": 2.100024700164795
+    }
+  }
+}

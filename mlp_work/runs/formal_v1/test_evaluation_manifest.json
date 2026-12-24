@@ -1,0 +1,92 @@
+{
+  "utc_started": "2026-12-24T14:11:10+00:00",
+  "utc_finished": "2026-12-24T14:11:17+00:00",
+  "elapsed_seconds": 7.06,
+  "split": "test",
+  "n_test_samples": 4186,
+  "evaluations": [
+    {
+      "run": "M0_seed42",
+      "exists": true,
+      "predictions_exists": true,
+      "exit_code": 0,
+      "sha256": "430719c9b47c2d3c2d9a42b129d2e8e07c754d946d2a8ba61c5eb94d73abe4e7",
+      "bytes": 3982,
+      "accuracy": 0.6251791686574295,
+      "macro_f1": 0.4000694107446342,
+      "macro_recall": 0.4301739795692613,
+      "checkpoint_epoch": 43
+    },
+    {
+      "run": "M0_seed43",
+      "exists": true,
+      "predictions_exists": true,
+      "exit_code": 0,
+      "sha256": "7e2f6f6c841c7a093dca9283a2b7e96bfb61d90fc08bbdfbab56ead61a02b2d0",
+      "bytes": 3967,
+      "accuracy": 0.6328236980410894,
+      "macro_f1": 0.42246329867067134,
+      "macro_recall": 0.44167375758410177,
+      "checkpoint_epoch": 55
+    },
+    {
+      "run": "M0_seed44",
+      "exists": true,
+      "predictions_exists": true,
+      "exit_code": 0,
+      "sha256": "825f8a593bfeab00d69c107de1b166d30952f67499fdf48f309d08c8cfb8e01d",
+      "bytes": 3975,
+      "accuracy": 0.6175346392737697,
+      "macro_f1": 0.39814993027893086,
+      "macro_recall": 0.42671102397047345,
+      "checkpoint_epoch": 39
+    },
+    {
+      "run": "M1_seed42",
+      "exists": true,
+      "predictions_exists": true,
+      "exit_code": 0,
+      "sha256": "4d388cb5fa7f1b4fd34a69bab7d1dd54e4bc23f54ed4b0adb7672b523db364ce",
+      "bytes": 3965,
+      "accuracy": 0.5613951266125179,
+      "macro_f1": 0.3192561538289277,
+      "macro_recall": 0.34364996946133797,
+      "checkpoint_epoch": 31
+    },
+    {
+      "run": "M1_seed43",
+      "exists": true,
+      "predictions_exists": true,
+      "exit_code": 0,
+      "sha256": "e61f26f2e49667b2b3efe9ceb013cf40f52964156d92d79515b7edfed7eab8e0",
+      "bytes": 3929,
+      "accuracy": 0.5618729096989966,
+      "macro_f1": 0.3127730026835761,
+      "macro_recall": 0.33330316408484123,
+      "checkpoint_epoch": 22
+    },
+    {
+      "run": "M1_seed44",
+      "exists": true,
+      "predictions_exists": true,
+      "exit_code": 0,
+      "sha256": "cd9f4d410264290951d3dc7e44bec83658be9ae6563e6141a84caa2da83b83b3",
+      "bytes": 3950,
+      "accuracy": 0.5778786430960344,
+      "macro_f1": 0.3238531857184548,
+      "macro_recall": 0.34288743175163144,
+      "checkpoint_epoch": 49
+    }
+  ],
+  "return_codes": {
+    "M0_seed42": 0,
+    "M0_seed43": 0,
+    "M0_seed44": 0,
+    "M1_seed42": 0,
+    "M1_seed43": 0,
+    "M1_seed44": 0
+  },
+  "all_zero": true,
+  "test_used_for_selection": false,
+  "note": "One explicit test evaluation per validation-selected best checkpoint; no test-driven tuning."
+}

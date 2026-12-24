@@ -1,0 +1,10 @@
+[eval] split=test variant=M1 ckpt_epoch=22 n=4186 | loss=1.2848 acc=0.5619 macro_f1=0.3128 weighted_f1=0.5384
+[eval]   0 walking        P=0.6164 R=0.5151 F1=0.5612 n=961
+[eval]   1 sitting        P=0.5165 R=0.8502 F1=0.6426 n=534
+[eval]   2 standing       P=0.6704 R=0.6876 F1=0.6789 n=1642
+[eval]   3 operation      P=0.0000 R=0.0000 F1=0.0000 n=50
+[eval]   4 stoop          P=0.3222 R=0.1933 F1=0.2417 n=150
+[eval]   5 lean_against   P=0.3431 R=0.4202 F1=0.3778 n=583
+[eval]   6 tumble         P=0.0000 R=0.0000 F1=0.0000 n=212
+[eval]   7 climb_over     P=0.0000 R=0.0000 F1=0.0000 n=54
+[eval] wrote D:\kuangshan\mlp_work\runs\formal_v1\M1_seed43\eval_test.json

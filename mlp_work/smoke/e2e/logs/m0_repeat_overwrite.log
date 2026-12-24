@@ -1,0 +1,12 @@
+$ D:\anaconda3.5\envs\stgcn\python.exe D:\kuangshan\mlp_work\train_mlp.py train --seed 7 --epochs 2 --batch-size 64 --lr 0.001 --device cpu --num-threads 1 --data-dir D:\kuangshan\mlp_work\smoke\e2e\synthetic_data --variant M0 --out-dir D:\kuangshan\mlp_work\smoke\e2e\runs\M0_seed7_repeat --overwrite
+[exit=0, elapsed=7.43s]
+
+[train] variant=M0 seed=7 device=cpu params=16456 n_train=320 n_val=80 out_dir=D:\kuangshan\mlp_work\smoke\e2e\runs\M0_seed7_repeat
+[train] class_weights[none]=[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+[train] epoch 001/2 | train_loss=2.0043 train_eval_loss=1.9317 train_acc=0.5406 train_f1=0.5063 | val_loss=1.9353 val_acc=0.5500 val_f1=0.5102 | 0.43s *best
+[train] epoch 002/2 | train_loss=1.6132 train_eval_loss=1.6837 train_acc=0.9094 train_f1=0.9106 | val_loss=1.6944 val_acc=0.9125 val_f1=0.9125 | 0.03s *best
+[train] DONE best_epoch=2 best_val_macro_f1=0.9125 best_val_acc=0.9125 best_val_loss=1.6944 | elapsed=2.6s
+[train] artifacts: D:\kuangshan\mlp_work\smoke\e2e\runs\M0_seed7_repeat
+[train] NOTE: test split was NOT evaluated. Run `train_mlp.py eval --split test` only when authorized.
+
+--- stderr ---

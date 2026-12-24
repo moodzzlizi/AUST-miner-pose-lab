@@ -1,0 +1,187 @@
+{
+  "format": "mlp-eval-v1",
+  "generated_utc": "2026-12-24T14:11:15Z",
+  "split": "test",
+  "explicit_eval": true,
+  "checkpoint": "D:\\kuangshan\\mlp_work\\runs\\formal_v1\\M1_seed44\\best_model.pth",
+  "checkpoint_epoch": 49,
+  "variant": "M1",
+  "which": "best",
+  "checkpoint_val_macro_f1_at_save": 0.32003498549265685,
+  "data_dir": "D:\\kuangshan\\data\\mlp_dslmf_v1",
+  "class_names": [
+    "walking",
+    "sitting",
+    "standing",
+    "operation",
+    "stoop",
+    "lean_against",
+    "tumble",
+    "climb_over"
+  ],
+  "n_samples": 4186,
+  "batch_size": 256,
+  "device": "cuda",
+  "metrics": {
+    "n_samples": 4186,
+    "accuracy": 0.5778786430960344,
+    "macro_precision": 0.3130116855501779,
+    "macro_recall": 0.34288743175163144,
+    "macro_f1": 0.3238531857184548,
+    "weighted_f1": 0.5590666725189262,
+    "per_class": [
+      {
+        "class_index": 0,
+        "class_name": "walking",
+        "precision": 0.6378653113087674,
+        "recall": 0.522372528616025,
+        "f1": 0.5743707093821511,
+        "support": 961
+      },
+      {
+        "class_index": 1,
+        "class_name": "sitting",
+        "precision": 0.5875862068965517,
+        "recall": 0.797752808988764,
+        "f1": 0.6767275615567911,
+        "support": 534
+      },
+      {
+        "class_index": 2,
+        "class_name": "standing",
+        "precision": 0.6862860506180106,
+        "recall": 0.7101096224116931,
+        "f1": 0.6979946123914995,
+        "support": 1642
+      },
+      {
+        "class_index": 3,
+        "class_name": "operation",
+        "precision": 0.05405405405405406,
+        "recall": 0.04,
+        "f1": 0.04597701149425287,
+        "support": 50
+      },
+      {
+        "class_index": 4,
+        "class_name": "stoop",
+        "precision": 0.15789473684210525,
+        "recall": 0.16,
+        "f1": 0.15894039735099338,
+        "support": 150
+      },
+      {
+        "class_index": 5,
+        "class_name": "lean_against",
+        "precision": 0.38040712468193383,
+        "recall": 0.5128644939965694,
+        "f1": 0.4368151935719503,
+        "support": 583
+      },
+      {
+        "class_index": 6,
+        "class_name": "tumble",
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 212
+      },
+      {
+        "class_index": 7,
+        "class_name": "climb_over",
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 54
+      }
+    ],
+    "confusion_matrix": [
+      [
+        502,
+        15,
+        353,
+        13,
+        10,
+        68,
+        0,
+        0
+      ],
+      [
+        3,
+        426,
+        3,
+        2,
+        28,
+        72,
+        0,
+        0
+      ],
+      [
+        216,
+        21,
+        1166,
+        19,
+        4,
+        216,
+        0,
+        0
+      ],
+      [
+        13,
+        0,
+        32,
+        2,
+        0,
+        3,
+        0,
+        0
+      ],
+      [
+        13,
+        43,
+        13,
+        0,
+        24,
+        57,
+        0,
+        0
+      ],
+      [
+        23,
+        147,
+        71,
+        1,
+        42,
+        299,
+        0,
+        0
+      ],
+      [
+        16,
+        51,
+        54,
+        0,
+        31,
+        60,
+        0,
+        0
+      ],
+      [
+        1,
+        22,
+        7,
+        0,
+        13,
+        11,
+        0,
+        0
+      ]
+    ],
+    "confusion_matrix_layout": "rows=true class, cols=predicted class; class order = class_names",
+    "loss": 1.2692084920730993,
+    "loss_note": "plain unweighted cross-entropy (no label smoothing)"
+  },
+  "elapsed_sec": 0.824,
+  "note": "Explicit evaluation on the requested split. Training never evaluates test.",
+  "predictions_npz": "D:\\kuangshan\\mlp_work\\runs\\formal_v1\\M1_seed44\\eval_test_predictions.npz"
+}

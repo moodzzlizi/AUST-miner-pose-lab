@@ -1,0 +1,15 @@
+$ D:\anaconda3.5\envs\stgcn\python.exe D:\kuangshan\mlp_work\train_mlp.py eval --run-dir D:\kuangshan\mlp_work\smoke\e2e\runs\M1_seed7 --split val --device cpu --num-threads 1 --out D:\kuangshan\mlp_work\smoke\e2e\eval\M1_val.json
+[exit=0, elapsed=5.09s]
+
+[eval] split=val variant=M1 ckpt_epoch=2 n=80 | loss=2.0690 acc=0.1125 macro_f1=0.0501 weighted_f1=0.0501
+[eval]   0 walking        P=0.0000 R=0.0000 F1=0.0000 n=10
+[eval]   1 sitting        P=0.0000 R=0.0000 F1=0.0000 n=10
+[eval]   2 standing       P=0.0000 R=0.0000 F1=0.0000 n=10
+[eval]   3 operation      P=0.1270 R=0.8000 F1=0.2192 n=10
+[eval]   4 stoop          P=0.0000 R=0.0000 F1=0.0000 n=10
+[eval]   5 lean_against   P=0.0000 R=0.0000 F1=0.0000 n=10
+[eval]   6 tumble         P=1.0000 R=0.1000 F1=0.1818 n=10
+[eval]   7 climb_over     P=0.0000 R=0.0000 F1=0.0000 n=10
+[eval] wrote D:\kuangshan\mlp_work\smoke\e2e\eval\M1_val.json
+
+--- stderr ---

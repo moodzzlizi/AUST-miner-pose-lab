@@ -1,0 +1,16 @@
+$ D:\anaconda3.5\envs\stgcn\python.exe D:\kuangshan\mlp_work\train_mlp.py train --seed 7 --epochs 2 --batch-size 64 --lr 0.001 --device cpu --num-threads 1 --data-dir D:\kuangshan\mlp_work\smoke_real\e2e\synthetic_data --variant M0 --out-dir D:\kuangshan\mlp_work\smoke_real\e2e\runs\M0_seed7
+[exit=1, elapsed=6.76s]
+
+
+--- stderr ---
+Traceback (most recent call last):
+  File "D:\kuangshan\mlp_work\train_mlp.py", line 1206, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "D:\kuangshan\mlp_work\train_mlp.py", line 1201, in main
+    args.func(args)
+  File "D:\kuangshan\mlp_work\train_mlp.py", line 731, in run_train
+    _prepare_out_dir(out_dir, overwrite=bool(args.overwrite))
+  File "D:\kuangshan\mlp_work\train_mlp.py", line 244, in _prepare_out_dir
+    raise FileExistsError(
+FileExistsError: --out-dir is not empty: D:\kuangshan\mlp_work\smoke_real\e2e\runs\M0_seed7. Pass a new --out-dir or --overwrite (only known MLP artifacts are removed).

@@ -1,0 +1,70 @@
+{
+  "MLP正式训练与测试报告.md": {
+    "bytes": 8584,
+    "sha256": "d64287675d6d3e995a6d382b66187b34b64dac191b5ab3d8b3fbbf025ae0d653"
+  },
+  "runs\\formal_v1\\formal_training_summary.json": {
+    "bytes": 54466,
+    "sha256": "20cfc8b3e9e7953799fc203eacdf1629bf6b4c8886a20de669ee7572d61b5d7d"
+  },
+  "runs\\formal_v1\\test_evaluation_manifest.json": {
+    "bytes": 2808,
+    "sha256": "f1e0ab335463c4dbcc79a9886c4f273a4bdb9b7161efaca1f0c6269bf6fdb2a3"
+  },
+  "runs\\formal_v1\\model_selection_lock.json": {
+    "bytes": 1181,
+    "sha256": "354d2d5af00ad9eaf787ab9e5a13cb8960549d875266fc2b647acf6c38b99322"
+  },
+  "runs\\formal_v1\\model_selection_lock_resolved.json": {
+    "bytes": 2044,
+    "sha256": "3c40197fc594b95232223bda34c257cee9bb19aefaa4eed7ee80c6029b66c251"
+  },
+  "runs\\formal_v1\\mlp_inference_benchmark.json": {
+    "bytes": 1695,
+    "sha256": "cb02329b979b1b4c5a27f9daf08d7b72a9c92abcee4dcfbc1ca51a92e41e231e"
+  },
+  "runs\\formal_v1\\test_summary.json": {
+    "bytes": 16724,
+    "sha256": "e7edd6ea0f9391c8b5f77b6081033bfaa51f106b073c058218f354d7331d57ab"
+  },
+  "runs\\formal_v1\\val_summary.json": {
+    "bytes": 1825,
+    "sha256": "6f61763520d9a46243920469e8d352c9cc4c8da114b0aa34fd1adfd887ae2106"
+  },
+  "deliverables\\best_model_M0_seed43.pth": {
+    "bytes": 81013,
+    "sha256": "af059edf14f77ffb9a7d62f2457924a74d380b7be05fca82426690deb7e48abc"
+  },
+  "deliverables\\selected_checkpoint.json": {
+    "bytes": 260,
+    "sha256": "379427396280f909f379d19099e0488a0537b2601483597b2795485d3183d4b4"
+  },
+  "runs\\formal_v1\\M0_seed42\\best_model.pth": {
+    "bytes": 81013,
+    "sha256": "ecc76202a1dc5496a8cc0da9540d53cf005299161dbddc5d185db73b6728c716"
+  },
+  "runs\\formal_v1\\M0_seed43\\best_model.pth": {
+    "bytes": 81013,
+    "sha256": "af059edf14f77ffb9a7d62f2457924a74d380b7be05fca82426690deb7e48abc"
+  },
+  "runs\\formal_v1\\M0_seed44\\best_model.pth": {
+    "bytes": 81013,
+    "sha256": "41149fa878990c88d05816a2a48bf115857d684a926d5ae514b80054add43684"
+  },
+  "runs\\formal_v1\\M1_seed42\\best_model.pth": {
+    "bytes": 30005,
+    "sha256": "1df275a03e5dac13b3e859d0811c9b22abf8720468b34622d4d7f1f11544abe0"
+  },
+  "runs\\formal_v1\\M1_seed43\\best_model.pth": {
+    "bytes": 30005,
+    "sha256": "f022df43882cb3f996f1e4e8d04e270524bd8b295f70a7377f9e41187f0e6692"
+  },
+  "runs\\formal_v1\\M1_seed44\\best_model.pth": {
+    "bytes": 30005,
+    "sha256": "8415fe18fa168582fa55dd282a7c3aff2d464d0d6c208a607b3c1ee5de29feac"
+  },
+  "__meta__": {
+    "created_utc": "2026-12-24T14:13:12.239Z",
+    "note": "Selected checkpoint is an exact byte copy of M0_seed43/best_model.pth; validation pre-test lock is preserved unchanged and a resolved-stat validation-only companion exists."
+  }
+}

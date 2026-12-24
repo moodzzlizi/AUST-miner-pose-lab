@@ -1,0 +1,33 @@
+{
+  "dataset": "synthetic_mlp_smoke_e2e",
+  "build_version": "synthetic-e2e-v1",
+  "schema_version": 1,
+  "num_samples": 480,
+  "num_joints": 14,
+  "num_channels": 4,
+  "num_classes": 8,
+  "feature_dim": 56,
+  "class_names": [
+    "walking",
+    "sitting",
+    "standing",
+    "operation",
+    "stoop",
+    "lean_against",
+    "tumble",
+    "climb_over"
+  ],
+  "channels": [
+    "x_std",
+    "y_std",
+    "confidence",
+    "valid_mask"
+  ],
+  "valid_mask_definition": "synthetic: channel 3 == 1.0 valid joint, 0.0 invalid; all-zero rows are all-invalid.",
+  "standardization": {
+    "note": "synthetic e2e smoke data; no fitting by the train script"
+  },
+  "stats": {
+    "source": "gaussian class centers + noise (smoke only)"
+  }
+}

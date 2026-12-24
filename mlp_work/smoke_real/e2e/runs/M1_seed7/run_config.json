@@ -1,0 +1,268 @@
+{
+  "format": "mlp-run-config-v1",
+  "variant": "M1",
+  "status": "completed",
+  "started_utc": "2026-12-24T11:49:28Z",
+  "argv": [
+    "train",
+    "--seed",
+    "7",
+    "--epochs",
+    "2",
+    "--batch-size",
+    "64",
+    "--lr",
+    "0.001",
+    "--device",
+    "cpu",
+    "--num-threads",
+    "1",
+    "--data-dir",
+    "D:\\kuangshan\\mlp_work\\smoke_real\\e2e\\synthetic_data",
+    "--variant",
+    "M1",
+    "--out-dir",
+    "D:\\kuangshan\\mlp_work\\smoke_real\\e2e\\runs\\M1_seed7"
+  ],
+  "args": {
+    "command": "train",
+    "variant": "M1",
+    "data_dir": "D:\\kuangshan\\mlp_work\\smoke_real\\e2e\\synthetic_data",
+    "seed": 7,
+    "epochs": 2,
+    "batch_size": 64,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "dropout": "0.3,0.2",
+    "class_weighting": "none",
+    "label_smoothing": 0.0,
+    "out_dir": "D:\\kuangshan\\mlp_work\\smoke_real\\e2e\\runs\\M1_seed7",
+    "overwrite": false,
+    "device": "cpu",
+    "num_threads": 1,
+    "attn_dim": 32,
+    "hidden_dim": 64,
+    "attention_bias": "conf",
+    "reliability_eps": 1e-06,
+    "use_joint_embedding": false,
+    "optimizer": "adamw",
+    "grad_clip": 0.0,
+    "patience": 0,
+    "deterministic": true,
+    "_raw_argv": [
+      "train",
+      "--seed",
+      "7",
+      "--epochs",
+      "2",
+      "--batch-size",
+      "64",
+      "--lr",
+      "0.001",
+      "--device",
+      "cpu",
+      "--num-threads",
+      "1",
+      "--data-dir",
+      "D:\\kuangshan\\mlp_work\\smoke_real\\e2e\\synthetic_data",
+      "--variant",
+      "M1",
+      "--out-dir",
+      "D:\\kuangshan\\mlp_work\\smoke_real\\e2e\\runs\\M1_seed7"
+    ]
+  },
+  "dropout_parsed": [
+    0.3,
+    0.2
+  ],
+  "data_dir": "D:\\kuangshan\\mlp_work\\smoke_real\\e2e\\synthetic_data",
+  "data_files": {
+    "features.npy": {
+      "bytes": 107648,
+      "sha256": "b8a8f513331daa5f66d536db9646a259ab4dac490d0d16af551a7be12573c12a"
+    },
+    "labels.npy": {
+      "bytes": 3968,
+      "sha256": "759e336b58a77f54e88c3d859090fff38527ddfe3cd43345c900e9403b714622"
+    },
+    "splits.json": {
+      "bytes": 2320,
+      "sha256": "bc276aa0a5e29db4fe5f9519457f7f4ee3b2707613f8f7666115c03d4d1b3b0d"
+    },
+    "dataset_meta.json": {
+      "bytes": 765,
+      "sha256": "6479c278a522b0163184e0f1847ea47dd9de4197dee9711086cb9b4e4bd480bf"
+    }
+  },
+  "dataset": {
+    "class_names": [
+      "walking",
+      "sitting",
+      "standing",
+      "operation",
+      "stoop",
+      "lean_against",
+      "tumble",
+      "climb_over"
+    ],
+    "channels": [
+      "x_std",
+      "y_std",
+      "confidence",
+      "valid_mask"
+    ],
+    "conf_index": 2,
+    "mask_index": 3,
+    "num_joints": 14,
+    "feature_dim": 56,
+    "build_version": "synthetic-e2e-v1",
+    "schema_version": 1,
+    "standardization": {
+      "note": "synthetic e2e smoke data; no fitting by the train script"
+    }
+  },
+  "normalization": {
+    "refit": false,
+    "source": "precomputed x_std/y_std in data/mlp_dslmf_v1 (train statistics only); no fitting in this script"
+  },
+  "split_checks": {
+    "n_samples": 480,
+    "sizes": {
+      "train": 320,
+      "val": 80,
+      "test": 80
+    },
+    "covered_rows": 480,
+    "coverage_complete": true,
+    "disjoint": true,
+    "ascending": {
+      "train": true,
+      "val": true,
+      "test": true
+    }
+  },
+  "train_profile": {
+    "n": 320,
+    "class_counts": [
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40
+    ],
+    "valid_joint_ratio": 0.8372767857142858,
+    "mean_valid_joints_per_sample": 11.721875,
+    "all_invalid_rows": 20,
+    "conf_min_valid": 0.25050491094589233,
+    "conf_max_valid": 0.9996030330657959,
+    "conf_mean_valid": 0.622976541519165,
+    "feature_min": -4.545467376708984,
+    "feature_max": 4.654885768890381
+  },
+  "val_profile": {
+    "n": 80,
+    "class_counts": [
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10
+    ],
+    "valid_joint_ratio": 0.84375,
+    "mean_valid_joints_per_sample": 11.8125,
+    "all_invalid_rows": 4,
+    "conf_min_valid": 0.2506566643714905,
+    "conf_max_valid": 0.9997555613517761,
+    "conf_mean_valid": 0.6262540817260742,
+    "feature_min": -4.691051959991455,
+    "feature_max": 4.501814842224121
+  },
+  "class_weighting": {
+    "mode": "none",
+    "formula": "w_c = 1 for every class",
+    "computed_from": "train labels only",
+    "train_class_counts": [
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40
+    ],
+    "weights": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mean_weight": 1.0
+  },
+  "model_config": {
+    "variant": "M1",
+    "in_dim": 56,
+    "num_joints": 14,
+    "num_channels": 4,
+    "num_classes": 8,
+    "attn_dim": 32,
+    "hidden_dim": 64,
+    "dropout": [
+      0.3,
+      0.2
+    ],
+    "attention_bias": "conf",
+    "reliability_eps": 1e-06,
+    "use_joint_embedding": false,
+    "conf_index": 2,
+    "mask_index": 3,
+    "hidden_activation": "relu",
+    "batchnorm": true,
+    "output": "softmax_probabilities (forward); logits via forward_logits"
+  },
+  "param_count": 4009,
+  "optimizer": {
+    "name": "adamw",
+    "lr": 0.001,
+    "weight_decay": 0.0001
+  },
+  "label_smoothing": 0.0,
+  "loss": {
+    "train_objective": "weighted CE with configured label_smoothing (weight=None for none)",
+    "train_eval_loss": "plain unweighted CE on train split at epoch end",
+    "val_loss": "plain unweighted CE on val split at epoch end",
+    "selection": "best = max val_macro_f1; tie -> lower val_loss; tie -> earlier epoch"
+  },
+  "seed": 7,
+  "deterministic": true,
+  "torch_num_threads": 1,
+  "device": "cpu",
+  "device_info": {
+    "device": "cpu",
+    "type": "cpu"
+  },
+  "environment": {
+    "python": "3.12.13",
+    "torch": "2.13.0+cu126",
+    "numpy": "2.5.1",
+    "platform": "Windows-11-10.0.26100-SP0"
+  },
+  "test_evaluated": false,
+  "test_untouched": true,
+  "test_note": "train reads train/val arrays only; test is evaluated only by explicit `eval --split test`.",
+  "finished_utc": "2026-12-24T11:49:28Z",
+  "elapsed_sec": 2.026,
+  "epochs_completed": 2,
+  "early_stopped": false,
+  "best_epoch": 2
+}

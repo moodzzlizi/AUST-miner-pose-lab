@@ -1,0 +1,62 @@
+{
+  "locked_before_test": true,
+  "locked_at_utc": "2026-12-24T14:11:06.391Z",
+  "selection_basis": "Validation only. Variant chosen by highest mean best-epoch val Macro-F1 across seeds 42,43,44; seed chosen by highest val Macro-F1 within that variant.",
+  "variants": {
+    "M0": {
+      "n_seeds": 3,
+      "val_acc_mean": 0.6167020190117055,
+      "val_acc_sample_sd": 0.003875045158343486,
+      "val_macro_f1_mean": 0.38833249730075864,
+      "val_macro_f1_sample_sd": 0.006717003658072697,
+      "val_loss_mean": 1.1102054472177136,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "best_epochs": [
+        43,
+        55,
+        39
+      ]
+    },
+    "M1": {
+      "n_seeds": 3,
+      "val_acc_mean": 0.5881844606803361,
+      "val_acc_sample_sd": 0.0036613025996483826,
+      "val_macro_f1_mean": 0.3271665589530276,
+      "val_macro_f1_sample_sd": 0.009440435057145037,
+      "val_loss_mean": 1.220169133107598,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "best_epochs": [
+        31,
+        22,
+        49
+      ]
+    }
+  },
+  "selected_variant": "M0",
+  "selected_seed": 43,
+  "selected_checkpoint": "D:\\kuangshan\\mlp_work\\runs\\formal_v1\\M0_seed43\\best_model.pth",
+  "selected_best_epoch": 55,
+  "selected_val_macro_f1": 0.39543596757493243,
+  "selected_val_acc": 0.6123026160735329,
+  "evaluated_models": [
+    "M0_seed42",
+    "M0_seed43",
+    "M0_seed44",
+    "M1_seed42",
+    "M1_seed43",
+    "M1_seed44"
+  ],
+  "test_used_for_selection": false,
+  "correction_note": "Original model_selection_lock.json remains unchanged. Its selected_variant/selected_seed/timestamp are valid and precede all eval_test writes. Its variants aggregate block accidentally stored null/0 due to an empty-stat slice; this companion recomputes ONLY validation aggregates from val metrics and never uses test metrics.",
+  "original_lock_sha256": "354d2d5af00ad9eaf787ab9e5a13cb8960549d875266fc2b647acf6c38b99322",
+  "recomputed_after_test": true,
+  "original_lock_mtime_utc": "2026-12-24T14:11:06.392Z"
+}

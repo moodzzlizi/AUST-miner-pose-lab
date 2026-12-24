@@ -1,0 +1,65 @@
+[train] variant=M1 seed=44 device=cuda params=4009 n_train=19855 n_val=4243 out_dir=D:\kuangshan\mlp_work\runs\formal_v1\M1_seed44
+[train] class_weights[none]=[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+[train] epoch 001/60 | train_loss=1.6195 train_eval_loss=1.5057 train_acc=0.4712 train_f1=0.2070 | val_loss=1.5340 val_acc=0.4850 val_f1=0.2101 | 2.97s *best
+[train] epoch 002/60 | train_loss=1.3609 train_eval_loss=1.3154 train_acc=0.4976 train_f1=0.2215 | val_loss=1.3587 val_acc=0.5150 val_f1=0.2110 | 2.21s *best
+[train] epoch 003/60 | train_loss=1.3072 train_eval_loss=1.2701 train_acc=0.5164 train_f1=0.2471 | val_loss=1.3384 val_acc=0.5183 val_f1=0.2376 | 2.17s *best
+[train] epoch 004/60 | train_loss=1.2704 train_eval_loss=1.2161 train_acc=0.5219 train_f1=0.2448 | val_loss=1.2723 val_acc=0.5428 val_f1=0.2401 | 2.19s *best
+[train] epoch 005/60 | train_loss=1.2505 train_eval_loss=1.2158 train_acc=0.5513 train_f1=0.2834 | val_loss=1.2814 val_acc=0.5671 val_f1=0.2768 | 2.11s *best
+[train] epoch 006/60 | train_loss=1.2372 train_eval_loss=1.1926 train_acc=0.5395 train_f1=0.2720 | val_loss=1.2656 val_acc=0.5482 val_f1=0.2547 | 2.16s
+[train] epoch 007/60 | train_loss=1.2250 train_eval_loss=1.1635 train_acc=0.5517 train_f1=0.2850 | val_loss=1.2206 val_acc=0.5734 val_f1=0.2810 | 2.18s *best
+[train] epoch 008/60 | train_loss=1.2109 train_eval_loss=1.1671 train_acc=0.5556 train_f1=0.2877 | val_loss=1.2465 val_acc=0.5663 val_f1=0.2836 | 2.21s *best
+[train] epoch 009/60 | train_loss=1.2041 train_eval_loss=1.1505 train_acc=0.5629 train_f1=0.2903 | val_loss=1.2280 val_acc=0.5798 val_f1=0.2853 | 2.13s *best
+[train] epoch 010/60 | train_loss=1.1988 train_eval_loss=1.1469 train_acc=0.5635 train_f1=0.2990 | val_loss=1.2229 val_acc=0.5659 val_f1=0.2821 | 2.13s
+[train] epoch 011/60 | train_loss=1.1900 train_eval_loss=1.1551 train_acc=0.5516 train_f1=0.2796 | val_loss=1.2396 val_acc=0.5555 val_f1=0.2562 | 2.11s
+[train] epoch 012/60 | train_loss=1.1833 train_eval_loss=1.1536 train_acc=0.5652 train_f1=0.3110 | val_loss=1.2375 val_acc=0.5732 val_f1=0.2829 | 2.11s
+[train] epoch 013/60 | train_loss=1.1772 train_eval_loss=1.1188 train_acc=0.5514 train_f1=0.2744 | val_loss=1.1875 val_acc=0.5605 val_f1=0.2607 | 2.13s
+[train] epoch 014/60 | train_loss=1.1820 train_eval_loss=1.1289 train_acc=0.5646 train_f1=0.3076 | val_loss=1.2312 val_acc=0.5656 val_f1=0.2971 | 2.11s *best
+[train] epoch 015/60 | train_loss=1.1765 train_eval_loss=1.1131 train_acc=0.5651 train_f1=0.3059 | val_loss=1.2023 val_acc=0.5833 val_f1=0.2809 | 2.16s
+[train] epoch 016/60 | train_loss=1.1736 train_eval_loss=1.1149 train_acc=0.5719 train_f1=0.3201 | val_loss=1.2043 val_acc=0.5857 val_f1=0.2941 | 2.19s
+[train] epoch 017/60 | train_loss=1.1737 train_eval_loss=1.1081 train_acc=0.5735 train_f1=0.3170 | val_loss=1.2056 val_acc=0.5835 val_f1=0.2947 | 2.15s
+[train] epoch 018/60 | train_loss=1.1648 train_eval_loss=1.0913 train_acc=0.5678 train_f1=0.2996 | val_loss=1.1846 val_acc=0.5840 val_f1=0.2866 | 2.10s
+[train] epoch 019/60 | train_loss=1.1663 train_eval_loss=1.1261 train_acc=0.5770 train_f1=0.3360 | val_loss=1.2237 val_acc=0.5682 val_f1=0.2919 | 2.11s
+[train] epoch 020/60 | train_loss=1.1603 train_eval_loss=1.0850 train_acc=0.5734 train_f1=0.2986 | val_loss=1.1960 val_acc=0.5777 val_f1=0.2760 | 2.09s
+[train] epoch 021/60 | train_loss=1.1575 train_eval_loss=1.1064 train_acc=0.5734 train_f1=0.3520 | val_loss=1.2460 val_acc=0.5430 val_f1=0.2900 | 2.14s
+[train] epoch 022/60 | train_loss=1.1530 train_eval_loss=1.1126 train_acc=0.5690 train_f1=0.3183 | val_loss=1.2232 val_acc=0.5640 val_f1=0.2763 | 2.13s
+[train] epoch 023/60 | train_loss=1.1515 train_eval_loss=1.1183 train_acc=0.5705 train_f1=0.3225 | val_loss=1.2283 val_acc=0.5654 val_f1=0.2809 | 2.09s
+[train] epoch 024/60 | train_loss=1.1534 train_eval_loss=1.1138 train_acc=0.5713 train_f1=0.3349 | val_loss=1.2535 val_acc=0.5515 val_f1=0.2734 | 2.11s
+[train] epoch 025/60 | train_loss=1.1488 train_eval_loss=1.1205 train_acc=0.5760 train_f1=0.3314 | val_loss=1.2459 val_acc=0.5574 val_f1=0.2848 | 2.18s
+[train] epoch 026/60 | train_loss=1.1500 train_eval_loss=1.0972 train_acc=0.5827 train_f1=0.3549 | val_loss=1.2081 val_acc=0.5767 val_f1=0.2900 | 2.09s
+[train] epoch 027/60 | train_loss=1.1476 train_eval_loss=1.1034 train_acc=0.5750 train_f1=0.3327 | val_loss=1.2077 val_acc=0.5791 val_f1=0.3050 | 2.15s *best
+[train] epoch 028/60 | train_loss=1.1424 train_eval_loss=1.1224 train_acc=0.5810 train_f1=0.3407 | val_loss=1.2361 val_acc=0.5564 val_f1=0.2866 | 2.09s
+[train] epoch 029/60 | train_loss=1.1430 train_eval_loss=1.0870 train_acc=0.5846 train_f1=0.3277 | val_loss=1.1964 val_acc=0.5784 val_f1=0.2911 | 2.13s
+[train] epoch 030/60 | train_loss=1.1431 train_eval_loss=1.0969 train_acc=0.5873 train_f1=0.3653 | val_loss=1.2306 val_acc=0.5527 val_f1=0.2889 | 2.15s
+[train] epoch 031/60 | train_loss=1.1391 train_eval_loss=1.0964 train_acc=0.5833 train_f1=0.3395 | val_loss=1.2073 val_acc=0.5824 val_f1=0.2908 | 2.13s
+[train] epoch 032/60 | train_loss=1.1362 train_eval_loss=1.0800 train_acc=0.5835 train_f1=0.3344 | val_loss=1.1672 val_acc=0.5958 val_f1=0.3039 | 2.12s
+[train] epoch 033/60 | train_loss=1.1353 train_eval_loss=1.1189 train_acc=0.5815 train_f1=0.3550 | val_loss=1.2391 val_acc=0.5718 val_f1=0.2939 | 2.09s
+[train] epoch 034/60 | train_loss=1.1386 train_eval_loss=1.1035 train_acc=0.5595 train_f1=0.3348 | val_loss=1.2328 val_acc=0.5239 val_f1=0.2758 | 2.12s
+[train] epoch 035/60 | train_loss=1.1381 train_eval_loss=1.0961 train_acc=0.5891 train_f1=0.3579 | val_loss=1.2089 val_acc=0.5770 val_f1=0.2956 | 2.13s
+[train] epoch 036/60 | train_loss=1.1375 train_eval_loss=1.0960 train_acc=0.5903 train_f1=0.3675 | val_loss=1.2196 val_acc=0.5718 val_f1=0.3009 | 2.14s
+[train] epoch 037/60 | train_loss=1.1340 train_eval_loss=1.1005 train_acc=0.5809 train_f1=0.3321 | val_loss=1.2228 val_acc=0.5626 val_f1=0.2849 | 2.11s
+[train] epoch 038/60 | train_loss=1.1311 train_eval_loss=1.0832 train_acc=0.5800 train_f1=0.3496 | val_loss=1.1972 val_acc=0.5649 val_f1=0.2887 | 2.07s
+[train] epoch 039/60 | train_loss=1.1307 train_eval_loss=1.0868 train_acc=0.5888 train_f1=0.3680 | val_loss=1.1994 val_acc=0.5788 val_f1=0.3030 | 2.03s
+[train] epoch 040/60 | train_loss=1.1303 train_eval_loss=1.1133 train_acc=0.5803 train_f1=0.3566 | val_loss=1.2445 val_acc=0.5550 val_f1=0.2837 | 1.85s
+[train] epoch 041/60 | train_loss=1.1328 train_eval_loss=1.0741 train_acc=0.5936 train_f1=0.3551 | val_loss=1.2070 val_acc=0.5784 val_f1=0.2973 | 1.26s
+[train] epoch 042/60 | train_loss=1.1276 train_eval_loss=1.0939 train_acc=0.5809 train_f1=0.3549 | val_loss=1.2363 val_acc=0.5442 val_f1=0.2879 | 1.07s
+[train] epoch 043/60 | train_loss=1.1349 train_eval_loss=1.0602 train_acc=0.5957 train_f1=0.3505 | val_loss=1.1826 val_acc=0.5812 val_f1=0.2984 | 1.03s
+[train] epoch 044/60 | train_loss=1.1289 train_eval_loss=1.0930 train_acc=0.5795 train_f1=0.3596 | val_loss=1.2316 val_acc=0.5506 val_f1=0.2942 | 1.05s
+[train] epoch 045/60 | train_loss=1.1291 train_eval_loss=1.0843 train_acc=0.5935 train_f1=0.3665 | val_loss=1.2111 val_acc=0.5732 val_f1=0.2926 | 1.05s
+[train] epoch 046/60 | train_loss=1.1269 train_eval_loss=1.1034 train_acc=0.5797 train_f1=0.3739 | val_loss=1.2518 val_acc=0.5397 val_f1=0.2995 | 1.02s
+[train] epoch 047/60 | train_loss=1.1215 train_eval_loss=1.1194 train_acc=0.5851 train_f1=0.3664 | val_loss=1.2586 val_acc=0.5503 val_f1=0.2967 | 1.03s
+[train] epoch 048/60 | train_loss=1.1206 train_eval_loss=1.0822 train_acc=0.5913 train_f1=0.3600 | val_loss=1.2145 val_acc=0.5694 val_f1=0.2909 | 1.04s
+[train] epoch 049/60 | train_loss=1.1229 train_eval_loss=1.0914 train_acc=0.5945 train_f1=0.3784 | val_loss=1.2166 val_acc=0.5871 val_f1=0.3200 | 1.04s *best
+[train] epoch 050/60 | train_loss=1.1233 train_eval_loss=1.0981 train_acc=0.5935 train_f1=0.3707 | val_loss=1.2398 val_acc=0.5520 val_f1=0.2929 | 1.01s
+[train] epoch 051/60 | train_loss=1.1188 train_eval_loss=1.0798 train_acc=0.5904 train_f1=0.3645 | val_loss=1.2175 val_acc=0.5638 val_f1=0.3004 | 1.06s
+[train] epoch 052/60 | train_loss=1.1239 train_eval_loss=1.1010 train_acc=0.5875 train_f1=0.3503 | val_loss=1.2347 val_acc=0.5550 val_f1=0.3065 | 1.09s
+[train] epoch 053/60 | train_loss=1.1236 train_eval_loss=1.0853 train_acc=0.5913 train_f1=0.3645 | val_loss=1.2034 val_acc=0.5850 val_f1=0.3151 | 1.08s
+[train] epoch 054/60 | train_loss=1.1184 train_eval_loss=1.0901 train_acc=0.5885 train_f1=0.3563 | val_loss=1.2076 val_acc=0.5722 val_f1=0.3034 | 1.02s
+[train] epoch 055/60 | train_loss=1.1152 train_eval_loss=1.0825 train_acc=0.5940 train_f1=0.3711 | val_loss=1.2202 val_acc=0.5515 val_f1=0.2965 | 1.02s
+[train] epoch 056/60 | train_loss=1.1190 train_eval_loss=1.0898 train_acc=0.5933 train_f1=0.3822 | val_loss=1.2174 val_acc=0.5753 val_f1=0.3107 | 1.03s
+[train] epoch 057/60 | train_loss=1.1201 train_eval_loss=1.0956 train_acc=0.5889 train_f1=0.3782 | val_loss=1.2368 val_acc=0.5569 val_f1=0.2962 | 1.04s
+[train] epoch 058/60 | train_loss=1.1209 train_eval_loss=1.0856 train_acc=0.5817 train_f1=0.3633 | val_loss=1.2255 val_acc=0.5515 val_f1=0.2893 | 1.03s
+[train] epoch 059/60 | train_loss=1.1191 train_eval_loss=1.0745 train_acc=0.5884 train_f1=0.3719 | val_loss=1.1928 val_acc=0.5727 val_f1=0.2883 | 1.04s
+[train] epoch 060/60 | train_loss=1.1188 train_eval_loss=1.0623 train_acc=0.5912 train_f1=0.3740 | val_loss=1.2015 val_acc=0.5755 val_f1=0.3045 | 0.92s
+[train] DONE best_epoch=49 best_val_macro_f1=0.3200 best_val_acc=0.5871 best_val_loss=1.2166 | elapsed=110.4s
+[train] artifacts: D:\kuangshan\mlp_work\runs\formal_v1\M1_seed44
+[train] NOTE: test split was NOT evaluated. Run `train_mlp.py eval --split test` only when authorized.

@@ -1,0 +1,321 @@
+{
+  "format": "mlp-run-config-v1",
+  "variant": "M1",
+  "status": "completed",
+  "started_utc": "2026-12-24T14:08:50Z",
+  "argv": [
+    "train",
+    "--variant",
+    "M1",
+    "--data-dir",
+    "D:\\kuangshan\\data\\mlp_dslmf_v1",
+    "--seed",
+    "43",
+    "--epochs",
+    "60",
+    "--batch-size",
+    "128",
+    "--lr",
+    "0.001",
+    "--weight-decay",
+    "0.0001",
+    "--dropout",
+    "0.3,0.2",
+    "--class-weighting",
+    "none",
+    "--label-smoothing",
+    "0.0",
+    "--optimizer",
+    "adamw",
+    "--num-threads",
+    "4",
+    "--deterministic",
+    "--device",
+    "cuda",
+    "--out-dir",
+    "D:\\kuangshan\\mlp_work\\runs\\formal_v1\\M1_seed43"
+  ],
+  "args": {
+    "command": "train",
+    "variant": "M1",
+    "data_dir": "D:\\kuangshan\\data\\mlp_dslmf_v1",
+    "seed": 43,
+    "epochs": 60,
+    "batch_size": 128,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "dropout": "0.3,0.2",
+    "class_weighting": "none",
+    "label_smoothing": 0.0,
+    "out_dir": "D:\\kuangshan\\mlp_work\\runs\\formal_v1\\M1_seed43",
+    "overwrite": false,
+    "device": "cuda",
+    "num_threads": 4,
+    "attn_dim": 32,
+    "hidden_dim": 64,
+    "attention_bias": "conf",
+    "reliability_eps": 1e-06,
+    "use_joint_embedding": false,
+    "optimizer": "adamw",
+    "grad_clip": 0.0,
+    "patience": 0,
+    "deterministic": true,
+    "_raw_argv": [
+      "train",
+      "--variant",
+      "M1",
+      "--data-dir",
+      "D:\\kuangshan\\data\\mlp_dslmf_v1",
+      "--seed",
+      "43",
+      "--epochs",
+      "60",
+      "--batch-size",
+      "128",
+      "--lr",
+      "0.001",
+      "--weight-decay",
+      "0.0001",
+      "--dropout",
+      "0.3,0.2",
+      "--class-weighting",
+      "none",
+      "--label-smoothing",
+      "0.0",
+      "--optimizer",
+      "adamw",
+      "--num-threads",
+      "4",
+      "--deterministic",
+      "--device",
+      "cuda",
+      "--out-dir",
+      "D:\\kuangshan\\mlp_work\\runs\\formal_v1\\M1_seed43"
+    ]
+  },
+  "dropout_parsed": [
+    0.3,
+    0.2
+  ],
+  "data_dir": "D:\\kuangshan\\data\\mlp_dslmf_v1",
+  "data_files": {
+    "features.npy": {
+      "bytes": 6335744,
+      "sha256": "3ab9779f71098f9c88a52ac5da822e3123eb6c2424499ccabde42b436227a7c3"
+    },
+    "labels.npy": {
+      "bytes": 226400,
+      "sha256": "c9be12af5fb7a4f802f52151d5575cddbd032ea9ca9774b868db7b38da639dc7"
+    },
+    "splits.json": {
+      "bytes": 328357,
+      "sha256": "6f73b51dd07ff08cadef8555cb98d06af0a6daa172412509b6c094c38b380be9"
+    },
+    "dataset_meta.json": {
+      "bytes": 20689,
+      "sha256": "b99e9ceb109ccf70f41953b6127b5fc17c8e9b20f59ee41877111126755b7889"
+    }
+  },
+  "dataset": {
+    "class_names": [
+      "walking",
+      "sitting",
+      "standing",
+      "operation",
+      "stoop",
+      "lean_against",
+      "tumble",
+      "climb_over"
+    ],
+    "channels": [
+      "x_std",
+      "y_std",
+      "confidence",
+      "valid_mask"
+    ],
+    "conf_index": 2,
+    "mask_index": 3,
+    "num_joints": 14,
+    "feature_dim": 56,
+    "build_version": "mlp_dslmf_v1.0.0",
+    "schema_version": "mlp_dslmf_v1",
+    "standardization": {
+      "fit_split": "train",
+      "fit_on": "valid points only (valid_mask==1) of rows in splits.json['train']",
+      "scope": "global scalar per axis over all joints and all valid train points",
+      "formula": "x_std=(x_norm-mean_x)/std_x ; y_std=(y_norm-mean_y)/std_y",
+      "applied_to": [
+        "train",
+        "val",
+        "test"
+      ],
+      "ddof": 0,
+      "n_points": 277863,
+      "n_samples": 19855,
+      "mean_x": 0.0009866577909566885,
+      "std_x": 0.18440833372765947,
+      "mean_y": -0.11909850187276706,
+      "std_y": 0.48463969433935117,
+      "mean": [
+        0.0009866577909566885,
+        -0.11909850187276706
+      ],
+      "std": [
+        0.18440833372765947,
+        0.48463969433935117
+      ],
+      "confidence_channel": "raw confidence for valid points (not standardized, not clipped); 0 for invalid",
+      "invalid_points": "remain all-zero in x_std,y_std,confidence,valid_mask after standardization",
+      "note": "fit uses the clip-grouped 107-clip train split (includes 40 clips added to v2); never val/test clips"
+    }
+  },
+  "normalization": {
+    "refit": false,
+    "source": "precomputed x_std/y_std in data/mlp_dslmf_v1 (train statistics only); no fitting in this script"
+  },
+  "split_checks": {
+    "n_samples": 28284,
+    "sizes": {
+      "train": 19855,
+      "val": 4243,
+      "test": 4186
+    },
+    "covered_rows": 28284,
+    "coverage_complete": true,
+    "disjoint": true,
+    "ascending": {
+      "train": true,
+      "val": true,
+      "test": true
+    }
+  },
+  "train_profile": {
+    "n": 19855,
+    "class_counts": [
+      4814,
+      2181,
+      7634,
+      427,
+      1137,
+      3414,
+      63,
+      185
+    ],
+    "valid_joint_ratio": 0.9996150663740692,
+    "mean_valid_joints_per_sample": 13.994610929236968,
+    "all_invalid_rows": 0,
+    "conf_min_valid": 0.018744051456451416,
+    "conf_max_valid": 0.9999160766601562,
+    "conf_mean_valid": 0.4199657142162323,
+    "feature_min": -5.5644683837890625,
+    "feature_max": 5.644134044647217
+  },
+  "val_profile": {
+    "n": 4243,
+    "class_counts": [
+      856,
+      675,
+      1676,
+      46,
+      200,
+      637,
+      84,
+      69
+    ],
+    "valid_joint_ratio": 0.9993434564492778,
+    "mean_valid_joints_per_sample": 13.990808390289889,
+    "all_invalid_rows": 0,
+    "conf_min_valid": 0.008828317746520042,
+    "conf_max_valid": 0.9985434412956238,
+    "conf_mean_valid": 0.3893434703350067,
+    "feature_min": -5.46290397644043,
+    "feature_max": 5.7991557121276855
+  },
+  "class_weighting": {
+    "mode": "none",
+    "formula": "w_c = 1 for every class",
+    "computed_from": "train labels only",
+    "train_class_counts": [
+      4814,
+      2181,
+      7634,
+      427,
+      1137,
+      3414,
+      63,
+      185
+    ],
+    "weights": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mean_weight": 1.0
+  },
+  "model_config": {
+    "variant": "M1",
+    "in_dim": 56,
+    "num_joints": 14,
+    "num_channels": 4,
+    "num_classes": 8,
+    "attn_dim": 32,
+    "hidden_dim": 64,
+    "dropout": [
+      0.3,
+      0.2
+    ],
+    "attention_bias": "conf",
+    "reliability_eps": 1e-06,
+    "use_joint_embedding": false,
+    "conf_index": 2,
+    "mask_index": 3,
+    "hidden_activation": "relu",
+    "batchnorm": true,
+    "output": "softmax_probabilities (forward); logits via forward_logits"
+  },
+  "param_count": 4009,
+  "optimizer": {
+    "name": "adamw",
+    "lr": 0.001,
+    "weight_decay": 0.0001
+  },
+  "label_smoothing": 0.0,
+  "loss": {
+    "train_objective": "weighted CE with configured label_smoothing (weight=None for none)",
+    "train_eval_loss": "plain unweighted CE on train split at epoch end",
+    "val_loss": "plain unweighted CE on val split at epoch end",
+    "selection": "best = max val_macro_f1; tie -> lower val_loss; tie -> earlier epoch"
+  },
+  "seed": 43,
+  "deterministic": true,
+  "torch_num_threads": 4,
+  "device": "cuda",
+  "device_info": {
+    "device": "cuda",
+    "type": "cuda",
+    "device_index": 0,
+    "name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "total_memory_bytes": 8585216000,
+    "capability": "8.9",
+    "torch_cuda_version": "12.6"
+  },
+  "environment": {
+    "python": "3.12.13",
+    "torch": "2.13.0+cu126",
+    "numpy": "2.5.1",
+    "platform": "Windows-11-10.0.26100-SP0"
+  },
+  "test_evaluated": false,
+  "test_untouched": true,
+  "test_note": "train reads train/val arrays only; test is evaluated only by explicit `eval --split test`.",
+  "finished_utc": "2026-12-24T14:10:37Z",
+  "elapsed_sec": 109.979,
+  "epochs_completed": 60,
+  "early_stopped": false,
+  "best_epoch": 22
+}

@@ -1,0 +1,32 @@
+{
+  "utc_started": "2026-12-24T14:08:42+00:00",
+  "python": "D:\\anaconda3.5\\envs\\stgcn\\python.exe",
+  "script": "D:\\kuangshan\\mlp_work\\train_mlp.py",
+  "epochs": 60,
+  "batch_size": 128,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "dropout": "0.3,0.2",
+  "class_weighting": "none",
+  "label_smoothing": 0.0,
+  "optimizer": "adamw",
+  "num_threads": 4,
+  "deterministic": true,
+  "device": "cuda",
+  "runs": [
+    "M0_seed42",
+    "M0_seed43",
+    "M0_seed44",
+    "M1_seed42",
+    "M1_seed43",
+    "M1_seed44"
+  ],
+  "pids": {
+    "M0_seed42": 11884,
+    "M0_seed43": 23520,
+    "M0_seed44": 46480,
+    "M1_seed42": 32204,
+    "M1_seed43": 2480,
+    "M1_seed44": 44860
+  }
+}

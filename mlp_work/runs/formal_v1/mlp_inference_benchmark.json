@@ -1,0 +1,53 @@
+{
+  "scope": "MLP forward only (56-dim skeleton features -> 8-class probabilities); excludes detector, RTMPose, feature construction, tracking, API",
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "torch": "2.13.0+cu126",
+  "cases": [
+    {
+      "variant": "M0",
+      "seed": 43,
+      "checkpoint": "D:\\kuangshan\\mlp_work\\runs\\formal_v1\\M0_seed43\\best_model.pth",
+      "params": 16456,
+      "epoch": 55,
+      "bs1": {
+        "avg_ms": 0.21439582824707032,
+        "per_sample_ms": 0.21439582824707032,
+        "samples_per_s": 4664.269860920976
+      },
+      "bs256": {
+        "avg_ms": 0.21995519638061523,
+        "per_sample_ms": 0.0008591999858617782,
+        "samples_per_s": 1163873.389728934
+      },
+      "bs1024": {
+        "avg_ms": 0.2849126434326172,
+        "per_sample_ms": 0.0002782350033521652,
+        "samples_per_s": 3594084.094208264
+      },
+      "peak_allocated_mb_for_bs1024": 9.63037109375
+    },
+    {
+      "variant": "M1",
+      "seed": 42,
+      "checkpoint": "D:\\kuangshan\\mlp_work\\runs\\formal_v1\\M1_seed42\\best_model.pth",
+      "params": 4009,
+      "epoch": 31,
+      "bs1": {
+        "avg_ms": 0.5835195922851563,
+        "per_sample_ms": 0.5835195922851563,
+        "samples_per_s": 1713.73851576061
+      },
+      "bs256": {
+        "avg_ms": 0.6779542541503907,
+        "per_sample_ms": 0.0026482588052749636,
+        "samples_per_s": 377606.59872371197
+      },
+      "bs1024": {
+        "avg_ms": 0.6091204833984375,
+        "per_sample_ms": 0.0005948442220687866,
+        "samples_per_s": 1681112.4037183
+      },
+      "peak_allocated_mb_for_bs1024": 12.314453125
+    }
+  ]
+}

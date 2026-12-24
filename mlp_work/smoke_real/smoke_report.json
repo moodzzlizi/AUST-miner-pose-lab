@@ -1,0 +1,715 @@
+{
+  "format": "mlp-smoke-v1",
+  "generated_utc": "2026-12-24T11:49:34Z",
+  "status": "passed",
+  "n_checks": 19,
+  "n_passed": 19,
+  "failed_checks": [],
+  "device": "cuda",
+  "environment": {
+    "python": "3.12.13",
+    "torch": "2.13.0+cu126",
+    "numpy": "2.5.1",
+    "cuda_available": true,
+    "torch_cuda": "12.6",
+    "gpu_name": "NVIDIA GeForce RTX 4070 Laptop GPU"
+  },
+  "params": {
+    "M0": {
+      "variant": "M0",
+      "kwargs": {},
+      "expected_params": 16456
+    },
+    "M1": {
+      "variant": "M1",
+      "kwargs": {},
+      "expected_params": 4009
+    },
+    "M1_bias_none": {
+      "variant": "M1",
+      "kwargs": {
+        "attention_bias": "none"
+      },
+      "expected_params": 4009
+    },
+    "M1_joint_embedding": {
+      "variant": "M1",
+      "kwargs": {
+        "use_joint_embedding": true
+      },
+      "expected_params": 4457
+    },
+    "M1_bias_none_joint_embedding": {
+      "variant": "M1",
+      "kwargs": {
+        "attention_bias": "none",
+        "use_joint_embedding": true
+      },
+      "expected_params": 4457
+    }
+  },
+  "real_data": {
+    "status": "ran",
+    "data_dir": "D:\\kuangshan\\data\\mlp_dslmf_v1",
+    "n_total": 28284,
+    "split_sizes": {
+      "train": 19855,
+      "val": 4243,
+      "test": 4186
+    },
+    "split_checks": {
+      "n_samples": 28284,
+      "sizes": {
+        "train": 19855,
+        "val": 4243,
+        "test": 4186
+      },
+      "covered_rows": 28284,
+      "coverage_complete": true,
+      "disjoint": true,
+      "ascending": {
+        "train": true,
+        "val": true,
+        "test": true
+      }
+    },
+    "class_names": [
+      "walking",
+      "sitting",
+      "standing",
+      "operation",
+      "stoop",
+      "lean_against",
+      "tumble",
+      "climb_over"
+    ],
+    "channels": [
+      "x_std",
+      "y_std",
+      "confidence",
+      "valid_mask"
+    ],
+    "build_version": "mlp_dslmf_v1.0.0",
+    "standardization_present": true,
+    "train_profile": {
+      "n": 19855,
+      "class_counts": [
+        4814,
+        2181,
+        7634,
+        427,
+        1137,
+        3414,
+        63,
+        185
+      ],
+      "valid_joint_ratio": 0.9996150663740692,
+      "mean_valid_joints_per_sample": 13.994610929236968,
+      "all_invalid_rows": 0,
+      "conf_min_valid": 0.018744051456451416,
+      "conf_max_valid": 0.9999160766601562,
+      "conf_mean_valid": 0.4199657142162323,
+      "feature_min": -5.5644683837890625,
+      "feature_max": 5.644134044647217
+    },
+    "batch": {
+      "rows": 64,
+      "source": "seeded random rows from train split only",
+      "seed": 1234,
+      "all_invalid_rows": 0,
+      "valid_joint_ratio": 0.9988839285714286
+    },
+    "variants": {
+      "M0": {
+        "params": 16456,
+        "loss_before": 2.1968703269958496,
+        "loss_after_one_step_eval_mode": 2.0547094345092773,
+        "grad_norm": 2.070115643489999,
+        "params_without_grad": 0,
+        "optimizer_steps": 1,
+        "epochs": 0
+      },
+      "M1": {
+        "params": 4009,
+        "loss_before": 2.19523024559021,
+        "loss_after_one_step_eval_mode": 2.0664420127868652,
+        "grad_norm": 1.6355789972349286,
+        "params_without_grad": 0,
+        "optimizer_steps": 1,
+        "epochs": 0,
+        "attention_invalid_max_abs": 0.0,
+        "attention_row_sum_min": 0.9999998807907104,
+        "attention_row_sum_max": 1.0000001192092896,
+        "all_invalid_rows_in_batch": 0
+      }
+    },
+    "val_evaluated": false,
+    "test_evaluated": false,
+    "note": "smoke only: one forward/backward + one AdamW step on one train batch; no epochs, no val/test"
+  },
+  "gpu_benchmark": {
+    "status": "ran",
+    "device": "cuda",
+    "device_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "total_memory_bytes": 8585216000,
+    "torch": "2.13.0+cu126",
+    "torch_cuda": "12.6",
+    "batch_size": 256,
+    "forward_iters": 20,
+    "train_step_iters": 10,
+    "variants": {
+      "M0": {
+        "params": 16456,
+        "params_bytes": 67376,
+        "allocated_after_model_bytes": 67179008,
+        "eval_batch_ms": 0.5056,
+        "eval_per_sample_ms": 0.001975,
+        "eval_batch1_ms": 0.3892,
+        "train_step_ms": 2.4967,
+        "train_step_per_sample_ms": 0.009753,
+        "eval_peak_memory_allocated_bytes": 67509760,
+        "train_peak_memory_allocated_bytes": 68099584,
+        "train_peak_memory_reserved_bytes": 69206016,
+        "train_step_loss": 1.9305130243301392
+      },
+      "M1": {
+        "params": 4009,
+        "params_bytes": 16556,
+        "allocated_after_model_bytes": 67264000,
+        "eval_batch_ms": 0.9797,
+        "eval_per_sample_ms": 0.003827,
+        "eval_batch1_ms": 1.1438,
+        "train_step_ms": 3.1139,
+        "train_step_per_sample_ms": 0.012164,
+        "eval_peak_memory_allocated_bytes": 68310016,
+        "train_peak_memory_allocated_bytes": 69156352,
+        "train_peak_memory_reserved_bytes": 71303168,
+        "train_step_loss": 2.100024700164795
+      }
+    },
+    "report_path": "D:\\kuangshan\\mlp_work\\smoke_real\\gpu_benchmark.json"
+  },
+  "e2e": {
+    "status": "passed",
+    "dataset": {
+      "n": 480,
+      "split_sizes": {
+        "train": 320,
+        "val": 80,
+        "test": 80
+      },
+      "train_class_counts": [
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40
+      ],
+      "train_all_invalid_rows": 20,
+      "train_partial_rows": 86,
+      "train_valid_joint_ratio": 0.8372767567634583,
+      "data_dir": "D:\\kuangshan\\mlp_work\\smoke_real\\e2e\\synthetic_data"
+    },
+    "artifacts": {
+      "e2e_dir": "D:\\kuangshan\\mlp_work\\smoke_real\\e2e",
+      "synthetic_data_dir": "D:\\kuangshan\\mlp_work\\smoke_real\\e2e\\synthetic_data",
+      "run_dirs": {
+        "M0": "D:\\kuangshan\\mlp_work\\smoke_real\\e2e\\runs\\M0_seed7",
+        "M0_repeat": "D:\\kuangshan\\mlp_work\\smoke_real\\e2e\\runs\\M0_seed7_repeat",
+        "M1": "D:\\kuangshan\\mlp_work\\smoke_real\\e2e\\runs\\M1_seed7"
+      },
+      "eval_dir": "D:\\kuangshan\\mlp_work\\smoke_real\\e2e\\eval",
+      "logs_dir": "D:\\kuangshan\\mlp_work\\smoke_real\\e2e\\logs"
+    },
+    "note": "synthetic smoke-only dataset; eval --split test here touches the synthetic test split only, never data/mlp_dslmf_v1 test."
+  },
+  "checks": [
+    {
+      "name": "param_counts_and_architecture",
+      "passed": true,
+      "seconds": 2.089,
+      "detail": {
+        "param_counts": {
+          "M0": 16456,
+          "M1": 4009,
+          "M1_bias_none": 4009,
+          "M1_joint_embedding": 4457,
+          "M1_bias_none_joint_embedding": 4457
+        },
+        "M0_hidden": [
+          128,
+          64
+        ],
+        "M1_attn_dim": 32,
+        "M1_hidden_dim": 64,
+        "expected": {
+          "M0": 16456,
+          "M1": 4009,
+          "M1_bias_none": 4009,
+          "M1_joint_embedding": 4457,
+          "M1_bias_none_joint_embedding": 4457
+        }
+      }
+    },
+    {
+      "name": "synthetic_forward_backward",
+      "passed": true,
+      "seconds": 0.623,
+      "detail": {
+        "M0": {
+          "output_shape": [
+            8,
+            8
+          ],
+          "loss": 2.179484,
+          "grad_norm": 4.253262,
+          "params": 16456
+        },
+        "M1": {
+          "output_shape": [
+            8,
+            8
+          ],
+          "loss": 1.98417,
+          "grad_norm": 2.88491,
+          "params": 4009
+        },
+        "M1_bias_none": {
+          "output_shape": [
+            8,
+            8
+          ],
+          "loss": 2.009911,
+          "grad_norm": 2.930717,
+          "params": 4009
+        },
+        "M1_joint_embedding": {
+          "output_shape": [
+            8,
+            8
+          ],
+          "loss": 2.271653,
+          "grad_norm": 3.255964,
+          "params": 4457
+        },
+        "M1_bias_none_joint_embedding": {
+          "output_shape": [
+            8,
+            8
+          ],
+          "loss": 2.265676,
+          "grad_norm": 3.198774,
+          "params": 4457
+        }
+      }
+    },
+    {
+      "name": "eval_softmax_contract",
+      "passed": true,
+      "seconds": 0.037,
+      "detail": {
+        "M0": {
+          "output_shape": [
+            8,
+            8
+          ],
+          "row_sum_min": 0.9999998807907104,
+          "row_sum_max": 1.0000001192092896
+        },
+        "M1": {
+          "output_shape": [
+            8,
+            8
+          ],
+          "row_sum_min": 0.9999999403953552,
+          "row_sum_max": 1.0
+        },
+        "M1_bias_none": {
+          "output_shape": [
+            8,
+            8
+          ],
+          "row_sum_min": 0.9999998807907104,
+          "row_sum_max": 1.0
+        },
+        "M1_joint_embedding": {
+          "output_shape": [
+            8,
+            8
+          ],
+          "row_sum_min": 0.9999998807907104,
+          "row_sum_max": 1.0000001192092896
+        },
+        "M1_bias_none_joint_embedding": {
+          "output_shape": [
+            8,
+            8
+          ],
+          "row_sum_min": 0.9999998211860657,
+          "row_sum_max": 1.0000001192092896
+        }
+      }
+    },
+    {
+      "name": "m1_masking_all_invalid_ablation",
+      "passed": true,
+      "seconds": 0.031,
+      "detail": {
+        "bias_conf_joint_emb_0": {
+          "attention_invalid_max": 0.0,
+          "attention_formula_max_err": 0.0,
+          "all_invalid_forward_finite": true,
+          "all_invalid_attention_zero": true,
+          "invalid_inputs_logit_max_diff": 0.0,
+          "invalid_inputs_attn_max_diff": 0.0,
+          "valid_perturbation_logit_max_diff": 0.01480255275964737
+        },
+        "bias_conf_joint_emb_1": {
+          "attention_invalid_max": 0.0,
+          "attention_formula_max_err": 0.0,
+          "all_invalid_forward_finite": true,
+          "all_invalid_attention_zero": true,
+          "invalid_inputs_logit_max_diff": 0.0,
+          "invalid_inputs_attn_max_diff": 0.0,
+          "valid_perturbation_logit_max_diff": 0.010906785726547241
+        },
+        "bias_none_joint_emb_0": {
+          "attention_invalid_max": 0.0,
+          "attention_formula_max_err": 0.0,
+          "all_invalid_forward_finite": true,
+          "all_invalid_attention_zero": true,
+          "invalid_inputs_logit_max_diff": 0.0,
+          "invalid_inputs_attn_max_diff": 0.0,
+          "valid_perturbation_logit_max_diff": 0.009148858487606049
+        },
+        "bias_none_joint_emb_1": {
+          "attention_invalid_max": 0.0,
+          "attention_formula_max_err": 0.0,
+          "all_invalid_forward_finite": true,
+          "all_invalid_attention_zero": true,
+          "invalid_inputs_logit_max_diff": 0.0,
+          "invalid_inputs_attn_max_diff": 0.0,
+          "valid_perturbation_logit_max_diff": 0.007861822843551636
+        },
+        "all_invalid_train_mode": {
+          "loss": 2.080772,
+          "grads_finite": true
+        },
+        "bias_ablation": {
+          "conf_attention_diff_when_conf_flipped": 0.6468541622161865,
+          "none_attention_diff_when_conf_flipped": 0.0,
+          "none_attention_vs_plain_softmax_max_err": 0.0
+        }
+      }
+    },
+    {
+      "name": "checkpoint_roundtrip",
+      "passed": true,
+      "seconds": 0.054,
+      "detail": {
+        "M0": {
+          "path": "D:\\kuangshan\\mlp_work\\smoke_real\\checkpoints\\roundtrip_M0.pth",
+          "max_abs_diff": 0.0,
+          "state_dict_equal": true,
+          "param_count": 16456
+        },
+        "M1": {
+          "path": "D:\\kuangshan\\mlp_work\\smoke_real\\checkpoints\\roundtrip_M1.pth",
+          "max_abs_diff": 0.0,
+          "state_dict_equal": true,
+          "param_count": 4457
+        }
+      }
+    },
+    {
+      "name": "determinism_cpu",
+      "passed": true,
+      "seconds": 0.044,
+      "detail": {
+        "M0": {
+          "steps": 3,
+          "losses": [
+            2.214352607727051,
+            2.143731117248535,
+            2.000842571258545
+          ],
+          "params_bitwise_equal": true,
+          "losses_equal": true
+        },
+        "M1": {
+          "steps": 3,
+          "losses": [
+            2.0839033126831055,
+            2.1753952503204346,
+            2.173116445541382
+          ],
+          "params_bitwise_equal": true,
+          "losses_equal": true
+        }
+      }
+    },
+    {
+      "name": "cli_help",
+      "passed": true,
+      "seconds": 15.599,
+      "detail": {
+        "train_help_chars": 3555,
+        "eval_help_chars": 1606
+      }
+    },
+    {
+      "name": "gpu_microbenchmark",
+      "passed": true,
+      "seconds": 0.212,
+      "detail": {
+        "device_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+        "batch_size": 256,
+        "variants": {
+          "M0": {
+            "params": 16456,
+            "eval_batch_ms": 0.5056,
+            "train_step_ms": 2.4967,
+            "train_peak_memory_allocated_bytes": 68099584
+          },
+          "M1": {
+            "params": 4009,
+            "eval_batch_ms": 0.9797,
+            "train_step_ms": 3.1139,
+            "train_peak_memory_allocated_bytes": 69156352
+          }
+        }
+      }
+    },
+    {
+      "name": "real_data_one_batch_one_step",
+      "passed": true,
+      "seconds": 0.056,
+      "detail": {
+        "status": "ran",
+        "data_dir": "D:\\kuangshan\\data\\mlp_dslmf_v1",
+        "n_total": 28284,
+        "split_sizes": {
+          "train": 19855,
+          "val": 4243,
+          "test": 4186
+        },
+        "class_names": [
+          "walking",
+          "sitting",
+          "standing",
+          "operation",
+          "stoop",
+          "lean_against",
+          "tumble",
+          "climb_over"
+        ],
+        "channels": [
+          "x_std",
+          "y_std",
+          "confidence",
+          "valid_mask"
+        ],
+        "build_version": "mlp_dslmf_v1.0.0",
+        "standardization_present": true,
+        "batch": {
+          "rows": 64,
+          "source": "seeded random rows from train split only",
+          "seed": 1234,
+          "all_invalid_rows": 0,
+          "valid_joint_ratio": 0.9988839285714286
+        },
+        "variants": {
+          "M0": {
+            "params": 16456,
+            "loss_before": 2.1968703269958496,
+            "loss_after_one_step_eval_mode": 2.0547094345092773,
+            "grad_norm": 2.070115643489999,
+            "params_without_grad": 0,
+            "optimizer_steps": 1,
+            "epochs": 0
+          },
+          "M1": {
+            "params": 4009,
+            "loss_before": 2.19523024559021,
+            "loss_after_one_step_eval_mode": 2.0664420127868652,
+            "grad_norm": 1.6355789972349286,
+            "params_without_grad": 0,
+            "optimizer_steps": 1,
+            "epochs": 0,
+            "attention_invalid_max_abs": 0.0,
+            "attention_row_sum_min": 0.9999998807907104,
+            "attention_row_sum_max": 1.0000001192092896,
+            "all_invalid_rows_in_batch": 0
+          }
+        },
+        "val_evaluated": false,
+        "test_evaluated": false,
+        "note": "smoke only: one forward/backward + one AdamW step on one train batch; no epochs, no val/test"
+      }
+    },
+    {
+      "name": "e2e/dataset_contract",
+      "passed": true,
+      "seconds": 0.0,
+      "detail": {
+        "n": 480,
+        "split_sizes": {
+          "train": 320,
+          "val": 80,
+          "test": 80
+        },
+        "train_class_counts": [
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40
+        ],
+        "train_all_invalid_rows": 20,
+        "train_partial_rows": 86,
+        "train_valid_joint_ratio": 0.8372767567634583,
+        "data_dir": "D:\\kuangshan\\mlp_work\\smoke_real\\e2e\\synthetic_data"
+      }
+    },
+    {
+      "name": "e2e/m0_train_artifacts",
+      "passed": true,
+      "seconds": 0.093,
+      "detail": {
+        "variant": "M0",
+        "best_epoch": 2,
+        "best_val_macro_f1": 0.9124736126334592,
+        "best_val_accuracy": 0.9125,
+        "last_val_macro_f1": 0.9124736126334592,
+        "history_rows": 2,
+        "history_columns": 209,
+        "param_count": 16456,
+        "test_evaluated": false,
+        "normalization_refit": false
+      }
+    },
+    {
+      "name": "e2e/m0_determinism_repeat",
+      "passed": true,
+      "seconds": 0.036,
+      "detail": {
+        "epochs": 2,
+        "history_identical_except_time_sec": true,
+        "best_val_identical": true,
+        "best_epoch": 2
+      }
+    },
+    {
+      "name": "e2e/refuse_nonempty_outdir",
+      "passed": true,
+      "seconds": 0.001,
+      "detail": {
+        "returncode": 1,
+        "error_mentions_not_empty": true,
+        "history_rows_after_refusal": 2
+      }
+    },
+    {
+      "name": "e2e/overwrite_rerun_ok",
+      "passed": true,
+      "seconds": 0.086,
+      "detail": {
+        "variant": "M0",
+        "best_epoch": 2,
+        "best_val_macro_f1": 0.9124736126334592,
+        "best_val_accuracy": 0.9125,
+        "last_val_macro_f1": 0.9124736126334592,
+        "history_rows": 2,
+        "history_columns": 209,
+        "param_count": 16456,
+        "test_evaluated": false,
+        "normalization_refit": false,
+        "history_identical_to_first_run": true
+      }
+    },
+    {
+      "name": "e2e/eval_val_matches_best",
+      "passed": true,
+      "seconds": 0.031,
+      "detail": {
+        "split": "val",
+        "n_samples": 80,
+        "checkpoint_epoch": 2,
+        "metrics_macro_f1": 0.9124736126334592,
+        "predictions_npz": "M0_val_predictions.npz"
+      }
+    },
+    {
+      "name": "e2e/eval_test_synthetic_only",
+      "passed": true,
+      "seconds": 0.007,
+      "detail": {
+        "split": "test",
+        "n_samples": 80,
+        "macro_f1": 0.911352975071174,
+        "note": "synthetic e2e data only; real data/mlp_dslmf_v1 test split untouched"
+      }
+    },
+    {
+      "name": "e2e/eval_last_checkpoint",
+      "passed": true,
+      "seconds": 0.021,
+      "detail": {
+        "which": "last",
+        "checkpoint_epoch": 2,
+        "metrics_macro_f1": 0.9124736126334592
+      }
+    },
+    {
+      "name": "e2e/m1_train_artifacts",
+      "passed": true,
+      "seconds": 0.08,
+      "detail": {
+        "variant": "M1",
+        "best_epoch": 2,
+        "best_val_macro_f1": 0.05012453300124533,
+        "best_val_accuracy": 0.1125,
+        "last_val_macro_f1": 0.05012453300124533,
+        "history_rows": 2,
+        "history_columns": 209,
+        "param_count": 4009,
+        "test_evaluated": false,
+        "normalization_refit": false,
+        "model_config": {
+          "variant": "M1",
+          "attn_dim": 32,
+          "hidden_dim": 64,
+          "attention_bias": "conf",
+          "use_joint_embedding": false,
+          "reliability_eps": 1e-06,
+          "conf_index": 2,
+          "mask_index": 3
+        }
+      }
+    },
+    {
+      "name": "e2e/m1_eval_val_matches_best",
+      "passed": true,
+      "seconds": 0.02,
+      "detail": {
+        "split": "val",
+        "variant": "M1",
+        "n_samples": 80,
+        "checkpoint_epoch": 2,
+        "metrics_macro_f1": 0.05012453300124533
+      }
+    }
+  ],
+  "notes": [
+    "smoke only: no formal multi-epoch training on data/mlp_dslmf_v1 was performed",
+    "real-data check (if ran): one train batch, one forward/backward + one AdamW step; no val/test evaluation",
+    "--e2e uses a synthetic dataset under <out-dir>/e2e; its eval --split test reads only the synthetic test split",
+    "data/mlp_dslmf_v1 test split is never read by this smoke"
+  ]
+}
