@@ -1,0 +1,167 @@
+{
+  "schema": "research_v2_stgcn_d97_priority_selection_v1",
+  "generated_utc": "2026-12-24T15:59:26.953Z",
+  "selected_by_user": true,
+  "decision_statement": "用户明确表示“可以，我选择这个新权重”，同意将验收优先级改为综合指标优先、稀有类暂不作为本轮硬门限，并选择 D97 三seed AUG 候选。",
+  "priority_change": "post-review explicit user priority change; NOT a retroactive pass of the original preregistered gate",
+  "original_protocol_outcome": {
+    "promoted": false,
+    "gate_3seed_pass": false,
+    "failed_criterion": "at_least_one_rare_class_clearly_improved",
+    "source": "research_v2/stgcn/summary_dense.json"
+  },
+  "candidate": {
+    "name": "STGCN D97 dense-allstart AUG",
+    "training_windows": 7195,
+    "clips": 97,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "folds": [
+      0,
+      1,
+      2
+    ],
+    "selection_basis": "user priority override after reviewing D97 3-seed OOF aggregate metrics",
+    "note": "D97 is all legal start windows of the SAME 97 clips: 3.72x more overlapping windows, not new independent clips."
+  },
+  "metrics": {
+    "d97_full_seed_mean": {
+      "accuracy": 0.6538800092656937,
+      "macro_f1": 0.39566362299009145,
+      "mean_fold_macro_f1": 0.3952237797383961,
+      "baseline_accuracy": 0.6086170952050035,
+      "baseline_macro_f1": 0.34881682816570203,
+      "baseline_mean_fold_macro_f1": 0.34760371663118766
+    },
+    "c0_subset_seed_mean": {
+      "accuracy": 0.6508264462809917,
+      "macro_f1": 0.4058701691357094,
+      "mean_fold_macro_f1": 0.4013798682647145,
+      "baseline_accuracy": 0.6136363636363636,
+      "baseline_macro_f1": 0.37976780104002916,
+      "baseline_mean_fold_macro_f1": 0.3797576101110291
+    },
+    "per_seed_d97_full": {
+      "42": {
+        "accuracy": 0.665045170257123,
+        "pooled_macro_f1": 0.4018077288736996,
+        "mean_fold_macro_f1": 0.40048854810638373
+      },
+      "43": {
+        "accuracy": 0.6546212647671994,
+        "pooled_macro_f1": 0.4036006186858442,
+        "mean_fold_macro_f1": 0.3996367498014452
+      },
+      "44": {
+        "accuracy": 0.6419735927727589,
+        "pooled_macro_f1": 0.3815825214107307,
+        "mean_fold_macro_f1": 0.3855460413073593
+      }
+    }
+  },
+  "checkpoints": [
+    {
+      "seed": 42,
+      "fold": 0,
+      "best_epoch": 11,
+      "val_macro_f1": 0.4150459375983727,
+      "val_accuracy": 0.6470344255495645,
+      "source": "D:\\kuangshan\\research_v2\\stgcn\\dense_d97\\runs\\seed42\\fold0\\best_model.pth",
+      "relative_path": "deliverables/stgcn_D97_seed42_fold0_best.pth",
+      "bytes": 10610365,
+      "sha256": "0fb6adf968fbd7a2985275a61e7909a991dda2e30be3a649bd4c29700e639f2a"
+    },
+    {
+      "seed": 42,
+      "fold": 1,
+      "best_epoch": 19,
+      "val_macro_f1": 0.39846731846820643,
+      "val_accuracy": 0.7358408992650238,
+      "source": "D:\\kuangshan\\research_v2\\stgcn\\dense_d97\\runs\\seed42\\fold1\\best_model.pth",
+      "relative_path": "deliverables/stgcn_D97_seed42_fold1_best.pth",
+      "bytes": 10610365,
+      "sha256": "f329415c551414e585eb18620c5a11c820202de82ef04024f2a6c1da4b8340fb"
+    },
+    {
+      "seed": 42,
+      "fold": 2,
+      "best_epoch": 14,
+      "val_macro_f1": 0.38795238825257183,
+      "val_accuracy": 0.6163496560097127,
+      "source": "D:\\kuangshan\\research_v2\\stgcn\\dense_d97\\runs\\seed42\\fold2\\best_model.pth",
+      "relative_path": "deliverables/stgcn_D97_seed42_fold2_best.pth",
+      "bytes": 10610365,
+      "sha256": "58ff8a91182ea87ceb80fb328cb7609219aeb532ec2b7eceebab75e65da84972"
+    },
+    {
+      "seed": 43,
+      "fold": 0,
+      "best_epoch": 12,
+      "val_macro_f1": 0.40949102243326696,
+      "val_accuracy": 0.6304437992534219,
+      "source": "D:\\kuangshan\\research_v2\\stgcn\\dense_d97\\runs\\seed43\\fold0\\best_model.pth",
+      "relative_path": "deliverables/stgcn_D97_seed43_fold0_best.pth",
+      "bytes": 10610365,
+      "sha256": "f900b0b9d70dd4f5f1136e1a604f82ac1c825791129a6b8229002bb5b9c8b8b8"
+    },
+    {
+      "seed": 43,
+      "fold": 1,
+      "best_epoch": 26,
+      "val_macro_f1": 0.4093315035881382,
+      "val_accuracy": 0.7133592736705577,
+      "source": "D:\\kuangshan\\research_v2\\stgcn\\dense_d97\\runs\\seed43\\fold1\\best_model.pth",
+      "relative_path": "deliverables/stgcn_D97_seed43_fold1_best.pth",
+      "bytes": 10610365,
+      "sha256": "1153488dbe382e9430958c726d29f6f9a0c444bd9abdb78e4642a2dbec39a88f"
+    },
+    {
+      "seed": 43,
+      "fold": 2,
+      "best_epoch": 30,
+      "val_macro_f1": 0.3800877233829304,
+      "val_accuracy": 0.623229461756374,
+      "source": "D:\\kuangshan\\research_v2\\stgcn\\dense_d97\\runs\\seed43\\fold2\\best_model.pth",
+      "relative_path": "deliverables/stgcn_D97_seed43_fold2_best.pth",
+      "bytes": 10610365,
+      "sha256": "44adc92b85d1dc3efc754bc8d3309ac5c44645ed7c306ccb11865f1323379617"
+    },
+    {
+      "seed": 44,
+      "fold": 0,
+      "best_epoch": 28,
+      "val_macro_f1": 0.37815984622487725,
+      "val_accuracy": 0.6316880962256325,
+      "source": "D:\\kuangshan\\research_v2\\stgcn\\dense_d97\\runs\\seed44\\fold0\\best_model.pth",
+      "relative_path": "deliverables/stgcn_D97_seed44_fold0_best.pth",
+      "bytes": 10610365,
+      "sha256": "a8084678e8a13093f14a6f9e620dd6e4f33dca60586c5a11e36584bd3f734bbc"
+    },
+    {
+      "seed": 44,
+      "fold": 1,
+      "best_epoch": 24,
+      "val_macro_f1": 0.4055749479684809,
+      "val_accuracy": 0.706441850410722,
+      "source": "D:\\kuangshan\\research_v2\\stgcn\\dense_d97\\runs\\seed44\\fold1\\best_model.pth",
+      "relative_path": "deliverables/stgcn_D97_seed44_fold1_best.pth",
+      "bytes": 10610365,
+      "sha256": "bee26415da64cdd7635f417110bd0689d5e469dbc57317f88076dcf2a097b3e0"
+    },
+    {
+      "seed": 44,
+      "fold": 2,
+      "best_epoch": 15,
+      "val_macro_f1": 0.37290332972871976,
+      "val_accuracy": 0.5916632942128692,
+      "source": "D:\\kuangshan\\research_v2\\stgcn\\dense_d97\\runs\\seed44\\fold2\\best_model.pth",
+      "relative_path": "deliverables/stgcn_D97_seed44_fold2_best.pth",
+      "bytes": 10610365,
+      "sha256": "1a1d67143e26aeea42a3ebfea9c64025c141f5f512710d6c3e3c951bf63171e1"
+    }
+  ],
+  "usage_note": "These are nine fold-specific cross-validation best checkpoints (3 seeds x 3 folds), copied unchanged from dense_d97 runs. No single all-97-clip D97 refit was trained in this experiment. Do not present a fold checkpoint as a full-data/or independent test model. OOF evaluation must use each checkpoint only on its held-out fold. The old AUG all97 seed44 weight remains a separate previous candidate and is no longer the selected recommendation after this user decision."
+}

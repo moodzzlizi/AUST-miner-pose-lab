@@ -1,0 +1,331 @@
+{
+  "schema": "research_v2_final_summary_v1",
+  "generated_utc": "2026-12-24T15:46:09.825Z",
+  "title": "Research v2 — STGCN / MLP rare-class oversampling, clip-grouped CV, post-processing and final decisions",
+  "scope": {
+    "external_data_added": false,
+    "old_holdout_test_used_for_selection": false,
+    "basis": "153 clip groups / 3 folds for MLP; same clip-fold assignment for the 97 STGCN common clips; all reported model numbers below are out-of-fold except explicitly labelled full-refit in-sample diagnostics."
+  },
+  "workflow": {
+    "roles": [
+      "v2-protocol",
+      "v2-audit",
+      "v2-stgcn",
+      "v2-mlp",
+      "v2-data",
+      "lead (postprocess/final verification)"
+    ],
+    "workflow": "D:\\kuangshan\\research_v2\\WORKFLOW.md",
+    "gate_file": "D:\\kuangshan\\research_v2\\protocol\\PROTOCOL.md",
+    "stopping_rule": "dual aggregate Macro-F1 gain >=+2pp, >=2/3 folds improved, pooled accuracy drop <=1pp, and at least one rare class F1 >=+5pp with recall up; seed42 screen then seeds43/44 only for passers."
+  },
+  "stgcn": {
+    "previous_accepted_config": "AUG (train-only augmentation), 3-seed clip-grouped CV. This was the fallback under the original preregistered gate only; after the user's 2026-12-24 priority override, the selected STGCN candidate is v2_dense_d97.",
+    "previous_accepted_cv": {
+      "NB0": {
+        "macro_f1": 0.3643879112885045,
+        "macro_f1_sd": 0.008987288371337518,
+        "accuracy": 0.5848829201101928,
+        "accuracy_sd": 0.006721494936619556
+      },
+      "AUG": {
+        "macro_f1": 0.37976780104002916,
+        "macro_f1_sd": 0.01293158659694806,
+        "accuracy": 0.6136363636363636,
+        "accuracy_sd": 0.014646122808634074
+      },
+      "recommended_seed": 44,
+      "refit_epochs": 24
+    },
+    "v2_global_oversampling_screen": {
+      "seed42_only": true,
+      "tested_alphas": [
+        0.5,
+        0.75,
+        1
+      ],
+      "passed": false,
+      "expanded": false,
+      "report": "D:\\kuangshan\\research_v2\\stgcn\\RESULTS.md"
+    },
+    "v2_dense_d97": {
+      "windows": 7195,
+      "clips": 97,
+      "folds": [
+        2411,
+        2313,
+        2471
+      ],
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "promoted": false,
+      "failed_gate": "G5 rare-class improvement on 3-seed mean",
+      "report": "D:\\kuangshan\\research_v2\\stgcn\\RESULTS_DENSE.md",
+      "note": "D97 is 3.72x overlapping windows from the same 97 clips, not new independent clips.",
+      "selected_after_user_priority_change": true,
+      "selection_record": "stgcn_D97_priority_selection.json",
+      "checkpoint_count": 9,
+      "checkpoint_scope": "3 seeds x 3 fold-specific CV best checkpoints; no all-data D97 refit",
+      "selection_metrics": {
+        "d97_full_seed_mean": {
+          "accuracy": 0.6538800092656937,
+          "macro_f1": 0.39566362299009145,
+          "mean_fold_macro_f1": 0.3952237797383961,
+          "baseline_accuracy": 0.6086170952050035,
+          "baseline_macro_f1": 0.34881682816570203,
+          "baseline_mean_fold_macro_f1": 0.34760371663118766
+        },
+        "c0_subset_seed_mean": {
+          "accuracy": 0.6508264462809917,
+          "macro_f1": 0.4058701691357094,
+          "mean_fold_macro_f1": 0.4013798682647145,
+          "baseline_accuracy": 0.6136363636363636,
+          "baseline_macro_f1": 0.37976780104002916,
+          "baseline_mean_fold_macro_f1": 0.3797576101110291
+        },
+        "per_seed_d97_full": {
+          "42": {
+            "accuracy": 0.665045170257123,
+            "pooled_macro_f1": 0.4018077288736996,
+            "mean_fold_macro_f1": 0.40048854810638373
+          },
+          "43": {
+            "accuracy": 0.6546212647671994,
+            "pooled_macro_f1": 0.4036006186858442,
+            "mean_fold_macro_f1": 0.3996367498014452
+          },
+          "44": {
+            "accuracy": 0.6419735927727589,
+            "pooled_macro_f1": 0.3815825214107307,
+            "mean_fold_macro_f1": 0.3855460413073593
+          }
+        }
+      }
+    },
+    "v2_d97_sampling_screen": {
+      "seed42_only": true,
+      "candidates": [
+        "A_alpha0.35",
+        "B_targeted_three"
+      ],
+      "passed": false,
+      "expanded": false,
+      "report": "D:\\kuangshan\\research_v2\\stgcn\\dense_d97_sampling\\RESULTS_SAMPLING.md",
+      "summary": "D:\\kuangshan\\research_v2\\stgcn\\dense_d97_sampling\\summary_sampling.json",
+      "lead_checks": {
+        "n_checks": 33,
+        "n_failed": 0
+      }
+    },
+    "predeployed_checkpoint": {
+      "path": "D:\\kuangshan\\research_v2\\final\\deliverables\\stgcn_AUG_all97_seed44_epoch24_last.pth",
+      "sha256": "9d3a166db95b728a92de0cf9d292fa0378978fb8bc14de16a67bf058ca6ee5e6",
+      "note": "Prior accepted AUG all97 seed44 final (last epoch 24); not a v2-screened new candidate."
+    },
+    "outcome": "STGCN_D97_SELECTED_AFTER_USER_PRIORITY_CHANGE",
+    "original_preregistered_outcome": "NO_V2_STGCN_CANDIDATE_PROMOTED",
+    "selected_candidate": "v2_dense_d97",
+    "user_priority_override": {
+      "user_selected": true,
+      "selected_on": "2026-12-24",
+      "decision_statement": "用户明确表示“可以，我选择这个新权重”，同意将验收优先级改为综合指标优先、稀有类暂不作为本轮硬门限，并选择 D97 三seed AUG 候选。",
+      "priority_change": "post-review explicit user priority change; NOT a retroactive pass of the original preregistered gate",
+      "original_gate_3seed_pass": false,
+      "failed_gate": "G5 rare-class improvement on 3-seed mean",
+      "selection_record": "stgcn_D97_priority_selection.json",
+      "checkpoint_scope": "9 fold-specific CV best checkpoints, 3 seeds x 3 folds; no single all-97 D97 refit",
+      "note": "User accepted overall-metric priority. This is not a retroactive pass of the preregistered gate."
+    }
+  },
+  "mlp": {
+    "promoted_candidate": "alpha0.35 global train-only oversampling (WeightedRandomSampler, weights n_c^-0.35, replacement=True)",
+    "protocol": "153 clips / 3 folds; per-fold train-only z-score refit; 3 seeds, seed42 screen then 43/44; old test not used.",
+    "seed42_screen_initial_results": {
+      "baseline": "pooled Macro-F1 .3968, Acc .5889",
+      "alpha0_50": "pooled Macro-F1 .4255, Acc .5643: failed accuracy gate",
+      "alpha0_75": "failed",
+      "alpha1_00": "failed"
+    },
+    "three_seed_cv": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "baseline": {
+        "mean_fold_macro_f1": 0.39462115784121804,
+        "mean_fold_macro_f1_sd": 0.002444612971440133,
+        "pooled_macro_f1": 0.39236850654380206,
+        "pooled_macro_f1_sd": 0.004124876781185971,
+        "pooled_accuracy": 0.5865624852684675,
+        "pooled_accuracy_sd": 0.002014446449772533
+      },
+      "candidate": {
+        "mean_fold_macro_f1": 0.42162622894362123,
+        "mean_fold_macro_f1_sd": 0.004293995397920503,
+        "pooled_macro_f1": 0.42902090462254155,
+        "pooled_macro_f1_sd": 0.0012767259539999277,
+        "pooled_accuracy": 0.5769457408193089,
+        "pooled_accuracy_sd": 0.0023802364024277825
+      },
+      "delta": {
+        "mean_fold_macro_f1_pp": 2.700507110240317,
+        "mean_fold_macro_f1_pp_sd": 0.1919520917025284,
+        "pooled_macro_f1_pp": 3.6652398078739545,
+        "pooled_macro_f1_pp_sd": 0.2917715073868945,
+        "pooled_accuracy_pp": -0.9616744449158573,
+        "pooled_accuracy_pp_sd": 0.09172056124362062
+      },
+      "folds_improved_on_3seed_mean": 3,
+      "rare_classes_improved_on_3seed_mean": [
+        "operation",
+        "tumble",
+        "climb_over"
+      ],
+      "three_seed_mean_gate_pass": true,
+      "promoted": true,
+      "per_seed_gate_pass": {
+        "42": true,
+        "43": true,
+        "44": false
+      },
+      "per_seed_note": "seed44 individually missed G3 (pooled Acc drop 1.0642pp > 1pp); the preregistered aggregate promotion (seed42 pass + 3-seed mean gate) still passed. Disclosed."
+    },
+    "rare_class_three_seed_means": {
+      "operation": {
+        "baseline_f1": 0.19721416637330338,
+        "candidate_f1": 0.3069402809814934,
+        "f1_delta_pp": 10.972611460819001,
+        "recall_delta_pp": 17.144678138942
+      },
+      "tumble": {
+        "baseline_f1": 0.13906541949743317,
+        "candidate_f1": 0.2445562897528942,
+        "f1_delta_pp": 10.549087025546102,
+        "recall_delta_pp": 14.484679665738163
+      },
+      "climb_over": {
+        "baseline_f1": 0.004128600142519798,
+        "candidate_f1": 0.0951135515962838,
+        "f1_delta_pp": 9.0984951453764,
+        "recall_delta_pp": 8.116883116883116
+      }
+    },
+    "refit": {
+      "root": "D:\\kuangshan\\research_v2\\mlp\\refit_alpha035",
+      "epochs_by_seed": {
+        "42": 50,
+        "43": 50,
+        "44": 43
+      },
+      "note": "Full 153-clip refit; saved last epoch, not selected on a holdout. In-sample diagnostics only, NOT generalization estimates.",
+      "in_sample_3seed_mean": {
+        "macro_f1": 0.65114,
+        "accuracy": 0.697,
+        "weighted_f1": 0.69357
+      },
+      "report": "D:\\kuangshan\\research_v2\\mlp\\refit_alpha035\\REFIT_ALPHA035.md",
+      "validation": "252/252 pass"
+    },
+    "reports": {
+      "stage2": "D:\\kuangshan\\research_v2\\mlp\\RESULTS_stage2.md",
+      "refit": "D:\\kuangshan\\research_v2\\mlp\\refit_alpha035\\REFIT_ALPHA035.md"
+    },
+    "outcome": "MLP_ALPHA035_PROMOTED_THREE_SEEDS"
+  },
+  "postprocess": {
+    "promotion_ready": false,
+    "summary": "no fusion/threshold/TTA candidate met stable preregistered promotion; horizontal-flip TTA was harmful; fold-nested threshold/fusion selection failed thresholds.",
+    "report": "D:\\kuangshan\\research_v2\\postprocess\\REPORT.md"
+  },
+  "audit": {
+    "report": "D:\\kuangshan\\research_v2\\error_audit\\audit_report.md",
+    "note": "Diagnostic audit only; no manual keypoint ground truth, so disagreements are not asserted to be label errors."
+  },
+  "deliverables": [
+    {
+      "path": "deliverables/mlp_alpha035_refit_seed42_final.pth",
+      "bytes": 83531,
+      "sha256": "22a2ba0834c08837a2b495a8ea1f4c59b2878569b4353344d465fc977f1bead2"
+    },
+    {
+      "path": "deliverables/mlp_alpha035_refit_seed43_final.pth",
+      "bytes": 83531,
+      "sha256": "86afd78984913f3aa9e126fe97bfe89f63f318a8c4edd7c99bc2d2c8ab6b7b08"
+    },
+    {
+      "path": "deliverables/mlp_alpha035_refit_seed44_final.pth",
+      "bytes": 83531,
+      "sha256": "4b8f1aaa4652bc7f6d04d9626fab8e42c33b1242849aa7c064aa1bcf0ca50e65"
+    },
+    {
+      "path": "deliverables/stgcn_AUG_all97_seed44_epoch24_last.pth",
+      "bytes": 10610301,
+      "sha256": "9d3a166db95b728a92de0cf9d292fa0378978fb8bc14de16a67bf058ca6ee5e6"
+    },
+    {
+      "path": "stgcn_D97_priority_selection.json",
+      "bytes": 6712,
+      "sha256": "96d10d421863b791a52c55046be0a11a169706e1be1c08a2264dc836f5e5b445"
+    },
+    {
+      "path": "deliverables/stgcn_D97_seed42_fold0_best.pth",
+      "bytes": 10610365,
+      "sha256": "0fb6adf968fbd7a2985275a61e7909a991dda2e30be3a649bd4c29700e639f2a"
+    },
+    {
+      "path": "deliverables/stgcn_D97_seed42_fold1_best.pth",
+      "bytes": 10610365,
+      "sha256": "f329415c551414e585eb18620c5a11c820202de82ef04024f2a6c1da4b8340fb"
+    },
+    {
+      "path": "deliverables/stgcn_D97_seed42_fold2_best.pth",
+      "bytes": 10610365,
+      "sha256": "58ff8a91182ea87ceb80fb328cb7609219aeb532ec2b7eceebab75e65da84972"
+    },
+    {
+      "path": "deliverables/stgcn_D97_seed43_fold0_best.pth",
+      "bytes": 10610365,
+      "sha256": "f900b0b9d70dd4f5f1136e1a604f82ac1c825791129a6b8229002bb5b9c8b8b8"
+    },
+    {
+      "path": "deliverables/stgcn_D97_seed43_fold1_best.pth",
+      "bytes": 10610365,
+      "sha256": "1153488dbe382e9430958c726d29f6f9a0c444bd9abdb78e4642a2dbec39a88f"
+    },
+    {
+      "path": "deliverables/stgcn_D97_seed43_fold2_best.pth",
+      "bytes": 10610365,
+      "sha256": "44adc92b85d1dc3efc754bc8d3309ac5c44645ed7c306ccb11865f1323379617"
+    },
+    {
+      "path": "deliverables/stgcn_D97_seed44_fold0_best.pth",
+      "bytes": 10610365,
+      "sha256": "a8084678e8a13093f14a6f9e620dd6e4f33dca60586c5a11e36584bd3f734bbc"
+    },
+    {
+      "path": "deliverables/stgcn_D97_seed44_fold1_best.pth",
+      "bytes": 10610365,
+      "sha256": "bee26415da64cdd7635f417110bd0689d5e469dbc57317f88076dcf2a097b3e0"
+    },
+    {
+      "path": "deliverables/stgcn_D97_seed44_fold2_best.pth",
+      "bytes": 10610365,
+      "sha256": "1a1d67143e26aeea42a3ebfea9c64025c141f5f512710d6c3e3c951bf63171e1"
+    }
+  ],
+  "final_report": "D:\\kuangshan\\research_v2\\final\\FINAL_REPORT.md",
+  "caveats": [
+    "These are course/experimental research results, not a deployed safety system.",
+    "No new independent test set was collected; repeated CV is used for selection and therefore reported OOF scores are still selection-aware.",
+    "Rare classes remain weak; absolute F1 numbers are low (e.g. MLP operation 30.7%, tumble 24.5%, climb_over 9.5% on CV).",
+    "STGCN final selection follows the user's 2026-12-24 explicit priority change: D97 three-seed AUG is selected for overall metrics, but it did NOT pass the original preregistered rare-class gate (G5). Its gains remain same-data, overlapping-window CV only, not independent-test evidence.",
+    "MLP and STGCN scores are not directly comparable: different units (instances vs windows), splits, supports and evaluation protocols."
+  ],
+  "revised_utc": "2026-12-24T16:00:10.137Z",
+  "revision_note": "Post-review user priority change (2026-12-24): the user explicitly selected the D97 three-seed AUG STGCN candidate after accepting lower priority for the rare-class gate. Original preregistered gate outcomes are preserved and were not changed."
+}
