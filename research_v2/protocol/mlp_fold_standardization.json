@@ -1,0 +1,124 @@
+{
+ "schema": "v2-mlp-fold-standardization-v1",
+ "created_utc": "2026-12-24T14:36:36Z",
+ "dataset": "D:\\kuangshan\\data\\mlp_dslmf_v1",
+ "manifest": "D:\\kuangshan\\research_v2\\protocol\\mlp_folds.json",
+ "manifest_sha256": "33bd329eb2b17d1edce9ac05e4e96232382b6025753a7c8f4e5bad222ec81416",
+ "feature_layout": "row = concat_j (x_std_j, y_std_j, confidence_j, valid_mask_j); flat idx j*4+c; reshape (N,14,4); valid iff channel 3 == 1",
+ "old_standardization_in_dataset_meta": {
+  "mean_x": 0.0009866577909566885,
+  "std_x": 0.18440833372765947,
+  "mean_y": -0.11909850187276706,
+  "std_y": 0.48463969433935117,
+  "ddof": 0,
+  "n_points": 277863,
+  "n_samples": 19855,
+  "fit_split": "train",
+  "formula": "x_std=(x_norm-mean_x)/std_x; y_std=(y_norm-mean_y)/std_y",
+  "fit_on": "valid points of old 107-clip train split (overlaps all 3 new folds -> MUST NOT be used as-is)"
+ },
+ "inverse_formula": "x_norm = x_std * old_std_x + old_mean_x ; y_norm = y_std * old_std_y + old_mean_y  (VALID points only; invalid stay 0)",
+ "refit_formula": "x_new = (x_norm - fold_train_mean_x) / fold_train_std_x ; y_new likewise ; ddof=0; float64 fit then cast to float32",
+ "fields_touched": "only channels 0 (x) and 1 (y) on valid points; confidence (2) and valid_mask (3) copied unchanged; invalid points remain all-zero",
+ "leakage_guard": "per fold: mean/std fitted on valid points of train_row_indices[fold] ONLY (row_to_fold != fold); val rows projected with those train stats; no val row/point contributes to fit",
+ "inverse_roundtrip_max_abs_diff_float64": 8.881784197001252e-16,
+ "n_samples": 28284,
+ "n_valid_points_total": 395815,
+ "per_fold": {
+  "0": {
+   "fold": 0,
+   "fit_rows": "mlp_folds.json train_row_indices[0]: row_to_fold != 0 (102 clips)",
+   "fit_point_rule": "valid_mask == 1 points of the fold train rows only (channel j*4+3); x and y fitted separately; one scalar per axis over all joints",
+   "n_train_rows": 19950,
+   "n_val_rows": 8334,
+   "n_train_valid_points": 279197,
+   "n_val_valid_points": 116618,
+   "mean_x": 0.001008996639642617,
+   "std_x": 0.18873896850330796,
+   "mean_y": -0.11847905976541152,
+   "std_y": 0.4862055031717864,
+   "ddof": 0,
+   "delta_mean_x_vs_old": 2.2338848685928394e-05,
+   "delta_std_x_vs_old": 0.00433063477564849,
+   "delta_mean_y_vs_old": 0.000619442107355539,
+   "delta_std_y_vs_old": 0.0015658088324352337,
+   "train_after_refit": {
+    "mean_x": -5.465241037505564e-10,
+    "std_x": 1.0,
+    "mean_y": -1.3116578934102563e-09,
+    "std_y": 1.0
+   },
+   "val_after_refit_using_train_stats": {
+    "mean_x": 0.003543261671438813,
+    "std_x": 0.9779782891273499,
+    "mean_y": 0.0169829074293375,
+    "std_y": 0.9594930410385132
+   }
+  },
+  "1": {
+   "fold": 1,
+   "fit_rows": "mlp_folds.json train_row_indices[1]: row_to_fold != 1 (102 clips)",
+   "fit_point_rule": "valid_mask == 1 points of the fold train rows only (channel j*4+3); x and y fitted separately; one scalar per axis over all joints",
+   "n_train_rows": 18139,
+   "n_val_rows": 10145,
+   "n_train_valid_points": 253832,
+   "n_val_valid_points": 141983,
+   "mean_x": 0.0029403881758658873,
+   "std_x": 0.1940266440851032,
+   "mean_y": -0.12071743766297456,
+   "std_y": 0.4849528256863541,
+   "ddof": 0,
+   "delta_mean_x_vs_old": 0.001953730384909199,
+   "delta_std_x_vs_old": 0.009618310357443732,
+   "delta_mean_y_vs_old": -0.0016189357902074986,
+   "delta_std_y_vs_old": 0.0003131313470029484,
+   "train_after_refit": {
+    "mean_x": 0.0,
+    "std_x": 1.0,
+    "mean_y": -2.4045492263979895e-09,
+    "std_y": 1.0
+   },
+   "val_after_refit_using_train_stats": {
+    "mean_x": -0.024919165298342705,
+    "std_x": 0.9032605886459351,
+    "mean_y": 0.02685234695672989,
+    "std_y": 0.9739588499069214
+   }
+  },
+  "2": {
+   "fold": 2,
+   "fit_rows": "mlp_folds.json train_row_indices[2]: row_to_fold != 2 (102 clips)",
+   "fit_point_rule": "valid_mask == 1 points of the fold train rows only (channel j*4+3); x and y fitted separately; one scalar per axis over all joints",
+   "n_train_rows": 18479,
+   "n_val_rows": 9805,
+   "n_train_valid_points": 258601,
+   "n_val_valid_points": 137214,
+   "mean_x": -0.00028362055117184726,
+   "std_x": 0.17953103202395027,
+   "mean_y": -0.10883468586391654,
+   "std_y": 0.4697131353395424,
+   "ddof": 0,
+   "delta_mean_x_vs_old": -0.0012702783421285357,
+   "delta_std_x_vs_old": -0.004877301703709203,
+   "delta_mean_y_vs_old": 0.010263816008850526,
+   "delta_std_y_vs_old": -0.01492655899980877,
+   "train_after_refit": {
+    "mean_x": 1.888164513630386e-09,
+    "std_x": 1.0,
+    "mean_y": -1.888164513630386e-09,
+    "std_y": 1.0
+   },
+   "val_after_refit_using_train_stats": {
+    "mean_x": 0.02393527887761593,
+    "std_x": 1.1234804391860962,
+    "mean_y": -0.04428855702280998,
+    "std_y": 1.0643073320388794
+   }
+  }
+ },
+ "usage": "v2-mlp: either run build_fold_features(features, train_rows, old) (import this module) or reproduce exactly; verify your fold stats against per_fold.*.mean/std here. Do NOT train on raw features.npy as-is.",
+ "source_sha256": {
+  "D:\\kuangshan\\data\\mlp_dslmf_v1\\features.npy": "3ab9779f71098f9c88a52ac5da822e3123eb6c2424499ccabde42b436227a7c3",
+  "D:\\kuangshan\\data\\mlp_dslmf_v1\\dataset_meta.json": "b99e9ceb109ccf70f41953b6127b5fc17c8e9b20f59ee41877111126755b7889"
+ }
+}

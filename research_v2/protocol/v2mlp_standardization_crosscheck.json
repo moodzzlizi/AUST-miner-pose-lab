@@ -1,0 +1,64 @@
+{
+ "schema": "v2-mlp-standardization-crosscheck-v1",
+ "created_utc": "2026-12-24T14:37:50Z",
+ "source": "research_v2/mlp/cv_train_mlp.py:build_fold_features called directly on full features.npy, labels placeholder, fold train/val row indices from mlp_folds.json, dataset_meta.json",
+ "note": "equivalent_to_original=False is expected: it compares refitted fold features with the OLD train-107-standardized features.npy, which is exactly the leakage this refit removes.",
+ "all_match": true,
+ "max_abs_diff": 0.0,
+ "per_fold": {
+  "0": {
+   "v2mlp": {
+    "mean_x": 0.001008996639642617,
+    "std_x": 0.18873896850330796,
+    "mean_y": -0.11847905976541152,
+    "std_y": 0.4862055031717864
+   },
+   "protocol": {
+    "mean_x": 0.001008996639642617,
+    "std_x": 0.18873896850330796,
+    "mean_y": -0.11847905976541152,
+    "std_y": 0.4862055031717864
+   },
+   "max_abs_diff": 0.0,
+   "n_train_valid_points_v2mlp": 279197,
+   "n_train_valid_points_protocol": 279197,
+   "equivalent_to_original_flag": false
+  },
+  "1": {
+   "v2mlp": {
+    "mean_x": 0.0029403881758658873,
+    "std_x": 0.1940266440851032,
+    "mean_y": -0.12071743766297456,
+    "std_y": 0.4849528256863541
+   },
+   "protocol": {
+    "mean_x": 0.0029403881758658873,
+    "std_x": 0.1940266440851032,
+    "mean_y": -0.12071743766297456,
+    "std_y": 0.4849528256863541
+   },
+   "max_abs_diff": 0.0,
+   "n_train_valid_points_v2mlp": 253832,
+   "n_train_valid_points_protocol": 253832,
+   "equivalent_to_original_flag": false
+  },
+  "2": {
+   "v2mlp": {
+    "mean_x": -0.00028362055117184726,
+    "std_x": 0.17953103202395027,
+    "mean_y": -0.10883468586391654,
+    "std_y": 0.4697131353395424
+   },
+   "protocol": {
+    "mean_x": -0.00028362055117184726,
+    "std_x": 0.17953103202395027,
+    "mean_y": -0.10883468586391654,
+    "std_y": 0.4697131353395424
+   },
+   "max_abs_diff": 0.0,
+   "n_train_valid_points_v2mlp": 258601,
+   "n_train_valid_points_protocol": 258601,
+   "equivalent_to_original_flag": false
+  }
+ }
+}

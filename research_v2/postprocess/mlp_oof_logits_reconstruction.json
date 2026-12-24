@@ -1,0 +1,120 @@
+{
+  "format": "v2-postprocess-mlp-logit-reconstruction-v1",
+  "generated_utc": "2026-12-24T14:51:09Z",
+  "source": "best_model.pth per fold/config + cv_train_mlp.build_fold_features",
+  "configs": [
+    "baseline",
+    "alpha0.50",
+    "alpha0.75",
+    "alpha1.00"
+  ],
+  "per_fold": {
+    "0": {
+      "baseline": {
+        "n": 8334,
+        "max_abs_prob_diff_vs_oof": 1.3028634915368542e-06,
+        "max_abs_prob_diff_vs_val_predictions": 1.3028634915368542e-06,
+        "argmax_equal_to_oof_y_pred": true,
+        "best_epoch": 49,
+        "checkpoint_sha256": "84cc4146f7e52fcf66e1d15f3d8d0b2786de8e16321d2ed0f823d72e43b1941f"
+      },
+      "alpha0.50": {
+        "n": 8334,
+        "max_abs_prob_diff_vs_oof": 1.3274138788155199e-06,
+        "max_abs_prob_diff_vs_val_predictions": 1.3274138788155199e-06,
+        "argmax_equal_to_oof_y_pred": true,
+        "best_epoch": 60,
+        "checkpoint_sha256": "b53f119acb923ef1b1726577c81e2147bb559e8968c60dc380049bfcc0e4d337"
+      },
+      "alpha0.75": {
+        "n": 8334,
+        "max_abs_prob_diff_vs_oof": 1.1924851350819665e-06,
+        "max_abs_prob_diff_vs_val_predictions": 1.1924851350819665e-06,
+        "argmax_equal_to_oof_y_pred": true,
+        "best_epoch": 47,
+        "checkpoint_sha256": "aabed8559baca3ae6bf10f77ba9bdb2acef7ce4f6a323c355cddaaa1ae40c50c"
+      },
+      "alpha1.00": {
+        "n": 8334,
+        "max_abs_prob_diff_vs_oof": 1.27260225074588e-06,
+        "max_abs_prob_diff_vs_val_predictions": 1.27260225074588e-06,
+        "argmax_equal_to_oof_y_pred": true,
+        "best_epoch": 29,
+        "checkpoint_sha256": "43f0971bf52b511bd69ee7ccbbacf8b2ff224df144e20b91647aab608252a13e"
+      }
+    },
+    "1": {
+      "baseline": {
+        "n": 10145,
+        "max_abs_prob_diff_vs_oof": 1.129964454671395e-06,
+        "max_abs_prob_diff_vs_val_predictions": 1.129964454671395e-06,
+        "argmax_equal_to_oof_y_pred": true,
+        "best_epoch": 54,
+        "checkpoint_sha256": "8157152d7b1bf79bbf6afab5266e82e806123bfbe8f1e3f5db8e8444d70431a6"
+      },
+      "alpha0.50": {
+        "n": 10145,
+        "max_abs_prob_diff_vs_oof": 6.522674714792842e-07,
+        "max_abs_prob_diff_vs_val_predictions": 6.522674714792842e-07,
+        "argmax_equal_to_oof_y_pred": true,
+        "best_epoch": 22,
+        "checkpoint_sha256": "e22a73f00d859fbe6884f2b78c76696f2ded01162dd4036baaedb5ddfeef7925"
+      },
+      "alpha0.75": {
+        "n": 10145,
+        "max_abs_prob_diff_vs_oof": 1.3595855787862376e-06,
+        "max_abs_prob_diff_vs_val_predictions": 1.3595855787862376e-06,
+        "argmax_equal_to_oof_y_pred": true,
+        "best_epoch": 48,
+        "checkpoint_sha256": "3e52cc635ad49ddd78460da3e1c5f8d6b11751a5ac29fc6386e3d09cda9ef3e2"
+      },
+      "alpha1.00": {
+        "n": 10145,
+        "max_abs_prob_diff_vs_oof": 1.6507532663023738e-06,
+        "max_abs_prob_diff_vs_val_predictions": 1.6507532663023738e-06,
+        "argmax_equal_to_oof_y_pred": true,
+        "best_epoch": 50,
+        "checkpoint_sha256": "3041de0825d7b74128afb157c9ddcaced29c4c5ee54f098e4351a12fead95d57"
+      }
+    },
+    "2": {
+      "baseline": {
+        "n": 9805,
+        "max_abs_prob_diff_vs_oof": 1.2651806990393588e-06,
+        "max_abs_prob_diff_vs_val_predictions": 1.2651806990393588e-06,
+        "argmax_equal_to_oof_y_pred": true,
+        "best_epoch": 57,
+        "checkpoint_sha256": "917bb340a5618031ad4fd550b7fcc3f6d9d463e045f1512aa3aaa3280ab0b40a"
+      },
+      "alpha0.50": {
+        "n": 9805,
+        "max_abs_prob_diff_vs_oof": 1.250898849614046e-06,
+        "max_abs_prob_diff_vs_val_predictions": 1.250898849614046e-06,
+        "argmax_equal_to_oof_y_pred": true,
+        "best_epoch": 58,
+        "checkpoint_sha256": "a2ec9888bc9d6bf2b2fdca61ce4818bd22ff081346f39fcd24adee8959ab9bab"
+      },
+      "alpha0.75": {
+        "n": 9805,
+        "max_abs_prob_diff_vs_oof": 1.9062380637868692e-06,
+        "max_abs_prob_diff_vs_val_predictions": 1.9062380637868692e-06,
+        "argmax_equal_to_oof_y_pred": true,
+        "best_epoch": 58,
+        "checkpoint_sha256": "274f95495ff10e51c8f0efef5dac0da5c11b130c42de3ac988a33afc2d19a9a5"
+      },
+      "alpha1.00": {
+        "n": 9805,
+        "max_abs_prob_diff_vs_oof": 2.0993719127559984e-06,
+        "max_abs_prob_diff_vs_val_predictions": 2.0993719127559984e-06,
+        "argmax_equal_to_oof_y_pred": true,
+        "best_epoch": 56,
+        "checkpoint_sha256": "d650f41274687ec22bab6ece3424220f18a139296bc7b8faf2b424d6256c47b9"
+      }
+    }
+  },
+  "outputs": {
+    "npz": "D:\\kuangshan\\research_v2\\postprocess\\mlp_oof_logits_seed42.npz",
+    "sha256": "a9ffa2e5b2de10903235630a9d6fcbd9277fc166fab6895f64f9dd4fec3c56e3"
+  },
+  "elapsed_sec": 1.195
+}

@@ -1,0 +1,17 @@
+import json
+S=json.load(open(r"D:\kuangshan\research_v2\mlp\stage2\summary_stage2.json"))
+G=json.load(open(r"D:\kuangshan\research_v2\mlp\stage2\three_seed_gate_report.json"))
+o=S["oof"]["42"]["alpha0.35"]
+print("pooled per_class sample", o["pooled"]["per_class"][:1])
+print("per_class_delta sample", list(G["candidates"]["alpha0.35"]["per_seed"]["42"]["per_class_delta"].items())[:1])
+print("cand ms per_class sample", list(G["candidates"]["alpha0.35"]["mean_sd_over_seeds_ddof1"]["per_class"].items())[:1])
+print("G rule:", G["rule"])
+print("S candidates sample", json.dumps(S["candidates"],ensure_ascii=False)[:800])
+print("S protocol keys", list(S["protocol"].keys()))
+print("S prereg", json.dumps(S["preregistration"],ensure_ascii=False)[:1400])
+print("S baseline_meta", json.dumps(S["baseline_meta"],ensure_ascii=False)[:1200])
+print("S gate_thresholds", S["gate_thresholds"])
+print("S runs sample", json.dumps(S["runs"],ensure_ascii=False)[:700])
+print("S oof 42 keys", list(S["oof"]["42"].keys()))
+print("S gates 42 keys", list(S["gates"]["42"].keys()))
+print("S format/generated", S["format"], S["generated_utc"])

@@ -1,0 +1,145 @@
+{
+  "format": "v2-mlp-refit-epoch-derivation-v1",
+  "created_utc": "2026-12-24T15:21:00Z",
+  "task": "task-19",
+  "purpose": "fixed number of full-data refit epochs = round(mean of 3 stage-2 alpha0.35 fold best_epoch values)",
+  "source": "research_v2/mlp/stage2/runs/seed{seed}/fold{fold}/alpha0.35/{metrics.json,history.csv}",
+  "rounding_rule": "int(floor(mean + 0.5)); no early stopping, no selection on refit",
+  "per_seed": {
+    "42": {
+      "fold_best_epochs": [
+        51,
+        51,
+        49
+      ],
+      "mean": 50.333333333333336,
+      "rounded": 50,
+      "expected_by_task": 50,
+      "matches_task": true,
+      "folds": [
+        {
+          "fold": 0,
+          "stage2_best_epoch": 51,
+          "stage2_best_val_macro_f1": 0.4277251086211955,
+          "history_max_val_macro_f1": 0.4277251086211955,
+          "history_max_epoch": 51,
+          "metrics_sha256": "225c15cad4c58d3127d93e8af95f421f980de72a799e82d9172b54f63b220f9b",
+          "history_sha256": "38732a308fe2ff3824120b6172fe8538d62624ded4d9c57b4c39d936b124ec5b",
+          "metrics_best_epoch_equals_history_argmax": true
+        },
+        {
+          "fold": 1,
+          "stage2_best_epoch": 51,
+          "stage2_best_val_macro_f1": 0.4514280630435782,
+          "history_max_val_macro_f1": 0.4514280630435782,
+          "history_max_epoch": 51,
+          "metrics_sha256": "f99afcc4e6059050d6ee9bcd07934c3cb46f632f327df4479eac92e205011486",
+          "history_sha256": "e6f6ce1b5b044e4e00e8f5bcdc87570551de8577e296952d15fe09a7ffd53ece",
+          "metrics_best_epoch_equals_history_argmax": true
+        },
+        {
+          "fold": 2,
+          "stage2_best_epoch": 49,
+          "stage2_best_val_macro_f1": 0.3967333432853843,
+          "history_max_val_macro_f1": 0.3967333432853843,
+          "history_max_epoch": 49,
+          "metrics_sha256": "314c7f227829f6765d8be7c9bc800a231fa5ed6f458b58b115a69ce23308edc5",
+          "history_sha256": "d6cc7df22f6a3d50c57f414d95a2e08d65185b66816a27e4e2a832deb0113c80",
+          "metrics_best_epoch_equals_history_argmax": true
+        }
+      ]
+    },
+    "43": {
+      "fold_best_epochs": [
+        41,
+        57,
+        53
+      ],
+      "mean": 50.333333333333336,
+      "rounded": 50,
+      "expected_by_task": 50,
+      "matches_task": true,
+      "folds": [
+        {
+          "fold": 0,
+          "stage2_best_epoch": 41,
+          "stage2_best_val_macro_f1": 0.4309144629524892,
+          "history_max_val_macro_f1": 0.4309144629524892,
+          "history_max_epoch": 41,
+          "metrics_sha256": "70f1847be6f8eacb542d22d87d2dc719556d3ac859023c9f83f1e1afe1ce6ffb",
+          "history_sha256": "23897230ef9e4cf0c076c9269cceca228c68976f8cf04749b8a5fa48d114055c",
+          "metrics_best_epoch_equals_history_argmax": true
+        },
+        {
+          "fold": 1,
+          "stage2_best_epoch": 57,
+          "stage2_best_val_macro_f1": 0.44595100487130934,
+          "history_max_val_macro_f1": 0.44595100487130934,
+          "history_max_epoch": 57,
+          "metrics_sha256": "68a4236bbf4df3a1204b1dc6679e2cd4664facf9d4a276de2312e84e5b87ff49",
+          "history_sha256": "9f051273b41e5b8693249fede8fb32bd3ddcb7f4bf5bc1f80d45cc9c4e458af4",
+          "metrics_best_epoch_equals_history_argmax": true
+        },
+        {
+          "fold": 2,
+          "stage2_best_epoch": 53,
+          "stage2_best_val_macro_f1": 0.39117338934037726,
+          "history_max_val_macro_f1": 0.39117338934037726,
+          "history_max_epoch": 53,
+          "metrics_sha256": "97ef8760da49df5da6d17d4175888bdbe5fc20168647e3f7d2982f567708b688",
+          "history_sha256": "3590157ca7dcadaa2b99151caef6730a7086b7f09d6379e95801a2371e5ad04a",
+          "metrics_best_epoch_equals_history_argmax": true
+        }
+      ]
+    },
+    "44": {
+      "fold_best_epochs": [
+        20,
+        60,
+        50
+      ],
+      "mean": 43.333333333333336,
+      "rounded": 43,
+      "expected_by_task": 43,
+      "matches_task": true,
+      "folds": [
+        {
+          "fold": 0,
+          "stage2_best_epoch": 20,
+          "stage2_best_val_macro_f1": 0.42428491528861284,
+          "history_max_val_macro_f1": 0.42428491528861284,
+          "history_max_epoch": 20,
+          "metrics_sha256": "1397fd4329100527bd99e24004e25be21fe27c7be9e0855e00afc1b006b54caa",
+          "history_sha256": "2ac7222292b9facb9468588e0fe14608ce45229dc35c57899378b1a75c131738",
+          "metrics_best_epoch_equals_history_argmax": true
+        },
+        {
+          "fold": 1,
+          "stage2_best_epoch": 60,
+          "stage2_best_val_macro_f1": 0.4338517909136813,
+          "history_max_val_macro_f1": 0.4338517909136813,
+          "history_max_epoch": 60,
+          "metrics_sha256": "7b4bc695059a7694c62fbfbcccd6f776ace7a983ee2f3909ddabd542abcde1aa",
+          "history_sha256": "97688f2a9ac4610a29df181159533816cfcc475c53993476ccde66c45de33afc",
+          "metrics_best_epoch_equals_history_argmax": true
+        },
+        {
+          "fold": 2,
+          "stage2_best_epoch": 50,
+          "stage2_best_val_macro_f1": 0.3925739821759633,
+          "history_max_val_macro_f1": 0.3925739821759633,
+          "history_max_epoch": 50,
+          "metrics_sha256": "6153c24a928fdb01b56e1787045e2b77c9b122ce59e5d37de1cb02d2b7f2424f",
+          "history_sha256": "85751522efbc239bd14dc02eb0cc2a961eeaaad67739f8d6dfc780709588095d",
+          "metrics_best_epoch_equals_history_argmax": true
+        }
+      ]
+    }
+  },
+  "fixed_epochs": {
+    "42": 50,
+    "43": 50,
+    "44": 43
+  },
+  "all_confirmed": true
+}

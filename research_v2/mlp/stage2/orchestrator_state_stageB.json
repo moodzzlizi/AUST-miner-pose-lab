@@ -1,0 +1,95 @@
+{
+  "updated_utc": "2026-12-24T15:11:02Z",
+  "elapsed_sec": 484.5,
+  "stage": "stageB",
+  "max_parallel": 2,
+  "done": [
+    {
+      "config": "baseline",
+      "seed": 43,
+      "fold": 1,
+      "elapsed": 90.1,
+      "script": "D:\\kuangshan\\research_v2\\mlp\\cv_train_mlp.py"
+    },
+    {
+      "config": "baseline",
+      "seed": 43,
+      "fold": 0,
+      "elapsed": 92.1,
+      "script": "D:\\kuangshan\\research_v2\\mlp\\cv_train_mlp.py"
+    },
+    {
+      "config": "baseline",
+      "seed": 43,
+      "fold": 2,
+      "elapsed": 70.1,
+      "script": "D:\\kuangshan\\research_v2\\mlp\\cv_train_mlp.py"
+    },
+    {
+      "config": "alpha0.35",
+      "seed": 43,
+      "fold": 0,
+      "elapsed": 74.1,
+      "script": "D:\\kuangshan\\research_v2\\mlp\\stage2\\cv_train_mlp_stage2.py"
+    },
+    {
+      "config": "alpha0.35",
+      "seed": 43,
+      "fold": 1,
+      "elapsed": 70.1,
+      "script": "D:\\kuangshan\\research_v2\\mlp\\stage2\\cv_train_mlp_stage2.py"
+    },
+    {
+      "config": "alpha0.35",
+      "seed": 43,
+      "fold": 2,
+      "elapsed": 72.1,
+      "script": "D:\\kuangshan\\research_v2\\mlp\\stage2\\cv_train_mlp_stage2.py"
+    },
+    {
+      "config": "baseline",
+      "seed": 44,
+      "fold": 0,
+      "elapsed": 76.1,
+      "script": "D:\\kuangshan\\research_v2\\mlp\\cv_train_mlp.py"
+    },
+    {
+      "config": "baseline",
+      "seed": 44,
+      "fold": 1,
+      "elapsed": 74.1,
+      "script": "D:\\kuangshan\\research_v2\\mlp\\cv_train_mlp.py"
+    },
+    {
+      "config": "baseline",
+      "seed": 44,
+      "fold": 2,
+      "elapsed": 90.1,
+      "script": "D:\\kuangshan\\research_v2\\mlp\\cv_train_mlp.py"
+    },
+    {
+      "config": "alpha0.35",
+      "seed": 44,
+      "fold": 0,
+      "elapsed": 94.1,
+      "script": "D:\\kuangshan\\research_v2\\mlp\\stage2\\cv_train_mlp_stage2.py"
+    },
+    {
+      "config": "alpha0.35",
+      "seed": 44,
+      "fold": 1,
+      "elapsed": 82.1,
+      "script": "D:\\kuangshan\\research_v2\\mlp\\stage2\\cv_train_mlp_stage2.py"
+    },
+    {
+      "config": "alpha0.35",
+      "seed": 44,
+      "fold": 2,
+      "elapsed": 78.1,
+      "script": "D:\\kuangshan\\research_v2\\mlp\\stage2\\cv_train_mlp_stage2.py"
+    }
+  ],
+  "failed": [],
+  "running": [],
+  "pending": []
+}

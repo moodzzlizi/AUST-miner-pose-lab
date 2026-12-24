@@ -1,0 +1,112 @@
+{
+ "schema": "v2-protocol-oof-metrics-selftest-v1",
+ "created_utc": "2026-12-24T14:41:55Z",
+ "status": "PASS",
+ "n_tests": 5,
+ "n_passed": 5,
+ "n_failed": 0,
+ "helper": "oof_metrics.py",
+ "helper_sha256": "24c111e309d470c53b7322e4d4576e9bd3900cf9518dd9d393f9e433f47d7fc4",
+ "source_baseline": "D:\\kuangshan\\research_v2\\stgcn\\baseline\\seed42",
+ "official_metrics_sha256": "32f2bbcf8eeb4e687f419a40d541355e2d6e136a8c97d28c4497772b3024a0fd",
+ "tests": [
+  {
+   "id": "T1",
+   "name": "pooled seed42 npz reproduces official accuracy/macro/precision/recall/per-class/confusion exactly",
+   "passed": true,
+   "detail": {
+    "n_samples": 1936,
+    "max_abs_diff": 0.0,
+    "diffs": {
+     "accuracy": 0.0,
+     "macro_f1": 0.0,
+     "macro_precision": 0.0,
+     "macro_recall": 0.0
+    },
+    "per_class_equal": true,
+    "confusion_matrix_equal": true
+   }
+  },
+  {
+   "id": "T2",
+   "name": "3 per-fold npz concat: per-fold accuracy/macro-F1/per-class equal official; mean-fold F1 equal",
+   "passed": true,
+   "detail": {
+    "n_samples": 1936,
+    "mean_fold_macro_f1": 0.3784751053050936,
+    "sd_fold_macro_f1": 0.046723056138728,
+    "official_mean_fold_macro_f1": 0.3784751053050936,
+    "per_fold": {
+     "0": {
+      "n_samples": 650,
+      "macro_f1": 0.3625724633312816,
+      "accuracy": 0.6276923076923077,
+      "max_abs_diff": 0.0
+     },
+     "1": {
+      "n_samples": 639,
+      "macro_f1": 0.4310736373877924,
+      "accuracy": 0.6572769953051644,
+      "max_abs_diff": 0.0
+     },
+     "2": {
+      "n_samples": 647,
+      "macro_f1": 0.3417792151962066,
+      "accuracy": 0.5409582689335394,
+      "max_abs_diff": 0.0
+     }
+    }
+   }
+  },
+  {
+   "id": "T3",
+   "name": "candidate==baseline: gate_pass False, zero gains, no fold/rare improvement; only accuracy-drop criterion holds",
+   "passed": true,
+   "detail": {
+    "gate_pass": false,
+    "criteria": {
+     "mean_fold_macro_f1_gain_pp_ge_2": false,
+     "pooled_macro_f1_gain_pp_ge_2": false,
+     "at_least_2_of_3_folds_improved": false,
+     "accuracy_drop_pp_le_1": true,
+     "at_least_one_rare_class_clearly_improved": false
+    },
+    "folds_improved": [],
+    "rare_classes_improved": []
+   }
+  },
+  {
+   "id": "T4",
+   "name": "synthetic perfect => Acc/MacroF1 1.0; all-zero preds => Acc 0.2, MacroF1 1/24, valid confusion",
+   "passed": true,
+   "detail": {
+    "perfect": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0
+    },
+    "all_zero": {
+     "accuracy": 0.2,
+     "macro_f1": 0.041666666666666664,
+     "class0_f1": 0.3333333333333333,
+     "cm00": 2,
+     "cm_sum": 10
+    }
+   }
+  },
+  {
+   "id": "T5",
+   "name": "helper GATE dict equals the gate thresholds written in PROTOCOL.md",
+   "passed": true,
+   "detail": {
+    "GATE": {
+     "mean_fold_macro_f1_gain_pp_min": 2.0,
+     "pooled_macro_f1_gain_pp_min": 2.0,
+     "folds_improved_min": 2,
+     "accuracy_drop_pp_max": 1.0,
+     "rare_class_f1_gain_pp_min": 5.0
+    },
+    "missing_tokens": []
+   }
+  }
+ ]
+}

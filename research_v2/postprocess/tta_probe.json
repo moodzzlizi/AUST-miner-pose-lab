@@ -1,0 +1,823 @@
+{
+  "format": "v2-postprocess-tta-probe-v1",
+  "generated_utc": "2026-12-24T14:54:19Z",
+  "purpose": "one-fold horizontal-flip TTA feasibility probe (exploratory; not a 3-fold gate evaluation)",
+  "seed": 42,
+  "fold": 0,
+  "configs": [
+    "baseline",
+    "alpha0.50"
+  ],
+  "n_val": 8334,
+  "clip_ids": [],
+  "n_val_clips": 51,
+  "method": {
+    "flip": "x_norm -> -x_norm in raw normalized coords; equivalently x_new -> -x_new - 2*mean_x_fold/std_x_fold; then swap joint pairs (0,1),(2,3),(4,5),(6,7),(8,9),(10,11), head(12)/neck(13) fixed; y, confidence, valid_mask unchanged except the same joint-block swap; invalid stay all-zero",
+    "joint_permutation": [
+      1,
+      0,
+      3,
+      2,
+      5,
+      4,
+      7,
+      6,
+      9,
+      8,
+      11,
+      10,
+      12,
+      13
+    ],
+    "tta_prob": "0.5*p_orig + 0.5*p_flip (probability averaging)",
+    "tta_logit": "softmax(0.5*logits_orig + 0.5*logits_flip) (secondary, diagnostic only)",
+    "selection": "none: this is a single-fold probe, no gate verdict and no tuning on results"
+  },
+  "normalization": {
+    "fold_train_mean": [
+      0.001008996639642617,
+      -0.11847905976541152
+    ],
+    "fold_train_std": [
+      0.18873896850330796,
+      0.4862055031717864
+    ],
+    "n_train_rows": 19950,
+    "n_val_rows": 8334,
+    "n_train_valid_points": 279197,
+    "leakage_guard": "val rows never used to fit mean/std; verified fold train/val row indices disjoint"
+  },
+  "flip_checks": {
+    "max_abs_diff_direct_raw_flip_vs_formula": 4.76837158203125e-07,
+    "max_abs_diff_double_flip_vs_original": 1.1920928955078125e-07,
+    "invalid_points_all_zero_after_flip": true
+  },
+  "configs_result": {
+    "baseline": {
+      "best_epoch": 49,
+      "checkpoint_sha256": "84cc4146f7e52fcf66e1d15f3d8d0b2786de8e16321d2ed0f823d72e43b1941f",
+      "orig_reproduction": {
+        "max_abs_prob_diff_vs_val_predictions": 1.3028634915368542e-06,
+        "max_abs_prob_diff_vs_oof": 1.3028634915368542e-06,
+        "argmax_equal_to_stored": true,
+        "official_fold_metrics_match": true
+      },
+      "agreement_orig_vs_flip_argmax_pct": 69.84641228701703,
+      "variants": {
+        "orig": {
+          "n_samples": 8334,
+          "accuracy_pct": 58.17134629229662,
+          "macro_f1_pct": 39.40548778405047,
+          "macro_precision_pct": 44.15296913524587,
+          "macro_recall_pct": 39.71602154271969,
+          "per_class": [
+            {
+              "class_id": 0,
+              "class_name": "walking",
+              "precision_pct": 53.04644226672348,
+              "recall_pct": 62.9742033383915,
+              "f1_pct": 57.58556891766883,
+              "support": 1977
+            },
+            {
+              "class_id": 1,
+              "class_name": "sitting",
+              "precision_pct": 66.69535283993116,
+              "recall_pct": 79.08163265306123,
+              "f1_pct": 72.36227824463118,
+              "support": 980
+            },
+            {
+              "class_id": 2,
+              "class_name": "standing",
+              "precision_pct": 66.80258239891266,
+              "recall_pct": 61.5721891637958,
+              "f1_pct": 64.08083441981746,
+              "support": 3193
+            },
+            {
+              "class_id": 3,
+              "class_name": "operation",
+              "precision_pct": 16.091954022988507,
+              "recall_pct": 18.666666666666668,
+              "f1_pct": 17.28395061728395,
+              "support": 75
+            },
+            {
+              "class_id": 4,
+              "class_name": "stoop",
+              "precision_pct": 44.109589041095894,
+              "recall_pct": 39.07766990291262,
+              "f1_pct": 41.44144144144144,
+              "support": 412
+            },
+            {
+              "class_id": 5,
+              "class_name": "lean_against",
+              "precision_pct": 47.85714285714286,
+              "recall_pct": 48.06312769010043,
+              "f1_pct": 47.95991410164638,
+              "support": 1394
+            },
+            {
+              "class_id": 6,
+              "class_name": "tumble",
+              "precision_pct": 58.620689655172406,
+              "recall_pct": 8.292682926829269,
+              "f1_pct": 14.529914529914532,
+              "support": 205
+            },
+            {
+              "class_id": 7,
+              "class_name": "climb_over",
+              "precision_pct": 0.0,
+              "recall_pct": 0.0,
+              "f1_pct": 0.0,
+              "support": 98
+            }
+          ]
+        },
+        "flip": {
+          "n_samples": 8334,
+          "accuracy_pct": 53.155747540196785,
+          "macro_f1_pct": 32.58684527850181,
+          "macro_precision_pct": 36.571318290779416,
+          "macro_recall_pct": 33.08990584162912,
+          "per_class": [
+            {
+              "class_id": 0,
+              "class_name": "walking",
+              "precision_pct": 52.39533880017264,
+              "recall_pct": 61.40617096611026,
+              "f1_pct": 56.54401490451794,
+              "support": 1977
+            },
+            {
+              "class_id": 1,
+              "class_name": "sitting",
+              "precision_pct": 56.76113360323887,
+              "recall_pct": 71.53061224489797,
+              "f1_pct": 63.29571106094808,
+              "support": 980
+            },
+            {
+              "class_id": 2,
+              "class_name": "standing",
+              "precision_pct": 62.74914089347079,
+              "recall_pct": 57.187597870341364,
+              "f1_pct": 59.83942323447485,
+              "support": 3193
+            },
+            {
+              "class_id": 3,
+              "class_name": "operation",
+              "precision_pct": 0.0,
+              "recall_pct": 0.0,
+              "f1_pct": 0.0,
+              "support": 75
+            },
+            {
+              "class_id": 4,
+              "class_name": "stoop",
+              "precision_pct": 32.5068870523416,
+              "recall_pct": 28.640776699029125,
+              "f1_pct": 30.451612903225804,
+              "support": 412
+            },
+            {
+              "class_id": 5,
+              "class_name": "lean_against",
+              "precision_pct": 40.15804597701149,
+              "recall_pct": 40.10043041606887,
+              "f1_pct": 40.12921751615219,
+              "support": 1394
+            },
+            {
+              "class_id": 6,
+              "class_name": "tumble",
+              "precision_pct": 48.0,
+              "recall_pct": 5.853658536585367,
+              "f1_pct": 10.434782608695652,
+              "support": 205
+            },
+            {
+              "class_id": 7,
+              "class_name": "climb_over",
+              "precision_pct": 0.0,
+              "recall_pct": 0.0,
+              "f1_pct": 0.0,
+              "support": 98
+            }
+          ]
+        },
+        "tta_prob": {
+          "n_samples": 8334,
+          "accuracy_pct": 57.99136069114471,
+          "macro_f1_pct": 36.56854978038485,
+          "macro_precision_pct": 44.864142255166,
+          "macro_recall_pct": 36.884983333777924,
+          "per_class": [
+            {
+              "class_id": 0,
+              "class_name": "walking",
+              "precision_pct": 53.404255319148945,
+              "recall_pct": 63.48002023267577,
+              "f1_pct": 58.007857638086435,
+              "support": 1977
+            },
+            {
+              "class_id": 1,
+              "class_name": "sitting",
+              "precision_pct": 61.70731707317073,
+              "recall_pct": 77.44897959183673,
+              "f1_pct": 68.68778280542986,
+              "support": 980
+            },
+            {
+              "class_id": 2,
+              "class_name": "standing",
+              "precision_pct": 66.95176188847076,
+              "recall_pct": 61.29032258064516,
+              "f1_pct": 63.99607586657946,
+              "support": 3193
+            },
+            {
+              "class_id": 3,
+              "class_name": "operation",
+              "precision_pct": 3.7037037037037033,
+              "recall_pct": 1.3333333333333335,
+              "f1_pct": 1.9607843137254901,
+              "support": 75
+            },
+            {
+              "class_id": 4,
+              "class_name": "stoop",
+              "precision_pct": 42.168674698795186,
+              "recall_pct": 33.980582524271846,
+              "f1_pct": 37.634408602150536,
+              "support": 412
+            },
+            {
+              "class_id": 5,
+              "class_name": "lean_against",
+              "precision_pct": 48.62448418156809,
+              "recall_pct": 50.71736011477762,
+              "f1_pct": 49.64887640449438,
+              "support": 1394
+            },
+            {
+              "class_id": 6,
+              "class_name": "tumble",
+              "precision_pct": 82.35294117647058,
+              "recall_pct": 6.829268292682928,
+              "f1_pct": 12.612612612612612,
+              "support": 205
+            },
+            {
+              "class_id": 7,
+              "class_name": "climb_over",
+              "precision_pct": 0.0,
+              "recall_pct": 0.0,
+              "f1_pct": 0.0,
+              "support": 98
+            }
+          ]
+        },
+        "tta_logit": {
+          "n_samples": 8334,
+          "accuracy_pct": 58.087353011759056,
+          "macro_f1_pct": 36.37004201276692,
+          "macro_precision_pct": 44.45191687150594,
+          "macro_recall_pct": 36.75357855466385,
+          "per_class": [
+            {
+              "class_id": 0,
+              "class_name": "walking",
+              "precision_pct": 53.20404721753794,
+              "recall_pct": 63.83409205867476,
+              "f1_pct": 58.036330190848474,
+              "support": 1977
+            },
+            {
+              "class_id": 1,
+              "class_name": "sitting",
+              "precision_pct": 63.189143341815104,
+              "recall_pct": 76.0204081632653,
+              "f1_pct": 69.01343214451134,
+              "support": 980
+            },
+            {
+              "class_id": 2,
+              "class_name": "standing",
+              "precision_pct": 67.12564543889845,
+              "recall_pct": 61.071093015972444,
+              "f1_pct": 63.95539521154476,
+              "support": 3193
+            },
+            {
+              "class_id": 3,
+              "class_name": "operation",
+              "precision_pct": 0.0,
+              "recall_pct": 0.0,
+              "f1_pct": 0.0,
+              "support": 75
+            },
+            {
+              "class_id": 4,
+              "class_name": "stoop",
+              "precision_pct": 43.292682926829265,
+              "recall_pct": 34.46601941747573,
+              "f1_pct": 38.37837837837838,
+              "support": 412
+            },
+            {
+              "class_id": 5,
+              "class_name": "lean_against",
+              "precision_pct": 47.55381604696673,
+              "recall_pct": 52.29555236728838,
+              "f1_pct": 49.81209429449949,
+              "support": 1394
+            },
+            {
+              "class_id": 6,
+              "class_name": "tumble",
+              "precision_pct": 81.25,
+              "recall_pct": 6.341463414634147,
+              "f1_pct": 11.76470588235294,
+              "support": 205
+            },
+            {
+              "class_id": 7,
+              "class_name": "climb_over",
+              "precision_pct": 0.0,
+              "recall_pct": 0.0,
+              "f1_pct": 0.0,
+              "support": 98
+            }
+          ]
+        }
+      }
+    },
+    "alpha0.50": {
+      "best_epoch": 60,
+      "checkpoint_sha256": "b53f119acb923ef1b1726577c81e2147bb559e8968c60dc380049bfcc0e4d337",
+      "orig_reproduction": {
+        "max_abs_prob_diff_vs_val_predictions": 1.3274138788155199e-06,
+        "max_abs_prob_diff_vs_oof": 1.3274138788155199e-06,
+        "argmax_equal_to_stored": true,
+        "official_fold_metrics_match": true
+      },
+      "agreement_orig_vs_flip_argmax_pct": 65.05879529637629,
+      "variants": {
+        "orig": {
+          "n_samples": 8334,
+          "accuracy_pct": 55.91552675785937,
+          "macro_f1_pct": 43.33238095669993,
+          "macro_precision_pct": 42.70767545079228,
+          "macro_recall_pct": 47.106214758527976,
+          "per_class": [
+            {
+              "class_id": 0,
+              "class_name": "walking",
+              "precision_pct": 54.34681543468154,
+              "recall_pct": 59.12999494183106,
+              "f1_pct": 56.6375968992248,
+              "support": 1977
+            },
+            {
+              "class_id": 1,
+              "class_name": "sitting",
+              "precision_pct": 69.0959409594096,
+              "recall_pct": 76.42857142857142,
+              "f1_pct": 72.57751937984496,
+              "support": 980
+            },
+            {
+              "class_id": 2,
+              "class_name": "standing",
+              "precision_pct": 69.65408805031447,
+              "recall_pct": 55.496398371437515,
+              "f1_pct": 61.77444657486492,
+              "support": 3193
+            },
+            {
+              "class_id": 3,
+              "class_name": "operation",
+              "precision_pct": 10.491803278688524,
+              "recall_pct": 42.66666666666667,
+              "f1_pct": 16.842105263157894,
+              "support": 75
+            },
+            {
+              "class_id": 4,
+              "class_name": "stoop",
+              "precision_pct": 33.0188679245283,
+              "recall_pct": 42.4757281553398,
+              "f1_pct": 37.15498938428875,
+              "support": 412
+            },
+            {
+              "class_id": 5,
+              "class_name": "lean_against",
+              "precision_pct": 48.33574529667149,
+              "recall_pct": 47.91965566714491,
+              "f1_pct": 48.126801152737755,
+              "support": 1394
+            },
+            {
+              "class_id": 6,
+              "class_name": "tumble",
+              "precision_pct": 49.700598802395206,
+              "recall_pct": 40.487804878048784,
+              "f1_pct": 44.623655913978496,
+              "support": 205
+            },
+            {
+              "class_id": 7,
+              "class_name": "climb_over",
+              "precision_pct": 7.017543859649122,
+              "recall_pct": 12.244897959183673,
+              "f1_pct": 8.921933085501859,
+              "support": 98
+            }
+          ]
+        },
+        "flip": {
+          "n_samples": 8334,
+          "accuracy_pct": 51.87185025197984,
+          "macro_f1_pct": 36.47771853708989,
+          "macro_precision_pct": 37.14421032303989,
+          "macro_recall_pct": 36.69459770359501,
+          "per_class": [
+            {
+              "class_id": 0,
+              "class_name": "walking",
+              "precision_pct": 53.13067150635209,
+              "recall_pct": 59.23115832068792,
+              "f1_pct": 56.015307342740975,
+              "support": 1977
+            },
+            {
+              "class_id": 1,
+              "class_name": "sitting",
+              "precision_pct": 61.865189289012,
+              "recall_pct": 68.36734693877551,
+              "f1_pct": 64.95395055744062,
+              "support": 980
+            },
+            {
+              "class_id": 2,
+              "class_name": "standing",
+              "precision_pct": 65.53761323355651,
+              "recall_pct": 52.11399937362982,
+              "f1_pct": 58.060013956734124,
+              "support": 3193
+            },
+            {
+              "class_id": 3,
+              "class_name": "operation",
+              "precision_pct": 0.0,
+              "recall_pct": 0.0,
+              "f1_pct": 0.0,
+              "support": 75
+            },
+            {
+              "class_id": 4,
+              "class_name": "stoop",
+              "precision_pct": 26.902654867256636,
+              "recall_pct": 36.89320388349515,
+              "f1_pct": 31.11566018423746,
+              "support": 412
+            },
+            {
+              "class_id": 5,
+              "class_name": "lean_against",
+              "precision_pct": 42.08683473389356,
+              "recall_pct": 43.11334289813487,
+              "f1_pct": 42.59390503189228,
+              "support": 1394
+            },
+            {
+              "class_id": 6,
+              "class_name": "tumble",
+              "precision_pct": 44.85294117647059,
+              "recall_pct": 29.756097560975608,
+              "f1_pct": 35.77712609970675,
+              "support": 205
+            },
+            {
+              "class_id": 7,
+              "class_name": "climb_over",
+              "precision_pct": 2.7777777777777777,
+              "recall_pct": 4.081632653061225,
+              "f1_pct": 3.3057851239669422,
+              "support": 98
+            }
+          ]
+        },
+        "tta_prob": {
+          "n_samples": 8334,
+          "accuracy_pct": 56.4314854811615,
+          "macro_f1_pct": 41.90998239979052,
+          "macro_precision_pct": 42.522283494864645,
+          "macro_recall_pct": 42.66047303574615,
+          "per_class": [
+            {
+              "class_id": 0,
+              "class_name": "walking",
+              "precision_pct": 53.94973070017953,
+              "recall_pct": 60.79919069296914,
+              "f1_pct": 57.170035671819264,
+              "support": 1977
+            },
+            {
+              "class_id": 1,
+              "class_name": "sitting",
+              "precision_pct": 66.96997270245679,
+              "recall_pct": 75.10204081632654,
+              "f1_pct": 70.8032708032708,
+              "support": 980
+            },
+            {
+              "class_id": 2,
+              "class_name": "standing",
+              "precision_pct": 69.80314960629921,
+              "recall_pct": 55.52771688067648,
+              "f1_pct": 61.852433281004714,
+              "support": 3193
+            },
+            {
+              "class_id": 3,
+              "class_name": "operation",
+              "precision_pct": 4.733727810650888,
+              "recall_pct": 10.666666666666668,
+              "f1_pct": 6.557377049180328,
+              "support": 75
+            },
+            {
+              "class_id": 4,
+              "class_name": "stoop",
+              "precision_pct": 31.5884476534296,
+              "recall_pct": 42.4757281553398,
+              "f1_pct": 36.231884057971016,
+              "support": 412
+            },
+            {
+              "class_id": 5,
+              "class_name": "lean_against",
+              "precision_pct": 47.79169413315755,
+              "recall_pct": 52.00860832137734,
+              "f1_pct": 49.8110614908966,
+              "support": 1394
+            },
+            {
+              "class_id": 6,
+              "class_name": "tumble",
+              "precision_pct": 57.89473684210527,
+              "recall_pct": 37.5609756097561,
+              "f1_pct": 45.562130177514796,
+              "support": 205
+            },
+            {
+              "class_id": 7,
+              "class_name": "climb_over",
+              "precision_pct": 7.446808510638298,
+              "recall_pct": 7.142857142857142,
+              "f1_pct": 7.291666666666667,
+              "support": 98
+            }
+          ]
+        },
+        "tta_logit": {
+          "n_samples": 8334,
+          "accuracy_pct": 57.30741540676746,
+          "macro_f1_pct": 41.313557218726906,
+          "macro_precision_pct": 43.6221710413693,
+          "macro_recall_pct": 41.35055204347523,
+          "per_class": [
+            {
+              "class_id": 0,
+              "class_name": "walking",
+              "precision_pct": 53.91380826737028,
+              "recall_pct": 62.0131512392514,
+              "f1_pct": 57.68054575394025,
+              "support": 1977
+            },
+            {
+              "class_id": 1,
+              "class_name": "sitting",
+              "precision_pct": 67.66635426429241,
+              "recall_pct": 73.67346938775509,
+              "f1_pct": 70.54225696140693,
+              "support": 980
+            },
+            {
+              "class_id": 2,
+              "class_name": "standing",
+              "precision_pct": 69.5027195027195,
+              "recall_pct": 56.02881302849985,
+              "f1_pct": 62.042656493844284,
+              "support": 3193
+            },
+            {
+              "class_id": 3,
+              "class_name": "operation",
+              "precision_pct": 7.142857142857142,
+              "recall_pct": 2.666666666666667,
+              "f1_pct": 3.8834951456310676,
+              "support": 75
+            },
+            {
+              "class_id": 4,
+              "class_name": "stoop",
+              "precision_pct": 31.63444639718805,
+              "recall_pct": 43.689320388349515,
+              "f1_pct": 36.69724770642202,
+              "support": 412
+            },
+            {
+              "class_id": 5,
+              "class_name": "lean_against",
+              "precision_pct": 47.783849423193686,
+              "recall_pct": 56.45624103299857,
+              "f1_pct": 51.75928970733311,
+              "support": 1394
+            },
+            {
+              "class_id": 6,
+              "class_name": "tumble",
+              "precision_pct": 66.0,
+              "recall_pct": 32.19512195121951,
+              "f1_pct": 43.278688524590166,
+              "support": 205
+            },
+            {
+              "class_id": 7,
+              "class_name": "climb_over",
+              "precision_pct": 5.333333333333334,
+              "recall_pct": 4.081632653061225,
+              "f1_pct": 4.624277456647398,
+              "support": 98
+            }
+          ]
+        }
+      }
+    }
+  },
+  "deltas_vs_orig": {
+    "baseline": {
+      "flip": {
+        "accuracy_pp": -5.015598752099834,
+        "macro_f1_pp": -6.8186425055486595,
+        "per_class_f1_pp": {
+          "walking": -1.0415540131508934,
+          "sitting": -9.066567183683105,
+          "standing": -4.2414111853426135,
+          "operation": -17.28395061728395,
+          "stoop": -10.989828538215637,
+          "lean_against": -7.830696585494195,
+          "tumble": -4.095131921218879,
+          "climb_over": 0.0
+        },
+        "per_class_recall_pp": {
+          "walking": -1.5680323722812375,
+          "sitting": -7.551020408163268,
+          "standing": -4.384591293454434,
+          "operation": -18.666666666666668,
+          "stoop": -10.436893203883493,
+          "lean_against": -7.962697274031562,
+          "tumble": -2.439024390243902,
+          "climb_over": 0.0
+        }
+      },
+      "tta_prob": {
+        "accuracy_pp": -0.17998560115190543,
+        "macro_f1_pp": -2.8369380036656224,
+        "per_class_f1_pp": {
+          "walking": 0.4222887204176047,
+          "sitting": -3.6744954392013227,
+          "standing": -0.08475855323800374,
+          "operation": -15.323166303558459,
+          "stoop": -3.8070328392909047,
+          "lean_against": 1.6889623028479974,
+          "tumble": -1.91730191730192,
+          "climb_over": 0.0
+        },
+        "per_class_recall_pp": {
+          "walking": 0.5058168942842727,
+          "sitting": -1.6326530612245023,
+          "standing": -0.28186658315063795,
+          "operation": -17.333333333333336,
+          "stoop": -5.097087378640772,
+          "lean_against": 2.65423242467719,
+          "tumble": -1.463414634146341,
+          "climb_over": 0.0
+        }
+      },
+      "tta_logit": {
+        "accuracy_pp": -0.0839932805375625,
+        "macro_f1_pp": -3.0354457712835483,
+        "per_class_f1_pp": {
+          "walking": 0.4507612731796442,
+          "sitting": -3.348846100119843,
+          "standing": -0.12543920827270227,
+          "operation": -17.28395061728395,
+          "stoop": -3.063063063063062,
+          "lean_against": 1.8521801928531048,
+          "tumble": -2.7652086475615913,
+          "climb_over": 0.0
+        },
+        "per_class_recall_pp": {
+          "walking": 0.8598887202832657,
+          "sitting": -3.061224489795933,
+          "standing": -0.501096147823354,
+          "operation": -18.666666666666668,
+          "stoop": -4.61165048543689,
+          "lean_against": 4.23242467718795,
+          "tumble": -1.951219512195122,
+          "climb_over": 0.0
+        }
+      }
+    },
+    "alpha0.50": {
+      "flip": {
+        "accuracy_pp": -4.0436765058795245,
+        "macro_f1_pp": -6.854662419610037,
+        "per_class_f1_pp": {
+          "walking": -0.6222895564838282,
+          "sitting": -7.623568822404337,
+          "standing": -3.714432618130793,
+          "operation": -16.842105263157894,
+          "stoop": -6.039329200051288,
+          "lean_against": -5.5328961208454785,
+          "tumble": -8.846529814271747,
+          "climb_over": -5.616147961534917
+        },
+        "per_class_recall_pp": {
+          "walking": 0.10116337885686022,
+          "sitting": -8.061224489795904,
+          "standing": -3.382398997807698,
+          "operation": -42.66666666666667,
+          "stoop": -5.582524271844655,
+          "lean_against": -4.806312769010042,
+          "tumble": -10.731707317073177,
+          "climb_over": -8.163265306122447
+        }
+      },
+      "tta_prob": {
+        "accuracy_pp": 0.5159587233021341,
+        "macro_f1_pp": -1.4223985569094069,
+        "per_class_f1_pp": {
+          "walking": 0.5324387725944604,
+          "sitting": -1.774248576574152,
+          "standing": 0.07798670613979652,
+          "operation": -10.284728213977566,
+          "stoop": -0.9231053263177316,
+          "lean_against": 1.6842603381588432,
+          "tumble": 0.9384742635362997,
+          "climb_over": -1.630266418835192
+        },
+        "per_class_recall_pp": {
+          "walking": 1.6691957511380835,
+          "sitting": -1.3265306122448806,
+          "standing": 0.03131850923896451,
+          "operation": -32.0,
+          "stoop": 0.0,
+          "lean_against": 4.088952654232429,
+          "tumble": -2.9268292682926855,
+          "climb_over": -5.1020408163265305
+        }
+      },
+      "tta_logit": {
+        "accuracy_pp": 1.3918886489080933,
+        "macro_f1_pp": -2.0188237379730225,
+        "per_class_f1_pp": {
+          "walking": 1.0429488547154477,
+          "sitting": -2.0352624184380232,
+          "standing": 0.2682099189793661,
+          "operation": -12.958610117526826,
+          "stoop": -0.4577416778667285,
+          "lean_against": 3.632488554595355,
+          "tumble": -1.34496738938833,
+          "climb_over": -4.297655628854461
+        },
+        "per_class_recall_pp": {
+          "walking": 2.883156297420342,
+          "sitting": -2.7551020408163254,
+          "standing": 0.5324146570623327,
+          "operation": -40.00000000000001,
+          "stoop": 1.213592233009713,
+          "lean_against": 8.53658536585366,
+          "tumble": -8.292682926829272,
+          "climb_over": -8.163265306122447
+        }
+      }
+    }
+  },
+  "outputs": {
+    "json": "D:\\kuangshan\\research_v2\\postprocess\\tta_probe.json",
+    "npz": "D:\\kuangshan\\research_v2\\postprocess\\tta_fold0_probe.npz",
+    "npz_sha256": "a08e8826ec597dcb0fd0f5c505441263a43e791365df462c19de81f64e479bfd"
+  },
+  "elapsed_sec": 1.018
+}

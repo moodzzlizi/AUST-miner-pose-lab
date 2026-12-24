@@ -1,0 +1,5 @@
+report keys: ['gate_thresholds', 'baseline_mean_fold_macro_f1', 'candidate_mean_fold_macro_f1', 'mean_fold_macro_f1_gain_pp', 'pooled_macro_f1_gain_pp', 'pooled_accuracy_delta_pp', 'fold_macro_f1_delta_pp', 'folds_improved', 'n_folds_improved', 'per_class_delta', 'rare_classes_improved', 'criteria', 'gate_pass', 'note']
+protocol gate reports match summary gates exactly; max abs diff = 0.0
+protocol report gate pass: {'alpha0.25': False, 'alpha0.35': True, 'target3_x2': False, 'target3_x4': False, 'target4_x2_stoop1.5': False}
+alpha0.35 summary gate_pass: True
+

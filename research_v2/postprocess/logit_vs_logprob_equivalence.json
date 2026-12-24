@@ -1,0 +1,30 @@
+{
+ "mlp": {
+  "baseline+alpha0.50": {
+   "weights_where_logprob_and_rawlogit_metrics_differ": [],
+   "note": "If prob=softmax(logits) exactly, weighted log-prob and weighted raw-logit share the same per-row additive constant -> identical argmax. Compare w=0 endpoint checks too."
+  },
+  "baseline+alpha0.75": {
+   "weights_where_logprob_and_rawlogit_metrics_differ": [],
+   "note": "If prob=softmax(logits) exactly, weighted log-prob and weighted raw-logit share the same per-row additive constant -> identical argmax. Compare w=0 endpoint checks too."
+  },
+  "baseline+alpha1.00": {
+   "weights_where_logprob_and_rawlogit_metrics_differ": [],
+   "note": "If prob=softmax(logits) exactly, weighted log-prob and weighted raw-logit share the same per-row additive constant -> identical argmax. Compare w=0 endpoint checks too."
+  }
+ },
+ "stgcn": {
+  "baseline+alpha0.50": {
+   "weights_where_logprob_and_rawlogit_metrics_differ": [],
+   "note": "If prob=softmax(logits) exactly, weighted log-prob and weighted raw-logit share the same per-row additive constant -> identical argmax. Compare w=0 endpoint checks too."
+  },
+  "baseline+alpha0.75": {
+   "weights_where_logprob_and_rawlogit_metrics_differ": [],
+   "note": "If prob=softmax(logits) exactly, weighted log-prob and weighted raw-logit share the same per-row additive constant -> identical argmax. Compare w=0 endpoint checks too."
+  },
+  "baseline+alpha1.00": {
+   "weights_where_logprob_and_rawlogit_metrics_differ": [],
+   "note": "If prob=softmax(logits) exactly, weighted log-prob and weighted raw-logit share the same per-row additive constant -> identical argmax. Compare w=0 endpoint checks too."
+  }
+ }
+}

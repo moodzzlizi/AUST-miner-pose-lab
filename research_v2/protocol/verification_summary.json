@@ -1,0 +1,541 @@
+{
+ "schema": "v2-protocol-verification-v1",
+ "created_utc": "2026-12-24T14:42:20Z",
+ "status": "PASS",
+ "n_checks": 58,
+ "n_passed": 58,
+ "n_failed": 0,
+ "checks": [
+  {
+   "id": "A01",
+   "name": "schema and sizes",
+   "passed": true,
+   "detail": "schema=v2-mlp-folds-v1 num_folds=3"
+  },
+  {
+   "id": "A02",
+   "name": "dataset sizes 28284 rows / 153 clips / 8 classes",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "id": "A03",
+   "name": "class_names order",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "id": "A04",
+   "name": "labels.npy == samples behavior_id/behavior_name, row_index == line index",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "id": "A05",
+   "name": "clip_to_fold covers exactly the 153 clips, values in {0,1,2}",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "id": "B01a",
+   "name": "fold0 val_clips == clips with clip_to_fold==0",
+   "passed": true,
+   "detail": "n=51"
+  },
+  {
+   "id": "B01b",
+   "name": "fold0 train_clips == complement",
+   "passed": true,
+   "detail": "n=102"
+  },
+  {
+   "id": "B01c",
+   "name": "fold0 clip counts 51/102",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "id": "B02a",
+   "name": "fold1 val_clips == clips with clip_to_fold==1",
+   "passed": true,
+   "detail": "n=51"
+  },
+  {
+   "id": "B02b",
+   "name": "fold1 train_clips == complement",
+   "passed": true,
+   "detail": "n=102"
+  },
+  {
+   "id": "B02c",
+   "name": "fold1 clip counts 51/102",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "id": "B03a",
+   "name": "fold2 val_clips == clips with clip_to_fold==2",
+   "passed": true,
+   "detail": "n=51"
+  },
+  {
+   "id": "B03b",
+   "name": "fold2 train_clips == complement",
+   "passed": true,
+   "detail": "n=102"
+  },
+  {
+   "id": "B03c",
+   "name": "fold2 clip counts 51/102",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "id": "B04",
+   "name": "clip folds mutually exclusive & union == 153 clips",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "id": "B05",
+   "name": "row_to_fold == clip_to_fold[sample.clip_id] for all 28284 rows",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "id": "C01",
+   "name": "fold0 row indices: val==rows of val clips, train==complement, top-level maps agree",
+   "passed": true,
+   "detail": "val=8334 train=19950"
+  },
+  {
+   "id": "C01b",
+   "name": "fold0 val/train disjoint and cover all 28284 rows",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "id": "C02",
+   "name": "fold1 row indices: val==rows of val clips, train==complement, top-level maps agree",
+   "passed": true,
+   "detail": "val=10145 train=18139"
+  },
+  {
+   "id": "C02b",
+   "name": "fold1 val/train disjoint and cover all 28284 rows",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "id": "C03",
+   "name": "fold2 row indices: val==rows of val clips, train==complement, top-level maps agree",
+   "passed": true,
+   "detail": "val=9805 train=18479"
+  },
+  {
+   "id": "C03b",
+   "name": "fold2 val/train disjoint and cover all 28284 rows",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "id": "C04",
+   "name": "three val row sets partition 0..28283 (each sample in exactly one val fold)",
+   "passed": true,
+   "detail": "n=28284"
+  },
+  {
+   "id": "D01",
+   "name": "fold0 val/train sample & class counts recomputed",
+   "passed": true,
+   "detail": "val=[1977, 980, 3193, 75, 412, 1394, 205, 98]"
+  },
+  {
+   "id": "D01b",
+   "name": "fold0 all 8 classes nonzero in val AND train",
+   "passed": true,
+   "detail": "val_min=75 train_min=154"
+  },
+  {
+   "id": "D02",
+   "name": "fold1 val/train sample & class counts recomputed",
+   "passed": true,
+   "detail": "val=[2480, 1220, 4026, 74, 539, 1606, 92, 108]"
+  },
+  {
+   "id": "D02b",
+   "name": "fold1 all 8 classes nonzero in val AND train",
+   "passed": true,
+   "detail": "val_min=74 train_min=200"
+  },
+  {
+   "id": "D03",
+   "name": "fold2 val/train sample & class counts recomputed",
+   "passed": true,
+   "detail": "val=[2174, 1190, 3733, 374, 536, 1634, 62, 102]"
+  },
+  {
+   "id": "D03b",
+   "name": "fold2 all 8 classes nonzero in val AND train",
+   "passed": true,
+   "detail": "val_min=62 train_min=149"
+  },
+  {
+   "id": "D04",
+   "name": "val_class_clip_counts recomputed all folds",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "id": "E01",
+   "name": "ST-GCN val_clips union == 97 clips",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "id": "E02",
+   "name": "97 ST-GCN clips have IDENTICAL fold in mlp_folds.json",
+   "passed": true,
+   "detail": "mismatches=0"
+  },
+  {
+   "id": "E03",
+   "name": "ST-GCN split_manifest.clip_to_fold agrees for all 97 clips",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "id": "E04",
+   "name": "row-level: all rows of the 97 ST-GCN clips carry the ST-GCN fold",
+   "passed": true,
+   "detail": "rows=27425"
+  },
+  {
+   "id": "E05",
+   "name": "manifest stgcn97_alignment block matches (clips, counts, all_97_consistent)",
+   "passed": true,
+   "detail": "fold_clip_counts=[33, 32, 32]"
+  },
+  {
+   "id": "F01",
+   "name": "56 MLP-only clips = all clips minus ST-GCN 97",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "id": "F02",
+   "name": "extra56 clips assigned exactly once, no overlap, same as clip_to_fold",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "id": "F03",
+   "name": "extra56 quota 18/19/19 and seed 20261224 recorded",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "id": "F04",
+   "name": "extra56 clips are distinct from ST-GCN clips",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "id": "F05",
+   "name": "extra56 class sample counts per fold recomputed",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "id": "G01",
+   "name": "balance_summary val_samples/clips match",
+   "passed": true,
+   "detail": "val_samples=[8334, 10145, 9805]"
+  },
+  {
+   "id": "G02",
+   "name": "val_samples_before_extra56 recomputed",
+   "passed": true,
+   "detail": "[7681, 10089, 9655]"
+  },
+  {
+   "id": "G03",
+   "name": "rare classes (operation/tumble/climb_over) nonzero in every fold; report matches",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "id": "H01",
+   "name": "all source_hashes_sha256 entries match files on disk",
+   "passed": true,
+   "detail": "n=13 bad=[]"
+  },
+  {
+   "id": "H02",
+   "name": "original mlp_dslmf_v1 payload hashes still match shipped checksums.json (not modified)",
+   "passed": true,
+   "detail": "files=7 bad=[]"
+  },
+  {
+   "id": "H03",
+   "name": "all 3 ST-GCN split_manifest.json in source hashes",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "id": "I01",
+   "name": "standardization json schema + manifest hash matches",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "id": "I02",
+   "name": "old standardization constants reproduce from splits.json old-train valid points (inverse formula correct)",
+   "passed": true,
+   "detail": "max|diff|=3.781e-11 n_points=277863"
+  },
+  {
+   "id": "I03",
+   "name": "per-fold fit rows = fold train rows (102 clips); no val rows/points in fit",
+   "passed": true,
+   "detail": "n_train_valid=[279197, 253832, 258601]"
+  },
+  {
+   "id": "I04",
+   "name": "per-fold mean/std independently recomputed from fold-train valid points only",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "id": "I05",
+   "name": "per-fold refit stats differ from old train-107 stats (refit is effective, no leak by construction)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "id": "I06",
+   "name": "refit train valid-point mean == 0, std == 1 (ddof=0) for x and y",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "id": "I07",
+   "name": "v2-mlp implementation matches protocol per-fold stats (cross-check file)",
+   "passed": true,
+   "detail": "max_abs_diff=0.0"
+  },
+  {
+   "id": "I08",
+   "name": "standardization json lists all 3 folds",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "id": "J01",
+   "name": "new folds are not the old train/val/test split (each fold val spans old splits); old test rows are distributed across folds, never used for selection",
+   "passed": true,
+   "detail": "old_split_counts_in_val={'0': {'train': 5839, 'val': 1900, 'test': 595}, '1': {'train': 5827, 'val': 1716, 'test': 2602}, '2': {'train': 8189, 'val': 627, 'test': 989}}"
+  },
+  {
+   "id": "K01",
+   "name": "oof_metrics.py reproduces ST-GCN baseline seed42 pooled metrics exactly",
+   "passed": true,
+   "detail": "acc=0.6084710744 macro_f1=0.3760795951 n=1936"
+  },
+  {
+   "id": "K02",
+   "name": "oof_metrics selftests PASS (reproduction / self-gate / edge cases / doc thresholds)",
+   "passed": true,
+   "detail": "5/5"
+  },
+  {
+   "id": "K03",
+   "name": "PROTOCOL.md present and documents primary metric, dual gate, old-test boundary, per-fold standardization",
+   "passed": true,
+   "detail": "bytes=23918 missing=[]"
+  }
+ ],
+ "key_numbers": {
+  "folds": [
+   {
+    "fold": 0,
+    "n_val_clips": 51,
+    "n_train_clips": 102,
+    "n_val_samples": 8334,
+    "val_class_sample_counts": [
+     1977,
+     980,
+     3193,
+     75,
+     412,
+     1394,
+     205,
+     98
+    ],
+    "val_class_clip_counts": [
+     48,
+     18,
+     42,
+     3,
+     23,
+     34,
+     1,
+     11
+    ]
+   },
+   {
+    "fold": 1,
+    "n_val_clips": 51,
+    "n_train_clips": 102,
+    "n_val_samples": 10145,
+    "val_class_sample_counts": [
+     2480,
+     1220,
+     4026,
+     74,
+     539,
+     1606,
+     92,
+     108
+    ],
+    "val_class_clip_counts": [
+     42,
+     17,
+     32,
+     4,
+     20,
+     25,
+     3,
+     8
+    ]
+   },
+   {
+    "fold": 2,
+    "n_val_clips": 51,
+    "n_train_clips": 102,
+    "n_val_samples": 9805,
+    "val_class_sample_counts": [
+     2174,
+     1190,
+     3733,
+     374,
+     536,
+     1634,
+     62,
+     102
+    ],
+    "val_class_clip_counts": [
+     43,
+     12,
+     34,
+     2,
+     12,
+     21,
+     2,
+     7
+    ]
+   }
+  ],
+  "val_samples_spread": 1811,
+  "rare_class_report": {
+   "operation": {
+    "per_fold_val_samples": [
+     75,
+     74,
+     374
+    ],
+    "per_fold_val_clips": [
+     3,
+     4,
+     2
+    ],
+    "all_folds_nonzero": true
+   },
+   "tumble": {
+    "per_fold_val_samples": [
+     205,
+     92,
+     62
+    ],
+    "per_fold_val_clips": [
+     1,
+     3,
+     2
+    ],
+    "all_folds_nonzero": true
+   },
+   "climb_over": {
+    "per_fold_val_samples": [
+     98,
+     108,
+     102
+    ],
+    "per_fold_val_clips": [
+     11,
+     8,
+     7
+    ],
+    "all_folds_nonzero": true
+   }
+  },
+  "stgcn97_alignment": {
+   "n_clips": 97,
+   "mismatches": 0,
+   "fold_clip_counts": [
+    33,
+    32,
+    32
+   ]
+  },
+  "extra56_seed": 20261224,
+  "extra56_quota": [
+   18,
+   19,
+   19
+  ],
+  "standardization_per_fold": {
+   "0": {
+    "mean_x": 0.001008996639642617,
+    "std_x": 0.18873896850330796,
+    "mean_y": -0.11847905976541152,
+    "std_y": 0.4862055031717864,
+    "n_train_valid_points": 279197,
+    "n_val_valid_points": 116618,
+    "delta_std_x_vs_old": 0.00433063477564849,
+    "delta_std_y_vs_old": 0.0015658088324352337
+   },
+   "1": {
+    "mean_x": 0.0029403881758658873,
+    "std_x": 0.1940266440851032,
+    "mean_y": -0.12071743766297456,
+    "std_y": 0.4849528256863541,
+    "n_train_valid_points": 253832,
+    "n_val_valid_points": 141983,
+    "delta_std_x_vs_old": 0.009618310357443732,
+    "delta_std_y_vs_old": 0.0003131313470029484
+   },
+   "2": {
+    "mean_x": -0.00028362055117184726,
+    "std_x": 0.17953103202395027,
+    "mean_y": -0.10883468586391654,
+    "std_y": 0.4697131353395424,
+    "n_train_valid_points": 258601,
+    "n_val_valid_points": 137214,
+    "delta_std_x_vs_old": -0.004877301703709203,
+    "delta_std_y_vs_old": -0.01492655899980877
+   }
+  }
+ },
+ "artifacts_sha256": {
+  "mlp_folds.json": "33bd329eb2b17d1edce9ac05e4e96232382b6025753a7c8f4e5bad222ec81416",
+  "build_mlp_folds.py": "65cefa4a141fb0cea345faacd32e948f33526cabceafb25441a59b8bdce9ea98",
+  "verify_protocol.py": "7940374b961c0969740704e906aadb7ff8750a63f1dcb5c172461880e3bc4554",
+  "mlp_fold_standardization.json": "e2f8c409eadc59e2c5fa369ea412f22a451da00bdddcabef2949a4f0285ba0ed",
+  "fold_standardization.py": "5c95267f27eaebbfb9d0b274f23743469783bb3cac7988e51a7058ce4467c9e3",
+  "PROTOCOL.md": "d0f1a3618524f0851defd3a4c1a18b5c54677567d73083bfbdcc05c5e61786b7",
+  "oof_metrics.py": "24c111e309d470c53b7322e4d4576e9bd3900cf9518dd9d393f9e433f47d7fc4",
+  "run_protocol_selftests.py": "0c5b4f8e79b3b78c17f0d66205a0f8f967716c1bf664bae7fe3a6f64dda54a29",
+  "oof_metrics_selftest.json": "d360dabc0c4e611c7dbe7eb9129d99a78e748e3679637963b176dbe8183a8fd3",
+  "v2mlp_standardization_crosscheck.json": "3e9ce9d2ccc30ff056568dbc0af0fc113724eda680197a65e1c39a46b348c5e3"
+ }
+}

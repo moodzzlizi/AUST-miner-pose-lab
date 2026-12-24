@@ -1,0 +1,2133 @@
+{
+  "schema": "v2-data-recovery-summary-v1",
+  "task_id": "task-15",
+  "owner": "v2-data",
+  "generated_local": "2026-12-24T22:49:18+08:00",
+  "headline": "D97 (dense_allstart fold>=0: 7195 windows / 97 clips / 3.72x) is the primary controlled add-on candidate; AP1-97 (8546 / 97 / 4.41x) second, mask-aware only. Not trained.",
+  "recommendation": {
+    "primary": "D97: candidate_windows/dense_allstart filtered fold>=0",
+    "secondary": "AP1-97: candidate_windows/dense_allstart_plus_gap_pad_missing1 filtered fold>=0",
+    "tier3": "AP12-97 (9726 windows, 5.02x; not materialized)",
+    "optional": "D97 + interior gap pad (n_observed_gaps==1) = 7714 windows (3.98x)",
+    "extension_103clip": "dense_allstart all 7205/103 with protocol fold (fold0 2421, fold1 2313, fold2 2471); report separately; new 6 clips all in fold0",
+    "not_recommended_as_primary": [
+      "G1-G4 gap_obs (compresses time axis)",
+      "M1-M6 mixed label rules (tumble clip coverage 0)",
+      "P3 all-gap pad (2015 windows missing 7 slots)",
+      "tracking retune",
+      "A4/new-clip-only (10 windows)"
+    ],
+    "caveat": "B0 has no mask gating: pad zeros would be read as mean pose; use T1 for B0 and T2 only with mask-aware C1/C2.",
+    "fairness_check": "also report OOF Macro-F1 on the C0 1936-window intersection in addition to all D97 windows, because D97 val composition changes"
+  },
+  "baseline": {
+    "frozen_stgcn_aug_oof": {
+      "acc_mean": 61.36,
+      "acc_std": 1.46,
+      "macro_f1_mean": 37.98,
+      "macro_f1_std": 1.29
+    },
+    "windows": 1936,
+    "clips": 97,
+    "fold_windows": [
+      650,
+      639,
+      647
+    ],
+    "fold_clips": [
+      33,
+      32,
+      32
+    ],
+    "split_windows": {
+      "train": 1380,
+      "val": 267,
+      "test": 289
+    }
+  },
+  "loss_accounting_core": {
+    "raw_clips": 153,
+    "raw_files_seen": 24709,
+    "clips_with_baseline_windows": 97,
+    "clips_without_baseline_windows": 56,
+    "no_window_causes": {
+      "short_track_only": 33,
+      "gap_and_mixed": 4,
+      "missed_by_stride_alignment": 6,
+      "mixed_only": 6,
+      "gap_and_mixed_same_window": 2,
+      "gap_only": 5
+    },
+    "tracks_total": 1908,
+    "tracks_lt8": 1050,
+    "tracks_ge8": 858,
+    "tracks_with_baseline_window": 506,
+    "baseline_slice_attempts": 5166,
+    "rejected_stride4_slices_gap": 1876,
+    "rejected_stride4_slices_mixed": 1354
+  },
+  "existing97_subsets": [
+    {
+      "name": "C0_baseline_strict_stride4",
+      "windows": 1936,
+      "clips": 97,
+      "class_window_counts": [
+        212,
+        374,
+        896,
+        34,
+        61,
+        296,
+        52,
+        11
+      ],
+      "class_clip_coverage": [
+        49,
+        29,
+        60,
+        5,
+        17,
+        44,
+        3,
+        5
+      ],
+      "ratio_vs_C0": 1.0,
+      "fold_windows": {
+        "0": 650,
+        "1": 639,
+        "2": 647
+      },
+      "fold_clips": {
+        "0": 33,
+        "1": 32,
+        "2": 32
+      }
+    },
+    {
+      "name": "D97_dense_allstart_fold_ge0",
+      "windows": 7195,
+      "clips": 97,
+      "class_window_counts": [
+        730,
+        1363,
+        3457,
+        122,
+        207,
+        1090,
+        190,
+        36
+      ],
+      "class_clip_coverage": [
+        54,
+        31,
+        66,
+        5,
+        17,
+        47,
+        3,
+        5
+      ],
+      "ratio_vs_C0": 3.716,
+      "fold_windows": {
+        "0": 2411,
+        "1": 2313,
+        "2": 2471
+      },
+      "fold_clips": {
+        "0": 33,
+        "1": 32,
+        "2": 32
+      }
+    },
+    {
+      "name": "P1-97_gap_pad_missing1_fold_ge0",
+      "windows": 1351,
+      "clips": 83,
+      "class_window_counts": [
+        178,
+        221,
+        593,
+        17,
+        67,
+        252,
+        16,
+        7
+      ],
+      "class_clip_coverage": [
+        41,
+        30,
+        58,
+        3,
+        16,
+        36,
+        2,
+        3
+      ],
+      "ratio_vs_C0": 0.698,
+      "fold_windows": {
+        "0": 398,
+        "1": 473,
+        "2": 480
+      },
+      "fold_clips": {
+        "0": 28,
+        "1": 30,
+        "2": 25
+      }
+    },
+    {
+      "name": "AP1-97_combined_fold_ge0",
+      "windows": 8546,
+      "clips": 97,
+      "class_window_counts": [
+        908,
+        1584,
+        4050,
+        139,
+        274,
+        1342,
+        206,
+        43
+      ],
+      "class_clip_coverage": [
+        59,
+        33,
+        68,
+        6,
+        20,
+        49,
+        3,
+        6
+      ],
+      "ratio_vs_C0": 4.414,
+      "fold_windows": {
+        "0": 2809,
+        "1": 2786,
+        "2": 2951
+      },
+      "fold_clips": {
+        "0": 33,
+        "1": 32,
+        "2": 32
+      }
+    },
+    {
+      "name": "D97_plus_gap_int_519",
+      "windows": 7714,
+      "clips": 97,
+      "class_window_counts": [
+        798,
+        1434,
+        3710,
+        129,
+        234,
+        1171,
+        199,
+        39
+      ],
+      "class_clip_coverage": [
+        57,
+        32,
+        67,
+        6,
+        18,
+        48,
+        3,
+        5
+      ],
+      "ratio_vs_C0": 3.985,
+      "fold_windows": {
+        "0": 2574,
+        "1": 2501,
+        "2": 2639
+      },
+      "fold_clips": {
+        "0": 33,
+        "1": 32,
+        "2": 32
+      }
+    }
+  ],
+  "fold_table": [
+    {
+      "set": "C0_baseline",
+      "fold_windows": [
+        650,
+        639,
+        647
+      ],
+      "fold_clips": [
+        33,
+        32,
+        32
+      ],
+      "total": 1936
+    },
+    {
+      "set": "D97",
+      "fold_windows": [
+        2411,
+        2313,
+        2471
+      ],
+      "fold_clips": [
+        33,
+        32,
+        32
+      ],
+      "total": 7195
+    },
+    {
+      "set": "P1-97",
+      "fold_windows": [
+        398,
+        473,
+        480
+      ],
+      "fold_clips": [
+        28,
+        30,
+        25
+      ],
+      "total": 1351
+    },
+    {
+      "set": "AP1-97",
+      "fold_windows": [
+        2809,
+        2786,
+        2951
+      ],
+      "fold_clips": [
+        33,
+        32,
+        32
+      ],
+      "total": 8546
+    },
+    {
+      "set": "103clip_protocol_fold_dense",
+      "fold_windows": [
+        2421,
+        2313,
+        2471
+      ],
+      "fold_clips": [
+        39,
+        32,
+        32
+      ],
+      "total": 7205
+    }
+  ],
+  "fold_effects_existing97": {
+    "0": {
+      "C0_baseline_strict_stride4": {
+        "val_windows": 650,
+        "val_class_counts": [
+          70,
+          123,
+          295,
+          3,
+          20,
+          97,
+          36,
+          6
+        ],
+        "val_clips": 33
+      },
+      "A1_strict_dense_allstart": {
+        "val_windows": 2411,
+        "val_class_counts": [
+          240,
+          448,
+          1134,
+          8,
+          72,
+          347,
+          137,
+          25
+        ],
+        "val_clips": 33
+      },
+      "G2_gap_obs_maxgap_le2": {
+        "val_windows": 174,
+        "val_class_counts": [
+          9,
+          14,
+          114,
+          0,
+          7,
+          25,
+          5,
+          0
+        ],
+        "val_clips": 16
+      },
+      "P1_gap_pad_missing1": {
+        "val_windows": 398,
+        "val_class_counts": [
+          41,
+          54,
+          204,
+          0,
+          16,
+          73,
+          10,
+          0
+        ],
+        "val_clips": 28
+      },
+      "M3_mixed_majority_ge6": {
+        "val_windows": 634,
+        "val_class_counts": [
+          151,
+          29,
+          239,
+          11,
+          40,
+          156,
+          0,
+          8
+        ],
+        "val_clips": 25
+      },
+      "M1_mixed_centerlabel": {
+        "val_windows": 1223,
+        "val_class_counts": [
+          315,
+          53,
+          448,
+          19,
+          111,
+          262,
+          0,
+          15
+        ],
+        "val_clips": 25
+      }
+    },
+    "1": {
+      "C0_baseline_strict_stride4": {
+        "val_windows": 639,
+        "val_class_counts": [
+          72,
+          127,
+          305,
+          3,
+          21,
+          101,
+          8,
+          2
+        ],
+        "val_clips": 32
+      },
+      "A1_strict_dense_allstart": {
+        "val_windows": 2313,
+        "val_class_counts": [
+          244,
+          441,
+          1158,
+          11,
+          70,
+          362,
+          25,
+          2
+        ],
+        "val_clips": 32
+      },
+      "G2_gap_obs_maxgap_le2": {
+        "val_windows": 200,
+        "val_class_counts": [
+          26,
+          35,
+          106,
+          1,
+          6,
+          20,
+          3,
+          3
+        ],
+        "val_clips": 14
+      },
+      "P1_gap_pad_missing1": {
+        "val_windows": 473,
+        "val_class_counts": [
+          65,
+          84,
+          214,
+          3,
+          23,
+          72,
+          6,
+          6
+        ],
+        "val_clips": 30
+      },
+      "M3_mixed_majority_ge6": {
+        "val_windows": 822,
+        "val_class_counts": [
+          150,
+          17,
+          461,
+          7,
+          49,
+          137,
+          0,
+          1
+        ],
+        "val_clips": 28
+      },
+      "M1_mixed_centerlabel": {
+        "val_windows": 1698,
+        "val_class_counts": [
+          422,
+          32,
+          761,
+          23,
+          126,
+          325,
+          2,
+          7
+        ],
+        "val_clips": 28
+      }
+    },
+    "2": {
+      "C0_baseline_strict_stride4": {
+        "val_windows": 647,
+        "val_class_counts": [
+          70,
+          124,
+          296,
+          28,
+          20,
+          98,
+          8,
+          3
+        ],
+        "val_clips": 32
+      },
+      "A1_strict_dense_allstart": {
+        "val_windows": 2471,
+        "val_class_counts": [
+          246,
+          474,
+          1165,
+          103,
+          65,
+          381,
+          28,
+          9
+        ],
+        "val_clips": 32
+      },
+      "G2_gap_obs_maxgap_le2": {
+        "val_windows": 182,
+        "val_class_counts": [
+          28,
+          33,
+          67,
+          7,
+          15,
+          32,
+          0,
+          0
+        ],
+        "val_clips": 15
+      },
+      "P1_gap_pad_missing1": {
+        "val_windows": 480,
+        "val_class_counts": [
+          72,
+          83,
+          175,
+          14,
+          28,
+          107,
+          0,
+          1
+        ],
+        "val_clips": 25
+      },
+      "M3_mixed_majority_ge6": {
+        "val_windows": 985,
+        "val_class_counts": [
+          189,
+          52,
+          452,
+          38,
+          69,
+          178,
+          0,
+          7
+        ],
+        "val_clips": 24
+      },
+      "M1_mixed_centerlabel": {
+        "val_windows": 2011,
+        "val_class_counts": [
+          511,
+          75,
+          799,
+          71,
+          195,
+          347,
+          0,
+          13
+        ],
+        "val_clips": 24
+      }
+    }
+  },
+  "gap_pad_composition": {
+    "total_windows": 1376,
+    "total_clips": 94,
+    "missing_slots_hist": {
+      "1": 1376
+    },
+    "interior_single_gap": {
+      "windows": 527,
+      "clips": 52,
+      "unique_gap_facts": 169,
+      "class_window_counts": [
+        68,
+        71,
+        261,
+        7,
+        27,
+        81,
+        9,
+        3
+      ],
+      "class_clip_coverage": [
+        15,
+        13,
+        36,
+        2,
+        5,
+        16,
+        2,
+        1
+      ]
+    },
+    "boundary_pad": {
+      "windows": 849,
+      "clips": 89,
+      "missing_first": 359,
+      "missing_last": 490,
+      "unique_boundary_facts": 815,
+      "class_window_counts": [
+        112,
+        152,
+        349,
+        10,
+        40,
+        175,
+        7,
+        4
+      ],
+      "class_clip_coverage": [
+        39,
+        30,
+        61,
+        2,
+        16,
+        39,
+        2,
+        3
+      ]
+    },
+    "missing_position_counts": {
+      "0": 359,
+      "1": 85,
+      "2": 82,
+      "3": 80,
+      "4": 84,
+      "5": 94,
+      "6": 102,
+      "7": 490
+    },
+    "center_frame_observed": 1292,
+    "center_frame_missing": 84,
+    "valid_ratio_mean": 0.8746,
+    "valid_ratio_quantiles_0_25_50_75_100": [
+      0.8125,
+      0.875,
+      0.875,
+      0.875,
+      0.875
+    ],
+    "unique_missing_frame_facts": 868,
+    "windows_per_missing_fact": 1.59,
+    "97clip_subset_windows": 1351,
+    "note": "P1 slots: missing positions 0/7 are boundary; one missing slot each; 4 channels zero, valid_mask=0; no interpolation."
+  },
+  "candidate_matrix": [
+    {
+      "candidate": "C0_baseline_strict_stride4",
+      "windows": 1936,
+      "clips": 97,
+      "new_clips": [],
+      "n_new_clips": 0,
+      "windows_in_baseline_97clips": 1936,
+      "windows_in_new_clips": 0,
+      "class_window_counts": [
+        212,
+        374,
+        896,
+        34,
+        61,
+        296,
+        52,
+        11
+      ],
+      "class_clip_coverage": [
+        49,
+        29,
+        60,
+        5,
+        17,
+        44,
+        3,
+        5
+      ]
+    },
+    {
+      "candidate": "A1_strict_dense_allstart",
+      "windows": 7205,
+      "clips": 103,
+      "new_clips": [
+        "p113",
+        "p167",
+        "p220",
+        "p67",
+        "p83",
+        "p9"
+      ],
+      "n_new_clips": 6,
+      "windows_in_baseline_97clips": 7195,
+      "windows_in_new_clips": 10,
+      "class_window_counts": [
+        731,
+        1366,
+        3462,
+        122,
+        207,
+        1091,
+        190,
+        36
+      ],
+      "class_clip_coverage": [
+        55,
+        32,
+        70,
+        5,
+        17,
+        48,
+        3,
+        5
+      ]
+    },
+    {
+      "candidate": "A2_strict_dense_newphase_only",
+      "windows": 5269,
+      "clips": 100,
+      "new_clips": [
+        "p113",
+        "p167",
+        "p220",
+        "p67",
+        "p83",
+        "p9"
+      ],
+      "n_new_clips": 6,
+      "windows_in_baseline_97clips": 5259,
+      "windows_in_new_clips": 10,
+      "class_window_counts": [
+        519,
+        992,
+        2566,
+        88,
+        146,
+        795,
+        138,
+        25
+      ],
+      "class_clip_coverage": [
+        53,
+        30,
+        69,
+        5,
+        17,
+        46,
+        3,
+        3
+      ]
+    },
+    {
+      "candidate": "A3_strict_dense_newphase_existing97",
+      "windows": 5259,
+      "clips": 94,
+      "new_clips": [],
+      "n_new_clips": 0,
+      "windows_in_baseline_97clips": 5259,
+      "windows_in_new_clips": 0,
+      "class_window_counts": [
+        518,
+        989,
+        2561,
+        88,
+        146,
+        794,
+        138,
+        25
+      ],
+      "class_clip_coverage": [
+        52,
+        29,
+        65,
+        5,
+        17,
+        45,
+        3,
+        3
+      ]
+    },
+    {
+      "candidate": "A4_strict_dense_newphase_newclips",
+      "windows": 10,
+      "clips": 6,
+      "new_clips": [
+        "p113",
+        "p167",
+        "p220",
+        "p67",
+        "p83",
+        "p9"
+      ],
+      "n_new_clips": 6,
+      "windows_in_baseline_97clips": 0,
+      "windows_in_new_clips": 10,
+      "class_window_counts": [
+        1,
+        3,
+        5,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "class_clip_coverage": [
+        1,
+        1,
+        4,
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "candidate": "G1_gap_obs_all",
+      "windows": 2902,
+      "clips": 98,
+      "new_clips": [
+        "p10",
+        "p100",
+        "p123",
+        "p167",
+        "p21",
+        "p220",
+        "p34",
+        "p38",
+        "p43",
+        "p52",
+        "p83",
+        "p9",
+        "p99"
+      ],
+      "n_new_clips": 13,
+      "windows_in_baseline_97clips": 2798,
+      "windows_in_new_clips": 104,
+      "class_window_counts": [
+        314,
+        698,
+        1165,
+        20,
+        90,
+        567,
+        33,
+        15
+      ],
+      "class_clip_coverage": [
+        42,
+        28,
+        56,
+        2,
+        12,
+        36,
+        2,
+        3
+      ]
+    },
+    {
+      "candidate": "G2_gap_obs_maxgap_le2",
+      "windows": 560,
+      "clips": 48,
+      "new_clips": [
+        "p220",
+        "p34",
+        "p83"
+      ],
+      "n_new_clips": 3,
+      "windows_in_baseline_97clips": 556,
+      "windows_in_new_clips": 4,
+      "class_window_counts": [
+        63,
+        82,
+        291,
+        8,
+        28,
+        77,
+        8,
+        3
+      ],
+      "class_clip_coverage": [
+        12,
+        12,
+        33,
+        2,
+        5,
+        16,
+        2,
+        1
+      ]
+    },
+    {
+      "candidate": "G3_gap_obs_maxgap_le3",
+      "windows": 841,
+      "clips": 63,
+      "new_clips": [
+        "p10",
+        "p100",
+        "p220",
+        "p34",
+        "p83"
+      ],
+      "n_new_clips": 5,
+      "windows_in_baseline_97clips": 824,
+      "windows_in_new_clips": 17,
+      "class_window_counts": [
+        93,
+        135,
+        426,
+        14,
+        39,
+        110,
+        15,
+        9
+      ],
+      "class_clip_coverage": [
+        16,
+        17,
+        41,
+        2,
+        5,
+        22,
+        2,
+        2
+      ]
+    },
+    {
+      "candidate": "G4_gap_obs_single_gap",
+      "windows": 2065,
+      "clips": 91,
+      "new_clips": [
+        "p10",
+        "p100",
+        "p123",
+        "p220",
+        "p34",
+        "p52",
+        "p83",
+        "p9",
+        "p99"
+      ],
+      "n_new_clips": 9,
+      "windows_in_baseline_97clips": 2002,
+      "windows_in_new_clips": 63,
+      "class_window_counts": [
+        257,
+        415,
+        885,
+        10,
+        59,
+        394,
+        30,
+        15
+      ],
+      "class_clip_coverage": [
+        37,
+        27,
+        53,
+        1,
+        10,
+        33,
+        2,
+        3
+      ]
+    },
+    {
+      "candidate": "P1_gap_pad_missing1",
+      "windows": 1376,
+      "clips": 94,
+      "new_clips": [
+        "p10",
+        "p100",
+        "p113",
+        "p123",
+        "p220",
+        "p34",
+        "p59",
+        "p80",
+        "p83",
+        "p9",
+        "p99"
+      ],
+      "n_new_clips": 11,
+      "windows_in_baseline_97clips": 1351,
+      "windows_in_new_clips": 25,
+      "class_window_counts": [
+        180,
+        223,
+        610,
+        17,
+        67,
+        256,
+        16,
+        7
+      ],
+      "class_clip_coverage": [
+        43,
+        31,
+        65,
+        3,
+        16,
+        40,
+        2,
+        3
+      ]
+    },
+    {
+      "candidate": "P2_gap_pad_missing12",
+      "windows": 2600,
+      "clips": 98,
+      "new_clips": [
+        "p10",
+        "p100",
+        "p113",
+        "p123",
+        "p164",
+        "p167",
+        "p220",
+        "p34",
+        "p59",
+        "p80",
+        "p83",
+        "p9",
+        "p99"
+      ],
+      "n_new_clips": 13,
+      "windows_in_baseline_97clips": 2531,
+      "windows_in_new_clips": 69,
+      "class_window_counts": [
+        327,
+        464,
+        1109,
+        38,
+        112,
+        505,
+        28,
+        17
+      ],
+      "class_clip_coverage": [
+        49,
+        35,
+        65,
+        3,
+        20,
+        45,
+        2,
+        3
+      ]
+    },
+    {
+      "candidate": "P3_gap_pad_all",
+      "windows": 10825,
+      "clips": 105,
+      "new_clips": [
+        "p10",
+        "p100",
+        "p113",
+        "p123",
+        "p164",
+        "p167",
+        "p191",
+        "p21",
+        "p220",
+        "p33",
+        "p34",
+        "p38",
+        "p43",
+        "p52",
+        "p59",
+        "p80",
+        "p83",
+        "p9",
+        "p99"
+      ],
+      "n_new_clips": 19,
+      "windows_in_baseline_97clips": 10339,
+      "windows_in_new_clips": 486,
+      "class_window_counts": [
+        1713,
+        2082,
+        3922,
+        157,
+        573,
+        2275,
+        60,
+        43
+      ],
+      "class_clip_coverage": [
+        74,
+        37,
+        82,
+        5,
+        32,
+        57,
+        3,
+        9
+      ]
+    },
+    {
+      "candidate": "M1_mixed_centerlabel",
+      "windows": 5035,
+      "clips": 92,
+      "new_clips": [
+        "p10",
+        "p100",
+        "p113",
+        "p123",
+        "p153",
+        "p164",
+        "p167",
+        "p190",
+        "p191",
+        "p21",
+        "p220",
+        "p35",
+        "p59",
+        "p67",
+        "p9"
+      ],
+      "n_new_clips": 15,
+      "windows_in_baseline_97clips": 4932,
+      "windows_in_new_clips": 103,
+      "class_window_counts": [
+        1283,
+        160,
+        2049,
+        113,
+        445,
+        948,
+        2,
+        35
+      ],
+      "class_clip_coverage": [
+        76,
+        26,
+        77,
+        5,
+        38,
+        63,
+        1,
+        9
+      ]
+    },
+    {
+      "candidate": "M2_mixed_majority_ge7",
+      "windows": 1218,
+      "clips": 86,
+      "new_clips": [
+        "p10",
+        "p100",
+        "p113",
+        "p123",
+        "p153",
+        "p167",
+        "p190",
+        "p21",
+        "p220",
+        "p67"
+      ],
+      "n_new_clips": 10,
+      "windows_in_baseline_97clips": 1198,
+      "windows_in_new_clips": 20,
+      "class_window_counts": [
+        235,
+        54,
+        573,
+        33,
+        73,
+        243,
+        0,
+        7
+      ],
+      "class_clip_coverage": [
+        55,
+        16,
+        64,
+        5,
+        19,
+        43,
+        0,
+        4
+      ]
+    },
+    {
+      "candidate": "M3_mixed_majority_ge6",
+      "windows": 2493,
+      "clips": 89,
+      "new_clips": [
+        "p10",
+        "p100",
+        "p113",
+        "p123",
+        "p153",
+        "p164",
+        "p167",
+        "p190",
+        "p191",
+        "p21",
+        "p220",
+        "p67"
+      ],
+      "n_new_clips": 12,
+      "windows_in_baseline_97clips": 2441,
+      "windows_in_new_clips": 52,
+      "class_window_counts": [
+        506,
+        98,
+        1173,
+        56,
+        167,
+        477,
+        0,
+        16
+      ],
+      "class_clip_coverage": [
+        64,
+        19,
+        66,
+        5,
+        24,
+        47,
+        0,
+        5
+      ]
+    },
+    {
+      "candidate": "M4_mixed_majority_ge5",
+      "windows": 3865,
+      "clips": 91,
+      "new_clips": [
+        "p10",
+        "p100",
+        "p113",
+        "p123",
+        "p153",
+        "p164",
+        "p167",
+        "p190",
+        "p191",
+        "p21",
+        "p220",
+        "p59",
+        "p67",
+        "p9"
+      ],
+      "n_new_clips": 14,
+      "windows_in_baseline_97clips": 3784,
+      "windows_in_new_clips": 81,
+      "class_window_counts": [
+        870,
+        130,
+        1712,
+        90,
+        282,
+        755,
+        0,
+        26
+      ],
+      "class_clip_coverage": [
+        69,
+        20,
+        69,
+        5,
+        25,
+        53,
+        0,
+        7
+      ]
+    },
+    {
+      "candidate": "M5_mixed_center_eq_majority",
+      "windows": 3782,
+      "clips": 91,
+      "new_clips": [
+        "p10",
+        "p100",
+        "p113",
+        "p123",
+        "p153",
+        "p164",
+        "p167",
+        "p190",
+        "p191",
+        "p21",
+        "p220",
+        "p59",
+        "p67",
+        "p9"
+      ],
+      "n_new_clips": 14,
+      "windows_in_baseline_97clips": 3707,
+      "windows_in_new_clips": 75,
+      "class_window_counts": [
+        858,
+        138,
+        1606,
+        90,
+        299,
+        762,
+        0,
+        29
+      ],
+      "class_clip_coverage": [
+        70,
+        21,
+        71,
+        5,
+        29,
+        55,
+        0,
+        7
+      ]
+    },
+    {
+      "candidate": "M6_mixed_two_run_boundary",
+      "windows": 2568,
+      "clips": 88,
+      "new_clips": [
+        "p10",
+        "p100",
+        "p113",
+        "p123",
+        "p167",
+        "p190",
+        "p191",
+        "p21",
+        "p220",
+        "p59",
+        "p67",
+        "p9"
+      ],
+      "n_new_clips": 12,
+      "windows_in_baseline_97clips": 2511,
+      "windows_in_new_clips": 57,
+      "class_window_counts": [
+        551,
+        83,
+        1158,
+        78,
+        182,
+        494,
+        0,
+        22
+      ],
+      "class_clip_coverage": [
+        69,
+        18,
+        69,
+        5,
+        23,
+        52,
+        0,
+        5
+      ]
+    },
+    {
+      "candidate": "PKG_A_strict_dense",
+      "windows": 7205,
+      "clips": 103,
+      "new_clips": [
+        "p113",
+        "p167",
+        "p220",
+        "p67",
+        "p83",
+        "p9"
+      ],
+      "n_new_clips": 6,
+      "windows_in_baseline_97clips": 7195,
+      "windows_in_new_clips": 10,
+      "class_window_counts": [
+        731,
+        1366,
+        3462,
+        122,
+        207,
+        1091,
+        190,
+        36
+      ],
+      "class_clip_coverage": [
+        55,
+        32,
+        70,
+        5,
+        17,
+        48,
+        3,
+        5
+      ]
+    },
+    {
+      "candidate": "PKG_AG2_strict_dense+gap_obs_mg2",
+      "windows": 7765,
+      "clips": 104,
+      "new_clips": [
+        "p113",
+        "p167",
+        "p220",
+        "p34",
+        "p67",
+        "p83",
+        "p9"
+      ],
+      "n_new_clips": 7,
+      "windows_in_baseline_97clips": 7751,
+      "windows_in_new_clips": 14,
+      "class_window_counts": [
+        794,
+        1448,
+        3753,
+        130,
+        235,
+        1168,
+        198,
+        39
+      ],
+      "class_clip_coverage": [
+        58,
+        33,
+        71,
+        6,
+        18,
+        49,
+        3,
+        5
+      ]
+    },
+    {
+      "candidate": "PKG_AP1_strict_dense+gap_pad_missing1",
+      "windows": 8581,
+      "clips": 110,
+      "new_clips": [
+        "p10",
+        "p100",
+        "p113",
+        "p123",
+        "p167",
+        "p220",
+        "p34",
+        "p59",
+        "p67",
+        "p80",
+        "p83",
+        "p9",
+        "p99"
+      ],
+      "n_new_clips": 13,
+      "windows_in_baseline_97clips": 8546,
+      "windows_in_new_clips": 35,
+      "class_window_counts": [
+        911,
+        1589,
+        4072,
+        139,
+        274,
+        1347,
+        206,
+        43
+      ],
+      "class_clip_coverage": [
+        62,
+        34,
+        77,
+        6,
+        20,
+        53,
+        3,
+        6
+      ]
+    },
+    {
+      "candidate": "PKG_AP12_strict_dense+gap_pad_missing12",
+      "windows": 9805,
+      "clips": 111,
+      "new_clips": [
+        "p10",
+        "p100",
+        "p113",
+        "p123",
+        "p164",
+        "p167",
+        "p220",
+        "p34",
+        "p59",
+        "p67",
+        "p80",
+        "p83",
+        "p9",
+        "p99"
+      ],
+      "n_new_clips": 14,
+      "windows_in_baseline_97clips": 9726,
+      "windows_in_new_clips": 79,
+      "class_window_counts": [
+        1058,
+        1830,
+        4571,
+        160,
+        319,
+        1596,
+        218,
+        53
+      ],
+      "class_clip_coverage": [
+        66,
+        38,
+        77,
+        6,
+        23,
+        56,
+        3,
+        6
+      ]
+    },
+    {
+      "candidate": "PKG_AP1M6_strict_dense+gap_pad1+mixed_maj6",
+      "windows": 11074,
+      "clips": 115,
+      "new_clips": [
+        "p10",
+        "p100",
+        "p113",
+        "p123",
+        "p153",
+        "p164",
+        "p167",
+        "p190",
+        "p191",
+        "p21",
+        "p220",
+        "p34",
+        "p59",
+        "p67",
+        "p80",
+        "p83",
+        "p9",
+        "p99"
+      ],
+      "n_new_clips": 18,
+      "windows_in_baseline_97clips": 10987,
+      "windows_in_new_clips": 87,
+      "class_window_counts": [
+        1417,
+        1687,
+        5245,
+        195,
+        441,
+        1824,
+        206,
+        59
+      ],
+      "class_clip_coverage": [
+        76,
+        37,
+        79,
+        6,
+        27,
+        57,
+        3,
+        8
+      ]
+    },
+    {
+      "candidate": "PKG_AM6_strict_dense+mixed_maj6",
+      "windows": 9698,
+      "clips": 111,
+      "new_clips": [
+        "p10",
+        "p100",
+        "p113",
+        "p123",
+        "p153",
+        "p164",
+        "p167",
+        "p190",
+        "p191",
+        "p21",
+        "p220",
+        "p67",
+        "p83",
+        "p9"
+      ],
+      "n_new_clips": 14,
+      "windows_in_baseline_97clips": 9636,
+      "windows_in_new_clips": 62,
+      "class_window_counts": [
+        1237,
+        1464,
+        4635,
+        178,
+        374,
+        1568,
+        190,
+        52
+      ],
+      "class_clip_coverage": [
+        74,
+        35,
+        74,
+        5,
+        26,
+        56,
+        3,
+        8
+      ]
+    }
+  ],
+  "tracking_sensitivity": {
+    "rows": [
+      {
+        "label": "baseline_iou0.30_amb0.05",
+        "config": {
+          "IOU_THRESHOLD": 0.3,
+          "AMBIGUITY_MARGIN": 0.05
+        },
+        "tracks": 1908,
+        "track_links": 26376,
+        "ambiguous_broken": 29,
+        "gap_rejected": 1876,
+        "mixed_label_rejected": 1354,
+        "short_tracks_skipped": 1050,
+        "stride4_windows": 1936,
+        "allstart_strict_windows": 7205,
+        "allstart_strict_clips": 103,
+        "allstart_class_counts": [
+          731,
+          1366,
+          3462,
+          122,
+          207,
+          1091,
+          190,
+          36
+        ],
+        "new_clips": [
+          "p113",
+          "p167",
+          "p220",
+          "p67",
+          "p83",
+          "p9"
+        ],
+        "ratio_allstart_over_stride4": 3.722,
+        "stride4_split_windows": {
+          "train": 1380,
+          "val": 267,
+          "test": 289
+        },
+        "tracks_ge8": 858,
+        "tracks_with_strict_window": 568
+      },
+      {
+        "label": "iou0.25_amb0.05",
+        "config": {
+          "IOU_THRESHOLD": 0.25,
+          "AMBIGUITY_MARGIN": 0.05
+        },
+        "tracks": 1761,
+        "track_links": 26523,
+        "ambiguous_broken": 40,
+        "gap_rejected": 1974,
+        "mixed_label_rejected": 1361,
+        "short_tracks_skipped": 939,
+        "stride4_windows": 1947,
+        "allstart_strict_windows": 7224,
+        "allstart_strict_clips": 104,
+        "allstart_class_counts": [
+          739,
+          1366,
+          3467,
+          122,
+          207,
+          1091,
+          190,
+          42
+        ],
+        "new_clips": [
+          "p113",
+          "p167",
+          "p207",
+          "p220",
+          "p67",
+          "p83",
+          "p9"
+        ],
+        "ratio_allstart_over_stride4": 3.71,
+        "stride4_split_windows": {
+          "train": 1345,
+          "val": 326,
+          "test": 276
+        },
+        "tracks_ge8": 822,
+        "tracks_with_strict_window": 553
+      },
+      {
+        "label": "iou0.20_amb0.05",
+        "config": {
+          "IOU_THRESHOLD": 0.2,
+          "AMBIGUITY_MARGIN": 0.05
+        },
+        "tracks": 1642,
+        "track_links": 26642,
+        "ambiguous_broken": 54,
+        "gap_rejected": 2055,
+        "mixed_label_rejected": 1390,
+        "short_tracks_skipped": 858,
+        "stride4_windows": 1942,
+        "allstart_strict_windows": 7234,
+        "allstart_strict_clips": 104,
+        "allstart_class_counts": [
+          742,
+          1366,
+          3473,
+          122,
+          207,
+          1092,
+          190,
+          42
+        ],
+        "new_clips": [
+          "p113",
+          "p167",
+          "p207",
+          "p220",
+          "p67",
+          "p83",
+          "p9"
+        ],
+        "ratio_allstart_over_stride4": 3.725,
+        "stride4_split_windows": {
+          "train": 1304,
+          "val": 269,
+          "test": 369
+        },
+        "tracks_ge8": 784,
+        "tracks_with_strict_window": 537
+      },
+      {
+        "label": "iou0.15_amb0.05",
+        "config": {
+          "IOU_THRESHOLD": 0.15,
+          "AMBIGUITY_MARGIN": 0.05
+        },
+        "tracks": 1532,
+        "track_links": 26752,
+        "ambiguous_broken": 57,
+        "gap_rejected": 2150,
+        "mixed_label_rejected": 1408,
+        "short_tracks_skipped": 779,
+        "stride4_windows": 1925,
+        "allstart_strict_windows": 7247,
+        "allstart_strict_clips": 104,
+        "allstart_class_counts": [
+          744,
+          1366,
+          3484,
+          122,
+          207,
+          1092,
+          190,
+          42
+        ],
+        "new_clips": [
+          "p113",
+          "p167",
+          "p207",
+          "p220",
+          "p67",
+          "p83",
+          "p9"
+        ],
+        "ratio_allstart_over_stride4": 3.765,
+        "stride4_split_windows": {
+          "train": 1316,
+          "val": 256,
+          "test": 353
+        },
+        "tracks_ge8": 753,
+        "tracks_with_strict_window": 523
+      },
+      {
+        "label": "iou0.30_amb0.00",
+        "config": {
+          "IOU_THRESHOLD": 0.3,
+          "AMBIGUITY_MARGIN": 0.0
+        },
+        "tracks": 1893,
+        "track_links": 26391,
+        "ambiguous_broken": 14,
+        "gap_rejected": 1884,
+        "mixed_label_rejected": 1360,
+        "short_tracks_skipped": 1037,
+        "stride4_windows": 1932,
+        "allstart_strict_windows": 7206,
+        "allstart_strict_clips": 103,
+        "allstart_class_counts": [
+          731,
+          1366,
+          3463,
+          122,
+          207,
+          1091,
+          190,
+          36
+        ],
+        "new_clips": [
+          "p113",
+          "p167",
+          "p220",
+          "p67",
+          "p83",
+          "p9"
+        ],
+        "ratio_allstart_over_stride4": 3.73,
+        "stride4_split_windows": {
+          "train": 1391,
+          "val": 217,
+          "test": 324
+        },
+        "tracks_ge8": 856,
+        "tracks_with_strict_window": 566
+      },
+      {
+        "label": "iou0.30_amb0.02",
+        "config": {
+          "IOU_THRESHOLD": 0.3,
+          "AMBIGUITY_MARGIN": 0.02
+        },
+        "tracks": 1897,
+        "track_links": 26387,
+        "ambiguous_broken": 18,
+        "gap_rejected": 1882,
+        "mixed_label_rejected": 1359,
+        "short_tracks_skipped": 1040,
+        "stride4_windows": 1932,
+        "allstart_strict_windows": 7205,
+        "allstart_strict_clips": 103,
+        "allstart_class_counts": [
+          731,
+          1366,
+          3462,
+          122,
+          207,
+          1091,
+          190,
+          36
+        ],
+        "new_clips": [
+          "p113",
+          "p167",
+          "p220",
+          "p67",
+          "p83",
+          "p9"
+        ],
+        "ratio_allstart_over_stride4": 3.729,
+        "stride4_split_windows": {
+          "train": 1391,
+          "val": 217,
+          "test": 324
+        },
+        "tracks_ge8": 857,
+        "tracks_with_strict_window": 567
+      }
+    ],
+    "robustness": {
+      "allstart_strict_windows_min": 7205,
+      "allstart_strict_windows_max": 7247,
+      "allstart_strict_windows_range_vs_baseline": [
+        0,
+        42
+      ],
+      "allstart_strict_clips_range": [
+        103,
+        104
+      ],
+      "allstart_vs_stride4_ratio": {
+        "iou0.25_amb0.05": 3.71,
+        "iou0.20_amb0.05": 3.725,
+        "iou0.15_amb0.05": 3.765,
+        "iou0.30_amb0.00": 3.73,
+        "iou0.30_amb0.02": 3.729
+      },
+      "conclusion": "Allstart strict windows stay 7205-7247 (103-104 clips) across IoU 0.15-0.30 and ambiguity 0.00-0.05; dense-gain conclusion is robust to tracking thresholds."
+    },
+    "baseline_unchanged": {
+      "evidence": "input files' mtimes predate this analysis (session started 2026-12-24 22:33 local); current metrics equal saved v2 prepare_summary; all scripts read-only w.r.t. v2",
+      "track_inventory_v2_sha256": "ed3dc5bcd371d18054caff01584ec67b7dd2d56cdcff6c05cae9ea5768a3023d",
+      "track_inventory_v2_mtime": "2026-12-24T17:39:16.924897",
+      "prepare_summary_v2_sha256": "d35c1a1714c201369e69d742032c50b854cc00ba35ba8e8a8db686e50191b8f4",
+      "prepare_summary_v2_mtime": "2026-12-24T17:39:28.790600",
+      "track_inventory_bytes": 1143059,
+      "prepare_summary_bytes": 5908,
+      "metrics_match_prepare_summary": true
+    }
+  },
+  "dense_dominance": {
+    "top_clips": [
+      [
+        "numeric",
+        1118
+      ],
+      [
+        "p28",
+        747
+      ],
+      [
+        "p208",
+        417
+      ],
+      [
+        "p61",
+        396
+      ],
+      [
+        "p209",
+        288
+      ],
+      [
+        "p210",
+        282
+      ],
+      [
+        "p30",
+        273
+      ],
+      [
+        "p214",
+        236
+      ]
+    ],
+    "top5_share": 0.4117,
+    "clip_window_count_quantiles": [
+      1,
+      5,
+      23,
+      64,
+      1118
+    ]
+  },
+  "views": {
+    "dense_allstart": {
+      "path": "D:\\kuangshan\\research_v2\\data_recovery\\candidate_windows\\dense_allstart",
+      "n_windows": 7205,
+      "n_clips": 103,
+      "class_counts": [
+        731,
+        1366,
+        3462,
+        122,
+        207,
+        1091,
+        190,
+        36
+      ],
+      "new_clips": [
+        "p113",
+        "p167",
+        "p220",
+        "p67",
+        "p83",
+        "p9"
+      ],
+      "fold_counts": {
+        "-1": 10,
+        "0": 2411,
+        "1": 2313,
+        "2": 2471
+      },
+      "n_baseline_windows": 1936,
+      "n_missing_windows": 0,
+      "X_shape": [
+        7205,
+        4,
+        8,
+        14,
+        1
+      ],
+      "fold_ge0_windows": 7195
+    },
+    "gap_pad_missing1": {
+      "path": "D:\\kuangshan\\research_v2\\data_recovery\\candidate_windows\\gap_pad_missing1",
+      "n_windows": 1376,
+      "n_clips": 94,
+      "class_counts": [
+        180,
+        223,
+        610,
+        17,
+        67,
+        256,
+        16,
+        7
+      ],
+      "new_clips": [
+        "p10",
+        "p100",
+        "p113",
+        "p123",
+        "p220",
+        "p34",
+        "p59",
+        "p80",
+        "p83",
+        "p9",
+        "p99"
+      ],
+      "fold_counts": {
+        "-1": 25,
+        "0": 398,
+        "1": 473,
+        "2": 480
+      },
+      "n_baseline_windows": 0,
+      "n_missing_windows": 1376,
+      "X_shape": [
+        1376,
+        4,
+        8,
+        14,
+        1
+      ],
+      "fold_ge0_windows": 1351
+    },
+    "dense_allstart_plus_gap_pad_missing1": {
+      "path": "D:\\kuangshan\\research_v2\\data_recovery\\candidate_windows\\dense_allstart_plus_gap_pad_missing1",
+      "n_windows": 8581,
+      "n_clips": 110,
+      "class_counts": [
+        911,
+        1589,
+        4072,
+        139,
+        274,
+        1347,
+        206,
+        43
+      ],
+      "new_clips": [
+        "p10",
+        "p100",
+        "p113",
+        "p123",
+        "p167",
+        "p220",
+        "p34",
+        "p59",
+        "p67",
+        "p80",
+        "p83",
+        "p9",
+        "p99"
+      ],
+      "fold_counts": {
+        "-1": 35,
+        "0": 2809,
+        "1": 2786,
+        "2": 2951
+      },
+      "n_baseline_windows": 1936,
+      "n_missing_windows": 1376,
+      "X_shape": [
+        8581,
+        4,
+        8,
+        14,
+        1
+      ],
+      "fold_ge0_windows": 8546
+    }
+  },
+  "verification": {
+    "all_ok": true,
+    "original_v2_unchanged": true,
+    "baseline_1936_equal_to_original": 1936,
+    "baseline_missing_from_dense": 0,
+    "baseline_array_neq": 0,
+    "original_v2_hashes_now": {
+      "dataset_meta.json": "bc77e3fe9abf4970aff0844d0c28c531daad88cdb2d27a3fa02c0c5b9951f888",
+      "split_manifest.json": "cf1b695d76fe6fb478aa444381eefddc38ed4c2769586a3c81af013300e69e83",
+      "windows_metadata.jsonl": "ba48a4583f5c66bd192c3fdac0dc67aaf91414c49a59a880e28d95e3e37dfa5f",
+      "train_data.npy": "9e03e6c93094f5b18d1e5bda94b6aa8f6ed3c2e84f093a375c6a40a260ff99a9",
+      "val_data.npy": "1ee6650e524e3f82c4735ebca50d8fb624393cd76d4d40e43ae02f1fed35b917",
+      "test_data.npy": "964d0b06421fce4fe4c01746d67c472c75c49a68acec1eec909a63ecf1d23bf7"
+    }
+  },
+  "decisions_needed": [
+    "Confirm 97-clip universe for primary comparison; 103-clip extension must use protocol fold and be reported separately.",
+    "Training owner runs D97 seed42 3-fold with frozen STGCN AUG config; then AP1-97 only with mask-aware C1/C2.",
+    "Confirm PAD semantics (valid_mask=0; 4 channels zero) with model owner before AP1-97.",
+    "Confirm metric reporting: full D97 OOF Macro-F1 plus C0-1936-intersection paired check; old test never used for selection."
+  ],
+  "limitations": [
+    "No training was run; all gate claims remain untested.",
+    "D97 val composition differs from C0 (3.72x windows; rare-class support grows, e.g. fold0 tumble 36->137); report intersection metric too.",
+    "Stride-1 windows overlap; not independent samples; use clip-level bootstrap for CI.",
+    "33 short-track clips cannot be recovered without changing T; new 6 clips give only 10 windows.",
+    "P1 is 849 boundary-pad + 527 interior-gap windows; valid_ratio mean 0.8746; zero-filled missing slots equal train-mean pose in standardized space.",
+    "G/M candidates change temporal semantics or label rules and are not directly comparable to C0.",
+    "Tracking sensitivity is count-only (no retraining) and changes baseline stride4 splits when thresholds move."
+  ],
+  "files": [
+    "report.md",
+    "summary.json",
+    "recovery_stats.json",
+    "clip_recovery_table.csv",
+    "candidate_windows/",
+    "analyze_recovery.py",
+    "build_candidate_views.py",
+    "verify_recovery.py",
+    "tracking_sensitivity.py",
+    "finalize_tracking_sensitivity.py",
+    "assemble_summary.py"
+  ]
+}

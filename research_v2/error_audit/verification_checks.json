@@ -1,0 +1,387 @@
+{
+ "all_pass": true,
+ "n_checks": 76,
+ "n_pass": 76,
+ "checks": [
+  {
+   "check": "stgcn seed42 rows == 1936",
+   "pass": true,
+   "detail": "1936"
+  },
+  {
+   "check": "stgcn seed42 clips == 97",
+   "pass": true,
+   "detail": "97"
+  },
+  {
+   "check": "stgcn seed42 window_id unique",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "stgcn probs sum to 1",
+   "pass": true,
+   "detail": "2.5133704140145596e-07"
+  },
+  {
+   "check": "stgcn argmax == y_pred",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "stgcn label_name matches y_true",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "stgcn pred_name matches y_pred",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "stgcn errors == 758",
+   "pass": true,
+   "detail": "758"
+  },
+  {
+   "check": "stgcn correct == 1178",
+   "pass": true,
+   "detail": "1178"
+  },
+  {
+   "check": "stgcn accuracy == 0.608471",
+   "pass": true,
+   "detail": "0.6084710743801653"
+  },
+  {
+   "check": "stgcn fold sizes 650/639/647",
+   "pass": true,
+   "detail": "[650, 639, 647]"
+  },
+  {
+   "check": "stgcn fold errors 242/219/297",
+   "pass": true,
+   "detail": "[242, 219, 297]"
+  },
+  {
+   "check": "stgcn seed43 same 1936 window ids",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "stgcn seed43 errors 770/716",
+   "pass": true,
+   "detail": "770"
+  },
+  {
+   "check": "stgcn seed44 same 1936 window ids",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "stgcn seed44 errors 770/716",
+   "pass": true,
+   "detail": "716"
+  },
+  {
+   "check": "mlp seed43 rows == 4186",
+   "pass": true,
+   "detail": "4186"
+  },
+  {
+   "check": "mlp seed43 clips == 23",
+   "pass": true,
+   "detail": "23"
+  },
+  {
+   "check": "mlp probs sum to 1",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "mlp argmax == y_pred",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "mlp errors == 1537",
+   "pass": true,
+   "detail": "1537"
+  },
+  {
+   "check": "mlp accuracy == 0.632824",
+   "pass": true,
+   "detail": "0.6328236980410894"
+  },
+  {
+   "check": "mlp v2 subset == 3938 / 15 clips",
+   "pass": true,
+   "detail": "(3938, 15)"
+  },
+  {
+   "check": "mlp seed42 rows 4186",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "mlp seed44 rows 4186",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "audit table 1936 x 68",
+   "pass": true,
+   "detail": "(1936, 68)"
+  },
+  {
+   "check": "audit table same predictions (set+merge)",
+   "pass": true,
+   "detail": "merged 1936 rows; y_true/y_pred/error all equal"
+  },
+  {
+   "check": "seed_n_correct dist",
+   "pass": true,
+   "detail": "{0: 472, 1: 247, 2: 334, 3: 883}"
+  },
+  {
+   "check": "all_seeds_wrong == (seed_n_correct==0)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "error_cases_stgcn_seed42_all758.csv rows 758",
+   "pass": true,
+   "detail": "758"
+  },
+  {
+   "check": "error_cases_stgcn_seed42_all758.csv all are errors",
+   "pass": true,
+   "detail": "758"
+  },
+  {
+   "check": "error_cases_stgcn_seed42_top200.csv rows 200",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "check": "error_cases_stgcn_seed42_top200.csv all are errors",
+   "pass": true,
+   "detail": "200"
+  },
+  {
+   "check": "error_cases_stgcn_seed42_allseeds_wrong.csv rows 472",
+   "pass": true,
+   "detail": "472"
+  },
+  {
+   "check": "error_cases_stgcn_seed42_allseeds_wrong.csv all are errors",
+   "pass": true,
+   "detail": "472"
+  },
+  {
+   "check": "error_cases_stgcn_seed42_highconf_ge090.csv rows 155",
+   "pass": true,
+   "detail": "155"
+  },
+  {
+   "check": "error_cases_stgcn_seed42_highconf_ge090.csv all are errors",
+   "pass": true,
+   "detail": "155"
+  },
+  {
+   "check": "error_cases top200 is prefix of all758",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "priority_rank contiguous 1..758",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "top200 tiers: A155 + B45",
+   "pass": true,
+   "detail": "{'A_conf>=0.90': 155, 'B_0.80-0.90': 45}"
+  },
+  {
+   "check": "tier counts 155/85/129/243/146",
+   "pass": true,
+   "detail": "[155, 85, 129, 243, 146]"
+  },
+  {
+   "check": "top200 all_seeds_wrong 165",
+   "pass": true,
+   "detail": "165"
+  },
+  {
+   "check": "mlp top200 rows 200 / all errors",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "mlp all errors file 1537",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "stgcn confusion sums 1936",
+   "pass": true,
+   "detail": "1936"
+  },
+  {
+   "check": "stgcn confusion diag == 1178",
+   "pass": true,
+   "detail": "1178"
+  },
+  {
+   "check": "row-normalized rows sum to 1 (4dp rounding)",
+   "pass": true,
+   "detail": "9.999999999998899e-05"
+  },
+  {
+   "check": "clip concentration rows 97; sums 1936/758",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "clips zero-error 17; all-wrong 13",
+   "pass": true,
+   "detail": "(17, 13)"
+  },
+  {
+   "check": "top5 error share .4657",
+   "pass": true,
+   "detail": "0.4656992084432718"
+  },
+  {
+   "check": "top10 error share .6161",
+   "pass": true,
+   "detail": "0.6160949868073878"
+  },
+  {
+   "check": "track concentration rows 506",
+   "pass": true,
+   "detail": "506"
+  },
+  {
+   "check": "strata has 15 factors",
+   "pass": true,
+   "detail": "15"
+  },
+  {
+   "check": "strata n sums to 1936 for every factor",
+   "pass": true,
+   "detail": "{'bbox_area_frac': 1936, 'center_mean_conf': 1936, 'fold': 1936, 'max_iou_other': 1936, 'mean_body_disp': 1936, 'mean_conf_kp (window)': 1936, 'mean_disp': 1936, 'n_instances_center': 1936, 'near_label_switch': 1936, 'seed_n_correct': 1936, 'torso_lean_deg': 1936, 'track_len_frames': 1936, 'track_n_labels': 1936, 'track_n_windows': 1936, 'window_pos_in_track': 1936}"
+  },
+  {
+   "check": "strata factor error counts sum to 758",
+   "pass": true,
+   "detail": "{'bbox_area_frac': 758, 'center_mean_conf': 758, 'fold': 758, 'max_iou_other': 758, 'mean_body_disp': 758, 'mean_conf_kp (window)': 758, 'mean_disp': 758, 'n_instances_center': 758, 'near_label_switch': 758, 'seed_n_correct': 758, 'torso_lean_deg': 758, 'track_len_frames': 758, 'track_n_labels': 758, 'track_n_windows': 758, 'window_pos_in_track': 758}"
+  },
+  {
+   "check": "rare stgcn 136 errors; classes 4",
+   "pass": true,
+   "detail": "(136, {'climb_over', 'tumble', 'operation', 'stoop'})"
+  },
+  {
+   "check": "rare stgcn all3wrong 108",
+   "pass": true,
+   "detail": "108"
+  },
+  {
+   "check": "rare mlp 373 errors; classes 4",
+   "pass": true,
+   "detail": "(373, {'climb_over', 'tumble', 'operation', 'stoop'})"
+  },
+  {
+   "check": "conf bins sum n 1936, errors 758",
+   "pass": true,
+   "detail": "(np.int64(1936), np.int64(758))"
+  },
+  {
+   "check": "model_metrics_summary rows 7",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "contact index 48 unique windows",
+   "pass": true,
+   "detail": "48"
+  },
+  {
+   "check": "contact windows all among all758 errors",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "contact manifest 8 pages / 48 cases",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "contact page fill 6 each",
+   "pass": true,
+   "detail": "[6, 6, 6, 6, 6, 6, 6, 6]"
+  },
+  {
+   "check": "error_contact_sheet_page01_of08.jpg size 1800x1630",
+   "pass": true,
+   "detail": "(1800, 1630)"
+  },
+  {
+   "check": "error_contact_sheet_page02_of08.jpg size 1800x1630",
+   "pass": true,
+   "detail": "(1800, 1630)"
+  },
+  {
+   "check": "error_contact_sheet_page03_of08.jpg size 1800x1630",
+   "pass": true,
+   "detail": "(1800, 1630)"
+  },
+  {
+   "check": "error_contact_sheet_page04_of08.jpg size 1800x1630",
+   "pass": true,
+   "detail": "(1800, 1630)"
+  },
+  {
+   "check": "error_contact_sheet_page05_of08.jpg size 1800x1630",
+   "pass": true,
+   "detail": "(1800, 1630)"
+  },
+  {
+   "check": "error_contact_sheet_page06_of08.jpg size 1800x1630",
+   "pass": true,
+   "detail": "(1800, 1630)"
+  },
+  {
+   "check": "error_contact_sheet_page07_of08.jpg size 1800x1630",
+   "pass": true,
+   "detail": "(1800, 1630)"
+  },
+  {
+   "check": "error_contact_sheet_page08_of08.jpg size 1800x1630",
+   "pass": true,
+   "detail": "(1800, 1630)"
+  },
+  {
+   "check": "contact conf range .279-.999",
+   "pass": true,
+   "detail": "(np.float64(0.278829), np.float64(0.998891))"
+  },
+  {
+   "check": "contact seeddist 0:32,1:10,2:6",
+   "pass": true,
+   "detail": "{0: 32, 1: 10, 2: 6}"
+  },
+  {
+   "check": "required deliverables exist",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "check": "audit_report.md non-trivial",
+   "pass": true,
+   "detail": "27771"
+  }
+ ]
+}

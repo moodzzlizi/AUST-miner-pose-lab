@@ -1,0 +1,26 @@
+{
+ "schema": "v2-mlp-stage2-top-level-copies-v1",
+ "note": "Byte-for-byte copies of the stage2 originals for the delivery interface. Source of truth remains stage2/.",
+ "copies": {
+  "RESULTS_stage2.md": {
+   "source": "stage2/RESULTS_stage2.md",
+   "sha256": "b40283e01537158845ee62c8ff581720feb36ca7714b312ce2044235a54b8da4",
+   "bytes": 26878,
+   "top_level_path": "D:\\kuangshan\\research_v2\\mlp\\RESULTS_stage2.md",
+   "identical_to_source": true
+  },
+  "summary_stage2.json": {
+   "source": "stage2/summary_stage2.json",
+   "sha256": "d26211982348f4f1ace50cccd01536b8faed3eaa3754ad25149a80ebb7647f86",
+   "bytes": 249782,
+   "top_level_path": "D:\\kuangshan\\research_v2\\mlp\\summary_stage2.json",
+   "identical_to_source": true
+  }
+ },
+ "stage1_manifest": {
+  "manifest": "D:\\kuangshan\\research_v2\\mlp\\manifest_sha256.json",
+  "n_files_checked": 111,
+  "mismatches": [],
+  "intact": true
+ }
+}

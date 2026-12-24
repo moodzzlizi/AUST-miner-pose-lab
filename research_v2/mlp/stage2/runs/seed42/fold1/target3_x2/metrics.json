@@ -1,0 +1,518 @@
+{
+  "format": "v2-mlp-cv-metrics-v1",
+  "status": "completed",
+  "config": "target3_x2",
+  "alpha": null,
+  "fold": 1,
+  "seed": 42,
+  "stage": "stage2",
+  "task": "task-16",
+  "sampler_family": "targeted_three",
+  "epochs": 60,
+  "best_epoch": 52,
+  "best_val": {
+    "n_samples": 10145,
+    "accuracy": 0.6261212419911286,
+    "macro_precision": 0.46937553165056534,
+    "macro_recall": 0.4294230648116519,
+    "macro_f1": 0.42955940643923235,
+    "weighted_f1": 0.6082749894942678,
+    "per_class": [
+      {
+        "class_index": 0,
+        "class_name": "walking",
+        "precision": 0.7425057647963106,
+        "recall": 0.3895161290322581,
+        "f1": 0.5109759322930442,
+        "support": 2480
+      },
+      {
+        "class_index": 1,
+        "class_name": "sitting",
+        "precision": 0.8076923076923077,
+        "recall": 0.7918032786885246,
+        "f1": 0.7996688741721855,
+        "support": 1220
+      },
+      {
+        "class_index": 2,
+        "class_name": "standing",
+        "precision": 0.6007571846498021,
+        "recall": 0.8671137605563836,
+        "f1": 0.7097692385890008,
+        "support": 4026
+      },
+      {
+        "class_index": 3,
+        "class_name": "operation",
+        "precision": 0.14814814814814814,
+        "recall": 0.32432432432432434,
+        "f1": 0.2033898305084746,
+        "support": 74
+      },
+      {
+        "class_index": 4,
+        "class_name": "stoop",
+        "precision": 0.5807453416149069,
+        "recall": 0.3469387755102041,
+        "f1": 0.4343786295005807,
+        "support": 539
+      },
+      {
+        "class_index": 5,
+        "class_name": "lean_against",
+        "precision": 0.5816498316498316,
+        "recall": 0.4302615193026152,
+        "f1": 0.49463135289906945,
+        "support": 1606
+      },
+      {
+        "class_index": 6,
+        "class_name": "tumble",
+        "precision": 0.21153846153846154,
+        "recall": 0.2391304347826087,
+        "f1": 0.22448979591836735,
+        "support": 92
+      },
+      {
+        "class_index": 7,
+        "class_name": "climb_over",
+        "precision": 0.08196721311475409,
+        "recall": 0.046296296296296294,
+        "f1": 0.05917159763313609,
+        "support": 108
+      }
+    ],
+    "confusion_matrix": [
+      [
+        966,
+        14,
+        1375,
+        36,
+        8,
+        72,
+        3,
+        6
+      ],
+      [
+        10,
+        966,
+        79,
+        6,
+        32,
+        95,
+        17,
+        15
+      ],
+      [
+        216,
+        29,
+        3491,
+        58,
+        15,
+        197,
+        5,
+        15
+      ],
+      [
+        9,
+        4,
+        27,
+        24,
+        2,
+        8,
+        0,
+        0
+      ],
+      [
+        38,
+        33,
+        166,
+        6,
+        187,
+        85,
+        18,
+        6
+      ],
+      [
+        53,
+        115,
+        638,
+        27,
+        35,
+        691,
+        35,
+        12
+      ],
+      [
+        0,
+        21,
+        5,
+        1,
+        23,
+        18,
+        22,
+        2
+      ],
+      [
+        9,
+        14,
+        30,
+        4,
+        20,
+        22,
+        4,
+        5
+      ]
+    ],
+    "confusion_matrix_layout": "rows=true class, cols=predicted class; class order = class_names",
+    "loss": 1.0506939188490483,
+    "loss_note": "plain unweighted cross-entropy (no label smoothing)"
+  },
+  "last_val": {
+    "n_samples": 10145,
+    "accuracy": 0.6215869886643667,
+    "macro_precision": 0.45050310581526315,
+    "macro_recall": 0.42767860262699703,
+    "macro_f1": 0.42307842705288967,
+    "weighted_f1": 0.6085583061241027,
+    "per_class": [
+      {
+        "class_index": 0,
+        "class_name": "walking",
+        "precision": 0.688622754491018,
+        "recall": 0.4173387096774194,
+        "f1": 0.5197087622395179,
+        "support": 2480
+      },
+      {
+        "class_index": 1,
+        "class_name": "sitting",
+        "precision": 0.797077922077922,
+        "recall": 0.8049180327868852,
+        "f1": 0.800978792822186,
+        "support": 1220
+      },
+      {
+        "class_index": 2,
+        "class_name": "standing",
+        "precision": 0.6111416529228514,
+        "recall": 0.8283656234475907,
+        "f1": 0.7033639143730887,
+        "support": 4026
+      },
+      {
+        "class_index": 3,
+        "class_name": "operation",
+        "precision": 0.13227513227513227,
+        "recall": 0.33783783783783783,
+        "f1": 0.19011406844106463,
+        "support": 74
+      },
+      {
+        "class_index": 4,
+        "class_name": "stoop",
+        "precision": 0.5690140845070423,
+        "recall": 0.3747680890538033,
+        "f1": 0.4519015659955257,
+        "support": 539
+      },
+      {
+        "class_index": 5,
+        "class_name": "lean_against",
+        "precision": 0.5693548387096774,
+        "recall": 0.4396014943960149,
+        "f1": 0.4961349262122277,
+        "support": 1606
+      },
+      {
+        "class_index": 6,
+        "class_name": "tumble",
+        "precision": 0.14423076923076922,
+        "recall": 0.16304347826086957,
+        "f1": 0.15306122448979592,
+        "support": 92
+      },
+      {
+        "class_index": 7,
+        "class_name": "climb_over",
+        "precision": 0.09230769230769231,
+        "recall": 0.05555555555555555,
+        "f1": 0.06936416184971098,
+        "support": 108
+      }
+    ],
+    "confusion_matrix": [
+      [
+        1035,
+        15,
+        1281,
+        47,
+        9,
+        79,
+        7,
+        7
+      ],
+      [
+        14,
+        982,
+        66,
+        10,
+        30,
+        81,
+        21,
+        16
+      ],
+      [
+        309,
+        33,
+        3335,
+        66,
+        14,
+        247,
+        9,
+        13
+      ],
+      [
+        14,
+        2,
+        22,
+        25,
+        2,
+        7,
+        2,
+        0
+      ],
+      [
+        43,
+        32,
+        148,
+        6,
+        202,
+        83,
+        16,
+        9
+      ],
+      [
+        79,
+        131,
+        573,
+        30,
+        47,
+        706,
+        30,
+        10
+      ],
+      [
+        0,
+        21,
+        4,
+        1,
+        27,
+        20,
+        15,
+        4
+      ],
+      [
+        9,
+        16,
+        28,
+        4,
+        24,
+        17,
+        4,
+        6
+      ]
+    ],
+    "confusion_matrix_layout": "rows=true class, cols=predicted class; class order = class_names",
+    "loss": 1.0689005047773246,
+    "loss_note": "plain unweighted cross-entropy (no label smoothing)"
+  },
+  "best_val_recomputed_from_checkpoint": {
+    "n_samples": 10145,
+    "accuracy": 0.6261212419911286,
+    "macro_precision": 0.46937553165056534,
+    "macro_recall": 0.4294230648116519,
+    "macro_f1": 0.42955940643923235,
+    "weighted_f1": 0.6082749894942678,
+    "per_class": [
+      {
+        "class_index": 0,
+        "class_name": "walking",
+        "precision": 0.7425057647963106,
+        "recall": 0.3895161290322581,
+        "f1": 0.5109759322930442,
+        "support": 2480
+      },
+      {
+        "class_index": 1,
+        "class_name": "sitting",
+        "precision": 0.8076923076923077,
+        "recall": 0.7918032786885246,
+        "f1": 0.7996688741721855,
+        "support": 1220
+      },
+      {
+        "class_index": 2,
+        "class_name": "standing",
+        "precision": 0.6007571846498021,
+        "recall": 0.8671137605563836,
+        "f1": 0.7097692385890008,
+        "support": 4026
+      },
+      {
+        "class_index": 3,
+        "class_name": "operation",
+        "precision": 0.14814814814814814,
+        "recall": 0.32432432432432434,
+        "f1": 0.2033898305084746,
+        "support": 74
+      },
+      {
+        "class_index": 4,
+        "class_name": "stoop",
+        "precision": 0.5807453416149069,
+        "recall": 0.3469387755102041,
+        "f1": 0.4343786295005807,
+        "support": 539
+      },
+      {
+        "class_index": 5,
+        "class_name": "lean_against",
+        "precision": 0.5816498316498316,
+        "recall": 0.4302615193026152,
+        "f1": 0.49463135289906945,
+        "support": 1606
+      },
+      {
+        "class_index": 6,
+        "class_name": "tumble",
+        "precision": 0.21153846153846154,
+        "recall": 0.2391304347826087,
+        "f1": 0.22448979591836735,
+        "support": 92
+      },
+      {
+        "class_index": 7,
+        "class_name": "climb_over",
+        "precision": 0.08196721311475409,
+        "recall": 0.046296296296296294,
+        "f1": 0.05917159763313609,
+        "support": 108
+      }
+    ],
+    "confusion_matrix": [
+      [
+        966,
+        14,
+        1375,
+        36,
+        8,
+        72,
+        3,
+        6
+      ],
+      [
+        10,
+        966,
+        79,
+        6,
+        32,
+        95,
+        17,
+        15
+      ],
+      [
+        216,
+        29,
+        3491,
+        58,
+        15,
+        197,
+        5,
+        15
+      ],
+      [
+        9,
+        4,
+        27,
+        24,
+        2,
+        8,
+        0,
+        0
+      ],
+      [
+        38,
+        33,
+        166,
+        6,
+        187,
+        85,
+        18,
+        6
+      ],
+      [
+        53,
+        115,
+        638,
+        27,
+        35,
+        691,
+        35,
+        12
+      ],
+      [
+        0,
+        21,
+        5,
+        1,
+        23,
+        18,
+        22,
+        2
+      ],
+      [
+        9,
+        14,
+        30,
+        4,
+        20,
+        22,
+        4,
+        5
+      ]
+    ],
+    "confusion_matrix_layout": "rows=true class, cols=predicted class; class order = class_names",
+    "loss": 1.0506939188490483,
+    "loss_note": "plain unweighted cross-entropy (no label smoothing)"
+  },
+  "class_names": [
+    "walking",
+    "sitting",
+    "standing",
+    "operation",
+    "stoop",
+    "lean_against",
+    "tumble",
+    "climb_over"
+  ],
+  "rare_classes": [
+    "operation",
+    "tumble",
+    "climb_over"
+  ],
+  "param_count": 16456,
+  "elapsed_sec": 60.846,
+  "selection": "best = max val_macro_f1; tie -> lower val_loss; tie -> earlier epoch",
+  "artifacts": {
+    "run_config": "run_config.json",
+    "history_csv": "history.csv",
+    "best_checkpoint": "best_model.pth",
+    "val_predictions": "val_predictions.npz",
+    "sampler_epoch_class_counts": "sampler_epoch_class_counts.csv"
+  },
+  "old_test_used": false,
+  "test_evaluated": false,
+  "val_distribution_changed": false
+}

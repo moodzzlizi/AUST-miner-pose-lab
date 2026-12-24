@@ -1,0 +1,1366 @@
+{
+  "format": "v2-mlp-refit-validation-v1",
+  "task": "task-19",
+  "created_utc": "2026-12-24T15:27:11Z",
+  "root": "D:\\kuangshan\\research_v2\\mlp\\refit_alpha035",
+  "pass": true,
+  "n_checks": 252,
+  "n_checks_passed": 252,
+  "n_errors": 0,
+  "errors": [],
+  "top_level_checks": {
+    "epoch_derivation_format": true,
+    "epoch_derivation_all_confirmed": true,
+    "epoch_derivation_fixed_epochs_equal_task": true,
+    "epoch_derivation_seed42_from_fold_bests": true,
+    "epoch_derivation_seed42_math": true,
+    "epoch_derivation_seed42_task_match": true,
+    "epoch_derivation_seed43_from_fold_bests": true,
+    "epoch_derivation_seed43_math": true,
+    "epoch_derivation_seed43_task_match": true,
+    "epoch_derivation_seed44_from_fold_bests": true,
+    "epoch_derivation_seed44_math": true,
+    "epoch_derivation_seed44_task_match": true,
+    "data_shape": true,
+    "data_samples_rows": true,
+    "data_labels_match_samples": true,
+    "data_n_clips_153": true,
+    "data_class_counts": true,
+    "data_class_names": true,
+    "norm_recompute_shape_finite": true,
+    "norm_recompute_values": true,
+    "norm_recompute_valid_points": true,
+    "norm_recompute_valid_points_by_class": true,
+    "norm_recompute_after_refit": true,
+    "stage1_manifest_intact": true,
+    "stage2_manifest_intact": true,
+    "stage2_top_level_copies_intact": true,
+    "stage1_top_level_copies_intact": true
+  },
+  "epoch_derivation": {
+    "path": "D:\\kuangshan\\research_v2\\mlp\\refit_alpha035\\epoch_derivation.json",
+    "sha256": "426321240bbfa8bc6a472ad4824bf6a698c0bcc9f5c2ee8b7da48f38faf3d15f",
+    "fixed_epochs": {
+      "42": 50,
+      "43": 50,
+      "44": 43
+    },
+    "all_confirmed": true
+  },
+  "dataset": {
+    "n_rows": 28284,
+    "n_clips": 153,
+    "class_counts": [
+      6631,
+      3390,
+      10952,
+      523,
+      1487,
+      4634,
+      359,
+      308
+    ],
+    "n_valid_points": 395815,
+    "n_valid_rows": 28284,
+    "n_invalid_rows": 0,
+    "full_data_mean": [
+      0.0012060291905323182,
+      -0.11604626566108718
+    ],
+    "full_data_std": [
+      0.18752421255623214,
+      0.48050153901637477
+    ],
+    "after_refit": {
+      "mean_x": -2.0412791319370372e-11,
+      "std_x": 1.0000000001280656,
+      "mean_y": -7.721840599999088e-11,
+      "std_y": 1.0000000001896459
+    },
+    "max_abs_diff_vs_original_xstd_ystd": 0.09752798080444336
+  },
+  "stage1_manifest": {
+    "manifest": "D:\\kuangshan\\research_v2\\mlp\\manifest_sha256.json",
+    "schema": "v2-mlp-manifest-sha256-v1",
+    "root": "D:\\kuangshan\\research_v2\\mlp",
+    "n_files": 111,
+    "n_checked": 111,
+    "n_missing": 0,
+    "n_mismatch": 0,
+    "missing": [],
+    "mismatch": [],
+    "intact": true
+  },
+  "stage2_manifest": {
+    "manifest": "D:\\kuangshan\\research_v2\\mlp\\stage2\\manifest_sha256.json",
+    "schema": "v2-mlp-stage2-manifest-sha256-v1",
+    "root": "D:\\kuangshan\\research_v2\\mlp\\stage2",
+    "n_files": 245,
+    "n_checked": 245,
+    "n_missing": 0,
+    "n_mismatch": 0,
+    "missing": [],
+    "mismatch": [],
+    "intact": true
+  },
+  "stage2_top_level_copies": {
+    "RESULTS_stage2.md": {
+      "intact": true,
+      "sha256": "b40283e01537158845ee62c8ff581720feb36ca7714b312ce2044235a54b8da4"
+    },
+    "summary_stage2.json": {
+      "intact": true,
+      "sha256": "d26211982348f4f1ace50cccd01536b8faed3eaa3754ad25149a80ebb7647f86"
+    }
+  },
+  "input_hashes": {
+    "data": {
+      "features.npy": "3ab9779f71098f9c88a52ac5da822e3123eb6c2424499ccabde42b436227a7c3",
+      "labels.npy": "c9be12af5fb7a4f802f52151d5575cddbd032ea9ca9774b868db7b38da639dc7",
+      "samples.jsonl": "780a055b4fcaf4e332fa626d6b4844d1cbd176b023a2af6f7fb9b19ad6a865bf",
+      "dataset_meta.json": "b99e9ceb109ccf70f41953b6127b5fc17c8e9b20f59ee41877111126755b7889"
+    },
+    "legacy": {
+      "model_mlp.py": "6e9039852e1df145776a81822626a83ddc279746ed7a399732f058a659e008a6",
+      "train_mlp.py": "61119a9581367f2e86fb34ce8f3f95904c53a674d8b91540b79deef03a009725"
+    },
+    "stage2_sources": {
+      "stage2_configs.py": "88937c76ceea1eb5ed55ca4aa1b59438c1100b5744dcc1a87ffdde4f8cdc6498",
+      "cv_train_mlp_stage2.py": "851e526b70d725ac77c3f77f4fe4282844f5d2f1374a3c1837027a7be119e230"
+    },
+    "protocol_sha256": "33bd329eb2b17d1edce9ac05e4e96232382b6025753a7c8f4e5bad222ec81416"
+  },
+  "seeds": {
+    "42": {
+      "epochs": 50,
+      "files": {
+        "final_model.pth": {
+          "sha256": "22a2ba0834c08837a2b495a8ea1f4c59b2878569b4353344d465fc977f1bead2",
+          "bytes": 83531
+        },
+        "run_config.json": {
+          "sha256": "0da45c3dc874f8edd50ff1a130f1c8a491eba84fbe748fde375822c263988f88",
+          "bytes": 11051
+        },
+        "history.csv": {
+          "sha256": "98da0c90bb28823ed49e939f7aedfe127f908d08ec6cea0fec840012a49819b2",
+          "bytes": 43482
+        },
+        "fit_metrics.json": {
+          "sha256": "57ae5ccd7f9288faa53dbec878f0fa5886f9cde10546c4de33215ee4a4c8a3c2",
+          "bytes": 9850
+        },
+        "checkpoint_verification.json": {
+          "sha256": "113aab87c5b77e5c8053f9a00754b9705e3aeb11814c993f346e980a8ca176e0",
+          "bytes": 3093
+        },
+        "sampler_epoch_class_counts.csv": {
+          "sha256": "175dcb38fe74bc4f4b009db33aa00d74d5261b24531d971817af50fe1598296b",
+          "bytes": 2111
+        }
+      },
+      "run_config_summary": {
+        "status": "completed",
+        "device": "cuda",
+        "epochs": 50,
+        "epochs_completed": 50,
+        "elapsed_sec": 36.515,
+        "training_loop_elapsed_sec": 33.859,
+        "peak_gpu_memory_allocated_bytes": 67752960,
+        "peak_gpu_memory_reserved_bytes": 69206016,
+        "checkpoint_selection": "none: save last epoch checkpoint; epoch count fixed from stage-2 CV best-epoch mean",
+        "full_data_refit": true,
+        "has_holdout": false,
+        "validation_used": false,
+        "old_test_used": false,
+        "test_evaluated": false,
+        "stop_epoch": 50,
+        "sampler_audit": {
+          "total_draws": 1414200,
+          "draws_expected_per_epoch": [
+            6042.40574326296,
+            3906.7293042526003,
+            8372.482513748253,
+            1159.3367800350366,
+            2286.576026711401,
+            4786.906398096141,
+            907.8098860845312,
+            821.7533478090786
+          ],
+          "expected_draw_fraction": [
+            0.21363335254076368,
+            0.13812506379057418,
+            0.2960147968373728,
+            0.04098913802980613,
+            0.0808434460016759,
+            0.1692443218107814,
+            0.03209623412828918,
+            0.029053646860736762
+          ],
+          "observed_draw_count_total": [
+            302280,
+            194995,
+            419087,
+            57947,
+            114149,
+            239760,
+            44904,
+            41078
+          ],
+          "observed_draw_fraction": [
+            0.2137462876537972,
+            0.13788360910762268,
+            0.2963421015415076,
+            0.04097510960260218,
+            0.08071630603874982,
+            0.16953754773016547,
+            0.03175222740772168,
+            0.029046810917833402
+          ],
+          "max_abs_fraction_deviation_pp": 0.03440067205675024,
+          "epochs_counted": 50,
+          "per_epoch_total_is_n_rows": true
+        }
+      },
+      "history": {
+        "n_rows": 50,
+        "n_columns": 106,
+        "fit_macro_f1_min": 0.407625878824041,
+        "fit_macro_f1_max": 0.6604583295900246,
+        "fit_macro_f1_max_epoch": 49,
+        "fit_macro_f1_last": 0.6585076261575382,
+        "fit_accuracy_last": 0.6984514212982605,
+        "fit_loss_last": 0.7857376057109339
+      },
+      "fit_metrics": {
+        "loss": 0.7857376057109339,
+        "accuracy": 0.6984514212982605,
+        "macro_precision": 0.6601620482392968,
+        "macro_recall": 0.6782682038487688,
+        "macro_f1": 0.6585076261575382,
+        "weighted_f1": 0.6957597296757554,
+        "n_samples": 28284,
+        "per_class": [
+          {
+            "class_index": 0,
+            "class_name": "walking",
+            "precision": 0.6450276243093923,
+            "recall": 0.6338410496154426,
+            "f1": 0.6393854111204077,
+            "support": 6631
+          },
+          {
+            "class_index": 1,
+            "class_name": "sitting",
+            "precision": 0.819540843566471,
+            "recall": 0.9056047197640118,
+            "f1": 0.8604260089686099,
+            "support": 3390
+          },
+          {
+            "class_index": 2,
+            "class_name": "standing",
+            "precision": 0.7280229637603157,
+            "recall": 0.7410518626734843,
+            "f1": 0.7344796380090498,
+            "support": 10952
+          },
+          {
+            "class_index": 3,
+            "class_name": "operation",
+            "precision": 0.5449189985272459,
+            "recall": 0.7074569789674953,
+            "f1": 0.6156405990016639,
+            "support": 523
+          },
+          {
+            "class_index": 4,
+            "class_name": "stoop",
+            "precision": 0.6238159675236806,
+            "recall": 0.6200403496973773,
+            "f1": 0.6219224283305228,
+            "support": 1487
+          },
+          {
+            "class_index": 5,
+            "class_name": "lean_against",
+            "precision": 0.6564051638530288,
+            "recall": 0.570565386275356,
+            "f1": 0.6104825675363658,
+            "support": 4634
+          },
+          {
+            "class_index": 6,
+            "class_name": "tumble",
+            "precision": 0.6168582375478927,
+            "recall": 0.8969359331476323,
+            "f1": 0.7309875141884222,
+            "support": 359
+          },
+          {
+            "class_index": 7,
+            "class_name": "climb_over",
+            "precision": 0.6467065868263473,
+            "recall": 0.35064935064935066,
+            "f1": 0.45473684210526316,
+            "support": 308
+          }
+        ],
+        "confusion_matrix": [
+          [
+            4203,
+            72,
+            1851,
+            94,
+            60,
+            318,
+            25,
+            8
+          ],
+          [
+            45,
+            3070,
+            55,
+            6,
+            68,
+            114,
+            31,
+            1
+          ],
+          [
+            1755,
+            110,
+            8116,
+            92,
+            100,
+            729,
+            25,
+            25
+          ],
+          [
+            55,
+            6,
+            55,
+            370,
+            3,
+            30,
+            4,
+            0
+          ],
+          [
+            96,
+            146,
+            121,
+            9,
+            922,
+            143,
+            36,
+            14
+          ],
+          [
+            339,
+            297,
+            922,
+            103,
+            246,
+            2644,
+            72,
+            11
+          ],
+          [
+            3,
+            11,
+            2,
+            1,
+            14,
+            6,
+            322,
+            0
+          ],
+          [
+            20,
+            34,
+            26,
+            4,
+            65,
+            44,
+            7,
+            108
+          ]
+        ],
+        "fit_metrics_scope": "IN-SAMPLE on all 28284 rows (153 clips) used for training; NOT generalization, NOT OOF"
+      },
+      "checkpoint": {
+        "sha256": "22a2ba0834c08837a2b495a8ea1f4c59b2878569b4353344d465fc977f1bead2",
+        "bytes": 83531,
+        "state_dict_sha256": "e6f4d7b7019011742c945414e72195f2eb46f0c0e9582c575aba955044e8ac11",
+        "epoch": 50,
+        "param_count": 16456,
+        "state_dict_numel": 16842,
+        "logits_shape": [
+          28284,
+          8
+        ],
+        "probs_shape": [
+          28284,
+          8
+        ],
+        "logits_all_finite": true,
+        "probs_all_finite": true,
+        "max_abs_diff_probs_vs_softmax_of_logits": 1.7570545873812904e-07,
+        "verification_all_checks_passed": true,
+        "independent": {
+          "reload_ok": true,
+          "device": "cuda",
+          "input_shape": [
+            28284,
+            56
+          ],
+          "logits_shape": [
+            28284,
+            8
+          ],
+          "logits_all_finite": true,
+          "logits_min": -32.799068450927734,
+          "logits_max": 11.139225006103516,
+          "probs_shape": [
+            28284,
+            8
+          ],
+          "probs_all_finite": true,
+          "probs_row_sum_min": 0.999999818392098,
+          "probs_row_sum_max": 1.0000001834732757,
+          "max_abs_diff_softmax_vs_eval_probs": 1.7570545873812904e-07,
+          "argmax_matches_y_pred": true,
+          "metrics_max_scalar_diff_vs_fit_metrics": 0.0,
+          "metrics_per_class_ok": true,
+          "confusion_matrix_ok": true,
+          "accuracy": 0.6984514212982605,
+          "macro_f1": 0.6585076261575382,
+          "loss": 0.7857376057109339
+        }
+      },
+      "checks": {
+        "seedd_expected": true,
+        "file_exists:final_model.pth": true,
+        "file_exists:run_config.json": true,
+        "file_exists:history.csv": true,
+        "file_exists:fit_metrics.json": true,
+        "file_exists:checkpoint_verification.json": true,
+        "file_exists:sampler_epoch_class_counts.csv": true,
+        "log_exists_nonempty": true,
+        "rc_format": true,
+        "rc_task_stage": true,
+        "rc_status_completed": true,
+        "rc_seed_config_alpha": true,
+        "rc_epochs": true,
+        "rc_no_holdout": true,
+        "rc_old_test_not_used": true,
+        "rc_fit_scope_flags": true,
+        "rc_checkpoint_selection_none": true,
+        "rc_device_cuda": true,
+        "rc_environment_gpu": true,
+        "rc_threads4": true,
+        "rc_dataset_scope": true,
+        "rc_class_counts": true,
+        "rc_data_hashes": true,
+        "rc_legacy_hashes": true,
+        "rc_stage2_hashes": true,
+        "rc_protocol_hash": true,
+        "rc_param_count": true,
+        "rc_epoch_derivation_matches": true,
+        "rc_norm_values": true,
+        "rc_norm_scope": true,
+        "rc_norm_after_refit_matches": true,
+        "rc_norm_valid_points_per_class": true,
+        "sampler_class_weights_formula": true,
+        "sampler_expected_fraction": true,
+        "sampler_expected_count": true,
+        "sampler_settings": true,
+        "history_header": true,
+        "history_n_rows_epochs": true,
+        "history_all_finite": true,
+        "history_fit_support_each_epoch": true,
+        "history_last_row_scalars_equal_fit_metrics": true,
+        "history_last_row_per_class_equal_fit_metrics": true,
+        "history_last_row_confusion_matrix_equal_fit_metrics": true,
+        "sampler_csv_header": true,
+        "sampler_csv_epochs_and_totals": true,
+        "sampler_audit_total": true,
+        "sampler_audit_observed_fraction": true,
+        "sampler_audit_deviation_consistent": true,
+        "sampler_observed_deviation_sane": true,
+        "verify_doc_status": true,
+        "verify_doc_all_checks_true": true,
+        "verify_doc_matches_checkpoint": true,
+        "verify_doc_shape_finite": true,
+        "verify_doc_softmax_tolerance": true,
+        "verify_doc_param_counts": true,
+        "fm_format_status": true,
+        "fm_identity": true,
+        "fm_no_holdout_flags": true,
+        "fm_fit_scope_flags": true,
+        "fm_sizes": true,
+        "fm_nsamples_support": true,
+        "fm_ckpt_doc": true,
+        "fm_verification_doc": true,
+        "fm_elapsed_gpu_recorded": true,
+        "independent_reload_strict_ok": true,
+        "independent_ckpt_epoch_seed_config": true,
+        "independent_ckpt_full_data_flags": true,
+        "independent_state_dict_hash": true,
+        "independent_param_count": true,
+        "independent_prediction_shapes": true,
+        "independent_logits_shape_finite": true,
+        "independent_probs_finite_rowsum": true,
+        "independent_argmax_matches_y_pred": true,
+        "independent_probs_match_softmax": true,
+        "independent_metrics_match_fit_metrics": true
+      },
+      "n_checks": 75,
+      "n_passed": 75,
+      "failed_checks": [],
+      "errors": []
+    },
+    "43": {
+      "epochs": 50,
+      "files": {
+        "final_model.pth": {
+          "sha256": "86afd78984913f3aa9e126fe97bfe89f63f318a8c4edd7c99bc2d2c8ab6b7b08",
+          "bytes": 83531
+        },
+        "run_config.json": {
+          "sha256": "4177e9631b4e38ddaa135899f988523240b9fb0f5e7ba6cf2c888e88851f479e",
+          "bytes": 11052
+        },
+        "history.csv": {
+          "sha256": "42390239f42e27f4a1ee236fdc443c6b836887b266c818116f8c77d971a8ab65",
+          "bytes": 43300
+        },
+        "fit_metrics.json": {
+          "sha256": "35aada8851f1e9a72c22beecb6c64f8822775a48d237f67b1e30c5f1e2b5b2dc",
+          "bytes": 9843
+        },
+        "checkpoint_verification.json": {
+          "sha256": "11405fbb96a7e326125b0b691ba755a3e888ddf7bb7581e958b7f6275b9594f3",
+          "bytes": 3092
+        },
+        "sampler_epoch_class_counts.csv": {
+          "sha256": "008113da50ec14087b22fe46f1573f8f29749069b98cda15e9a06e82042caa6d",
+          "bytes": 2111
+        }
+      },
+      "run_config_summary": {
+        "status": "completed",
+        "device": "cuda",
+        "epochs": 50,
+        "epochs_completed": 50,
+        "elapsed_sec": 34.409,
+        "training_loop_elapsed_sec": 31.974,
+        "peak_gpu_memory_allocated_bytes": 67752960,
+        "peak_gpu_memory_reserved_bytes": 69206016,
+        "checkpoint_selection": "none: save last epoch checkpoint; epoch count fixed from stage-2 CV best-epoch mean",
+        "full_data_refit": true,
+        "has_holdout": false,
+        "validation_used": false,
+        "old_test_used": false,
+        "test_evaluated": false,
+        "stop_epoch": 50,
+        "sampler_audit": {
+          "total_draws": 1414200,
+          "draws_expected_per_epoch": [
+            6042.40574326296,
+            3906.7293042526003,
+            8372.482513748253,
+            1159.3367800350366,
+            2286.576026711401,
+            4786.906398096141,
+            907.8098860845312,
+            821.7533478090786
+          ],
+          "expected_draw_fraction": [
+            0.21363335254076368,
+            0.13812506379057418,
+            0.2960147968373728,
+            0.04098913802980613,
+            0.0808434460016759,
+            0.1692443218107814,
+            0.03209623412828918,
+            0.029053646860736762
+          ],
+          "observed_draw_count_total": [
+            302083,
+            195529,
+            418464,
+            57955,
+            115036,
+            238682,
+            45600,
+            40851
+          ],
+          "observed_draw_fraction": [
+            0.2136069862819969,
+            0.13826120774996464,
+            0.29590156979210863,
+            0.040980766511101684,
+            0.08134351576863244,
+            0.16877527930985717,
+            0.03224437844717862,
+            0.02888629613915995
+          ],
+          "max_abs_fraction_deviation_pp": 0.05000697669565457,
+          "epochs_counted": 50,
+          "per_epoch_total_is_n_rows": true
+        }
+      },
+      "history": {
+        "n_rows": 50,
+        "n_columns": 106,
+        "fit_macro_f1_min": 0.4129714544103483,
+        "fit_macro_f1_max": 0.6567299794450069,
+        "fit_macro_f1_max_epoch": 50,
+        "fit_macro_f1_last": 0.6567299794450069,
+        "fit_accuracy_last": 0.7012445198698911,
+        "fit_loss_last": 0.7759421444600078
+      },
+      "fit_metrics": {
+        "loss": 0.7759421444600078,
+        "accuracy": 0.7012445198698911,
+        "macro_precision": 0.6671535979887966,
+        "macro_recall": 0.6675896231995622,
+        "macro_f1": 0.6567299794450069,
+        "weighted_f1": 0.6973244646150194,
+        "n_samples": 28284,
+        "per_class": [
+          {
+            "class_index": 0,
+            "class_name": "walking",
+            "precision": 0.6558913851624374,
+            "recall": 0.6119740612275675,
+            "f1": 0.6331721017319395,
+            "support": 6631
+          },
+          {
+            "class_index": 1,
+            "class_name": "sitting",
+            "precision": 0.828819068255688,
+            "recall": 0.9026548672566371,
+            "f1": 0.8641626659135837,
+            "support": 3390
+          },
+          {
+            "class_index": 2,
+            "class_name": "standing",
+            "precision": 0.714916376602428,
+            "recall": 0.7689006574141709,
+            "f1": 0.7409264880559588,
+            "support": 10952
+          },
+          {
+            "class_index": 3,
+            "class_name": "operation",
+            "precision": 0.5638629283489096,
+            "recall": 0.6921606118546845,
+            "f1": 0.6214592274678111,
+            "support": 523
+          },
+          {
+            "class_index": 4,
+            "class_name": "stoop",
+            "precision": 0.6006309148264984,
+            "recall": 0.6402151983860122,
+            "f1": 0.6197916666666666,
+            "support": 1487
+          },
+          {
+            "class_index": 5,
+            "class_name": "lean_against",
+            "precision": 0.6812053925455988,
+            "recall": 0.5561070349589987,
+            "f1": 0.6123321848639658,
+            "support": 4634
+          },
+          {
+            "class_index": 6,
+            "class_name": "tumble",
+            "precision": 0.6652360515021459,
+            "recall": 0.8635097493036211,
+            "f1": 0.7515151515151515,
+            "support": 359
+          },
+          {
+            "class_index": 7,
+            "class_name": "climb_over",
+            "precision": 0.6266666666666667,
+            "recall": 0.3051948051948052,
+            "f1": 0.4104803493449782,
+            "support": 308
+          }
+        ],
+        "confusion_matrix": [
+          [
+            4058,
+            65,
+            2015,
+            92,
+            95,
+            280,
+            17,
+            9
+          ],
+          [
+            45,
+            3060,
+            59,
+            8,
+            82,
+            105,
+            26,
+            5
+          ],
+          [
+            1583,
+            105,
+            8421,
+            89,
+            130,
+            594,
+            8,
+            22
+          ],
+          [
+            54,
+            6,
+            68,
+            362,
+            3,
+            25,
+            5,
+            0
+          ],
+          [
+            89,
+            132,
+            120,
+            7,
+            952,
+            143,
+            39,
+            5
+          ],
+          [
+            327,
+            279,
+            1061,
+            79,
+            238,
+            2577,
+            58,
+            15
+          ],
+          [
+            4,
+            13,
+            2,
+            1,
+            14,
+            15,
+            310,
+            0
+          ],
+          [
+            27,
+            32,
+            33,
+            4,
+            71,
+            44,
+            3,
+            94
+          ]
+        ],
+        "fit_metrics_scope": "IN-SAMPLE on all 28284 rows (153 clips) used for training; NOT generalization, NOT OOF"
+      },
+      "checkpoint": {
+        "sha256": "86afd78984913f3aa9e126fe97bfe89f63f318a8c4edd7c99bc2d2c8ab6b7b08",
+        "bytes": 83531,
+        "state_dict_sha256": "cf85a918817cc658009e043ba50e5e9a05f28fb36da434b3e3c5a306b9692519",
+        "epoch": 50,
+        "param_count": 16456,
+        "state_dict_numel": 16842,
+        "logits_shape": [
+          28284,
+          8
+        ],
+        "probs_shape": [
+          28284,
+          8
+        ],
+        "logits_all_finite": true,
+        "probs_all_finite": true,
+        "max_abs_diff_probs_vs_softmax_of_logits": 1.774152615929836e-07,
+        "verification_all_checks_passed": true,
+        "independent": {
+          "reload_ok": true,
+          "device": "cuda",
+          "input_shape": [
+            28284,
+            56
+          ],
+          "logits_shape": [
+            28284,
+            8
+          ],
+          "logits_all_finite": true,
+          "logits_min": -33.07178497314453,
+          "logits_max": 11.059985160827637,
+          "probs_shape": [
+            28284,
+            8
+          ],
+          "probs_all_finite": true,
+          "probs_row_sum_min": 0.9999998360943323,
+          "probs_row_sum_max": 1.0000001838989192,
+          "max_abs_diff_softmax_vs_eval_probs": 1.774152615929836e-07,
+          "argmax_matches_y_pred": true,
+          "metrics_max_scalar_diff_vs_fit_metrics": 0.0,
+          "metrics_per_class_ok": true,
+          "confusion_matrix_ok": true,
+          "accuracy": 0.7012445198698911,
+          "macro_f1": 0.6567299794450069,
+          "loss": 0.7759421444600078
+        }
+      },
+      "checks": {
+        "seedd_expected": true,
+        "file_exists:final_model.pth": true,
+        "file_exists:run_config.json": true,
+        "file_exists:history.csv": true,
+        "file_exists:fit_metrics.json": true,
+        "file_exists:checkpoint_verification.json": true,
+        "file_exists:sampler_epoch_class_counts.csv": true,
+        "log_exists_nonempty": true,
+        "rc_format": true,
+        "rc_task_stage": true,
+        "rc_status_completed": true,
+        "rc_seed_config_alpha": true,
+        "rc_epochs": true,
+        "rc_no_holdout": true,
+        "rc_old_test_not_used": true,
+        "rc_fit_scope_flags": true,
+        "rc_checkpoint_selection_none": true,
+        "rc_device_cuda": true,
+        "rc_environment_gpu": true,
+        "rc_threads4": true,
+        "rc_dataset_scope": true,
+        "rc_class_counts": true,
+        "rc_data_hashes": true,
+        "rc_legacy_hashes": true,
+        "rc_stage2_hashes": true,
+        "rc_protocol_hash": true,
+        "rc_param_count": true,
+        "rc_epoch_derivation_matches": true,
+        "rc_norm_values": true,
+        "rc_norm_scope": true,
+        "rc_norm_after_refit_matches": true,
+        "rc_norm_valid_points_per_class": true,
+        "sampler_class_weights_formula": true,
+        "sampler_expected_fraction": true,
+        "sampler_expected_count": true,
+        "sampler_settings": true,
+        "history_header": true,
+        "history_n_rows_epochs": true,
+        "history_all_finite": true,
+        "history_fit_support_each_epoch": true,
+        "history_last_row_scalars_equal_fit_metrics": true,
+        "history_last_row_per_class_equal_fit_metrics": true,
+        "history_last_row_confusion_matrix_equal_fit_metrics": true,
+        "sampler_csv_header": true,
+        "sampler_csv_epochs_and_totals": true,
+        "sampler_audit_total": true,
+        "sampler_audit_observed_fraction": true,
+        "sampler_audit_deviation_consistent": true,
+        "sampler_observed_deviation_sane": true,
+        "verify_doc_status": true,
+        "verify_doc_all_checks_true": true,
+        "verify_doc_matches_checkpoint": true,
+        "verify_doc_shape_finite": true,
+        "verify_doc_softmax_tolerance": true,
+        "verify_doc_param_counts": true,
+        "fm_format_status": true,
+        "fm_identity": true,
+        "fm_no_holdout_flags": true,
+        "fm_fit_scope_flags": true,
+        "fm_sizes": true,
+        "fm_nsamples_support": true,
+        "fm_ckpt_doc": true,
+        "fm_verification_doc": true,
+        "fm_elapsed_gpu_recorded": true,
+        "independent_reload_strict_ok": true,
+        "independent_ckpt_epoch_seed_config": true,
+        "independent_ckpt_full_data_flags": true,
+        "independent_state_dict_hash": true,
+        "independent_param_count": true,
+        "independent_prediction_shapes": true,
+        "independent_logits_shape_finite": true,
+        "independent_probs_finite_rowsum": true,
+        "independent_argmax_matches_y_pred": true,
+        "independent_probs_match_softmax": true,
+        "independent_metrics_match_fit_metrics": true
+      },
+      "n_checks": 75,
+      "n_passed": 75,
+      "failed_checks": [],
+      "errors": []
+    },
+    "44": {
+      "epochs": 43,
+      "files": {
+        "final_model.pth": {
+          "sha256": "4b8f1aaa4652bc7f6d04d9626fab8e42c33b1242849aa7c064aa1bcf0ca50e65",
+          "bytes": 83531
+        },
+        "run_config.json": {
+          "sha256": "1b820cf03957f9ca5a0e6c48d2a787a082fd30a38e7355cd0cd6c4f419f7016b",
+          "bytes": 11048
+        },
+        "history.csv": {
+          "sha256": "a2329c6ecc85644c26ef08c345574e86ab7eac25ebced74982b965cd44967a5c",
+          "bytes": 37604
+        },
+        "fit_metrics.json": {
+          "sha256": "06577f61281440c94367b95003a70bfa5aa608ef90f7a3330b4fabe7478725c9",
+          "bytes": 9835
+        },
+        "checkpoint_verification.json": {
+          "sha256": "fd072b252a0e3d50c2db0fa54efb9b73b3e67222c7c0938900491bb55e9ad930",
+          "bytes": 3094
+        },
+        "sampler_epoch_class_counts.csv": {
+          "sha256": "f7b865c8d45524ce2f76fc94eebf3ab6c71a466468d7f551bfcfbf4378ec9ee4",
+          "bytes": 1824
+        }
+      },
+      "run_config_summary": {
+        "status": "completed",
+        "device": "cuda",
+        "epochs": 43,
+        "epochs_completed": 43,
+        "elapsed_sec": 30.585,
+        "training_loop_elapsed_sec": 28.198,
+        "peak_gpu_memory_allocated_bytes": 67752960,
+        "peak_gpu_memory_reserved_bytes": 69206016,
+        "checkpoint_selection": "none: save last epoch checkpoint; epoch count fixed from stage-2 CV best-epoch mean",
+        "full_data_refit": true,
+        "has_holdout": false,
+        "validation_used": false,
+        "old_test_used": false,
+        "test_evaluated": false,
+        "stop_epoch": 43,
+        "sampler_audit": {
+          "total_draws": 1216212,
+          "draws_expected_per_epoch": [
+            6042.40574326296,
+            3906.7293042526003,
+            8372.482513748253,
+            1159.3367800350366,
+            2286.576026711401,
+            4786.906398096141,
+            907.8098860845312,
+            821.7533478090786
+          ],
+          "expected_draw_fraction": [
+            0.21363335254076368,
+            0.13812506379057418,
+            0.2960147968373728,
+            0.04098913802980613,
+            0.0808434460016759,
+            0.1692443218107814,
+            0.03209623412828918,
+            0.029053646860736762
+          ],
+          "observed_draw_count_total": [
+            259753,
+            168058,
+            360685,
+            49922,
+            98072,
+            205536,
+            38890,
+            35296
+          ],
+          "observed_draw_fraction": [
+            0.2135754292837104,
+            0.13818150125142656,
+            0.2965642503116233,
+            0.0410471200744607,
+            0.08063725732026981,
+            0.16899685252242208,
+            0.03197633307351021,
+            0.02902125616257692
+          ],
+          "max_abs_fraction_deviation_pp": 0.05494534742505053,
+          "epochs_counted": 43,
+          "per_epoch_total_is_n_rows": true
+        }
+      },
+      "history": {
+        "n_rows": 43,
+        "n_columns": 106,
+        "fit_macro_f1_min": 0.40559474762203696,
+        "fit_macro_f1_max": 0.6381844213613143,
+        "fit_macro_f1_max_epoch": 43,
+        "fit_macro_f1_last": 0.6381844213613143,
+        "fit_accuracy_last": 0.6913095743176354,
+        "fit_loss_last": 0.8052294411259348
+      },
+      "fit_metrics": {
+        "loss": 0.8052294411259348,
+        "accuracy": 0.6913095743176354,
+        "macro_precision": 0.632508790104594,
+        "macro_recall": 0.6616456386484376,
+        "macro_f1": 0.6381844213613143,
+        "weighted_f1": 0.6876373383328318,
+        "n_samples": 28284,
+        "per_class": [
+          {
+            "class_index": 0,
+            "class_name": "walking",
+            "precision": 0.6537368333054673,
+            "recall": 0.589654652390288,
+            "f1": 0.6200444021566762,
+            "support": 6631
+          },
+          {
+            "class_index": 1,
+            "class_name": "sitting",
+            "precision": 0.828940142778693,
+            "recall": 0.8905604719764012,
+            "f1": 0.858646188850967,
+            "support": 3390
+          },
+          {
+            "class_index": 2,
+            "class_name": "standing",
+            "precision": 0.7071995943890486,
+            "recall": 0.7641526661796932,
+            "f1": 0.734573861142807,
+            "support": 10952
+          },
+          {
+            "class_index": 3,
+            "class_name": "operation",
+            "precision": 0.5782312925170068,
+            "recall": 0.6500956022944551,
+            "f1": 0.6120612061206121,
+            "support": 523
+          },
+          {
+            "class_index": 4,
+            "class_name": "stoop",
+            "precision": 0.6318719554627696,
+            "recall": 0.6106254203093476,
+            "f1": 0.6210670314637483,
+            "support": 1487
+          },
+          {
+            "class_index": 5,
+            "class_name": "lean_against",
+            "precision": 0.648580758603366,
+            "recall": 0.5571860164005179,
+            "f1": 0.5994196169471852,
+            "support": 4634
+          },
+          {
+            "class_index": 6,
+            "class_name": "tumble",
+            "precision": 0.5303776683087028,
+            "recall": 0.8997214484679665,
+            "f1": 0.6673553719008265,
+            "support": 359
+          },
+          {
+            "class_index": 7,
+            "class_name": "climb_over",
+            "precision": 0.4811320754716981,
+            "recall": 0.33116883116883117,
+            "f1": 0.3923076923076923,
+            "support": 308
+          }
+        ],
+        "confusion_matrix": [
+          [
+            3910,
+            66,
+            2142,
+            68,
+            69,
+            318,
+            40,
+            18
+          ],
+          [
+            38,
+            3019,
+            74,
+            8,
+            93,
+            104,
+            45,
+            9
+          ],
+          [
+            1527,
+            92,
+            8369,
+            87,
+            97,
+            702,
+            42,
+            36
+          ],
+          [
+            64,
+            5,
+            66,
+            340,
+            5,
+            37,
+            6,
+            0
+          ],
+          [
+            80,
+            131,
+            127,
+            6,
+            908,
+            171,
+            46,
+            18
+          ],
+          [
+            330,
+            286,
+            1031,
+            75,
+            200,
+            2582,
+            101,
+            29
+          ],
+          [
+            3,
+            9,
+            4,
+            1,
+            10,
+            9,
+            323,
+            0
+          ],
+          [
+            29,
+            34,
+            21,
+            3,
+            55,
+            58,
+            6,
+            102
+          ]
+        ],
+        "fit_metrics_scope": "IN-SAMPLE on all 28284 rows (153 clips) used for training; NOT generalization, NOT OOF"
+      },
+      "checkpoint": {
+        "sha256": "4b8f1aaa4652bc7f6d04d9626fab8e42c33b1242849aa7c064aa1bcf0ca50e65",
+        "bytes": 83531,
+        "state_dict_sha256": "8348f5a676da04832863fb2322eb78b91fa97b38923cc5f2c9802c4ed681e2a8",
+        "epoch": 43,
+        "param_count": 16456,
+        "state_dict_numel": 16842,
+        "logits_shape": [
+          28284,
+          8
+        ],
+        "probs_shape": [
+          28284,
+          8
+        ],
+        "logits_all_finite": true,
+        "probs_all_finite": true,
+        "max_abs_diff_probs_vs_softmax_of_logits": 1.7392053797138374e-07,
+        "verification_all_checks_passed": true,
+        "independent": {
+          "reload_ok": true,
+          "device": "cuda",
+          "input_shape": [
+            28284,
+            56
+          ],
+          "logits_shape": [
+            28284,
+            8
+          ],
+          "logits_all_finite": true,
+          "logits_min": -29.759191513061523,
+          "logits_max": 10.183905601501465,
+          "probs_shape": [
+            28284,
+            8
+          ],
+          "probs_all_finite": true,
+          "probs_row_sum_min": 0.9999998217099346,
+          "probs_row_sum_max": 1.0000001797814093,
+          "max_abs_diff_softmax_vs_eval_probs": 1.7392053797138374e-07,
+          "argmax_matches_y_pred": true,
+          "metrics_max_scalar_diff_vs_fit_metrics": 0.0,
+          "metrics_per_class_ok": true,
+          "confusion_matrix_ok": true,
+          "accuracy": 0.6913095743176354,
+          "macro_f1": 0.6381844213613143,
+          "loss": 0.8052294411259348
+        }
+      },
+      "checks": {
+        "seedd_expected": true,
+        "file_exists:final_model.pth": true,
+        "file_exists:run_config.json": true,
+        "file_exists:history.csv": true,
+        "file_exists:fit_metrics.json": true,
+        "file_exists:checkpoint_verification.json": true,
+        "file_exists:sampler_epoch_class_counts.csv": true,
+        "log_exists_nonempty": true,
+        "rc_format": true,
+        "rc_task_stage": true,
+        "rc_status_completed": true,
+        "rc_seed_config_alpha": true,
+        "rc_epochs": true,
+        "rc_no_holdout": true,
+        "rc_old_test_not_used": true,
+        "rc_fit_scope_flags": true,
+        "rc_checkpoint_selection_none": true,
+        "rc_device_cuda": true,
+        "rc_environment_gpu": true,
+        "rc_threads4": true,
+        "rc_dataset_scope": true,
+        "rc_class_counts": true,
+        "rc_data_hashes": true,
+        "rc_legacy_hashes": true,
+        "rc_stage2_hashes": true,
+        "rc_protocol_hash": true,
+        "rc_param_count": true,
+        "rc_epoch_derivation_matches": true,
+        "rc_norm_values": true,
+        "rc_norm_scope": true,
+        "rc_norm_after_refit_matches": true,
+        "rc_norm_valid_points_per_class": true,
+        "sampler_class_weights_formula": true,
+        "sampler_expected_fraction": true,
+        "sampler_expected_count": true,
+        "sampler_settings": true,
+        "history_header": true,
+        "history_n_rows_epochs": true,
+        "history_all_finite": true,
+        "history_fit_support_each_epoch": true,
+        "history_last_row_scalars_equal_fit_metrics": true,
+        "history_last_row_per_class_equal_fit_metrics": true,
+        "history_last_row_confusion_matrix_equal_fit_metrics": true,
+        "sampler_csv_header": true,
+        "sampler_csv_epochs_and_totals": true,
+        "sampler_audit_total": true,
+        "sampler_audit_observed_fraction": true,
+        "sampler_audit_deviation_consistent": true,
+        "sampler_observed_deviation_sane": true,
+        "verify_doc_status": true,
+        "verify_doc_all_checks_true": true,
+        "verify_doc_matches_checkpoint": true,
+        "verify_doc_shape_finite": true,
+        "verify_doc_softmax_tolerance": true,
+        "verify_doc_param_counts": true,
+        "fm_format_status": true,
+        "fm_identity": true,
+        "fm_no_holdout_flags": true,
+        "fm_fit_scope_flags": true,
+        "fm_sizes": true,
+        "fm_nsamples_support": true,
+        "fm_ckpt_doc": true,
+        "fm_verification_doc": true,
+        "fm_elapsed_gpu_recorded": true,
+        "independent_reload_strict_ok": true,
+        "independent_ckpt_epoch_seed_config": true,
+        "independent_ckpt_full_data_flags": true,
+        "independent_state_dict_hash": true,
+        "independent_param_count": true,
+        "independent_prediction_shapes": true,
+        "independent_logits_shape_finite": true,
+        "independent_probs_finite_rowsum": true,
+        "independent_argmax_matches_y_pred": true,
+        "independent_probs_match_softmax": true,
+        "independent_metrics_match_fit_metrics": true
+      },
+      "n_checks": 75,
+      "n_passed": 75,
+      "failed_checks": [],
+      "errors": []
+    }
+  },
+  "summary_three_seed_fit_metrics_in_sample_by_seed": {
+    "loss": {
+      "values": [
+        0.7857376057109339,
+        0.7759421444600078,
+        0.8052294411259348
+      ],
+      "mean": 0.7889697304322921,
+      "sd_ddof1": 0.01490876953877536
+    },
+    "accuracy": {
+      "values": [
+        0.6984514212982605,
+        0.7012445198698911,
+        0.6913095743176354
+      ],
+      "mean": 0.6970018384952624,
+      "sd_ddof1": 0.005123646505042328
+    },
+    "macro_precision": {
+      "values": [
+        0.6601620482392968,
+        0.6671535979887966,
+        0.632508790104594
+      ],
+      "mean": 0.6532748121108958,
+      "sd_ddof1": 0.018320512941770752
+    },
+    "macro_recall": {
+      "values": [
+        0.6782682038487688,
+        0.6675896231995622,
+        0.6616456386484376
+      ],
+      "mean": 0.6691678218989229,
+      "sd_ddof1": 0.008422912311713424
+    },
+    "macro_f1": {
+      "values": [
+        0.6585076261575382,
+        0.6567299794450069,
+        0.6381844213613143
+      ],
+      "mean": 0.6511406756546197,
+      "sd_ddof1": 0.01125559420658198
+    },
+    "weighted_f1": {
+      "values": [
+        0.6957597296757554,
+        0.6973244646150194,
+        0.6876373383328318
+      ],
+      "mean": 0.6935738442078688,
+      "sd_ddof1": 0.005200353388068982
+    },
+    "scope_warning": "All values are IN-SAMPLE fit metrics on the same 28284 rows used for normalization, sampling and training; they are NOT generalization/OOF and must not be reported as such."
+  },
+  "runtime_sec": 1.442
+}

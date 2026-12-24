@@ -1,0 +1,100 @@
+{
+  "updated_utc": "2026-12-24T15:01:35Z",
+  "elapsed_sec": 522.5,
+  "max_parallel": 2,
+  "done": [
+    {
+      "config": "alpha0.25",
+      "seed": 42,
+      "fold": 1,
+      "elapsed": 84.1
+    },
+    {
+      "config": "alpha0.25",
+      "seed": 42,
+      "fold": 0,
+      "elapsed": 88.1
+    },
+    {
+      "config": "alpha0.25",
+      "seed": 42,
+      "fold": 2,
+      "elapsed": 90.1
+    },
+    {
+      "config": "alpha0.35",
+      "seed": 42,
+      "fold": 0,
+      "elapsed": 94.1
+    },
+    {
+      "config": "alpha0.35",
+      "seed": 42,
+      "fold": 1,
+      "elapsed": 76.1
+    },
+    {
+      "config": "alpha0.35",
+      "seed": 42,
+      "fold": 2,
+      "elapsed": 76.1
+    },
+    {
+      "config": "target3_x2",
+      "seed": 42,
+      "fold": 0,
+      "elapsed": 76.1
+    },
+    {
+      "config": "target3_x2",
+      "seed": 42,
+      "fold": 1,
+      "elapsed": 70.1
+    },
+    {
+      "config": "target3_x2",
+      "seed": 42,
+      "fold": 2,
+      "elapsed": 66.1
+    },
+    {
+      "config": "target3_x4",
+      "seed": 42,
+      "fold": 0,
+      "elapsed": 66.1
+    },
+    {
+      "config": "target3_x4",
+      "seed": 42,
+      "fold": 1,
+      "elapsed": 42.0
+    },
+    {
+      "config": "target3_x4",
+      "seed": 42,
+      "fold": 2,
+      "elapsed": 44.0
+    },
+    {
+      "config": "target4_x2_stoop1.5",
+      "seed": 42,
+      "fold": 0,
+      "elapsed": 40.0
+    },
+    {
+      "config": "target4_x2_stoop1.5",
+      "seed": 42,
+      "fold": 1,
+      "elapsed": 40.0
+    },
+    {
+      "config": "target4_x2_stoop1.5",
+      "seed": 42,
+      "fold": 2,
+      "elapsed": 48.0
+    }
+  ],
+  "failed": [],
+  "running": [],
+  "pending": []
+}

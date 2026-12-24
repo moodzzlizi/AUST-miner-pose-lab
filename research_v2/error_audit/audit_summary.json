@@ -1,0 +1,217 @@
+{
+  "class_names": [
+    "walking",
+    "sitting",
+    "standing",
+    "operation",
+    "stoop",
+    "lean_against",
+    "tumble",
+    "climb_over"
+  ],
+  "primary_models": {
+    "stgcn": "STGCN AUG seed42, 3-fold clip-grouped OOF, 1936 windows",
+    "mlp": "MLP M0 seed43, old test 4186 samples (3938 v2-test subset + 248 extra-clip samples)"
+  },
+  "metrics": {
+    "stgcn_seed42": {
+      "n": 1936,
+      "n_clips": 97,
+      "accuracy": 0.6084710743801653,
+      "macro_f1": 0.3760795951008744,
+      "weighted_f1": 0.5998696979152411,
+      "balanced_accuracy": 0.3534290909823923,
+      "nll": 1.4912078814982723,
+      "brier": 0.5832258672451349,
+      "ece": 0.1413888449526646,
+      "mean_confidence": 0.7498599193328299,
+      "correct_mean_confidence": 0.7880402935735236,
+      "error_mean_confidence": 0.6905241926104853,
+      "n_errors": 758
+    },
+    "stgcn_seed43": {
+      "n": 1936,
+      "n_clips": 97,
+      "accuracy": 0.6022727272727273,
+      "macro_f1": 0.36908099084945917,
+      "weighted_f1": 0.5978158773630344,
+      "balanced_accuracy": 0.37645985277022087,
+      "nll": 1.4893285833363061,
+      "brier": 0.5921135915297071,
+      "ece": 0.16899123435362806,
+      "mean_confidence": 0.7712639616263554,
+      "correct_mean_confidence": 0.8204306557288914,
+      "error_mean_confidence": 0.6968115391282292,
+      "n_errors": 770
+    },
+    "stgcn_seed44": {
+      "n": 1936,
+      "n_clips": 97,
+      "accuracy": 0.6301652892561983,
+      "macro_f1": 0.39414281716975386,
+      "weighted_f1": 0.6223760482968507,
+      "balanced_accuracy": 0.40542473212940683,
+      "nll": 1.442825051222853,
+      "brier": 0.5626804237754278,
+      "ece": 0.14975108895912648,
+      "mean_confidence": 0.7799163782153248,
+      "correct_mean_confidence": 0.8193311144582561,
+      "error_mean_confidence": 0.7127571907622854,
+      "n_errors": 716
+    },
+    "mlp_oldtest_seed42": {
+      "n": 4186,
+      "n_clips": 23,
+      "accuracy": 0.6251791686574295,
+      "macro_f1": 0.4000694107446342,
+      "weighted_f1": 0.60301309297844,
+      "balanced_accuracy": 0.4301739795692613,
+      "nll": 1.1036486991495424,
+      "brier": 0.49884797984571705,
+      "ece": 0.03865843050883137,
+      "mean_confidence": 0.6397330968489899,
+      "correct_mean_confidence": 0.7110969215790917,
+      "error_mean_confidence": 0.5207024216936833,
+      "n_errors": 1569
+    },
+    "mlp_oldtest_seed43": {
+      "n": 4186,
+      "n_clips": 23,
+      "accuracy": 0.6328236980410894,
+      "macro_f1": 0.42246329867067134,
+      "weighted_f1": 0.615062805919171,
+      "balanced_accuracy": 0.44167375758410177,
+      "nll": 1.1017702570523493,
+      "brier": 0.4979560361923181,
+      "ece": 0.028365911929247437,
+      "mean_confidence": 0.6317613254102349,
+      "correct_mean_confidence": 0.6978020513955491,
+      "error_mean_confidence": 0.5179409720367166,
+      "n_errors": 1537
+    },
+    "mlp_oldtest_seed44": {
+      "n": 4186,
+      "n_clips": 23,
+      "accuracy": 0.6175346392737697,
+      "macro_f1": 0.39814993027893086,
+      "weighted_f1": 0.599749064135296,
+      "balanced_accuracy": 0.42671102397047345,
+      "nll": 1.0945181832820556,
+      "brier": 0.4999264473786359,
+      "ece": 0.02721176408961011,
+      "mean_confidence": 0.6246386795944138,
+      "correct_mean_confidence": 0.6983337594934773,
+      "error_mean_confidence": 0.505649434410729,
+      "n_errors": 1601
+    },
+    "mlp_oldtest_seed43_v2test_subset": {
+      "n": 3938,
+      "n_clips": 15,
+      "accuracy": 0.6404266124936516,
+      "macro_f1": 0.4264105956857007,
+      "weighted_f1": 0.6228753285341723,
+      "balanced_accuracy": 0.44865197423084074,
+      "nll": 1.0770389025674427,
+      "brier": 0.48786617926738246,
+      "ece": 0.03143606390170242,
+      "mean_confidence": 0.6369548969996224,
+      "correct_mean_confidence": 0.7040987295481915,
+      "error_mean_confidence": 0.5173667997626935,
+      "n_errors": 1416
+    }
+  },
+  "stgcn_3seed": {
+    "accuracy": {
+      "mean": 0.6136363636363636,
+      "sd": 0.014646122808634074
+    },
+    "macro_f1": {
+      "mean": 0.37976780104002916,
+      "sd": 0.012931586596948036
+    },
+    "pooled_3x_macro_f1": 0.37895880651722436,
+    "pooled_3x_accuracy": 0.6136363636363636
+  },
+  "seed_agreement_stgcn": {
+    "seed_n_correct_dist": {
+      "0": 472,
+      "1": 247,
+      "2": 334,
+      "3": 883
+    },
+    "any_seed_correct": 0.7562,
+    "all_seeds_wrong": 0.2438,
+    "pairwise_error_overlap": {
+      "s42_s43": {
+        "intersection": 573,
+        "union": 955,
+        "jaccard": 0.6
+      },
+      "s42_s44": {
+        "intersection": 540,
+        "union": 934,
+        "jaccard": 0.5782
+      },
+      "s43_s44": {
+        "intersection": 550,
+        "union": 936,
+        "jaccard": 0.5876
+      }
+    }
+  },
+  "seed_agreement_mlp": {
+    "seed_n_correct_dist": {
+      "0": 1217,
+      "1": 345,
+      "2": 366,
+      "3": 2258
+    },
+    "all_seeds_wrong": 0.2907
+  },
+  "concentration": {
+    "stgcn_total_errors": 758,
+    "top5_error_share": 0.4657,
+    "top10_error_share": 0.6161,
+    "n_clips_zero_error": 17,
+    "n_clips_all_wrong": 13,
+    "clip_error_rate_mean": 0.4098,
+    "clip_error_rate_sd": 0.3174,
+    "n_tracks": 506,
+    "n_tracks_all_wrong": 154,
+    "n_tracks_all_correct": 198,
+    "all_wrong_track_error_windows": 291,
+    "all_wrong_track_error_share": 0.3839,
+    "tracks_mean_windows": 3.83,
+    "tracks_max_windows": 45,
+    "n_multilabel_tracks": 75,
+    "n_near_label_switch_windows": 27,
+    "near_label_switch_error_rate": 0.6667,
+    "other_error_rate": 0.3876
+  },
+  "high_conf": {
+    "ge_090_n": 554,
+    "ge_090_errors": 155,
+    "ge_090_error_share": 0.2045,
+    "ge_095_n": 320,
+    "ge_095_errors": 84,
+    "ge_099_n": 86,
+    "ge_099_errors": 12
+  },
+  "cross_model_v2test": {
+    "n_stgcn_v2_windows": 289,
+    "n_matched": 289,
+    "stgcn_accuracy": 0.6263,
+    "mlp_accuracy_same_centers": 0.699,
+    "agreement": 0.5779,
+    "both_correct": 144,
+    "stgcn_only": 37,
+    "mlp_only": 58,
+    "both_wrong": 50
+  },
+  "rare_classes": [
+    "operation",
+    "stoop",
+    "tumble",
+    "climb_over"
+  ]
+}

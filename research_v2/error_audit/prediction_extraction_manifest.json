@@ -1,0 +1,284 @@
+{
+  "generated_utc": "2026-12-24T14:36:02.194924+00:00",
+  "note": "v2-audit read-only prediction extraction; no training",
+  "stgcn": {
+    "seed42": {
+      "csv": "D:\\kuangshan\\research_v2\\error_audit\\stgcn_oof_seed42_predictions.csv",
+      "checks": [
+        {
+          "seed": 42,
+          "fold": 0,
+          "n": 650,
+          "reproduced_accuracy": 0.6276923076923077,
+          "saved_accuracy": 0.6276923076923077,
+          "reproduced_macro_f1": 0.3625724633312816,
+          "saved_macro_f1": 0.3625724633312816,
+          "match": true,
+          "best_epoch": 16,
+          "reload_check_metrics_match": true
+        },
+        {
+          "seed": 42,
+          "fold": 1,
+          "n": 639,
+          "reproduced_accuracy": 0.6572769953051644,
+          "saved_accuracy": 0.6572769953051644,
+          "reproduced_macro_f1": 0.4310736373877924,
+          "saved_macro_f1": 0.4310736373877924,
+          "match": true,
+          "best_epoch": 23,
+          "reload_check_metrics_match": true
+        },
+        {
+          "seed": 42,
+          "fold": 2,
+          "n": 647,
+          "reproduced_accuracy": 0.5409582689335394,
+          "saved_accuracy": 0.5409582689335394,
+          "reproduced_macro_f1": 0.3417792151962066,
+          "saved_macro_f1": 0.3417792151962066,
+          "match": true,
+          "best_epoch": 29,
+          "reload_check_metrics_match": true
+        }
+      ],
+      "used_ckpts": [
+        {
+          "seed": 42,
+          "fold": 0,
+          "checkpoint": "D:\\kuangshan\\stgcn_work\\tuning_v3\\cv_grid1\\AUG\\fold0\\best_model.pth",
+          "sha256": "231fb080a4bc52280e303b73b7fe75aed62b5e62028b6a59e2dc3aad7f3873a1",
+          "metrics_json": "D:\\kuangshan\\stgcn_work\\tuning_v3\\cv_grid1\\AUG\\fold0\\metrics.json",
+          "augment": true,
+          "variant": "B0",
+          "args_seed": 42
+        },
+        {
+          "seed": 42,
+          "fold": 1,
+          "checkpoint": "D:\\kuangshan\\stgcn_work\\tuning_v3\\cv_grid1\\AUG\\fold1\\best_model.pth",
+          "sha256": "cb6ec60e8c9fa3ac812adb4e0a66bac40ca3b6563d31bb29e34bedf642ec6ecc",
+          "metrics_json": "D:\\kuangshan\\stgcn_work\\tuning_v3\\cv_grid1\\AUG\\fold1\\metrics.json",
+          "augment": true,
+          "variant": "B0",
+          "args_seed": 42
+        },
+        {
+          "seed": 42,
+          "fold": 2,
+          "checkpoint": "D:\\kuangshan\\stgcn_work\\tuning_v3\\cv_grid1\\AUG\\fold2\\best_model.pth",
+          "sha256": "296bbed20ab96661d5bd8b41a5db54c1b75fdc9e48d2854df9c93253c3d92948",
+          "metrics_json": "D:\\kuangshan\\stgcn_work\\tuning_v3\\cv_grid1\\AUG\\fold2\\metrics.json",
+          "augment": true,
+          "variant": "B0",
+          "args_seed": 42
+        }
+      ]
+    },
+    "seed43": {
+      "csv": "D:\\kuangshan\\research_v2\\error_audit\\stgcn_oof_seed43_predictions.csv",
+      "checks": [
+        {
+          "seed": 43,
+          "fold": 0,
+          "n": 650,
+          "reproduced_accuracy": 0.5707692307692308,
+          "saved_accuracy": 0.5707692307692308,
+          "reproduced_macro_f1": 0.3511862328164219,
+          "saved_macro_f1": 0.3511862328164219,
+          "match": true,
+          "best_epoch": 14,
+          "reload_check_metrics_match": true
+        },
+        {
+          "seed": 43,
+          "fold": 1,
+          "n": 639,
+          "reproduced_accuracy": 0.672926447574335,
+          "saved_accuracy": 0.672926447574335,
+          "reproduced_macro_f1": 0.4232071825748769,
+          "saved_macro_f1": 0.4232071825748769,
+          "match": true,
+          "best_epoch": 29,
+          "reload_check_metrics_match": true
+        },
+        {
+          "seed": 43,
+          "fold": 2,
+          "n": 647,
+          "reproduced_accuracy": 0.5641421947449768,
+          "saved_accuracy": 0.5641421947449768,
+          "reproduced_macro_f1": 0.3311792498833288,
+          "saved_macro_f1": 0.3311792498833288,
+          "match": true,
+          "best_epoch": 30,
+          "reload_check_metrics_match": true
+        }
+      ],
+      "used_ckpts": [
+        {
+          "seed": 43,
+          "fold": 0,
+          "checkpoint": "D:\\kuangshan\\stgcn_work\\tuning_v3\\cv_grid2\\AUG\\seed43\\fold0\\best_model.pth",
+          "sha256": "d8855e0cbb6f06ad37c9413ba91545da9dbe1fe7ccb513c65ca0d690b01295b8",
+          "metrics_json": "D:\\kuangshan\\stgcn_work\\tuning_v3\\cv_grid2\\AUG\\seed43\\fold0\\metrics.json",
+          "augment": true,
+          "variant": "B0",
+          "args_seed": 43
+        },
+        {
+          "seed": 43,
+          "fold": 1,
+          "checkpoint": "D:\\kuangshan\\stgcn_work\\tuning_v3\\cv_grid2\\AUG\\seed43\\fold1\\best_model.pth",
+          "sha256": "0bde21aaa97f5a251ce3500ed977062a6eee76406123e4a735abed5d0513a841",
+          "metrics_json": "D:\\kuangshan\\stgcn_work\\tuning_v3\\cv_grid2\\AUG\\seed43\\fold1\\metrics.json",
+          "augment": true,
+          "variant": "B0",
+          "args_seed": 43
+        },
+        {
+          "seed": 43,
+          "fold": 2,
+          "checkpoint": "D:\\kuangshan\\stgcn_work\\tuning_v3\\cv_grid2\\AUG\\seed43\\fold2\\best_model.pth",
+          "sha256": "10766a39ee755fd1fd39f16c49409a1e29293ad96788cf1d96dfd62559a307d3",
+          "metrics_json": "D:\\kuangshan\\stgcn_work\\tuning_v3\\cv_grid2\\AUG\\seed43\\fold2\\metrics.json",
+          "augment": true,
+          "variant": "B0",
+          "args_seed": 43
+        }
+      ]
+    },
+    "seed44": {
+      "csv": "D:\\kuangshan\\research_v2\\error_audit\\stgcn_oof_seed44_predictions.csv",
+      "checks": [
+        {
+          "seed": 44,
+          "fold": 0,
+          "n": 650,
+          "reproduced_accuracy": 0.6184615384615385,
+          "saved_accuracy": 0.6184615384615385,
+          "reproduced_macro_f1": 0.3682223202472963,
+          "saved_macro_f1": 0.3682223202472963,
+          "match": true,
+          "best_epoch": 27,
+          "reload_check_metrics_match": true
+        },
+        {
+          "seed": 44,
+          "fold": 1,
+          "n": 639,
+          "reproduced_accuracy": 0.6964006259780907,
+          "saved_accuracy": 0.6964006259780907,
+          "reproduced_macro_f1": 0.45164146485123574,
+          "saved_macro_f1": 0.45164146485123574,
+          "match": true,
+          "best_epoch": 26,
+          "reload_check_metrics_match": true
+        },
+        {
+          "seed": 44,
+          "fold": 2,
+          "n": 647,
+          "reproduced_accuracy": 0.5765069551777434,
+          "saved_accuracy": 0.5765069551777434,
+          "reproduced_macro_f1": 0.35695672471082107,
+          "saved_macro_f1": 0.35695672471082107,
+          "match": true,
+          "best_epoch": 22,
+          "reload_check_metrics_match": true
+        }
+      ],
+      "used_ckpts": [
+        {
+          "seed": 44,
+          "fold": 0,
+          "checkpoint": "D:\\kuangshan\\stgcn_work\\tuning_v3\\cv_grid2\\AUG\\seed44\\fold0\\best_model.pth",
+          "sha256": "242b2e58f62a6d4fc08432eb113ed06e9b6c079259cb1d4d4b32a9a9ca450484",
+          "metrics_json": "D:\\kuangshan\\stgcn_work\\tuning_v3\\cv_grid2\\AUG\\seed44\\fold0\\metrics.json",
+          "augment": true,
+          "variant": "B0",
+          "args_seed": 44
+        },
+        {
+          "seed": 44,
+          "fold": 1,
+          "checkpoint": "D:\\kuangshan\\stgcn_work\\tuning_v3\\cv_grid2\\AUG\\seed44\\fold1\\best_model.pth",
+          "sha256": "094e3c4291937a882449ce4af8443f0f32ae7164662e497ba8c533afdcc73d95",
+          "metrics_json": "D:\\kuangshan\\stgcn_work\\tuning_v3\\cv_grid2\\AUG\\seed44\\fold1\\metrics.json",
+          "augment": true,
+          "variant": "B0",
+          "args_seed": 44
+        },
+        {
+          "seed": 44,
+          "fold": 2,
+          "checkpoint": "D:\\kuangshan\\stgcn_work\\tuning_v3\\cv_grid2\\AUG\\seed44\\fold2\\best_model.pth",
+          "sha256": "e73cab618dd83c6f6d6609946cbc1611a398bcdffd367f9a819ebb537be858c8",
+          "metrics_json": "D:\\kuangshan\\stgcn_work\\tuning_v3\\cv_grid2\\AUG\\seed44\\fold2\\metrics.json",
+          "augment": true,
+          "variant": "B0",
+          "args_seed": 44
+        }
+      ]
+    }
+  },
+  "mlp": {
+    "seed42": {
+      "csv": "D:\\kuangshan\\research_v2\\error_audit\\mlp_oldtest_seed42_predictions.csv",
+      "check": {
+        "seed": 42,
+        "n": 4186,
+        "reproduced_accuracy": 0.6251791686574295,
+        "saved_accuracy": 0.6251791686574295,
+        "reproduced_macro_f1": 0.4000694107446342,
+        "saved_macro_f1": 0.4000694107446342,
+        "match": true,
+        "checkpoint": "D:\\kuangshan\\mlp_work\\runs\\formal_v1\\M0_seed42\\best_model.pth",
+        "checkpoint_sha256": "ecc76202a1dc5496a8cc0da9540d53cf005299161dbddc5d185db73b6728c716",
+        "npz": "D:\\kuangshan\\mlp_work\\runs\\formal_v1\\M0_seed42\\eval_test_predictions.npz",
+        "npz_sha256": "879753b5659fbf34bf60cd7c5d386b037b99fdff37a51bbb274b3a5f4911778c",
+        "split": "test",
+        "explicit_eval": true,
+        "checkpoint_epoch": 43
+      }
+    },
+    "seed43": {
+      "csv": "D:\\kuangshan\\research_v2\\error_audit\\mlp_oldtest_seed43_predictions.csv",
+      "check": {
+        "seed": 43,
+        "n": 4186,
+        "reproduced_accuracy": 0.6328236980410894,
+        "saved_accuracy": 0.6328236980410894,
+        "reproduced_macro_f1": 0.42246329867067134,
+        "saved_macro_f1": 0.42246329867067134,
+        "match": true,
+        "checkpoint": "D:\\kuangshan\\mlp_work\\runs\\formal_v1\\M0_seed43\\best_model.pth",
+        "checkpoint_sha256": "af059edf14f77ffb9a7d62f2457924a74d380b7be05fca82426690deb7e48abc",
+        "npz": "D:\\kuangshan\\mlp_work\\runs\\formal_v1\\M0_seed43\\eval_test_predictions.npz",
+        "npz_sha256": "87ff9fd70c98e0c5bf96d9aac31c8aca1df9f381a79c01c583d5eec38fef905d",
+        "split": "test",
+        "explicit_eval": true,
+        "checkpoint_epoch": 55
+      }
+    },
+    "seed44": {
+      "csv": "D:\\kuangshan\\research_v2\\error_audit\\mlp_oldtest_seed44_predictions.csv",
+      "check": {
+        "seed": 44,
+        "n": 4186,
+        "reproduced_accuracy": 0.6175346392737697,
+        "saved_accuracy": 0.6175346392737697,
+        "reproduced_macro_f1": 0.39814993027893086,
+        "saved_macro_f1": 0.39814993027893086,
+        "match": true,
+        "checkpoint": "D:\\kuangshan\\mlp_work\\runs\\formal_v1\\M0_seed44\\best_model.pth",
+        "checkpoint_sha256": "41149fa878990c88d05816a2a48bf115857d684a926d5ae514b80054add43684",
+        "npz": "D:\\kuangshan\\mlp_work\\runs\\formal_v1\\M0_seed44\\eval_test_predictions.npz",
+        "npz_sha256": "86db3d27c7774f00fb2699501af08a326bf2cf894a7f70b93c0b4b168ab1ac49",
+        "split": "test",
+        "explicit_eval": true,
+        "checkpoint_epoch": 39
+      }
+    }
+  }
+}

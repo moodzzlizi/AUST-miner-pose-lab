@@ -1,0 +1,272 @@
+{
+ "schema": "v2-mlp-stage2-validation-v1",
+ "seeds": [
+  43,
+  44
+ ],
+ "n_runs_expected": 6,
+ "n_runs_found": 6,
+ "errors": [],
+ "pass": true,
+ "runs": [
+  {
+   "seed": 43,
+   "config": "alpha0.35",
+   "fold": 0,
+   "best_epoch": 41,
+   "val_macro_f1": 0.4309144629524892,
+   "val_accuracy": 0.5745140388768899,
+   "val_loss": 1.0936078520624477,
+   "elapsed_sec": 64.908,
+   "sampler_max_abs_deviation_pp": 0.05
+  },
+  {
+   "seed": 43,
+   "config": "alpha0.35",
+   "fold": 1,
+   "best_epoch": 57,
+   "val_macro_f1": 0.44595100487130934,
+   "val_accuracy": 0.6249383932971907,
+   "val_loss": 1.0447125092582081,
+   "elapsed_sec": 61.232,
+   "sampler_max_abs_deviation_pp": 0.068
+  },
+  {
+   "seed": 43,
+   "config": "alpha0.35",
+   "fold": 2,
+   "best_epoch": 53,
+   "val_macro_f1": 0.39117338934037726,
+   "val_accuracy": 0.5277919428862825,
+   "val_loss": 1.2249539972202683,
+   "elapsed_sec": 62.027,
+   "sampler_max_abs_deviation_pp": 0.057
+  },
+  {
+   "seed": 44,
+   "config": "alpha0.35",
+   "fold": 0,
+   "best_epoch": 20,
+   "val_macro_f1": 0.42428491528861284,
+   "val_accuracy": 0.5778737700983921,
+   "val_loss": 1.09423244585944,
+   "elapsed_sec": 83.454,
+   "sampler_max_abs_deviation_pp": 0.033
+  },
+  {
+   "seed": 44,
+   "config": "alpha0.35",
+   "fold": 1,
+   "best_epoch": 60,
+   "val_macro_f1": 0.4338517909136813,
+   "val_accuracy": 0.6202069985214391,
+   "val_loss": 1.0615111165354556,
+   "elapsed_sec": 72.921,
+   "sampler_max_abs_deviation_pp": 0.046
+  },
+  {
+   "seed": 44,
+   "config": "alpha0.35",
+   "fold": 2,
+   "best_epoch": 50,
+   "val_macro_f1": 0.3925739821759633,
+   "val_accuracy": 0.5254462009178991,
+   "val_loss": 1.2422019769925357,
+   "elapsed_sec": 67.546,
+   "sampler_max_abs_deviation_pp": 0.05
+  }
+ ],
+ "sampler_audit": [
+  {
+   "seed": 43,
+   "config": "alpha0.35",
+   "fold": 0,
+   "expected_fraction": [
+    0.213538,
+    0.139219,
+    0.297688,
+    0.046636,
+    0.082376,
+    0.168749,
+    0.023296,
+    0.028499
+   ],
+   "observed_fraction_60ep": [
+    0.213332,
+    0.139718,
+    0.297388,
+    0.046556,
+    0.082231,
+    0.168928,
+    0.023175,
+    0.028672
+   ],
+   "max_abs_deviation_pp": 0.05,
+   "epoch_count_sum_min_max": [
+    19950,
+    19950
+   ]
+  },
+  {
+   "seed": 43,
+   "config": "alpha0.35",
+   "fold": 1,
+   "expected_fraction": [
+    0.208713,
+    0.136914,
+    0.291115,
+    0.049171,
+    0.079924,
+    0.170021,
+    0.035074,
+    0.029068
+   ],
+   "observed_fraction_60ep": [
+    0.209372,
+    0.136795,
+    0.29044,
+    0.049564,
+    0.079569,
+    0.170034,
+    0.034892,
+    0.029335
+   ],
+   "max_abs_deviation_pp": 0.068,
+   "epoch_count_sum_min_max": [
+    18139,
+    18139
+   ]
+  },
+  {
+   "seed": 43,
+   "config": "alpha0.35",
+   "fold": 2,
+   "expected_fraction": [
+    0.219444,
+    0.138682,
+    0.300231,
+    0.0241,
+    0.080401,
+    0.169658,
+    0.037734,
+    0.029748
+   ],
+   "observed_fraction_60ep": [
+    0.219225,
+    0.139257,
+    0.299811,
+    0.024081,
+    0.080724,
+    0.16946,
+    0.037704,
+    0.029737
+   ],
+   "max_abs_deviation_pp": 0.057,
+   "epoch_count_sum_min_max": [
+    18479,
+    18479
+   ]
+  },
+  {
+   "seed": 44,
+   "config": "alpha0.35",
+   "fold": 0,
+   "expected_fraction": [
+    0.213538,
+    0.139219,
+    0.297688,
+    0.046636,
+    0.082376,
+    0.168749,
+    0.023296,
+    0.028499
+   ],
+   "observed_fraction_60ep": [
+    0.213621,
+    0.139377,
+    0.297781,
+    0.046777,
+    0.082184,
+    0.168419,
+    0.023313,
+    0.028528
+   ],
+   "max_abs_deviation_pp": 0.033,
+   "epoch_count_sum_min_max": [
+    19950,
+    19950
+   ]
+  },
+  {
+   "seed": 44,
+   "config": "alpha0.35",
+   "fold": 1,
+   "expected_fraction": [
+    0.208713,
+    0.136914,
+    0.291115,
+    0.049171,
+    0.079924,
+    0.170021,
+    0.035074,
+    0.029068
+   ],
+   "observed_fraction_60ep": [
+    0.209035,
+    0.136743,
+    0.291572,
+    0.049228,
+    0.079822,
+    0.169617,
+    0.035159,
+    0.028825
+   ],
+   "max_abs_deviation_pp": 0.046,
+   "epoch_count_sum_min_max": [
+    18139,
+    18139
+   ]
+  },
+  {
+   "seed": 44,
+   "config": "alpha0.35",
+   "fold": 2,
+   "expected_fraction": [
+    0.219444,
+    0.138682,
+    0.300231,
+    0.0241,
+    0.080401,
+    0.169658,
+    0.037734,
+    0.029748
+   ],
+   "observed_fraction_60ep": [
+    0.21964,
+    0.138785,
+    0.29973,
+    0.024225,
+    0.080493,
+    0.169323,
+    0.037646,
+    0.030157
+   ],
+   "max_abs_deviation_pp": 0.05,
+   "epoch_count_sum_min_max": [
+    18479,
+    18479
+   ]
+  }
+ ],
+ "stage1_manifest_intact": {
+  "n_files_checked": 111,
+  "mismatches": [],
+  "intact": true
+ },
+ "hashes": {
+  "protocol_sha256": "33bd329eb2b17d1edce9ac05e4e96232382b6025753a7c8f4e5bad222ec81416",
+  "stage2_spec_sha256": "31f180e891743b81cee7eb8f4aaceda5a08df26b294d4db33b5710ef6c098fc1",
+  "prereg_md_sha256": "666981ffcaffc148bd08f7be1257eccca75b62aa45ac0464250743da26bd06d7"
+ },
+ "note": "per-run: completed, 60-epoch history, best_epoch==argmax(val_macro_f1, tie lower loss, earlier), checkpoint-recomputed best_val == metrics.best_val, argmax(probs)==y_pred, val rows inside protocol fold, y_true==labels, prereg hashes == files, sampler class weights/expected counts == pre-registered design, per-epoch sampler counts sum==n_train & all classes>0, old_test_used=false, val_used_for_selection=true. Independent of aggregate_oof_stage2.py."
+}

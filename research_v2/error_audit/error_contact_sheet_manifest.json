@@ -1,0 +1,103 @@
+{
+  "title": "STGCN seed42 OOF error contact sheet (v2 test, 97 clips, 1936 windows, 758 errors)",
+  "model": "stgcn official 3-fold seed42 OOF predictions on v2 test (the 1936 canonical windows)",
+  "cases_rendered": 48,
+  "pages": 8,
+  "per_page": 6,
+  "total_errors": 758,
+  "selection_is_random": false,
+  "selection_strategy": {
+    "A_major_highconf": "2 highest-priority errors (conf>=0.90) for each of 6 major confusion pairs",
+    "B_major_midconf": "per major pair: highest-priority and median-priority error with 0.50<=conf<0.90 (2 per pair)",
+    "C_rare_class": "per rare class (operation, stoop, tumble, climb_over): highest-priority, median-priority and lowest-priority error (3 each)",
+    "D_lowconf_other": "4 errors with model_conf<0.50 from common classes, distinct true classes",
+    "E_allseeds_wrong": "4 all-three-seeds-wrong errors with 0.50<=conf<0.90, distinct confusion pairs",
+    "F_seed_unstable": "4 errors where 1 or 2 of 3 seeds are correct, alternating"
+  },
+  "category_counts": {
+    "A_major_highconf": 12,
+    "B_major_midconf": 12,
+    "C_rare_top": 4,
+    "C_rare_median": 4,
+    "C_rare_low": 4,
+    "D_lowconf_other": 4,
+    "E_allseeds_wrong": 4,
+    "F_seed_unstable": 4
+  },
+  "page_files": [
+    "error_contact_sheet_page01_of08.jpg",
+    "error_contact_sheet_page02_of08.jpg",
+    "error_contact_sheet_page03_of08.jpg",
+    "error_contact_sheet_page04_of08.jpg",
+    "error_contact_sheet_page05_of08.jpg",
+    "error_contact_sheet_page06_of08.jpg",
+    "error_contact_sheet_page07_of08.jpg",
+    "error_contact_sheet_page08_of08.jpg"
+  ],
+  "index_file": "error_contact_sheet_index.csv",
+  "render_notes": {
+    "left_panel": "full frame + red predicted bbox (from RTMPose JSON instance bbox_xyxy) + skeleton",
+    "right_panel": "bbox crop padded 20% on each side (clamped to image), same skeleton",
+    "joint_colors": "yellow if keypoint score>=0.5; red if lower",
+    "skeleton_edges_neck13": [
+      [
+        13,
+        12
+      ],
+      [
+        13,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        13,
+        1
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        8,
+        10
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        9,
+        11
+      ]
+    ],
+    "skeleton_keypoints": "14 keypoints from rtmpose_skeleton JSON instances[center_orig_index].keypoints",
+    "verification": "per-tile assertions: bbox_w/h match audit table (<3px), kp score mean == center_mean_conf (<1e-3)"
+  }
+}

@@ -1,0 +1,3735 @@
+{
+  "schema": "v2-stgcn-dense-d97-multiseed-summary-v1",
+  "generated_utc": "2026-12-24T15:15:01Z",
+  "elapsed_sec": 11.8,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "n_seeds": 3,
+  "class_names": [
+    "walking",
+    "sitting",
+    "standing",
+    "operation",
+    "stoop",
+    "lean_against",
+    "tumble",
+    "climb_over"
+  ],
+  "rare_classes": [
+    "operation",
+    "tumble",
+    "climb_over"
+  ],
+  "gate_thresholds": {
+    "mean_fold_macro_f1_gain_pp_min": 2.0,
+    "pooled_macro_f1_gain_pp_min": 2.0,
+    "folds_improved_min": 2,
+    "accuracy_drop_pp_max": 1.0,
+    "rare_class_f1_gain_pp_min": 5.0
+  },
+  "sd_convention": "sample standard deviation, ddof=1, n=3",
+  "protocol": {
+    "seed42_screen": "seed42 must pass G1-G4 using the dual-aggregate gate before seeds 43/44 are run",
+    "final_gate": "3-seed mean quantities: mean_fold_macro_f1_gain_pp>=2 AND pooled_macro_f1_gain_pp>=2 AND >=2/3 folds with mean per-fold macro_f1 delta>0 AND mean pooled accuracy delta>=-1pp AND >=1 rare class with mean pooled F1 delta>=+5pp and mean pooled recall delta>0; seed42 screen must also pass",
+    "seed_flow_observed": "seed42 PASS -> seed43 and seed44 run with the same config; no test data used for selection",
+    "no_test_data_used": true
+  },
+  "comparisons": {
+    "c0_subset_vs_c0_baseline": {
+      "n_samples": 1936,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "per_seed": {
+        "42": {
+          "candidate": {
+            "n_samples": 1936,
+            "pooled": {
+              "accuracy": 0.6606404958677686,
+              "macro_f1": 0.41101473385163834,
+              "macro_precision": 0.41949598485754824,
+              "macro_recall": 0.40936770679803663,
+              "per_class": [
+                {
+                  "class_id": 0,
+                  "class_name": "walking",
+                  "precision": 0.582089552238806,
+                  "recall": 0.7358490566037735,
+                  "f1": 0.65,
+                  "support": 212
+                },
+                {
+                  "class_id": 1,
+                  "class_name": "sitting",
+                  "precision": 0.7915492957746478,
+                  "recall": 0.7513368983957219,
+                  "f1": 0.7709190672153635,
+                  "support": 374
+                },
+                {
+                  "class_id": 2,
+                  "class_name": "standing",
+                  "precision": 0.753528773072747,
+                  "recall": 0.7745535714285714,
+                  "f1": 0.7638965327462851,
+                  "support": 896
+                },
+                {
+                  "class_id": 3,
+                  "class_name": "operation",
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 34
+                },
+                {
+                  "class_id": 4,
+                  "class_name": "stoop",
+                  "precision": 0.2926829268292683,
+                  "recall": 0.19672131147540983,
+                  "f1": 0.23529411764705882,
+                  "support": 61
+                },
+                {
+                  "class_id": 5,
+                  "class_name": "lean_against",
+                  "precision": 0.4068965517241379,
+                  "recall": 0.39864864864864863,
+                  "f1": 0.40273037542662116,
+                  "support": 296
+                },
+                {
+                  "class_id": 6,
+                  "class_name": "tumble",
+                  "precision": 0.38636363636363635,
+                  "recall": 0.3269230769230769,
+                  "f1": 0.3541666666666667,
+                  "support": 52
+                },
+                {
+                  "class_id": 7,
+                  "class_name": "climb_over",
+                  "precision": 0.14285714285714285,
+                  "recall": 0.09090909090909091,
+                  "f1": 0.1111111111111111,
+                  "support": 11
+                }
+              ]
+            },
+            "per_fold": {
+              "0": {
+                "fold": 0,
+                "n_samples": 650,
+                "accuracy": 0.6338461538461538,
+                "macro_f1": 0.3899472253742745,
+                "macro_precision": 0.4153782125651454,
+                "macro_recall": 0.39392363848721484
+              },
+              "1": {
+                "fold": 1,
+                "n_samples": 639,
+                "accuracy": 0.7323943661971831,
+                "macro_f1": 0.4202530230730861,
+                "macro_precision": 0.41486315826350506,
+                "macro_recall": 0.44435030094132244
+              },
+              "2": {
+                "fold": 2,
+                "n_samples": 647,
+                "accuracy": 0.616692426584235,
+                "macro_f1": 0.4048743905732689,
+                "macro_precision": 0.4251935209979811,
+                "macro_recall": 0.40249714205647386
+              }
+            },
+            "mean_fold_macro_f1": 0.40502487967354317,
+            "sd_fold_macro_f1": 0.015153459300347873,
+            "mean_fold_accuracy": 0.6609776488758573,
+            "sd_fold_accuracy": 0.06244055752841813
+          },
+          "baseline": {
+            "n_samples": 1936,
+            "pooled": {
+              "accuracy": 0.6084710743801653,
+              "macro_f1": 0.3760795951008744,
+              "macro_precision": 0.4405576389885165,
+              "macro_recall": 0.3534290909823923,
+              "per_class": [
+                {
+                  "class_id": 0,
+                  "class_name": "walking",
+                  "precision": 0.6127167630057804,
+                  "recall": 0.5,
+                  "f1": 0.5506493506493506,
+                  "support": 212
+                },
+                {
+                  "class_id": 1,
+                  "class_name": "sitting",
+                  "precision": 0.75,
+                  "recall": 0.6336898395721925,
+                  "f1": 0.6869565217391305,
+                  "support": 374
+                },
+                {
+                  "class_id": 2,
+                  "class_name": "standing",
+                  "precision": 0.7013888888888888,
+                  "recall": 0.7890625,
+                  "f1": 0.7426470588235294,
+                  "support": 896
+                },
+                {
+                  "class_id": 3,
+                  "class_name": "operation",
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 34
+                },
+                {
+                  "class_id": 4,
+                  "class_name": "stoop",
+                  "precision": 0.19444444444444445,
+                  "recall": 0.11475409836065574,
+                  "f1": 0.14432989690721648,
+                  "support": 61
+                },
+                {
+                  "class_id": 5,
+                  "class_name": "lean_against",
+                  "precision": 0.2969187675070028,
+                  "recall": 0.3581081081081081,
+                  "f1": 0.32465543644716693,
+                  "support": 296
+                },
+                {
+                  "class_id": 6,
+                  "class_name": "tumble",
+                  "precision": 0.3023255813953488,
+                  "recall": 0.25,
+                  "f1": 0.2736842105263158,
+                  "support": 52
+                },
+                {
+                  "class_id": 7,
+                  "class_name": "climb_over",
+                  "precision": 0.6666666666666666,
+                  "recall": 0.18181818181818182,
+                  "f1": 0.2857142857142857,
+                  "support": 11
+                }
+              ]
+            },
+            "per_fold": {
+              "0": {
+                "fold": 0,
+                "n_samples": 650,
+                "accuracy": 0.6276923076923077,
+                "macro_f1": 0.3625724633312816,
+                "macro_precision": 0.38274367962067773,
+                "macro_recall": 0.3572737927134021
+              },
+              "1": {
+                "fold": 1,
+                "n_samples": 639,
+                "accuracy": 0.6572769953051644,
+                "macro_f1": 0.4310736373877924,
+                "macro_precision": 0.5814591747099919,
+                "macro_recall": 0.3991470721552599
+              },
+              "2": {
+                "fold": 2,
+                "n_samples": 647,
+                "accuracy": 0.5409582689335394,
+                "macro_f1": 0.3417792151962066,
+                "macro_precision": 0.37073463185104405,
+                "macro_recall": 0.3638464213060987
+              }
+            },
+            "mean_fold_macro_f1": 0.3784751053050936,
+            "sd_fold_macro_f1": 0.046723056138728,
+            "mean_fold_accuracy": 0.6086425239770038,
+            "sd_fold_accuracy": 0.06045396778441539
+          },
+          "gate": {
+            "gate_thresholds": {
+              "mean_fold_macro_f1_gain_pp_min": 2.0,
+              "pooled_macro_f1_gain_pp_min": 2.0,
+              "folds_improved_min": 2,
+              "accuracy_drop_pp_max": 1.0,
+              "rare_class_f1_gain_pp_min": 5.0
+            },
+            "baseline_mean_fold_macro_f1": 0.3784751053050936,
+            "candidate_mean_fold_macro_f1": 0.40502487967354317,
+            "mean_fold_macro_f1_gain_pp": 2.6549774368449572,
+            "pooled_macro_f1_gain_pp": 3.4935138750763928,
+            "pooled_accuracy_delta_pp": 5.216942148760328,
+            "fold_macro_f1_delta_pp": {
+              "0": 2.7374762042992886,
+              "1": -1.0820614314706323,
+              "2": 6.309517537706233
+            },
+            "folds_improved": [
+              0,
+              2
+            ],
+            "n_folds_improved": 2,
+            "per_class_delta": {
+              "walking": {
+                "f1_delta_pp": 9.935064935064942,
+                "recall_delta_pp": 23.584905660377352,
+                "precision_delta_pp": -3.062721076697439,
+                "f1": 0.65,
+                "recall": 0.7358490566037735,
+                "support": 212
+              },
+              "sitting": {
+                "f1_delta_pp": 8.396254547623306,
+                "recall_delta_pp": 11.764705882352944,
+                "precision_delta_pp": 4.154929577464783,
+                "f1": 0.7709190672153635,
+                "recall": 0.7513368983957219,
+                "support": 374
+              },
+              "standing": {
+                "f1_delta_pp": 2.124947392275567,
+                "recall_delta_pp": -1.4508928571428603,
+                "precision_delta_pp": 5.213988418385817,
+                "f1": 0.7638965327462851,
+                "recall": 0.7745535714285714,
+                "support": 896
+              },
+              "operation": {
+                "f1_delta_pp": 0.0,
+                "recall_delta_pp": 0.0,
+                "precision_delta_pp": 0.0,
+                "f1": 0.0,
+                "recall": 0.0,
+                "support": 34
+              },
+              "stoop": {
+                "f1_delta_pp": 9.096422073984234,
+                "recall_delta_pp": 8.19672131147541,
+                "precision_delta_pp": 9.823848238482382,
+                "f1": 0.23529411764705882,
+                "recall": 0.19672131147540983,
+                "support": 61
+              },
+              "lean_against": {
+                "f1_delta_pp": 7.807493897945422,
+                "recall_delta_pp": 4.054054054054052,
+                "precision_delta_pp": 10.99777842171351,
+                "f1": 0.40273037542662116,
+                "recall": 0.39864864864864863,
+                "support": 296
+              },
+              "tumble": {
+                "f1_delta_pp": 8.048245614035087,
+                "recall_delta_pp": 7.6923076923076925,
+                "precision_delta_pp": 8.403805496828753,
+                "f1": 0.3541666666666667,
+                "recall": 0.3269230769230769,
+                "support": 52
+              },
+              "climb_over": {
+                "f1_delta_pp": -17.46031746031746,
+                "recall_delta_pp": -9.090909090909092,
+                "precision_delta_pp": -52.38095238095237,
+                "f1": 0.1111111111111111,
+                "recall": 0.09090909090909091,
+                "support": 11
+              }
+            },
+            "rare_classes_improved": [
+              "tumble"
+            ],
+            "criteria": {
+              "mean_fold_macro_f1_gain_pp_ge_2": true,
+              "pooled_macro_f1_gain_pp_ge_2": true,
+              "at_least_2_of_3_folds_improved": true,
+              "accuracy_drop_pp_le_1": true,
+              "at_least_one_rare_class_clearly_improved": true
+            },
+            "gate_pass": true,
+            "note": "gate = mean-fold macro-F1 +2pp AND pooled macro-F1 +2pp (dual aggregate), >=2/3 folds positive, pooled Acc drop <=1pp, and >=1 rare class F1 +5pp with recall up. seed42 screen only; final 3-seed mean must pass the same gate after 43/44.",
+            "comparison": "candidate = D97-trained AUG on the 1936 C0 baseline windows; baseline = original C0-trained AUG seed42 OOF on the same windows (same folds; candidate subset aligned to baseline order by window name)"
+          }
+        },
+        "43": {
+          "candidate": {
+            "n_samples": 1936,
+            "pooled": {
+              "accuracy": 0.6503099173553719,
+              "macro_f1": 0.41342581309695103,
+              "macro_precision": 0.42839279424101195,
+              "macro_recall": 0.4069554356043014,
+              "per_class": [
+                {
+                  "class_id": 0,
+                  "class_name": "walking",
+                  "precision": 0.592274678111588,
+                  "recall": 0.6509433962264151,
+                  "f1": 0.6202247191011236,
+                  "support": 212
+                },
+                {
+                  "class_id": 1,
+                  "class_name": "sitting",
+                  "precision": 0.8549382716049383,
+                  "recall": 0.7406417112299465,
+                  "f1": 0.7936962750716332,
+                  "support": 374
+                },
+                {
+                  "class_id": 2,
+                  "class_name": "standing",
+                  "precision": 0.7464324917672887,
+                  "recall": 0.7589285714285714,
+                  "f1": 0.7526286662977311,
+                  "support": 896
+                },
+                {
+                  "class_id": 3,
+                  "class_name": "operation",
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 34
+                },
+                {
+                  "class_id": 4,
+                  "class_name": "stoop",
+                  "precision": 0.3230769230769231,
+                  "recall": 0.3442622950819672,
+                  "f1": 0.3333333333333333,
+                  "support": 61
+                },
+                {
+                  "class_id": 5,
+                  "class_name": "lean_against",
+                  "precision": 0.38011695906432746,
+                  "recall": 0.4391891891891892,
+                  "f1": 0.40752351097178685,
+                  "support": 296
+                },
+                {
+                  "class_id": 6,
+                  "class_name": "tumble",
+                  "precision": 0.36363636363636365,
+                  "recall": 0.23076923076923078,
+                  "f1": 0.2823529411764706,
+                  "support": 52
+                },
+                {
+                  "class_id": 7,
+                  "class_name": "climb_over",
+                  "precision": 0.16666666666666666,
+                  "recall": 0.09090909090909091,
+                  "f1": 0.11764705882352941,
+                  "support": 11
+                }
+              ]
+            },
+            "per_fold": {
+              "0": {
+                "fold": 0,
+                "n_samples": 650,
+                "accuracy": 0.6307692307692307,
+                "macro_f1": 0.39702191447265966,
+                "macro_precision": 0.43814613262643154,
+                "macro_recall": 0.4006340694600625
+              },
+              "1": {
+                "fold": 1,
+                "n_samples": 639,
+                "accuracy": 0.6979655712050078,
+                "macro_f1": 0.43474704904153183,
+                "macro_precision": 0.4530924304938027,
+                "macro_recall": 0.4526138521127279
+              },
+              "2": {
+                "fold": 2,
+                "n_samples": 647,
+                "accuracy": 0.6228748068006182,
+                "macro_f1": 0.3852946536196917,
+                "macro_precision": 0.3776073292822149,
+                "macro_recall": 0.41166241125918546
+              }
+            },
+            "mean_fold_macro_f1": 0.40568787237796106,
+            "sd_fold_macro_f1": 0.025840065267948745,
+            "mean_fold_accuracy": 0.6505365362582856,
+            "sd_fold_accuracy": 0.041263973383959256
+          },
+          "baseline": {
+            "n_samples": 1936,
+            "pooled": {
+              "accuracy": 0.6022727272727273,
+              "macro_f1": 0.36908099084945917,
+              "macro_precision": 0.3749166154096554,
+              "macro_recall": 0.37645985277022087,
+              "per_class": [
+                {
+                  "class_id": 0,
+                  "class_name": "walking",
+                  "precision": 0.4788732394366197,
+                  "recall": 0.4811320754716981,
+                  "f1": 0.48,
+                  "support": 212
+                },
+                {
+                  "class_id": 1,
+                  "class_name": "sitting",
+                  "precision": 0.7716763005780347,
+                  "recall": 0.713903743315508,
+                  "f1": 0.7416666666666667,
+                  "support": 374
+                },
+                {
+                  "class_id": 2,
+                  "class_name": "standing",
+                  "precision": 0.7070063694267515,
+                  "recall": 0.7433035714285714,
+                  "f1": 0.7247007616974973,
+                  "support": 896
+                },
+                {
+                  "class_id": 3,
+                  "class_name": "operation",
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 34
+                },
+                {
+                  "class_id": 4,
+                  "class_name": "stoop",
+                  "precision": 0.20588235294117646,
+                  "recall": 0.11475409836065574,
+                  "f1": 0.14736842105263157,
+                  "support": 61
+                },
+                {
+                  "class_id": 5,
+                  "class_name": "lean_against",
+                  "precision": 0.3535714285714286,
+                  "recall": 0.3344594594594595,
+                  "f1": 0.34375,
+                  "support": 296
+                },
+                {
+                  "class_id": 6,
+                  "class_name": "tumble",
+                  "precision": 0.23232323232323232,
+                  "recall": 0.4423076923076923,
+                  "f1": 0.304635761589404,
+                  "support": 52
+                },
+                {
+                  "class_id": 7,
+                  "class_name": "climb_over",
+                  "precision": 0.25,
+                  "recall": 0.18181818181818182,
+                  "f1": 0.21052631578947367,
+                  "support": 11
+                }
+              ]
+            },
+            "per_fold": {
+              "0": {
+                "fold": 0,
+                "n_samples": 650,
+                "accuracy": 0.5707692307692308,
+                "macro_f1": 0.3511862328164219,
+                "macro_precision": 0.39318375226762414,
+                "macro_recall": 0.3481676676976825
+              },
+              "1": {
+                "fold": 1,
+                "n_samples": 639,
+                "accuracy": 0.672926447574335,
+                "macro_f1": 0.4232071825748769,
+                "macro_precision": 0.4433111658373155,
+                "macro_recall": 0.4218925554514459
+              },
+              "2": {
+                "fold": 2,
+                "n_samples": 647,
+                "accuracy": 0.5641421947449768,
+                "macro_f1": 0.3311792498833288,
+                "macro_precision": 0.32055801947007057,
+                "macro_recall": 0.41790753681594695
+              }
+            },
+            "mean_fold_macro_f1": 0.3685242217582092,
+            "sd_fold_macro_f1": 0.04840185424422477,
+            "mean_fold_accuracy": 0.6026126243628475,
+            "sd_fold_accuracy": 0.06098364291003711
+          },
+          "gate": {
+            "gate_thresholds": {
+              "mean_fold_macro_f1_gain_pp_min": 2.0,
+              "pooled_macro_f1_gain_pp_min": 2.0,
+              "folds_improved_min": 2,
+              "accuracy_drop_pp_max": 1.0,
+              "rare_class_f1_gain_pp_min": 5.0
+            },
+            "baseline_mean_fold_macro_f1": 0.3685242217582092,
+            "candidate_mean_fold_macro_f1": 0.40568787237796106,
+            "mean_fold_macro_f1_gain_pp": 3.7163650619751856,
+            "pooled_macro_f1_gain_pp": 4.434482224749186,
+            "pooled_accuracy_delta_pp": 4.803719008264462,
+            "fold_macro_f1_delta_pp": {
+              "0": 4.583568165623775,
+              "1": 1.1539866466654947,
+              "2": 5.411540373636287
+            },
+            "folds_improved": [
+              0,
+              1,
+              2
+            ],
+            "n_folds_improved": 3,
+            "per_class_delta": {
+              "walking": {
+                "f1_delta_pp": 14.022471910112365,
+                "recall_delta_pp": 16.981132075471695,
+                "precision_delta_pp": 11.340143867496828,
+                "f1": 0.6202247191011236,
+                "recall": 0.6509433962264151,
+                "support": 212
+              },
+              "sitting": {
+                "f1_delta_pp": 5.202960840496651,
+                "recall_delta_pp": 2.67379679144385,
+                "precision_delta_pp": 8.326197102690358,
+                "f1": 0.7936962750716332,
+                "recall": 0.7406417112299465,
+                "support": 374
+              },
+              "standing": {
+                "f1_delta_pp": 2.7927904600233755,
+                "recall_delta_pp": 1.5625,
+                "precision_delta_pp": 3.9426122340537106,
+                "f1": 0.7526286662977311,
+                "recall": 0.7589285714285714,
+                "support": 896
+              },
+              "operation": {
+                "f1_delta_pp": 0.0,
+                "recall_delta_pp": 0.0,
+                "precision_delta_pp": 0.0,
+                "f1": 0.0,
+                "recall": 0.0,
+                "support": 34
+              },
+              "stoop": {
+                "f1_delta_pp": 18.596491228070175,
+                "recall_delta_pp": 22.950819672131146,
+                "precision_delta_pp": 11.719457013574663,
+                "f1": 0.3333333333333333,
+                "recall": 0.3442622950819672,
+                "support": 61
+              },
+              "lean_against": {
+                "f1_delta_pp": 6.3773510971786855,
+                "recall_delta_pp": 10.472972972972972,
+                "precision_delta_pp": 2.6545530492898872,
+                "f1": 0.40752351097178685,
+                "recall": 0.4391891891891892,
+                "support": 296
+              },
+              "tumble": {
+                "f1_delta_pp": -2.228282041293339,
+                "recall_delta_pp": -21.15384615384615,
+                "precision_delta_pp": 13.131313131313133,
+                "f1": 0.2823529411764706,
+                "recall": 0.23076923076923078,
+                "support": 52
+              },
+              "climb_over": {
+                "f1_delta_pp": -9.287925696594426,
+                "recall_delta_pp": -9.090909090909092,
+                "precision_delta_pp": -8.333333333333334,
+                "f1": 0.11764705882352941,
+                "recall": 0.09090909090909091,
+                "support": 11
+              }
+            },
+            "rare_classes_improved": [],
+            "criteria": {
+              "mean_fold_macro_f1_gain_pp_ge_2": true,
+              "pooled_macro_f1_gain_pp_ge_2": true,
+              "at_least_2_of_3_folds_improved": true,
+              "accuracy_drop_pp_le_1": true,
+              "at_least_one_rare_class_clearly_improved": false
+            },
+            "gate_pass": false,
+            "note": "gate = mean-fold macro-F1 +2pp AND pooled macro-F1 +2pp (dual aggregate), >=2/3 folds positive, pooled Acc drop <=1pp, and >=1 rare class F1 +5pp with recall up. seed42 screen only; final 3-seed mean must pass the same gate after 43/44.",
+            "comparison": "candidate = D97-trained AUG on the 1936 C0 baseline windows; baseline = original C0-trained AUG seed43 OOF on the same windows (same folds; candidate subset aligned to baseline order by window name)"
+          }
+        },
+        "44": {
+          "candidate": {
+            "n_samples": 1936,
+            "pooled": {
+              "accuracy": 0.6415289256198347,
+              "macro_f1": 0.3931699604585388,
+              "macro_precision": 0.40380602659672316,
+              "macro_recall": 0.3883823787690812,
+              "per_class": [
+                {
+                  "class_id": 0,
+                  "class_name": "walking",
+                  "precision": 0.5577689243027888,
+                  "recall": 0.660377358490566,
+                  "f1": 0.6047516198704104,
+                  "support": 212
+                },
+                {
+                  "class_id": 1,
+                  "class_name": "sitting",
+                  "precision": 0.8114285714285714,
+                  "recall": 0.7593582887700535,
+                  "f1": 0.7845303867403315,
+                  "support": 374
+                },
+                {
+                  "class_id": 2,
+                  "class_name": "standing",
+                  "precision": 0.749438202247191,
+                  "recall": 0.7444196428571429,
+                  "f1": 0.7469204927211646,
+                  "support": 896
+                },
+                {
+                  "class_id": 3,
+                  "class_name": "operation",
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 34
+                },
+                {
+                  "class_id": 4,
+                  "class_name": "stoop",
+                  "precision": 0.391304347826087,
+                  "recall": 0.29508196721311475,
+                  "f1": 0.3364485981308411,
+                  "support": 61
+                },
+                {
+                  "class_id": 5,
+                  "class_name": "lean_against",
+                  "precision": 0.43103448275862066,
+                  "recall": 0.4222972972972973,
+                  "f1": 0.42662116040955633,
+                  "support": 296
+                },
+                {
+                  "class_id": 6,
+                  "class_name": "tumble",
+                  "precision": 0.12280701754385964,
+                  "recall": 0.1346153846153846,
+                  "f1": 0.12844036697247707,
+                  "support": 52
+                },
+                {
+                  "class_id": 7,
+                  "class_name": "climb_over",
+                  "precision": 0.16666666666666666,
+                  "recall": 0.09090909090909091,
+                  "f1": 0.11764705882352941,
+                  "support": 11
+                }
+              ]
+            },
+            "per_fold": {
+              "0": {
+                "fold": 0,
+                "n_samples": 650,
+                "accuracy": 0.6430769230769231,
+                "macro_f1": 0.3598906575280833,
+                "macro_precision": 0.41869289397615406,
+                "macro_recall": 0.38094930933240084
+              },
+              "1": {
+                "fold": 1,
+                "n_samples": 639,
+                "accuracy": 0.6948356807511737,
+                "macro_f1": 0.40100145595595693,
+                "macro_precision": 0.4214813996050191,
+                "macro_recall": 0.38819891765426334
+              },
+              "2": {
+                "fold": 2,
+                "n_samples": 647,
+                "accuracy": 0.5873261205564142,
+                "macro_f1": 0.4193884447438775,
+                "macro_precision": 0.5272160777332625,
+                "macro_recall": 0.4371154194022857
+              }
+            },
+            "mean_fold_macro_f1": 0.3934268527426393,
+            "sd_fold_macro_f1": 0.030463545940572684,
+            "mean_fold_accuracy": 0.6417462414615037,
+            "sd_fold_accuracy": 0.05376713139538754
+          },
+          "baseline": {
+            "n_samples": 1936,
+            "pooled": {
+              "accuracy": 0.6301652892561983,
+              "macro_f1": 0.39414281716975386,
+              "macro_precision": 0.3929354675957921,
+              "macro_recall": 0.40542473212940683,
+              "per_class": [
+                {
+                  "class_id": 0,
+                  "class_name": "walking",
+                  "precision": 0.5492957746478874,
+                  "recall": 0.5518867924528302,
+                  "f1": 0.5505882352941176,
+                  "support": 212
+                },
+                {
+                  "class_id": 1,
+                  "class_name": "sitting",
+                  "precision": 0.8081761006289309,
+                  "recall": 0.6871657754010695,
+                  "f1": 0.7427745664739884,
+                  "support": 374
+                },
+                {
+                  "class_id": 2,
+                  "class_name": "standing",
+                  "precision": 0.7068273092369478,
+                  "recall": 0.7857142857142857,
+                  "f1": 0.7441860465116279,
+                  "support": 896
+                },
+                {
+                  "class_id": 3,
+                  "class_name": "operation",
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 34
+                },
+                {
+                  "class_id": 4,
+                  "class_name": "stoop",
+                  "precision": 0.18181818181818182,
+                  "recall": 0.13114754098360656,
+                  "f1": 0.1523809523809524,
+                  "support": 61
+                },
+                {
+                  "class_id": 5,
+                  "class_name": "lean_against",
+                  "precision": 0.40234375,
+                  "recall": 0.34797297297297297,
+                  "f1": 0.37318840579710144,
+                  "support": 296
+                },
+                {
+                  "class_id": 6,
+                  "class_name": "tumble",
+                  "precision": 0.3411764705882353,
+                  "recall": 0.5576923076923077,
+                  "f1": 0.4233576642335766,
+                  "support": 52
+                },
+                {
+                  "class_id": 7,
+                  "class_name": "climb_over",
+                  "precision": 0.15384615384615385,
+                  "recall": 0.18181818181818182,
+                  "f1": 0.16666666666666666,
+                  "support": 11
+                }
+              ]
+            },
+            "per_fold": {
+              "0": {
+                "fold": 0,
+                "n_samples": 650,
+                "accuracy": 0.6184615384615385,
+                "macro_f1": 0.3682223202472963,
+                "macro_precision": 0.36554451820343115,
+                "macro_recall": 0.38315941410893106
+              },
+              "1": {
+                "fold": 1,
+                "n_samples": 639,
+                "accuracy": 0.6964006259780907,
+                "macro_f1": 0.45164146485123574,
+                "macro_precision": 0.4533359209316802,
+                "macro_recall": 0.4566940512614669
+              },
+              "2": {
+                "fold": 2,
+                "n_samples": 647,
+                "accuracy": 0.5765069551777434,
+                "macro_f1": 0.35695672471082107,
+                "macro_precision": 0.3596736205392872,
+                "macro_recall": 0.40031628279036113
+              }
+            },
+            "mean_fold_macro_f1": 0.3922735032697844,
+            "sd_fold_macro_f1": 0.051721799634683804,
+            "mean_fold_accuracy": 0.6304563732057908,
+            "sd_fold_accuracy": 0.06084020151102358
+          },
+          "gate": {
+            "gate_thresholds": {
+              "mean_fold_macro_f1_gain_pp_min": 2.0,
+              "pooled_macro_f1_gain_pp_min": 2.0,
+              "folds_improved_min": 2,
+              "accuracy_drop_pp_max": 1.0,
+              "rare_class_f1_gain_pp_min": 5.0
+            },
+            "baseline_mean_fold_macro_f1": 0.3922735032697844,
+            "candidate_mean_fold_macro_f1": 0.3934268527426393,
+            "mean_fold_macro_f1_gain_pp": 0.11533494728548921,
+            "pooled_macro_f1_gain_pp": -0.09728567112150532,
+            "pooled_accuracy_delta_pp": 1.1363636363636354,
+            "fold_macro_f1_delta_pp": {
+              "0": -0.8331662719212984,
+              "1": -5.064000889527881,
+              "2": 6.2431720033056415
+            },
+            "folds_improved": [
+              2
+            ],
+            "n_folds_improved": 1,
+            "per_class_delta": {
+              "walking": {
+                "f1_delta_pp": 5.416338457629277,
+                "recall_delta_pp": 10.849056603773576,
+                "precision_delta_pp": 0.8473149654901424,
+                "f1": 0.6047516198704104,
+                "recall": 0.660377358490566,
+                "support": 212
+              },
+              "sitting": {
+                "f1_delta_pp": 4.175582026634306,
+                "recall_delta_pp": 7.219251336898402,
+                "precision_delta_pp": 0.3252470799640528,
+                "f1": 0.7845303867403315,
+                "recall": 0.7593582887700535,
+                "support": 374
+              },
+              "standing": {
+                "f1_delta_pp": 0.27344462095366673,
+                "recall_delta_pp": -4.129464285714279,
+                "precision_delta_pp": 4.261089301024324,
+                "f1": 0.7469204927211646,
+                "recall": 0.7444196428571429,
+                "support": 896
+              },
+              "operation": {
+                "f1_delta_pp": 0.0,
+                "recall_delta_pp": 0.0,
+                "precision_delta_pp": 0.0,
+                "f1": 0.0,
+                "recall": 0.0,
+                "support": 34
+              },
+              "stoop": {
+                "f1_delta_pp": 18.40676457498887,
+                "recall_delta_pp": 16.39344262295082,
+                "precision_delta_pp": 20.948616600790515,
+                "f1": 0.3364485981308411,
+                "recall": 0.29508196721311475,
+                "support": 61
+              },
+              "lean_against": {
+                "f1_delta_pp": 5.343275461245489,
+                "recall_delta_pp": 7.432432432432434,
+                "precision_delta_pp": 2.8690732758620663,
+                "f1": 0.42662116040955633,
+                "recall": 0.4222972972972973,
+                "support": 296
+              },
+              "tumble": {
+                "f1_delta_pp": -29.491729726109956,
+                "recall_delta_pp": -42.307692307692314,
+                "precision_delta_pp": -21.836945304437567,
+                "f1": 0.12844036697247707,
+                "recall": 0.1346153846153846,
+                "support": 52
+              },
+              "climb_over": {
+                "f1_delta_pp": -4.901960784313725,
+                "recall_delta_pp": -9.090909090909092,
+                "precision_delta_pp": 1.2820512820512802,
+                "f1": 0.11764705882352941,
+                "recall": 0.09090909090909091,
+                "support": 11
+              }
+            },
+            "rare_classes_improved": [],
+            "criteria": {
+              "mean_fold_macro_f1_gain_pp_ge_2": false,
+              "pooled_macro_f1_gain_pp_ge_2": false,
+              "at_least_2_of_3_folds_improved": false,
+              "accuracy_drop_pp_le_1": true,
+              "at_least_one_rare_class_clearly_improved": false
+            },
+            "gate_pass": false,
+            "note": "gate = mean-fold macro-F1 +2pp AND pooled macro-F1 +2pp (dual aggregate), >=2/3 folds positive, pooled Acc drop <=1pp, and >=1 rare class F1 +5pp with recall up. seed42 screen only; final 3-seed mean must pass the same gate after 43/44.",
+            "comparison": "candidate = D97-trained AUG on the 1936 C0 baseline windows; baseline = original C0-trained AUG seed44 OOF on the same windows (same folds; candidate subset aligned to baseline order by window name)"
+          }
+        }
+      },
+      "seed_mean_candidate": {
+        "schema": "v2-oof-metrics-v1-seed-mean-pseudo-summary",
+        "label": "candidate_seed_mean",
+        "n_seeds": 3,
+        "n_samples": 1936,
+        "class_names": [
+          "walking",
+          "sitting",
+          "standing",
+          "operation",
+          "stoop",
+          "lean_against",
+          "tumble",
+          "climb_over"
+        ],
+        "pooled": {
+          "n_samples": 1936,
+          "accuracy": 0.6508264462809917,
+          "macro_f1": 0.4058701691357094,
+          "macro_precision": 0.41723160189842784,
+          "macro_recall": 0.40156850705713976,
+          "per_class": [
+            {
+              "class_id": 0,
+              "class_name": "walking",
+              "precision": 0.5773777182177277,
+              "recall": 0.6823899371069183,
+              "f1": 0.6249921129905114,
+              "support": 212
+            },
+            {
+              "class_id": 1,
+              "class_name": "sitting",
+              "precision": 0.8193053796027191,
+              "recall": 0.750445632798574,
+              "f1": 0.7830485763424427,
+              "support": 374
+            },
+            {
+              "class_id": 2,
+              "class_name": "standing",
+              "precision": 0.7497998223624088,
+              "recall": 0.7593005952380952,
+              "f1": 0.7544818972550602,
+              "support": 896
+            },
+            {
+              "class_id": 3,
+              "class_name": "operation",
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 34
+            },
+            {
+              "class_id": 4,
+              "class_name": "stoop",
+              "precision": 0.33568806591075945,
+              "recall": 0.2786885245901639,
+              "f1": 0.3016920163704111,
+              "support": 61
+            },
+            {
+              "class_id": 5,
+              "class_name": "lean_against",
+              "precision": 0.4060159978490287,
+              "recall": 0.42004504504504503,
+              "f1": 0.41229168226932145,
+              "support": 296
+            },
+            {
+              "class_id": 6,
+              "class_name": "tumble",
+              "precision": 0.2909356725146199,
+              "recall": 0.23076923076923075,
+              "f1": 0.25498665827187145,
+              "support": 52
+            },
+            {
+              "class_id": 7,
+              "class_name": "climb_over",
+              "precision": 0.15873015873015872,
+              "recall": 0.0909090909090909,
+              "f1": 0.11546840958605664,
+              "support": 11
+            }
+          ]
+        },
+        "per_fold": {
+          "0": {
+            "fold": 0,
+            "n_samples": 650,
+            "accuracy": 0.6358974358974359,
+            "macro_f1": 0.3822865991250058,
+            "macro_precision": 0.4240724130559103,
+            "macro_recall": 0.3918356724265594
+          },
+          "1": {
+            "fold": 1,
+            "n_samples": 639,
+            "accuracy": 0.7083985393844549,
+            "macro_f1": 0.41866717602352493,
+            "macro_precision": 0.42981232945410897,
+            "macro_recall": 0.42838769023610457
+          },
+          "2": {
+            "fold": 2,
+            "n_samples": 647,
+            "accuracy": 0.6089644513137559,
+            "macro_f1": 0.4031858296456126,
+            "macro_precision": 0.4433389760044862,
+            "macro_recall": 0.4170916575726484
+          }
+        },
+        "fold_ids": [
+          0,
+          1,
+          2
+        ],
+        "mean_fold_macro_f1": 0.4013798682647145,
+        "sd_fold_macro_f1": 0.023819023502956435,
+        "mean_fold_accuracy": 0.6510868088652155,
+        "sd_fold_accuracy": 0.052490554102588315,
+        "note": "Pseudo-summary of the seed-mean metric profile: pooled metrics are means of per-seed pooled OOF metrics; per-fold metrics are means across seeds; not a pooled-predictions OOF."
+      },
+      "seed_mean_baseline": {
+        "schema": "v2-oof-metrics-v1-seed-mean-pseudo-summary",
+        "label": "baseline_seed_mean",
+        "n_seeds": 3,
+        "n_samples": 1936,
+        "class_names": [
+          "walking",
+          "sitting",
+          "standing",
+          "operation",
+          "stoop",
+          "lean_against",
+          "tumble",
+          "climb_over"
+        ],
+        "pooled": {
+          "n_samples": 1936,
+          "accuracy": 0.6136363636363636,
+          "macro_f1": 0.37976780104002916,
+          "macro_precision": 0.40280324066465467,
+          "macro_recall": 0.3784378919606733,
+          "per_class": [
+            {
+              "class_id": 0,
+              "class_name": "walking",
+              "precision": 0.5469619256967625,
+              "recall": 0.5110062893081762,
+              "f1": 0.5270791953144894,
+              "support": 212
+            },
+            {
+              "class_id": 1,
+              "class_name": "sitting",
+              "precision": 0.7766174670689886,
+              "recall": 0.67825311942959,
+              "f1": 0.7237992516265952,
+              "support": 374
+            },
+            {
+              "class_id": 2,
+              "class_name": "standing",
+              "precision": 0.7050741891841961,
+              "recall": 0.7726934523809524,
+              "f1": 0.7371779556775516,
+              "support": 896
+            },
+            {
+              "class_id": 3,
+              "class_name": "operation",
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 34
+            },
+            {
+              "class_id": 4,
+              "class_name": "stoop",
+              "precision": 0.19404832640126757,
+              "recall": 0.12021857923497269,
+              "f1": 0.14802642344693348,
+              "support": 61
+            },
+            {
+              "class_id": 5,
+              "class_name": "lean_against",
+              "precision": 0.35094464869281045,
+              "recall": 0.34684684684684686,
+              "f1": 0.3471979474147561,
+              "support": 296
+            },
+            {
+              "class_id": 6,
+              "class_name": "tumble",
+              "precision": 0.2919417614356055,
+              "recall": 0.4166666666666667,
+              "f1": 0.33389254544976543,
+              "support": 52
+            },
+            {
+              "class_id": 7,
+              "class_name": "climb_over",
+              "precision": 0.35683760683760685,
+              "recall": 0.1818181818181818,
+              "f1": 0.220969089390142,
+              "support": 11
+            }
+          ]
+        },
+        "per_fold": {
+          "0": {
+            "fold": 0,
+            "n_samples": 650,
+            "accuracy": 0.6056410256410256,
+            "macro_f1": 0.3606603387983333,
+            "macro_precision": 0.38049065003057764,
+            "macro_recall": 0.3628669581733385
+          },
+          "1": {
+            "fold": 1,
+            "n_samples": 639,
+            "accuracy": 0.6755346896191967,
+            "macro_f1": 0.43530742827130164,
+            "macro_precision": 0.49270208715966257,
+            "macro_recall": 0.42591122628939093
+          },
+          "2": {
+            "fold": 2,
+            "n_samples": 647,
+            "accuracy": 0.5605358062854199,
+            "macro_f1": 0.34330506326345217,
+            "macro_precision": 0.3503220906201339,
+            "macro_recall": 0.39402341363746896
+          }
+        },
+        "fold_ids": [
+          0,
+          1,
+          2
+        ],
+        "mean_fold_macro_f1": 0.3797576101110291,
+        "sd_fold_macro_f1": 0.048948903339212195,
+        "mean_fold_accuracy": 0.6139038405152141,
+        "sd_fold_accuracy": 0.06075927073515869,
+        "note": "Pseudo-summary of the seed-mean metric profile: pooled metrics are means of per-seed pooled OOF metrics; per-fold metrics are means across seeds; not a pooled-predictions OOF."
+      },
+      "gate_3seed_mean": {
+        "gate_thresholds": {
+          "mean_fold_macro_f1_gain_pp_min": 2.0,
+          "pooled_macro_f1_gain_pp_min": 2.0,
+          "folds_improved_min": 2,
+          "accuracy_drop_pp_max": 1.0,
+          "rare_class_f1_gain_pp_min": 5.0
+        },
+        "baseline_mean_fold_macro_f1": 0.3797576101110291,
+        "candidate_mean_fold_macro_f1": 0.4013798682647145,
+        "mean_fold_macro_f1_gain_pp": 2.16222581536854,
+        "pooled_macro_f1_gain_pp": 2.610236809568023,
+        "pooled_accuracy_delta_pp": 3.7190082644628086,
+        "fold_macro_f1_delta_pp": {
+          "0": 2.1626260326672475,
+          "1": -1.664025224777671,
+          "2": 5.988076638216045
+        },
+        "folds_improved": [
+          0,
+          2
+        ],
+        "n_folds_improved": 2,
+        "per_class_delta": {
+          "walking": {
+            "f1_delta_pp": 9.791291767602194,
+            "recall_delta_pp": 17.138364779874216,
+            "precision_delta_pp": 3.0415792520965157,
+            "f1": 0.6249921129905114,
+            "recall": 0.6823899371069183,
+            "support": 212
+          },
+          "sitting": {
+            "f1_delta_pp": 5.924932471584754,
+            "recall_delta_pp": 7.219251336898402,
+            "precision_delta_pp": 4.26879125337305,
+            "f1": 0.7830485763424427,
+            "recall": 0.750445632798574,
+            "support": 374
+          },
+          "standing": {
+            "f1_delta_pp": 1.7303941577508586,
+            "recall_delta_pp": -1.3392857142857206,
+            "precision_delta_pp": 4.472563317821276,
+            "f1": 0.7544818972550602,
+            "recall": 0.7593005952380952,
+            "support": 896
+          },
+          "operation": {
+            "f1_delta_pp": 0.0,
+            "recall_delta_pp": 0.0,
+            "precision_delta_pp": 0.0,
+            "f1": 0.0,
+            "recall": 0.0,
+            "support": 34
+          },
+          "stoop": {
+            "f1_delta_pp": 15.366559292347763,
+            "recall_delta_pp": 15.846994535519121,
+            "precision_delta_pp": 14.163973950949188,
+            "f1": 0.3016920163704111,
+            "recall": 0.2786885245901639,
+            "support": 61
+          },
+          "lean_against": {
+            "f1_delta_pp": 6.509373485456532,
+            "recall_delta_pp": 7.319819819819817,
+            "precision_delta_pp": 5.507134915621825,
+            "f1": 0.41229168226932145,
+            "recall": 0.42004504504504503,
+            "support": 296
+          },
+          "tumble": {
+            "f1_delta_pp": -7.890588717789399,
+            "recall_delta_pp": -18.589743589743595,
+            "precision_delta_pp": -0.10060889209856372,
+            "f1": 0.25498665827187145,
+            "recall": 0.23076923076923075,
+            "support": 52
+          },
+          "climb_over": {
+            "f1_delta_pp": -10.550067980408537,
+            "recall_delta_pp": -9.09090909090909,
+            "precision_delta_pp": -19.81074481074481,
+            "f1": 0.11546840958605664,
+            "recall": 0.0909090909090909,
+            "support": 11
+          }
+        },
+        "rare_classes_improved": [],
+        "criteria": {
+          "mean_fold_macro_f1_gain_pp_ge_2": true,
+          "pooled_macro_f1_gain_pp_ge_2": true,
+          "at_least_2_of_3_folds_improved": true,
+          "accuracy_drop_pp_le_1": true,
+          "at_least_one_rare_class_clearly_improved": false
+        },
+        "gate_pass": false,
+        "note": "3-seed mean gate: mean of per-seed mean-fold/pooled gains, mean of per-seed per-fold deltas, mean of per-seed pooled accuracy delta, mean of per-seed pooled per-class F1/recall deltas."
+      },
+      "seed42_screen_passed": true,
+      "gate_3seed_pass": false,
+      "promoted": false,
+      "seed_mean_sd": {
+        "candidate": {
+          "pooled_accuracy": {
+            "mean": 0.6508264462809917,
+            "sd": 0.009566249575130277,
+            "n": 3
+          },
+          "pooled_macro_f1": {
+            "mean": 0.4058701691357094,
+            "sd": 0.011064574149715557,
+            "n": 3
+          },
+          "pooled_macro_precision": {
+            "mean": 0.41723160189842784,
+            "sd": 0.012448809518894889,
+            "n": 3
+          },
+          "pooled_macro_recall": {
+            "mean": 0.40156850705713976,
+            "sd": 0.011483041735528285,
+            "n": 3
+          },
+          "mean_fold_macro_f1": {
+            "mean": 0.4013798682647145,
+            "sd": 0.006895486331819164,
+            "n": 3
+          },
+          "mean_fold_accuracy": {
+            "mean": 0.6510868088652155,
+            "sd": 0.009627505270871922,
+            "n": 3
+          },
+          "sd_fold_macro_f1": {
+            "mean": 0.023819023502956435,
+            "sd": 0.007852588464619802,
+            "n": 3
+          },
+          "sd_fold_accuracy": {
+            "mean": 0.052490554102588315,
+            "sd": 0.010645852065250799,
+            "n": 3
+          }
+        },
+        "baseline": {
+          "pooled_accuracy": {
+            "mean": 0.6136363636363636,
+            "sd": 0.014646122808634074,
+            "n": 3
+          },
+          "pooled_macro_f1": {
+            "mean": 0.37976780104002916,
+            "sd": 0.012931586596948036,
+            "n": 3
+          },
+          "pooled_macro_precision": {
+            "mean": 0.40280324066465467,
+            "sd": 0.0339148301355628,
+            "n": 3
+          },
+          "pooled_macro_recall": {
+            "mean": 0.3784378919606733,
+            "sd": 0.0260541964729581,
+            "n": 3
+          },
+          "mean_fold_macro_f1": {
+            "mean": 0.3797576101110291,
+            "sd": 0.011926470853188188,
+            "n": 3
+          },
+          "mean_fold_accuracy": {
+            "mean": 0.6139038405152141,
+            "sd": 0.014648538363729712,
+            "n": 3
+          },
+          "sd_fold_macro_f1": {
+            "mean": 0.048948903339212195,
+            "sd": 0.0025438762094164547,
+            "n": 3
+          },
+          "sd_fold_accuracy": {
+            "mean": 0.06075927073515869,
+            "sd": 0.00027395488230211556,
+            "n": 3
+          }
+        },
+        "delta_pp": {
+          "mean_fold_macro_f1_gain_pp": {
+            "mean": 2.162225815368544,
+            "sd": 1.850393901869612,
+            "n": 3
+          },
+          "pooled_macro_f1_gain_pp": {
+            "mean": 2.6102368095680246,
+            "sd": 2.3915191503207485,
+            "n": 3
+          },
+          "pooled_accuracy_delta_pp": {
+            "mean": 3.719008264462808,
+            "sd": 2.2461585645825304,
+            "n": 3
+          }
+        },
+        "per_fold": {
+          "0": {
+            "candidate_macro_f1": {
+              "mean": 0.3822865991250058,
+              "sd": 0.01971538628759974,
+              "n": 3
+            },
+            "baseline_macro_f1": {
+              "mean": 0.3606603387983333,
+              "sd": 0.00867751311783659,
+              "n": 3
+            },
+            "delta_macro_f1_pp": {
+              "mean": 2.162626032667255,
+              "sd": 2.7537415513425945,
+              "n": 3
+            },
+            "candidate_accuracy": {
+              "mean": 0.6358974358974359,
+              "sd": 0.006405126152203509,
+              "n": 3
+            },
+            "baseline_accuracy": {
+              "mean": 0.6056410256410256,
+              "sd": 0.03055050463303891,
+              "n": 3
+            }
+          },
+          "1": {
+            "candidate_macro_f1": {
+              "mean": 0.41866717602352493,
+              "sd": 0.016928598474851703,
+              "n": 3
+            },
+            "baseline_macro_f1": {
+              "mean": 0.43530742827130164,
+              "sd": 0.014682330914295539,
+              "n": 3
+            },
+            "delta_macro_f1_pp": {
+              "mean": -1.6640252247776728,
+              "sd": 3.149579915259221,
+              "n": 3
+            },
+            "candidate_accuracy": {
+              "mean": 0.7083985393844549,
+              "sd": 0.02083983761652393,
+              "n": 3
+            },
+            "baseline_accuracy": {
+              "mean": 0.6755346896191967,
+              "sd": 0.01969179560581828,
+              "n": 3
+            }
+          },
+          "2": {
+            "candidate_macro_f1": {
+              "mean": 0.4031858296456126,
+              "sd": 0.01710950252958011,
+              "n": 3
+            },
+            "baseline_macro_f1": {
+              "mean": 0.34330506326345217,
+              "sd": 0.012956300064591633,
+              "n": 3
+            },
+            "delta_macro_f1_pp": {
+              "mean": 5.988076638216054,
+              "sd": 0.5003958240887091,
+              "n": 3
+            },
+            "candidate_accuracy": {
+              "mean": 0.6089644513137559,
+              "sd": 0.01899258999605026,
+              "n": 3
+            },
+            "baseline_accuracy": {
+              "mean": 0.5605358062854199,
+              "sd": 0.018046656247436385,
+              "n": 3
+            }
+          }
+        },
+        "per_class": {
+          "walking": {
+            "candidate_f1": {
+              "mean": 0.6249921129905114,
+              "sd": 0.022997826189889974,
+              "n": 3
+            },
+            "baseline_f1": {
+              "mean": 0.5270791953144894,
+              "sd": 0.04077179058327636,
+              "n": 3
+            },
+            "delta_f1_pp": {
+              "mean": 9.791291767602194,
+              "sd": 4.30486774399038,
+              "n": 3
+            },
+            "candidate_recall": {
+              "mean": 0.6823899371069183,
+              "sd": 0.04653663077656836,
+              "n": 3
+            },
+            "baseline_recall": {
+              "mean": 0.5110062893081762,
+              "sd": 0.036638931439405824,
+              "n": 3
+            },
+            "delta_recall_pp": {
+              "mean": 17.13836477987421,
+              "sd": 6.369380220292169,
+              "n": 3
+            },
+            "candidate_precision": {
+              "mean": 0.5773777182177277,
+              "sd": 0.01772886900961278,
+              "n": 3
+            },
+            "baseline_precision": {
+              "mean": 0.5469619256967625,
+              "sd": 0.06695227657478958,
+              "n": 3
+            },
+            "support": 212
+          },
+          "sitting": {
+            "candidate_f1": {
+              "mean": 0.7830485763424427,
+              "sd": 0.0114606771603338,
+              "n": 3
+            },
+            "baseline_f1": {
+              "mean": 0.7237992516265952,
+              "sd": 0.03191154837462891,
+              "n": 3
+            },
+            "delta_f1_pp": {
+              "mean": 5.924932471584754,
+              "sd": 2.201011451453609,
+              "n": 3
+            },
+            "candidate_recall": {
+              "mean": 0.750445632798574,
+              "sd": 0.009390065733380375,
+              "n": 3
+            },
+            "baseline_recall": {
+              "mean": 0.67825311942959,
+              "sd": 0.04084292063240499,
+              "n": 3
+            },
+            "delta_recall_pp": {
+              "mean": 7.219251336898399,
+              "sd": 4.545454545454547,
+              "n": 3
+            },
+            "candidate_precision": {
+              "mean": 0.8193053796027191,
+              "sd": 0.03242026595298885,
+              "n": 3
+            },
+            "baseline_precision": {
+              "mean": 0.7766174670689886,
+              "sd": 0.02940112269651222,
+              "n": 3
+            },
+            "support": 374
+          },
+          "standing": {
+            "candidate_f1": {
+              "mean": 0.7544818972550602,
+              "sd": 0.008638421873787255,
+              "n": 3
+            },
+            "baseline_f1": {
+              "mean": 0.7371779556775516,
+              "sd": 0.010832931181723439,
+              "n": 3
+            },
+            "delta_f1_pp": {
+              "mean": 1.7303941577508697,
+              "sd": 1.30519349345792,
+              "n": 3
+            },
+            "candidate_recall": {
+              "mean": 0.7593005952380952,
+              "sd": 0.01507040855694125,
+              "n": 3
+            },
+            "baseline_recall": {
+              "mean": 0.7726934523809524,
+              "sd": 0.02550738053038982,
+              "n": 3
+            },
+            "delta_recall_pp": {
+              "mean": -1.3392857142857133,
+              "sd": 2.8476229513779154,
+              "n": 3
+            },
+            "candidate_precision": {
+              "mean": 0.7497998223624088,
+              "sd": 0.003561934716182639,
+              "n": 3
+            },
+            "baseline_precision": {
+              "mean": 0.7050741891841961,
+              "sd": 0.003192819183392129,
+              "n": 3
+            },
+            "support": 896
+          },
+          "operation": {
+            "candidate_f1": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "baseline_f1": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "delta_f1_pp": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "candidate_recall": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "baseline_recall": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "delta_recall_pp": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "candidate_precision": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "baseline_precision": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "support": 34
+          },
+          "stoop": {
+            "candidate_f1": {
+              "mean": 0.3016920163704111,
+              "sd": 0.057523359905755286,
+              "n": 3
+            },
+            "baseline_f1": {
+              "mean": 0.14802642344693348,
+              "sd": 0.004065660945464285,
+              "n": 3
+            },
+            "delta_f1_pp": {
+              "mean": 15.366559292347759,
+              "sd": 5.430926680001579,
+              "n": 3
+            },
+            "candidate_recall": {
+              "mean": 0.2786885245901639,
+              "sd": 0.07512419172058754,
+              "n": 3
+            },
+            "baseline_recall": {
+              "mean": 0.12021857923497269,
+              "sd": 0.009464758511305342,
+              "n": 3
+            },
+            "delta_recall_pp": {
+              "mean": 15.846994535519125,
+              "sd": 7.392212709545728,
+              "n": 3
+            },
+            "candidate_precision": {
+              "mean": 0.33568806591075945,
+              "sd": 0.05050571118734498,
+              "n": 3
+            },
+            "baseline_precision": {
+              "mean": 0.19404832640126757,
+              "sd": 0.012036974914291796,
+              "n": 3
+            },
+            "support": 61
+          },
+          "lean_against": {
+            "candidate_f1": {
+              "mean": 0.41229168226932145,
+              "sd": 0.01263898710012732,
+              "n": 3
+            },
+            "baseline_f1": {
+              "mean": 0.3471979474147561,
+              "sd": 0.024449509903300987,
+              "n": 3
+            },
+            "delta_f1_pp": {
+              "mean": 6.509373485456532,
+              "sd": 1.2374027473696287,
+              "n": 3
+            },
+            "candidate_recall": {
+              "mean": 0.42004504504504503,
+              "sd": 0.02036389788291119,
+              "n": 3
+            },
+            "baseline_recall": {
+              "mean": 0.34684684684684686,
+              "sd": 0.011864474946906227,
+              "n": 3
+            },
+            "delta_recall_pp": {
+              "mean": 7.31981981981982,
+              "sd": 3.210940862473706,
+              "n": 3
+            },
+            "candidate_precision": {
+              "mean": 0.4060159978490287,
+              "sd": 0.025470180331810664,
+              "n": 3
+            },
+            "baseline_precision": {
+              "mean": 0.35094464869281045,
+              "sd": 0.0527615552538989,
+              "n": 3
+            },
+            "support": 296
+          },
+          "tumble": {
+            "candidate_f1": {
+              "mean": 0.25498665827187145,
+              "sd": 0.11532465336353148,
+              "n": 3
+            },
+            "baseline_f1": {
+              "mean": 0.33389254544976543,
+              "sd": 0.07900952624559787,
+              "n": 3
+            },
+            "delta_f1_pp": {
+              "mean": -7.890588717789402,
+              "sd": 19.399967134216837,
+              "n": 3
+            },
+            "candidate_recall": {
+              "mean": 0.23076923076923075,
+              "sd": 0.09615384615384616,
+              "n": 3
+            },
+            "baseline_recall": {
+              "mean": 0.4166666666666667,
+              "sd": 0.15544045708951462,
+              "n": 3
+            },
+            "delta_recall_pp": {
+              "mean": -18.58974358974359,
+              "sd": 25.09842557750243,
+              "n": 3
+            },
+            "candidate_precision": {
+              "mean": 0.2909356725146199,
+              "sd": 0.14604645048104614,
+              "n": 3
+            },
+            "baseline_precision": {
+              "mean": 0.2919417614356055,
+              "sd": 0.05516452354468088,
+              "n": 3
+            },
+            "support": 52
+          },
+          "climb_over": {
+            "candidate_f1": {
+              "mean": 0.11546840958605664,
+              "sd": 0.003773531171174027,
+              "n": 3
+            },
+            "baseline_f1": {
+              "mean": 0.220969089390142,
+              "sd": 0.060206914391811084,
+              "n": 3
+            },
+            "delta_f1_pp": {
+              "mean": -10.550067980408537,
+              "sd": 6.373604393031898,
+              "n": 3
+            },
+            "candidate_recall": {
+              "mean": 0.0909090909090909,
+              "sd": 1.6996749443881478e-17,
+              "n": 3
+            },
+            "baseline_recall": {
+              "mean": 0.1818181818181818,
+              "sd": 3.3993498887762956e-17,
+              "n": 3
+            },
+            "delta_recall_pp": {
+              "mean": -9.090909090909092,
+              "sd": 0.0,
+              "n": 3
+            },
+            "candidate_precision": {
+              "mean": 0.15873015873015872,
+              "sd": 0.013746434980705373,
+              "n": 3
+            },
+            "baseline_precision": {
+              "mean": 0.35683760683760685,
+              "sd": 0.2725929662857494,
+              "n": 3
+            },
+            "support": 11
+          }
+        }
+      }
+    },
+    "d97_full_vs_c0_baseline_on_d97": {
+      "n_samples": 7195,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "per_seed": {
+        "42": {
+          "candidate": {
+            "n_samples": 7195,
+            "pooled": {
+              "accuracy": 0.665045170257123,
+              "macro_f1": 0.4018077288736996,
+              "macro_precision": 0.4111379975108477,
+              "macro_recall": 0.40160377558847926,
+              "per_class": [
+                {
+                  "class_id": 0,
+                  "class_name": "walking",
+                  "precision": 0.5626326963906582,
+                  "recall": 0.726027397260274,
+                  "f1": 0.6339712918660287,
+                  "support": 730
+                },
+                {
+                  "class_id": 1,
+                  "class_name": "sitting",
+                  "precision": 0.7902476780185759,
+                  "recall": 0.7490829053558328,
+                  "f1": 0.7691148775894538,
+                  "support": 1363
+                },
+                {
+                  "class_id": 2,
+                  "class_name": "standing",
+                  "precision": 0.767342278047388,
+                  "recall": 0.7775527914376628,
+                  "f1": 0.7724137931034483,
+                  "support": 3457
+                },
+                {
+                  "class_id": 3,
+                  "class_name": "operation",
+                  "precision": 0.02631578947368421,
+                  "recall": 0.00819672131147541,
+                  "f1": 0.0125,
+                  "support": 122
+                },
+                {
+                  "class_id": 4,
+                  "class_name": "stoop",
+                  "precision": 0.29577464788732394,
+                  "recall": 0.2028985507246377,
+                  "f1": 0.24068767908309455,
+                  "support": 207
+                },
+                {
+                  "class_id": 5,
+                  "class_name": "lean_against",
+                  "precision": 0.4003623188405797,
+                  "recall": 0.4055045871559633,
+                  "f1": 0.4029170464904284,
+                  "support": 1090
+                },
+                {
+                  "class_id": 6,
+                  "class_name": "tumble",
+                  "precision": 0.375,
+                  "recall": 0.3157894736842105,
+                  "f1": 0.34285714285714286,
+                  "support": 190
+                },
+                {
+                  "class_id": 7,
+                  "class_name": "climb_over",
+                  "precision": 0.07142857142857142,
+                  "recall": 0.027777777777777776,
+                  "f1": 0.04,
+                  "support": 36
+                }
+              ]
+            },
+            "per_fold": {
+              "0": {
+                "fold": 0,
+                "n_samples": 2411,
+                "accuracy": 0.6470344255495645,
+                "macro_f1": 0.4150459375983727,
+                "macro_precision": 0.4395161819169331,
+                "macro_recall": 0.4194292138504966
+              },
+              "1": {
+                "fold": 1,
+                "n_samples": 2313,
+                "accuracy": 0.7358408992650238,
+                "macro_f1": 0.39846731846820643,
+                "macro_precision": 0.3975899739428703,
+                "macro_recall": 0.43952603949053237
+              },
+              "2": {
+                "fold": 2,
+                "n_samples": 2471,
+                "accuracy": 0.6163496560097127,
+                "macro_f1": 0.38795238825257183,
+                "macro_precision": 0.4115499885738314,
+                "macro_recall": 0.38737840503733845
+              }
+            },
+            "mean_fold_macro_f1": 0.40048854810638373,
+            "sd_fold_macro_f1": 0.01365939716737241,
+            "mean_fold_accuracy": 0.6664083269414337,
+            "sd_fold_accuracy": 0.06205683157422225
+          },
+          "baseline": {
+            "n_samples": 7195,
+            "pooled": {
+              "accuracy": 0.6043085476025017,
+              "macro_f1": 0.33944348867666113,
+              "macro_precision": 0.3752123961196035,
+              "macro_recall": 0.3283448102285853,
+              "per_class": [
+                {
+                  "class_id": 0,
+                  "class_name": "walking",
+                  "precision": 0.5283911671924291,
+                  "recall": 0.4589041095890411,
+                  "f1": 0.4912023460410557,
+                  "support": 730
+                },
+                {
+                  "class_id": 1,
+                  "class_name": "sitting",
+                  "precision": 0.7584320875113947,
+                  "recall": 0.6104181951577403,
+                  "f1": 0.6764227642276422,
+                  "support": 1363
+                },
+                {
+                  "class_id": 2,
+                  "class_name": "standing",
+                  "precision": 0.7046578194119177,
+                  "recall": 0.783338154469193,
+                  "f1": 0.7419178082191781,
+                  "support": 3457
+                },
+                {
+                  "class_id": 3,
+                  "class_name": "operation",
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 122
+                },
+                {
+                  "class_id": 4,
+                  "class_name": "stoop",
+                  "precision": 0.15671641791044777,
+                  "recall": 0.10144927536231885,
+                  "f1": 0.12316715542521994,
+                  "support": 207
+                },
+                {
+                  "class_id": 5,
+                  "class_name": "lean_against",
+                  "precision": 0.3109567901234568,
+                  "recall": 0.3697247706422018,
+                  "f1": 0.33780385582564965,
+                  "support": 1090
+                },
+                {
+                  "class_id": 6,
+                  "class_name": "tumble",
+                  "precision": 0.2568306010928962,
+                  "recall": 0.24736842105263157,
+                  "f1": 0.2520107238605898,
+                  "support": 190
+                },
+                {
+                  "class_id": 7,
+                  "class_name": "climb_over",
+                  "precision": 0.2857142857142857,
+                  "recall": 0.05555555555555555,
+                  "f1": 0.09302325581395349,
+                  "support": 36
+                }
+              ]
+            },
+            "per_fold": {
+              "0": {
+                "fold": 0,
+                "n_samples": 2411,
+                "accuracy": 0.6374948154292824,
+                "macro_f1": 0.36137081634187906,
+                "macro_precision": 0.37874939530478824,
+                "macro_recall": 0.3572059030970645
+              },
+              "1": {
+                "fold": 1,
+                "n_samples": 2313,
+                "accuracy": 0.6454820579334198,
+                "macro_f1": 0.3598118228705114,
+                "macro_precision": 0.38050155014033404,
+                "macro_recall": 0.3779268255535295
+              },
+              "2": {
+                "fold": 2,
+                "n_samples": 2471,
+                "accuracy": 0.5333872925940915,
+                "macro_f1": 0.29423208848800797,
+                "macro_precision": 0.3282541181536717,
+                "macro_recall": 0.326135789412607
+              }
+            },
+            "mean_fold_macro_f1": 0.3384715759001328,
+            "sd_fold_macro_f1": 0.038320448849492955,
+            "mean_fold_accuracy": 0.6054547219855979,
+            "sd_fold_accuracy": 0.06253986564608051
+          },
+          "gate": {
+            "gate_thresholds": {
+              "mean_fold_macro_f1_gain_pp_min": 2.0,
+              "pooled_macro_f1_gain_pp_min": 2.0,
+              "folds_improved_min": 2,
+              "accuracy_drop_pp_max": 1.0,
+              "rare_class_f1_gain_pp_min": 5.0
+            },
+            "baseline_mean_fold_macro_f1": 0.3384715759001328,
+            "candidate_mean_fold_macro_f1": 0.40048854810638373,
+            "mean_fold_macro_f1_gain_pp": 6.201697220625091,
+            "pooled_macro_f1_gain_pp": 6.236424019703845,
+            "pooled_accuracy_delta_pp": 6.07366226546212,
+            "fold_macro_f1_delta_pp": {
+              "0": 5.367512125649365,
+              "1": 3.865549559769504,
+              "2": 9.372029976456385
+            },
+            "folds_improved": [
+              0,
+              1,
+              2
+            ],
+            "n_folds_improved": 3,
+            "per_class_delta": {
+              "walking": {
+                "f1_delta_pp": 14.276894582497302,
+                "recall_delta_pp": 26.71232876712329,
+                "precision_delta_pp": 3.4241529198229093,
+                "f1": 0.6339712918660287,
+                "recall": 0.726027397260274,
+                "support": 730
+              },
+              "sitting": {
+                "f1_delta_pp": 9.26921133618116,
+                "recall_delta_pp": 13.866471019809246,
+                "precision_delta_pp": 3.181559050718119,
+                "f1": 0.7691148775894538,
+                "recall": 0.7490829053558328,
+                "support": 1363
+              },
+              "standing": {
+                "f1_delta_pp": 3.049598488427019,
+                "recall_delta_pp": -0.5785363031530211,
+                "precision_delta_pp": 6.268445863547023,
+                "f1": 0.7724137931034483,
+                "recall": 0.7775527914376628,
+                "support": 3457
+              },
+              "operation": {
+                "f1_delta_pp": 1.25,
+                "recall_delta_pp": 0.819672131147541,
+                "precision_delta_pp": 2.631578947368421,
+                "f1": 0.0125,
+                "recall": 0.00819672131147541,
+                "support": 122
+              },
+              "stoop": {
+                "f1_delta_pp": 11.75205236578746,
+                "recall_delta_pp": 10.144927536231885,
+                "precision_delta_pp": 13.905822997687617,
+                "f1": 0.24068767908309455,
+                "recall": 0.2028985507246377,
+                "support": 207
+              },
+              "lean_against": {
+                "f1_delta_pp": 6.511319066477878,
+                "recall_delta_pp": 3.5779816513761498,
+                "precision_delta_pp": 8.940552871712292,
+                "f1": 0.4029170464904284,
+                "recall": 0.4055045871559633,
+                "support": 1090
+              },
+              "tumble": {
+                "f1_delta_pp": 9.084641899655304,
+                "recall_delta_pp": 6.842105263157894,
+                "precision_delta_pp": 11.816939890710382,
+                "f1": 0.34285714285714286,
+                "recall": 0.3157894736842105,
+                "support": 190
+              },
+              "climb_over": {
+                "f1_delta_pp": -5.3023255813953485,
+                "recall_delta_pp": -2.7777777777777777,
+                "precision_delta_pp": -21.428571428571427,
+                "f1": 0.04,
+                "recall": 0.027777777777777776,
+                "support": 36
+              }
+            },
+            "rare_classes_improved": [
+              "tumble"
+            ],
+            "criteria": {
+              "mean_fold_macro_f1_gain_pp_ge_2": true,
+              "pooled_macro_f1_gain_pp_ge_2": true,
+              "at_least_2_of_3_folds_improved": true,
+              "accuracy_drop_pp_le_1": true,
+              "at_least_one_rare_class_clearly_improved": true
+            },
+            "gate_pass": true,
+            "note": "gate = mean-fold macro-F1 +2pp AND pooled macro-F1 +2pp (dual aggregate), >=2/3 folds positive, pooled Acc drop <=1pp, and >=1 rare class F1 +5pp with recall up. seed42 screen only; final 3-seed mean must pass the same gate after 43/44.",
+            "comparison": "candidate = D97-trained AUG on all 7195 D97 windows; baseline = original C0-trained AUG seed42 checkpoints applied to the same 7195 D97 windows (same folds; D97 val re-standardized with the C0 fold train stats). Both use fixed shards and no test data; candidate train set is larger (dense train windows)."
+          }
+        },
+        "43": {
+          "candidate": {
+            "n_samples": 7195,
+            "pooled": {
+              "accuracy": 0.6546212647671994,
+              "macro_f1": 0.4036006186858442,
+              "macro_precision": 0.4184752458594906,
+              "macro_recall": 0.39804277836394353,
+              "per_class": [
+                {
+                  "class_id": 0,
+                  "class_name": "walking",
+                  "precision": 0.5830258302583026,
+                  "recall": 0.6493150684931507,
+                  "f1": 0.6143875567077123,
+                  "support": 730
+                },
+                {
+                  "class_id": 1,
+                  "class_name": "sitting",
+                  "precision": 0.8432203389830508,
+                  "recall": 0.7300073367571533,
+                  "f1": 0.7825403067243414,
+                  "support": 1363
+                },
+                {
+                  "class_id": 2,
+                  "class_name": "standing",
+                  "precision": 0.756601607347876,
+                  "recall": 0.7625108475556841,
+                  "f1": 0.7595447341881574,
+                  "support": 3457
+                },
+                {
+                  "class_id": 3,
+                  "class_name": "operation",
+                  "precision": 0.023809523809523808,
+                  "recall": 0.01639344262295082,
+                  "f1": 0.019417475728155338,
+                  "support": 122
+                },
+                {
+                  "class_id": 4,
+                  "class_name": "stoop",
+                  "precision": 0.36633663366336633,
+                  "recall": 0.357487922705314,
+                  "f1": 0.36185819070904646,
+                  "support": 207
+                },
+                {
+                  "class_id": 5,
+                  "class_name": "lean_against",
+                  "precision": 0.3758594346829641,
+                  "recall": 0.45137614678899085,
+                  "f1": 0.4101709045435598,
+                  "support": 1090
+                },
+                {
+                  "class_id": 6,
+                  "class_name": "tumble",
+                  "precision": 0.3364485981308411,
+                  "recall": 0.18947368421052632,
+                  "f1": 0.24242424242424243,
+                  "support": 190
+                },
+                {
+                  "class_id": 7,
+                  "class_name": "climb_over",
+                  "precision": 0.0625,
+                  "recall": 0.027777777777777776,
+                  "f1": 0.038461538461538464,
+                  "support": 36
+                }
+              ]
+            },
+            "per_fold": {
+              "0": {
+                "fold": 0,
+                "n_samples": 2411,
+                "accuracy": 0.6304437992534219,
+                "macro_f1": 0.40949102243326696,
+                "macro_precision": 0.44783839693526334,
+                "macro_recall": 0.43440695413446023
+              },
+              "1": {
+                "fold": 1,
+                "n_samples": 2313,
+                "accuracy": 0.7133592736705577,
+                "macro_f1": 0.4093315035881382,
+                "macro_precision": 0.4253091984769264,
+                "macro_recall": 0.45061502143769866
+              },
+              "2": {
+                "fold": 2,
+                "n_samples": 2471,
+                "accuracy": 0.623229461756374,
+                "macro_f1": 0.3800877233829304,
+                "macro_precision": 0.37484830448587086,
+                "macro_recall": 0.40131264892984125
+              }
+            },
+            "mean_fold_macro_f1": 0.3996367498014452,
+            "sd_fold_macro_f1": 0.01693014137564508,
+            "mean_fold_accuracy": 0.6556775115601178,
+            "sd_fold_accuracy": 0.05008393880780906
+          },
+          "baseline": {
+            "n_samples": 7195,
+            "pooled": {
+              "accuracy": 0.5991660875608061,
+              "macro_f1": 0.33931567206651203,
+              "macro_precision": 0.33948980260515615,
+              "macro_recall": 0.3504290628680786,
+              "per_class": [
+                {
+                  "class_id": 0,
+                  "class_name": "walking",
+                  "precision": 0.4424552429667519,
+                  "recall": 0.473972602739726,
+                  "f1": 0.4576719576719577,
+                  "support": 730
+                },
+                {
+                  "class_id": 1,
+                  "class_name": "sitting",
+                  "precision": 0.7701149425287356,
+                  "recall": 0.6881878209831255,
+                  "f1": 0.7268500581170089,
+                  "support": 1363
+                },
+                {
+                  "class_id": 2,
+                  "class_name": "standing",
+                  "precision": 0.7147256438969765,
+                  "recall": 0.7385015909748337,
+                  "f1": 0.726419120785318,
+                  "support": 3457
+                },
+                {
+                  "class_id": 3,
+                  "class_name": "operation",
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 122
+                },
+                {
+                  "class_id": 4,
+                  "class_name": "stoop",
+                  "precision": 0.12878787878787878,
+                  "recall": 0.0821256038647343,
+                  "f1": 0.10029498525073746,
+                  "support": 207
+                },
+                {
+                  "class_id": 5,
+                  "class_name": "lean_against",
+                  "precision": 0.35782442748091603,
+                  "recall": 0.3440366972477064,
+                  "f1": 0.3507951356407858,
+                  "support": 1090
+                },
+                {
+                  "class_id": 6,
+                  "class_name": "tumble",
+                  "precision": 0.21505376344086022,
+                  "recall": 0.42105263157894735,
+                  "f1": 0.2846975088967972,
+                  "support": 190
+                },
+                {
+                  "class_id": 7,
+                  "class_name": "climb_over",
+                  "precision": 0.08695652173913043,
+                  "recall": 0.05555555555555555,
+                  "f1": 0.06779661016949153,
+                  "support": 36
+                }
+              ]
+            },
+            "per_fold": {
+              "0": {
+                "fold": 0,
+                "n_samples": 2411,
+                "accuracy": 0.5719618415595189,
+                "macro_f1": 0.33763385703590787,
+                "macro_precision": 0.37393862990797166,
+                "macro_recall": 0.3381214220699904
+              },
+              "1": {
+                "fold": 1,
+                "n_samples": 2313,
+                "accuracy": 0.6770428015564203,
+                "macro_f1": 0.3791632764293902,
+                "macro_precision": 0.37344826371375,
+                "macro_recall": 0.42564662662539465
+              },
+              "2": {
+                "fold": 2,
+                "n_samples": 2471,
+                "accuracy": 0.5528126264670175,
+                "macro_f1": 0.30354730351958525,
+                "macro_precision": 0.29825795860938276,
+                "macro_recall": 0.3828975865069051
+              }
+            },
+            "mean_fold_macro_f1": 0.34011481232829444,
+            "sd_fold_macro_f1": 0.037868987234229066,
+            "mean_fold_accuracy": 0.6006057565276522,
+            "sd_fold_accuracy": 0.06688527116796461
+          },
+          "gate": {
+            "gate_thresholds": {
+              "mean_fold_macro_f1_gain_pp_min": 2.0,
+              "pooled_macro_f1_gain_pp_min": 2.0,
+              "folds_improved_min": 2,
+              "accuracy_drop_pp_max": 1.0,
+              "rare_class_f1_gain_pp_min": 5.0
+            },
+            "baseline_mean_fold_macro_f1": 0.34011481232829444,
+            "candidate_mean_fold_macro_f1": 0.3996367498014452,
+            "mean_fold_macro_f1_gain_pp": 5.952193747315077,
+            "pooled_macro_f1_gain_pp": 6.428494661933215,
+            "pooled_accuracy_delta_pp": 5.545517720639326,
+            "fold_macro_f1_delta_pp": {
+              "0": 7.185716539735909,
+              "1": 3.0168227158748007,
+              "2": 7.654041986334514
+            },
+            "folds_improved": [
+              0,
+              1,
+              2
+            ],
+            "n_folds_improved": 3,
+            "per_class_delta": {
+              "walking": {
+                "f1_delta_pp": 15.67155990357546,
+                "recall_delta_pp": 17.534246575342465,
+                "precision_delta_pp": 14.057058729155065,
+                "f1": 0.6143875567077123,
+                "recall": 0.6493150684931507,
+                "support": 730
+              },
+              "sitting": {
+                "f1_delta_pp": 5.5690248607332515,
+                "recall_delta_pp": 4.181951577402787,
+                "precision_delta_pp": 7.310539645431524,
+                "f1": 0.7825403067243414,
+                "recall": 0.7300073367571533,
+                "support": 1363
+              },
+              "standing": {
+                "f1_delta_pp": 3.312561340283937,
+                "recall_delta_pp": 2.40092565808504,
+                "precision_delta_pp": 4.1875963450899505,
+                "f1": 0.7595447341881574,
+                "recall": 0.7625108475556841,
+                "support": 3457
+              },
+              "operation": {
+                "f1_delta_pp": 1.9417475728155338,
+                "recall_delta_pp": 1.639344262295082,
+                "precision_delta_pp": 2.380952380952381,
+                "f1": 0.019417475728155338,
+                "recall": 0.01639344262295082,
+                "support": 122
+              },
+              "stoop": {
+                "f1_delta_pp": 26.1563205458309,
+                "recall_delta_pp": 27.536231884057973,
+                "precision_delta_pp": 23.754875487548755,
+                "f1": 0.36185819070904646,
+                "recall": 0.357487922705314,
+                "support": 207
+              },
+              "lean_against": {
+                "f1_delta_pp": 5.937576890277402,
+                "recall_delta_pp": 10.733944954128443,
+                "precision_delta_pp": 1.8035007202048092,
+                "f1": 0.4101709045435598,
+                "recall": 0.45137614678899085,
+                "support": 1090
+              },
+              "tumble": {
+                "f1_delta_pp": -4.227326647255475,
+                "recall_delta_pp": -23.157894736842103,
+                "precision_delta_pp": 12.139483468998089,
+                "f1": 0.24242424242424243,
+                "recall": 0.18947368421052632,
+                "support": 190
+              },
+              "climb_over": {
+                "f1_delta_pp": -2.933507170795306,
+                "recall_delta_pp": -2.7777777777777777,
+                "precision_delta_pp": -2.445652173913043,
+                "f1": 0.038461538461538464,
+                "recall": 0.027777777777777776,
+                "support": 36
+              }
+            },
+            "rare_classes_improved": [],
+            "criteria": {
+              "mean_fold_macro_f1_gain_pp_ge_2": true,
+              "pooled_macro_f1_gain_pp_ge_2": true,
+              "at_least_2_of_3_folds_improved": true,
+              "accuracy_drop_pp_le_1": true,
+              "at_least_one_rare_class_clearly_improved": false
+            },
+            "gate_pass": false,
+            "note": "gate = mean-fold macro-F1 +2pp AND pooled macro-F1 +2pp (dual aggregate), >=2/3 folds positive, pooled Acc drop <=1pp, and >=1 rare class F1 +5pp with recall up. seed42 screen only; final 3-seed mean must pass the same gate after 43/44.",
+            "comparison": "candidate = D97-trained AUG on all 7195 D97 windows; baseline = original C0-trained AUG seed43 checkpoints applied to the same 7195 D97 windows (same folds; D97 val re-standardized with the C0 fold train stats). Both use fixed shards and no test data; candidate train set is larger (dense train windows)."
+          }
+        },
+        "44": {
+          "candidate": {
+            "n_samples": 7195,
+            "pooled": {
+              "accuracy": 0.6419735927727589,
+              "macro_f1": 0.3815825214107307,
+              "macro_precision": 0.3901763068184054,
+              "macro_recall": 0.3800204805698609,
+              "per_class": [
+                {
+                  "class_id": 0,
+                  "class_name": "walking",
+                  "precision": 0.5309050772626932,
+                  "recall": 0.6589041095890411,
+                  "f1": 0.5880195599022005,
+                  "support": 730
+                },
+                {
+                  "class_id": 1,
+                  "class_name": "sitting",
+                  "precision": 0.7998417721518988,
+                  "recall": 0.7417461482024945,
+                  "f1": 0.7696992767415303,
+                  "support": 1363
+                },
+                {
+                  "class_id": 2,
+                  "class_name": "standing",
+                  "precision": 0.7631423508564678,
+                  "recall": 0.7474689036737056,
+                  "f1": 0.7552243168201082,
+                  "support": 3457
+                },
+                {
+                  "class_id": 3,
+                  "class_name": "operation",
+                  "precision": 0.017964071856287425,
+                  "recall": 0.02459016393442623,
+                  "f1": 0.020761245674740483,
+                  "support": 122
+                },
+                {
+                  "class_id": 4,
+                  "class_name": "stoop",
+                  "precision": 0.40875912408759124,
+                  "recall": 0.27053140096618356,
+                  "f1": 0.32558139534883723,
+                  "support": 207
+                },
+                {
+                  "class_id": 5,
+                  "class_name": "lean_against",
+                  "precision": 0.4146118721461187,
+                  "recall": 0.41651376146788993,
+                  "f1": 0.41556064073226545,
+                  "support": 1090
+                },
+                {
+                  "class_id": 6,
+                  "class_name": "tumble",
+                  "precision": 0.13063063063063063,
+                  "recall": 0.15263157894736842,
+                  "f1": 0.1407766990291262,
+                  "support": 190
+                },
+                {
+                  "class_id": 7,
+                  "class_name": "climb_over",
+                  "precision": 0.05555555555555555,
+                  "recall": 0.027777777777777776,
+                  "f1": 0.037037037037037035,
+                  "support": 36
+                }
+              ]
+            },
+            "per_fold": {
+              "0": {
+                "fold": 0,
+                "n_samples": 2411,
+                "accuracy": 0.6316880962256325,
+                "macro_f1": 0.37815984622487725,
+                "macro_precision": 0.423611459242364,
+                "macro_recall": 0.4193007806510476
+              },
+              "1": {
+                "fold": 1,
+                "n_samples": 2313,
+                "accuracy": 0.706441850410722,
+                "macro_f1": 0.4055749479684809,
+                "macro_precision": 0.4293863577538072,
+                "macro_recall": 0.39027667431232005
+              },
+              "2": {
+                "fold": 2,
+                "n_samples": 2471,
+                "accuracy": 0.5916632942128692,
+                "macro_f1": 0.37290332972871976,
+                "macro_precision": 0.46155244541491297,
+                "macro_recall": 0.4065436063833007
+              }
+            },
+            "mean_fold_macro_f1": 0.3855460413073593,
+            "sd_fold_macro_f1": 0.01754353350806317,
+            "mean_fold_accuracy": 0.643264413616408,
+            "sd_fold_accuracy": 0.058258369218206686
+          },
+          "baseline": {
+            "n_samples": 7195,
+            "pooled": {
+              "accuracy": 0.6223766504517025,
+              "macro_f1": 0.367691323753933,
+              "macro_precision": 0.36722366015300134,
+              "macro_recall": 0.3773179846214113,
+              "per_class": [
+                {
+                  "class_id": 0,
+                  "class_name": "walking",
+                  "precision": 0.487146529562982,
+                  "recall": 0.5191780821917809,
+                  "f1": 0.5026525198938993,
+                  "support": 730
+                },
+                {
+                  "class_id": 1,
+                  "class_name": "sitting",
+                  "precision": 0.8111824014665444,
+                  "recall": 0.6493030080704328,
+                  "f1": 0.7212713936430318,
+                  "support": 1363
+                },
+                {
+                  "class_id": 2,
+                  "class_name": "standing",
+                  "precision": 0.7125527426160337,
+                  "recall": 0.7816025455597339,
+                  "f1": 0.745482135466961,
+                  "support": 3457
+                },
+                {
+                  "class_id": 3,
+                  "class_name": "operation",
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 122
+                },
+                {
+                  "class_id": 4,
+                  "class_name": "stoop",
+                  "precision": 0.14942528735632185,
+                  "recall": 0.12560386473429952,
+                  "f1": 0.13648293963254593,
+                  "support": 207
+                },
+                {
+                  "class_id": 5,
+                  "class_name": "lean_against",
+                  "precision": 0.3890020366598778,
+                  "recall": 0.3504587155963303,
+                  "f1": 0.3687258687258687,
+                  "support": 1090
+                },
+                {
+                  "class_id": 6,
+                  "class_name": "tumble",
+                  "precision": 0.3344262295081967,
+                  "recall": 0.5368421052631579,
+                  "f1": 0.4121212121212121,
+                  "support": 190
+                },
+                {
+                  "class_id": 7,
+                  "class_name": "climb_over",
+                  "precision": 0.05405405405405406,
+                  "recall": 0.05555555555555555,
+                  "f1": 0.0547945205479452,
+                  "support": 36
+                }
+              ]
+            },
+            "per_fold": {
+              "0": {
+                "fold": 0,
+                "n_samples": 2411,
+                "accuracy": 0.6196598921609291,
+                "macro_f1": 0.36143948922842967,
+                "macro_precision": 0.36237628726772847,
+                "macro_recall": 0.37078807441165085
+              },
+              "1": {
+                "fold": 1,
+                "n_samples": 2313,
+                "accuracy": 0.6817985300475573,
+                "macro_f1": 0.39822072409955667,
+                "macro_precision": 0.38600892039162776,
+                "macro_recall": 0.4453163410310132
+              },
+              "2": {
+                "fold": 2,
+                "n_samples": 2471,
+                "accuracy": 0.5694050991501416,
+                "macro_f1": 0.33301407166742053,
+                "macro_precision": 0.3374768395703193,
+                "macro_recall": 0.36721212400876807
+              }
+            },
+            "mean_fold_macro_f1": 0.3642247616651357,
+            "sd_fold_macro_f1": 0.03269243318049846,
+            "mean_fold_accuracy": 0.6236211737862093,
+            "sd_fold_accuracy": 0.05630132894798424
+          },
+          "gate": {
+            "gate_thresholds": {
+              "mean_fold_macro_f1_gain_pp_min": 2.0,
+              "pooled_macro_f1_gain_pp_min": 2.0,
+              "folds_improved_min": 2,
+              "accuracy_drop_pp_max": 1.0,
+              "rare_class_f1_gain_pp_min": 5.0
+            },
+            "baseline_mean_fold_macro_f1": 0.3642247616651357,
+            "candidate_mean_fold_macro_f1": 0.3855460413073593,
+            "mean_fold_macro_f1_gain_pp": 2.1321279642223634,
+            "pooled_macro_f1_gain_pp": 1.3891197656797694,
+            "pooled_accuracy_delta_pp": 1.9596942321056354,
+            "fold_macro_f1_delta_pp": {
+              "0": 1.6720356996447583,
+              "1": 0.7354223868924259,
+              "2": 3.988925806129923
+            },
+            "folds_improved": [
+              0,
+              1,
+              2
+            ],
+            "n_folds_improved": 3,
+            "per_class_delta": {
+              "walking": {
+                "f1_delta_pp": 8.53670400083012,
+                "recall_delta_pp": 13.972602739726025,
+                "precision_delta_pp": 4.375854769971122,
+                "f1": 0.5880195599022005,
+                "recall": 0.6589041095890411,
+                "support": 730
+              },
+              "sitting": {
+                "f1_delta_pp": 4.842788309849844,
+                "recall_delta_pp": 9.244314013206168,
+                "precision_delta_pp": -1.1340629314645634,
+                "f1": 0.7696992767415303,
+                "recall": 0.7417461482024945,
+                "support": 1363
+              },
+              "standing": {
+                "f1_delta_pp": 0.9742181353147195,
+                "recall_delta_pp": -3.41336418860283,
+                "precision_delta_pp": 5.058960824043401,
+                "f1": 0.7552243168201082,
+                "recall": 0.7474689036737056,
+                "support": 3457
+              },
+              "operation": {
+                "f1_delta_pp": 2.0761245674740483,
+                "recall_delta_pp": 2.459016393442623,
+                "precision_delta_pp": 1.7964071856287425,
+                "f1": 0.020761245674740483,
+                "recall": 0.02459016393442623,
+                "support": 122
+              },
+              "stoop": {
+                "f1_delta_pp": 18.90984557162913,
+                "recall_delta_pp": 14.492753623188403,
+                "precision_delta_pp": 25.93338367312694,
+                "f1": 0.32558139534883723,
+                "recall": 0.27053140096618356,
+                "support": 207
+              },
+              "lean_against": {
+                "f1_delta_pp": 4.683477200639674,
+                "recall_delta_pp": 6.605504587155964,
+                "precision_delta_pp": 2.5609835486240904,
+                "f1": 0.41556064073226545,
+                "recall": 0.41651376146788993,
+                "support": 1090
+              },
+              "tumble": {
+                "f1_delta_pp": -27.13445130920859,
+                "recall_delta_pp": -38.421052631578945,
+                "precision_delta_pp": -20.37955988775661,
+                "f1": 0.1407766990291262,
+                "recall": 0.15263157894736842,
+                "support": 190
+              },
+              "climb_over": {
+                "f1_delta_pp": -1.7757483510908167,
+                "recall_delta_pp": -2.7777777777777777,
+                "precision_delta_pp": 0.15015015015014954,
+                "f1": 0.037037037037037035,
+                "recall": 0.027777777777777776,
+                "support": 36
+              }
+            },
+            "rare_classes_improved": [],
+            "criteria": {
+              "mean_fold_macro_f1_gain_pp_ge_2": true,
+              "pooled_macro_f1_gain_pp_ge_2": false,
+              "at_least_2_of_3_folds_improved": true,
+              "accuracy_drop_pp_le_1": true,
+              "at_least_one_rare_class_clearly_improved": false
+            },
+            "gate_pass": false,
+            "note": "gate = mean-fold macro-F1 +2pp AND pooled macro-F1 +2pp (dual aggregate), >=2/3 folds positive, pooled Acc drop <=1pp, and >=1 rare class F1 +5pp with recall up. seed42 screen only; final 3-seed mean must pass the same gate after 43/44.",
+            "comparison": "candidate = D97-trained AUG on all 7195 D97 windows; baseline = original C0-trained AUG seed44 checkpoints applied to the same 7195 D97 windows (same folds; D97 val re-standardized with the C0 fold train stats). Both use fixed shards and no test data; candidate train set is larger (dense train windows)."
+          }
+        }
+      },
+      "seed_mean_candidate": {
+        "schema": "v2-oof-metrics-v1-seed-mean-pseudo-summary",
+        "label": "candidate_seed_mean",
+        "n_seeds": 3,
+        "n_samples": 7195,
+        "class_names": [
+          "walking",
+          "sitting",
+          "standing",
+          "operation",
+          "stoop",
+          "lean_against",
+          "tumble",
+          "climb_over"
+        ],
+        "pooled": {
+          "n_samples": 7195,
+          "accuracy": 0.6538800092656937,
+          "macro_f1": 0.39566362299009145,
+          "macro_precision": 0.40659651672958125,
+          "macro_recall": 0.39322234484076124,
+          "per_class": [
+            {
+              "class_id": 0,
+              "class_name": "walking",
+              "precision": 0.5588545346372179,
+              "recall": 0.6780821917808219,
+              "f1": 0.6121261361586472,
+              "support": 730
+            },
+            {
+              "class_id": 1,
+              "class_name": "sitting",
+              "precision": 0.8111032630511752,
+              "recall": 0.7402787967718268,
+              "f1": 0.7737848203517751,
+              "support": 1363
+            },
+            {
+              "class_id": 2,
+              "class_name": "standing",
+              "precision": 0.7623620787505772,
+              "recall": 0.7625108475556841,
+              "f1": 0.7623942813705713,
+              "support": 3457
+            },
+            {
+              "class_id": 3,
+              "class_name": "operation",
+              "precision": 0.02269646171316515,
+              "recall": 0.01639344262295082,
+              "f1": 0.017559573800965275,
+              "support": 122
+            },
+            {
+              "class_id": 4,
+              "class_name": "stoop",
+              "precision": 0.35695680187942713,
+              "recall": 0.27697262479871176,
+              "f1": 0.3093757550469927,
+              "support": 207
+            },
+            {
+              "class_id": 5,
+              "class_name": "lean_against",
+              "precision": 0.39694454188988754,
+              "recall": 0.4244648318042814,
+              "f1": 0.40954953058875126,
+              "support": 1090
+            },
+            {
+              "class_id": 6,
+              "class_name": "tumble",
+              "precision": 0.28069307625382395,
+              "recall": 0.2192982456140351,
+              "f1": 0.2420193614368372,
+              "support": 190
+            },
+            {
+              "class_id": 7,
+              "class_name": "climb_over",
+              "precision": 0.06316137566137565,
+              "recall": 0.027777777777777776,
+              "f1": 0.03849952516619184,
+              "support": 36
+            }
+          ]
+        },
+        "per_fold": {
+          "0": {
+            "fold": 0,
+            "n_samples": 2411,
+            "accuracy": 0.6363887736762063,
+            "macro_f1": 0.400898935418839,
+            "macro_precision": 0.43698867936485347,
+            "macro_recall": 0.42437898287866815
+          },
+          "1": {
+            "fold": 1,
+            "n_samples": 2313,
+            "accuracy": 0.7185473411154346,
+            "macro_f1": 0.4044579233416085,
+            "macro_precision": 0.4174285100578679,
+            "macro_recall": 0.42680591174685034
+          },
+          "2": {
+            "fold": 2,
+            "n_samples": 2471,
+            "accuracy": 0.6104141373263187,
+            "macro_f1": 0.3803144804547407,
+            "macro_precision": 0.41598357949153836,
+            "macro_recall": 0.39841155345016016
+          }
+        },
+        "fold_ids": [
+          0,
+          1,
+          2
+        ],
+        "mean_fold_macro_f1": 0.3952237797383961,
+        "sd_fold_macro_f1": 0.016044357350360222,
+        "mean_fold_accuracy": 0.6551167507059864,
+        "sd_fold_accuracy": 0.05679971320007934,
+        "note": "Pseudo-summary of the seed-mean metric profile: pooled metrics are means of per-seed pooled OOF metrics; per-fold metrics are means across seeds; not a pooled-predictions OOF."
+      },
+      "seed_mean_baseline": {
+        "schema": "v2-oof-metrics-v1-seed-mean-pseudo-summary",
+        "label": "baseline_seed_mean",
+        "n_seeds": 3,
+        "n_samples": 7195,
+        "class_names": [
+          "walking",
+          "sitting",
+          "standing",
+          "operation",
+          "stoop",
+          "lean_against",
+          "tumble",
+          "climb_over"
+        ],
+        "pooled": {
+          "n_samples": 7195,
+          "accuracy": 0.6086170952050035,
+          "macro_f1": 0.34881682816570203,
+          "macro_precision": 0.36064195295925366,
+          "macro_recall": 0.35203061923935836,
+          "per_class": [
+            {
+              "class_id": 0,
+              "class_name": "walking",
+              "precision": 0.4859976465740543,
+              "recall": 0.4840182648401827,
+              "f1": 0.4838422745356376,
+              "support": 730
+            },
+            {
+              "class_id": 1,
+              "class_name": "sitting",
+              "precision": 0.7799098105022249,
+              "recall": 0.649303008070433,
+              "f1": 0.7081814053292277,
+              "support": 1363
+            },
+            {
+              "class_id": 2,
+              "class_name": "standing",
+              "precision": 0.7106454019749759,
+              "recall": 0.7678140970012536,
+              "f1": 0.7379396881571524,
+              "support": 3457
+            },
+            {
+              "class_id": 3,
+              "class_name": "operation",
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 122
+            },
+            {
+              "class_id": 4,
+              "class_name": "stoop",
+              "precision": 0.14497652801821614,
+              "recall": 0.1030595813204509,
+              "f1": 0.11998169343616778,
+              "support": 207
+            },
+            {
+              "class_id": 5,
+              "class_name": "lean_against",
+              "precision": 0.35259441808808356,
+              "recall": 0.3547400611620795,
+              "f1": 0.3524416200641014,
+              "support": 1090
+            },
+            {
+              "class_id": 6,
+              "class_name": "tumble",
+              "precision": 0.26877019801398433,
+              "recall": 0.40175438596491225,
+              "f1": 0.3162764816261997,
+              "support": 190
+            },
+            {
+              "class_id": 7,
+              "class_name": "climb_over",
+              "precision": 0.14224162050249006,
+              "recall": 0.05555555555555555,
+              "f1": 0.07187146217713007,
+              "support": 36
+            }
+          ]
+        },
+        "per_fold": {
+          "0": {
+            "fold": 0,
+            "n_samples": 2411,
+            "accuracy": 0.6097055163832436,
+            "macro_f1": 0.35348138753540553,
+            "macro_precision": 0.3716881041601628,
+            "macro_recall": 0.3553717998595685
+          },
+          "1": {
+            "fold": 1,
+            "n_samples": 2313,
+            "accuracy": 0.6681077965124658,
+            "macro_f1": 0.379065274466486,
+            "macro_precision": 0.3799862447485706,
+            "macro_recall": 0.4162965977366458
+          },
+          "2": {
+            "fold": 2,
+            "n_samples": 2471,
+            "accuracy": 0.5518683394037501,
+            "macro_f1": 0.3102644878916712,
+            "macro_precision": 0.3213296387777913,
+            "macro_recall": 0.3587484999760934
+          }
+        },
+        "fold_ids": [
+          0,
+          1,
+          2
+        ],
+        "mean_fold_macro_f1": 0.34760371663118766,
+        "sd_fold_macro_f1": 0.036293956421406835,
+        "mean_fold_accuracy": 0.6098938840998199,
+        "sd_fold_accuracy": 0.06190882192067645,
+        "note": "Pseudo-summary of the seed-mean metric profile: pooled metrics are means of per-seed pooled OOF metrics; per-fold metrics are means across seeds; not a pooled-predictions OOF."
+      },
+      "gate_3seed_mean": {
+        "gate_thresholds": {
+          "mean_fold_macro_f1_gain_pp_min": 2.0,
+          "pooled_macro_f1_gain_pp_min": 2.0,
+          "folds_improved_min": 2,
+          "accuracy_drop_pp_max": 1.0,
+          "rare_class_f1_gain_pp_min": 5.0
+        },
+        "baseline_mean_fold_macro_f1": 0.34760371663118766,
+        "candidate_mean_fold_macro_f1": 0.3952237797383961,
+        "mean_fold_macro_f1_gain_pp": 4.762006310720846,
+        "pooled_macro_f1_gain_pp": 4.684679482438941,
+        "pooled_accuracy_delta_pp": 4.526291406069016,
+        "fold_macro_f1_delta_pp": {
+          "0": 4.741754788343345,
+          "1": 2.539264887512249,
+          "2": 7.004999256306949
+        },
+        "folds_improved": [
+          0,
+          1,
+          2
+        ],
+        "n_folds_improved": 3,
+        "per_class_delta": {
+          "walking": {
+            "f1_delta_pp": 12.828386162300959,
+            "recall_delta_pp": 19.406392694063918,
+            "precision_delta_pp": 7.28568880631636,
+            "f1": 0.6121261361586472,
+            "recall": 0.6780821917808219,
+            "support": 730
+          },
+          "sitting": {
+            "f1_delta_pp": 6.56034150225474,
+            "recall_delta_pp": 9.097578870139388,
+            "precision_delta_pp": 3.119345254895034,
+            "f1": 0.7737848203517751,
+            "recall": 0.7402787967718268,
+            "support": 1363
+          },
+          "standing": {
+            "f1_delta_pp": 2.445459321341892,
+            "recall_delta_pp": -0.530324944556948,
+            "precision_delta_pp": 5.171667677560121,
+            "f1": 0.7623942813705713,
+            "recall": 0.7625108475556841,
+            "support": 3457
+          },
+          "operation": {
+            "f1_delta_pp": 1.7559573800965276,
+            "recall_delta_pp": 1.639344262295082,
+            "precision_delta_pp": 2.269646171316515,
+            "f1": 0.017559573800965275,
+            "recall": 0.01639344262295082,
+            "support": 122
+          },
+          "stoop": {
+            "f1_delta_pp": 18.939406161082495,
+            "recall_delta_pp": 17.391304347826086,
+            "precision_delta_pp": 21.198027386121097,
+            "f1": 0.3093757550469927,
+            "recall": 0.27697262479871176,
+            "support": 207
+          },
+          "lean_against": {
+            "f1_delta_pp": 5.7107910524649865,
+            "recall_delta_pp": 6.97247706422019,
+            "precision_delta_pp": 4.435012380180398,
+            "f1": 0.40954953058875126,
+            "recall": 0.4244648318042814,
+            "support": 1090
+          },
+          "tumble": {
+            "f1_delta_pp": -7.425712018936251,
+            "recall_delta_pp": -18.245614035087716,
+            "precision_delta_pp": 1.1922878239839618,
+            "f1": 0.2420193614368372,
+            "recall": 0.2192982456140351,
+            "support": 190
+          },
+          "climb_over": {
+            "f1_delta_pp": -3.3371937010938235,
+            "recall_delta_pp": -2.7777777777777777,
+            "precision_delta_pp": -7.908024484111441,
+            "f1": 0.03849952516619184,
+            "recall": 0.027777777777777776,
+            "support": 36
+          }
+        },
+        "rare_classes_improved": [],
+        "criteria": {
+          "mean_fold_macro_f1_gain_pp_ge_2": true,
+          "pooled_macro_f1_gain_pp_ge_2": true,
+          "at_least_2_of_3_folds_improved": true,
+          "accuracy_drop_pp_le_1": true,
+          "at_least_one_rare_class_clearly_improved": false
+        },
+        "gate_pass": false,
+        "note": "3-seed mean gate: mean of per-seed mean-fold/pooled gains, mean of per-seed per-fold deltas, mean of per-seed pooled accuracy delta, mean of per-seed pooled per-class F1/recall deltas."
+      },
+      "seed42_screen_passed": true,
+      "gate_3seed_pass": false,
+      "promoted": false,
+      "seed_mean_sd": {
+        "candidate": {
+          "pooled_accuracy": {
+            "mean": 0.6538800092656937,
+            "sd": 0.011553636513805424,
+            "n": 3
+          },
+          "pooled_macro_f1": {
+            "mean": 0.39566362299009145,
+            "sd": 0.012227496871225563,
+            "n": 3
+          },
+          "pooled_macro_precision": {
+            "mean": 0.40659651672958125,
+            "sd": 0.014685920927123461,
+            "n": 3
+          },
+          "pooled_macro_recall": {
+            "mean": 0.39322234484076124,
+            "sd": 0.011570958926499746,
+            "n": 3
+          },
+          "mean_fold_macro_f1": {
+            "mean": 0.3952237797383961,
+            "sd": 0.008391981645758563,
+            "n": 3
+          },
+          "mean_fold_accuracy": {
+            "mean": 0.6551167507059864,
+            "sd": 0.011582142312660495,
+            "n": 3
+          },
+          "sd_fold_macro_f1": {
+            "mean": 0.016044357350360222,
+            "sd": 0.002088082561312182,
+            "n": 3
+          },
+          "sd_fold_accuracy": {
+            "mean": 0.05679971320007934,
+            "sd": 0.00611827576474138,
+            "n": 3
+          }
+        },
+        "baseline": {
+          "pooled_accuracy": {
+            "mean": 0.6086170952050035,
+            "sd": 0.012190375066433841,
+            "n": 3
+          },
+          "pooled_macro_f1": {
+            "mean": 0.34881682816570203,
+            "sd": 0.016345917595964727,
+            "n": 3
+          },
+          "pooled_macro_precision": {
+            "mean": 0.36064195295925366,
+            "sd": 0.01874873526501938,
+            "n": 3
+          },
+          "pooled_macro_recall": {
+            "mean": 0.35203061923935836,
+            "sd": 0.024525837185207913,
+            "n": 3
+          },
+          "mean_fold_macro_f1": {
+            "mean": 0.34760371663118766,
+            "sd": 0.01441767699753,
+            "n": 3
+          },
+          "mean_fold_accuracy": {
+            "mean": 0.6098938840998199,
+            "sd": 0.01213288828365401,
+            "n": 3
+          },
+          "sd_fold_macro_f1": {
+            "mean": 0.036293956421406835,
+            "sd": 0.0031271683099277675,
+            "n": 3
+          },
+          "sd_fold_accuracy": {
+            "mean": 0.06190882192067645,
+            "sd": 0.005320114694863226,
+            "n": 3
+          }
+        },
+        "delta_pp": {
+          "mean_fold_macro_f1_gain_pp": {
+            "mean": 4.762006310720843,
+            "sd": 2.280955519915859,
+            "n": 3
+          },
+          "pooled_macro_f1_gain_pp": {
+            "mean": 4.684679482438943,
+            "sd": 2.855653719894265,
+            "n": 3
+          },
+          "pooled_accuracy_delta_pp": {
+            "mean": 4.526291406069027,
+            "sd": 2.238369932585803,
+            "n": 3
+          }
+        },
+        "per_fold": {
+          "0": {
+            "candidate_macro_f1": {
+              "mean": 0.400898935418839,
+              "sd": 0.019887531361410613,
+              "n": 3
+            },
+            "baseline_macro_f1": {
+              "mean": 0.35348138753540553,
+              "sd": 0.013724406952240899,
+              "n": 3
+            },
+            "delta_macro_f1_pp": {
+              "mean": 4.741754788343344,
+              "sd": 2.8095993104874055,
+              "n": 3
+            },
+            "candidate_accuracy": {
+              "mean": 0.6363887736762063,
+              "sd": 0.009240373184851047,
+              "n": 3
+            },
+            "baseline_accuracy": {
+              "mean": 0.6097055163832436,
+              "sd": 0.03388155639719504,
+              "n": 3
+            }
+          },
+          "1": {
+            "candidate_macro_f1": {
+              "mean": 0.4044579233416085,
+              "sd": 0.005517557212464248,
+              "n": 3
+            },
+            "baseline_macro_f1": {
+              "mean": 0.379065274466486,
+              "sd": 0.019204638155773432,
+              "n": 3
+            },
+            "delta_macro_f1_pp": {
+              "mean": 2.539264887512244,
+              "sd": 1.6187866255836914,
+              "n": 3
+            },
+            "candidate_accuracy": {
+              "mean": 0.7185473411154346,
+              "sd": 0.015370850700070202,
+              "n": 3
+            },
+            "baseline_accuracy": {
+              "mean": 0.6681077965124658,
+              "sd": 0.01973821858871387,
+              "n": 3
+            }
+          },
+          "2": {
+            "candidate_macro_f1": {
+              "mean": 0.3803144804547407,
+              "sd": 0.00752709138318336,
+              "n": 3
+            },
+            "baseline_macro_f1": {
+              "mean": 0.3102644878916712,
+              "sd": 0.020244776591716366,
+              "n": 3
+            },
+            "delta_macro_f1_pp": {
+              "mean": 7.004999256306942,
+              "sd": 2.749617241762528,
+              "n": 3
+            },
+            "candidate_accuracy": {
+              "mean": 0.6104141373263187,
+              "sd": 0.016599051776437196,
+              "n": 3
+            },
+            "baseline_accuracy": {
+              "mean": 0.5518683394037501,
+              "sd": 0.01802746115848409,
+              "n": 3
+            }
+          }
+        },
+        "per_class": {
+          "walking": {
+            "candidate_f1": {
+              "mean": 0.6121261361586472,
+              "sd": 0.023059183307170272,
+              "n": 3
+            },
+            "baseline_f1": {
+              "mean": 0.4838422745356376,
+              "sd": 0.02337607182300185,
+              "n": 3
+            },
+            "delta_f1_pp": {
+              "mean": 12.82838616230096,
+              "sd": 3.7815571753934623,
+              "n": 3
+            },
+            "candidate_recall": {
+              "mean": 0.6780821917808219,
+              "sd": 0.04179766110244482,
+              "n": 3
+            },
+            "baseline_recall": {
+              "mean": 0.4840182648401827,
+              "sd": 0.03136756985496914,
+              "n": 3
+            },
+            "delta_recall_pp": {
+              "mean": 19.406392694063925,
+              "sd": 6.572963801107434,
+              "n": 3
+            },
+            "candidate_precision": {
+              "mean": 0.5588545346372179,
+              "sd": 0.026264978638554027,
+              "n": 3
+            },
+            "baseline_precision": {
+              "mean": 0.4859976465740543,
+              "sd": 0.04297948018789916,
+              "n": 3
+            },
+            "support": 730
+          },
+          "sitting": {
+            "candidate_f1": {
+              "mean": 0.7737848203517751,
+              "sd": 0.007588101660321997,
+              "n": 3
+            },
+            "baseline_f1": {
+              "mean": 0.7081814053292277,
+              "sd": 0.02764487000860712,
+              "n": 3
+            },
+            "delta_f1_pp": {
+              "mean": 6.560341502254752,
+              "sd": 2.373886415738361,
+              "n": 3
+            },
+            "candidate_recall": {
+              "mean": 0.7402787967718268,
+              "sd": 0.009622066800149692,
+              "n": 3
+            },
+            "baseline_recall": {
+              "mean": 0.649303008070433,
+              "sd": 0.03888481291269258,
+              "n": 3
+            },
+            "delta_recall_pp": {
+              "mean": 9.0975788701394,
+              "sd": 4.843926879015134,
+              "n": 3
+            },
+            "candidate_precision": {
+              "mean": 0.8111032630511752,
+              "sd": 0.028224839864384805,
+              "n": 3
+            },
+            "baseline_precision": {
+              "mean": 0.7799098105022249,
+              "sd": 0.02770565798813089,
+              "n": 3
+            },
+            "support": 1363
+          },
+          "standing": {
+            "candidate_f1": {
+              "mean": 0.7623942813705713,
+              "sd": 0.008942005540284586,
+              "n": 3
+            },
+            "baseline_f1": {
+              "mean": 0.7379396881571524,
+              "sd": 0.010135024006338238,
+              "n": 3
+            },
+            "delta_f1_pp": {
+              "mean": 2.445459321341892,
+              "sd": 1.2808982535553561,
+              "n": 3
+            },
+            "candidate_recall": {
+              "mean": 0.7625108475556841,
+              "sd": 0.015041943881978603,
+              "n": 3
+            },
+            "baseline_recall": {
+              "mean": 0.7678140970012536,
+              "sd": 0.025400203576611775,
+              "n": 3
+            },
+            "delta_recall_pp": {
+              "mean": -0.5303249445569369,
+              "sd": 2.907444729766617,
+              "n": 3
+            },
+            "candidate_precision": {
+              "mean": 0.7623620787505772,
+              "sd": 0.005412681423126811,
+              "n": 3
+            },
+            "baseline_precision": {
+              "mean": 0.7106454019749759,
+              "sd": 0.005297993366007543,
+              "n": 3
+            },
+            "support": 3457
+          },
+          "operation": {
+            "candidate_f1": {
+              "mean": 0.017559573800965275,
+              "sd": 0.00443293296846422,
+              "n": 3
+            },
+            "baseline_f1": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "delta_f1_pp": {
+              "mean": 1.7559573800965274,
+              "sd": 0.44329329684642205,
+              "n": 3
+            },
+            "candidate_recall": {
+              "mean": 0.01639344262295082,
+              "sd": 0.00819672131147541,
+              "n": 3
+            },
+            "baseline_recall": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "delta_recall_pp": {
+              "mean": 1.639344262295082,
+              "sd": 0.819672131147541,
+              "n": 3
+            },
+            "candidate_precision": {
+              "mean": 0.02269646171316515,
+              "sd": 0.0042856711508171864,
+              "n": 3
+            },
+            "baseline_precision": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "n": 3
+            },
+            "support": 122
+          },
+          "stoop": {
+            "candidate_f1": {
+              "mean": 0.3093757550469927,
+              "sd": 0.06218955141435184,
+              "n": 3
+            },
+            "baseline_f1": {
+              "mean": 0.11998169343616778,
+              "sd": 0.01830307041585468,
+              "n": 3
+            },
+            "delta_f1_pp": {
+              "mean": 18.9394061610825,
+              "sd": 7.2021795882905915,
+              "n": 3
+            },
+            "candidate_recall": {
+              "mean": 0.27697262479871176,
+              "sd": 0.07749571282135885,
+              "n": 3
+            },
+            "baseline_recall": {
+              "mean": 0.1030595813204509,
+              "sd": 0.021783815231028472,
+              "n": 3
+            },
+            "delta_recall_pp": {
+              "mean": 17.39130434782609,
+              "sd": 9.050721736809274,
+              "n": 3
+            },
+            "candidate_precision": {
+              "mean": 0.35695680187942713,
+              "sd": 0.057073276573046325,
+              "n": 3
+            },
+            "baseline_precision": {
+              "mean": 0.14497652801821614,
+              "sd": 0.014486007701106047,
+              "n": 3
+            },
+            "support": 207
+          },
+          "lean_against": {
+            "candidate_f1": {
+              "mean": 0.40954953058875126,
+              "sd": 0.006344659016199332,
+              "n": 3
+            },
+            "baseline_f1": {
+              "mean": 0.3524416200641014,
+              "sd": 0.01552661919631876,
+              "n": 3
+            },
+            "delta_f1_pp": {
+              "mean": 5.710791052464984,
+              "sd": 0.9347862503278126,
+              "n": 3
+            },
+            "candidate_recall": {
+              "mean": 0.4244648318042814,
+              "sd": 0.023947121651928922,
+              "n": 3
+            },
+            "baseline_recall": {
+              "mean": 0.3547400611620795,
+              "sd": 0.013368497244277914,
+              "n": 3
+            },
+            "delta_recall_pp": {
+              "mean": 6.972477064220185,
+              "sd": 3.592068247789338,
+              "n": 3
+            },
+            "candidate_precision": {
+              "mean": 0.39694454188988754,
+              "sd": 0.019600988541332277,
+              "n": 3
+            },
+            "baseline_precision": {
+              "mean": 0.35259441808808356,
+              "sd": 0.039284600996058516,
+              "n": 3
+            },
+            "support": 1090
+          },
+          "tumble": {
+            "candidate_f1": {
+              "mean": 0.2420193614368372,
+              "sd": 0.10104083031573187,
+              "n": 3
+            },
+            "baseline_f1": {
+              "mean": 0.3162764816261997,
+              "sd": 0.08459766989549404,
+              "n": 3
+            },
+            "delta_f1_pp": {
+              "mean": -7.425712018936253,
+              "sd": 18.320150926164036,
+              "n": 3
+            },
+            "candidate_recall": {
+              "mean": 0.2192982456140351,
+              "sd": 0.08557016419829612,
+              "n": 3
+            },
+            "baseline_recall": {
+              "mean": 0.40175438596491225,
+              "sd": 0.1456985592771548,
+              "n": 3
+            },
+            "delta_recall_pp": {
+              "mean": -18.245614035087716,
+              "sd": 23.027944804532403,
+              "n": 3
+            },
+            "candidate_precision": {
+              "mean": 0.28069307625382395,
+              "sd": 0.1313796248903525,
+              "n": 3
+            },
+            "baseline_precision": {
+              "mean": 0.26877019801398433,
+              "sd": 0.06057525810698536,
+              "n": 3
+            },
+            "support": 190
+          },
+          "climb_over": {
+            "candidate_f1": {
+              "mean": 0.03849952516619184,
+              "sd": 0.0014818466932413712,
+              "n": 3
+            },
+            "baseline_f1": {
+              "mean": 0.07187146217713007,
+              "sd": 0.01943739602345832,
+              "n": 3
+            },
+            "delta_f1_pp": {
+              "mean": -3.337193701093824,
+              "sd": 1.797611985769993,
+              "n": 3
+            },
+            "candidate_recall": {
+              "mean": 0.027777777777777776,
+              "sd": 0.0,
+              "n": 3
+            },
+            "baseline_recall": {
+              "mean": 0.05555555555555555,
+              "sd": 0.0,
+              "n": 3
+            },
+            "delta_recall_pp": {
+              "mean": -2.7777777777777772,
+              "sd": 5.438959822042073e-16,
+              "n": 3
+            },
+            "candidate_precision": {
+              "mean": 0.06316137566137565,
+              "sd": 0.007957149084335955,
+              "n": 3
+            },
+            "baseline_precision": {
+              "mean": 0.14224162050249006,
+              "sd": 0.12533533955821824,
+              "n": 3
+            },
+            "support": 36
+          }
+        }
+      }
+    }
+  },
+  "promotion": {
+    "c0_subset_vs_c0_baseline": {
+      "gate_3seed_pass": false,
+      "seed42_screen_passed": true,
+      "promoted": false
+    },
+    "d97_full_vs_c0_baseline_on_d97": {
+      "gate_3seed_pass": false,
+      "seed42_screen_passed": true,
+      "promoted": false
+    }
+  },
+  "per_seed_elapsed_sec": {
+    "42": 4.21,
+    "43": 3.78,
+    "44": 3.8
+  }
+}

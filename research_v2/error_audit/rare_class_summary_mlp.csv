@@ -1,0 +1,5 @@
+class_id,class_name,support,errors,error_rate,recall,precision,f1,predicted_count,window_share,error_share,recall_seed42,recall_seed43,recall_seed44,recall_3seed_mean,recall_3seed_sd,n_clips,top_confused_with,top_confused_count,top_confused_share,top3_clip_error_share
+3,operation,50,33,0.66,0.34,0.34,0.34,50,0.0119,0.0215,0.34,0.34,0.34,0.34,0.0,2,standing,15,0.4545,1.0
+4,stoop,150,82,0.5467,0.4533,0.34,0.3886,200,0.0358,0.0534,0.4533,0.4533,0.44,0.4489,0.0077,9,lean_against,35,0.4268,0.5
+6,tumble,212,204,0.9623,0.0377,0.8889,0.0724,9,0.0506,0.1327,0.0142,0.0377,0.0283,0.0267,0.0119,2,walking,67,0.3284,1.0
+7,climb_over,54,54,1.0,0.0,0.0,0.0,4,0.0129,0.0351,0.0,0.0,0.0,0.0,0.0,7,stoop,18,0.3333,0.8889

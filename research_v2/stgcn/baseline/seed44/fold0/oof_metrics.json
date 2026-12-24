@@ -1,0 +1,185 @@
+{
+  "format": "v2-stgcn-oof-metrics-v1",
+  "fold": 0,
+  "checkpoint": "D:\\kuangshan\\stgcn_work\\tuning_v3\\cv_grid2\\AUG\\seed44\\fold0\\best_model.pth",
+  "data_dir": "D:\\kuangshan\\stgcn_work\\tuning_v3\\folds\\fold0",
+  "best_epoch": 27,
+  "split": "val (out-of-fold for this fold; test never read)",
+  "metrics": {
+    "accuracy": 0.6184615384615385,
+    "macro_f1": 0.3682223202472963,
+    "macro_precision": 0.36554451820343115,
+    "macro_recall": 0.38315941410893106,
+    "n_samples": 650,
+    "per_class": [
+      {
+        "class_id": 0,
+        "class_name": "walking",
+        "precision": 0.5232558139534884,
+        "recall": 0.6428571428571429,
+        "f1": 0.5769230769230769,
+        "support": 70
+      },
+      {
+        "class_id": 1,
+        "class_name": "sitting",
+        "precision": 0.839622641509434,
+        "recall": 0.7235772357723578,
+        "f1": 0.777292576419214,
+        "support": 123
+      },
+      {
+        "class_id": 2,
+        "class_name": "standing",
+        "precision": 0.6978193146417445,
+        "recall": 0.7593220338983051,
+        "f1": 0.7272727272727273,
+        "support": 295
+      },
+      {
+        "class_id": 3,
+        "class_name": "operation",
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 3
+      },
+      {
+        "class_id": 4,
+        "class_name": "stoop",
+        "precision": 0.14285714285714285,
+        "recall": 0.15,
+        "f1": 0.14634146341463414,
+        "support": 20
+      },
+      {
+        "class_id": 5,
+        "class_name": "lean_against",
+        "precision": 0.3389830508474576,
+        "recall": 0.20618556701030927,
+        "f1": 0.2564102564102564,
+        "support": 97
+      },
+      {
+        "class_id": 6,
+        "class_name": "tumble",
+        "precision": 0.38181818181818183,
+        "recall": 0.5833333333333334,
+        "f1": 0.46153846153846156,
+        "support": 36
+      },
+      {
+        "class_id": 7,
+        "class_name": "climb_over",
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 6
+      }
+    ],
+    "confusion_matrix": [
+      [
+        45,
+        1,
+        22,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        89,
+        9,
+        0,
+        10,
+        10,
+        5,
+        0
+      ],
+      [
+        39,
+        1,
+        224,
+        0,
+        0,
+        20,
+        11,
+        0
+      ],
+      [
+        0,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        4,
+        1,
+        0,
+        3,
+        8,
+        4,
+        0
+      ],
+      [
+        1,
+        9,
+        48,
+        0,
+        5,
+        20,
+        13,
+        1
+      ],
+      [
+        0,
+        0,
+        11,
+        0,
+        3,
+        1,
+        21,
+        0
+      ],
+      [
+        1,
+        1,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "confusion_matrix_labels": [
+      "walking",
+      "sitting",
+      "standing",
+      "operation",
+      "stoop",
+      "lean_against",
+      "tumble",
+      "climb_over"
+    ],
+    "confusion_matrix_axis": "rows=true labels, columns=predicted labels (order = class_names)",
+    "loss_unweighted": 1.4018229277890908
+  },
+  "class_names": [
+    "walking",
+    "sitting",
+    "standing",
+    "operation",
+    "stoop",
+    "lean_against",
+    "tumble",
+    "climb_over"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+ "schema": "v2-mlp-validation-seed42-v1",
+ "checks": {
+  "n_runs": 12,
+  "history_rows_all_60": true,
+  "errors": [],
+  "pass": true
+ },
+ "note": "per-run: metrics.status completed, 60-epoch history, best_epoch == argmax val_macro_f1, checkpoint-recomputed best val equals metrics.best_val, val_probs.argmax==y_pred, old_test_used=false, val_used_for_selection=true"
+}

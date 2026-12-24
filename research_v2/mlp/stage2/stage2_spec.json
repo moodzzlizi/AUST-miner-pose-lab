@@ -1,0 +1,799 @@
+{
+  "format": "v2-mlp-stage2-preregistration-v1",
+  "task": "task-16",
+  "owner": "v2-mlp",
+  "created_utc": "2026-12-24T14:50:57Z",
+  "purpose": "Second-round MLP v2 CV screen: global alpha in {0.25,0.35} and targeted rare-class oversampling; same folds/recipe as stage1; pre-registered before any stage-2 training.",
+  "protocol": {
+    "path": "D:\\kuangshan\\research_v2\\protocol\\mlp_folds.json",
+    "sha256": "33bd329eb2b17d1edce9ac05e4e96232382b6025753a7c8f4e5bad222ec81416",
+    "schema": "v2-mlp-folds-v1",
+    "seed": 20261224,
+    "note": "folds, row indices, class order and per-fold train-only standardization unchanged from v2-protocol / stage1"
+  },
+  "baseline_reference": {
+    "path": "D:\\kuangshan\\research_v2\\mlp\\oof\\baseline_seed42.npz",
+    "sha256": "1b43de00c73db2727b899be5e2f0b8fcbf0311a19de7227f02b7f64d12e06053",
+    "summary": "D:\\kuangshan\\research_v2\\mlp\\summary.json",
+    "summary_sha256": "ef44dac8bff0747c7bdbdbd1e029d2c171af49d73ce60361ddc3ab26449d3b9e",
+    "source": "stage1 seed42 baseline OOF (frozen); same folds, seed, eval rows, standardization and training recipe",
+    "stage1_baseline_numbers": {
+      "pooled_accuracy": 0.5888841747984727,
+      "pooled_macro_f1": 0.3968435628385387,
+      "mean_fold_macro_f1": 0.396984138819243
+    }
+  },
+  "fixed_recipe": {
+    "model": "M0 BaselineMLP 56->128->64->8 (Linear+BN1d+ReLU+Dropout .3/.2), 16456 params, unchanged",
+    "epochs": 60,
+    "batch_size": 128,
+    "optimizer": "AdamW lr=1e-3 wd=1e-4",
+    "loss": "plain CrossEntropyLoss() (weight=None, label_smoothing=0.0)",
+    "seed": 42,
+    "deterministic": true,
+    "torch_num_threads": 4,
+    "device": "cuda",
+    "standardization": "per-fold train-only refit, identical to stage1 / v2-protocol (no val points in fit)",
+    "epoch_eval": "model.eval() metrics for both train and val every epoch",
+    "selection": "best = max val_macro_f1; tie -> lower val_loss; tie -> earlier epoch; 60 epochs, no early stopping",
+    "only_changed_factor": "per-sample sampling weights on fold-train rows only (WeightedRandomSampler, replacement=True, num_samples=n_train, torch.Generator(cpu).manual_seed(seed) persistent across epochs)",
+    "val_or_test_usage": "no change to val rows/probability distribution; old split test rows not used for any selection or reported as test"
+  },
+  "candidates": {
+    "alpha0.25": {
+      "family": "alpha",
+      "definition": "w_c = n_c^(-0.25) ; per-sample weight sample_weights = class_weights[y_train] ; WeightedRandomSampler(num_samples=n_train, replacement=True, generator=torch.Generator(device=cpu).manual_seed(seed))",
+      "alpha": 0.25,
+      "changed_factor": "global inverse-frequency sampling exponent alpha=0.25 (all 8 classes)"
+    },
+    "alpha0.35": {
+      "family": "alpha",
+      "definition": "w_c = n_c^(-0.35) ; per-sample weight sample_weights = class_weights[y_train] ; WeightedRandomSampler(num_samples=n_train, replacement=True, generator=torch.Generator(device=cpu).manual_seed(seed))",
+      "alpha": 0.35,
+      "changed_factor": "global inverse-frequency sampling exponent alpha=0.35 (all 8 classes)"
+    },
+    "target3_x2": {
+      "family": "targeted_three",
+      "definition": "e_c = m_c * n_c, where n_c = fold-train class count and e_c = expected sampler draws per epoch; sum_c e_c = n_train. Boosted classes use m_c = r (rare) and optional m_stoop = s; all remaining classes share tau = (n_train - sum_boosted m_c n_c) / sum_other n_c so their natural mutual ratios are preserved. Per-sample weight = m_c; WeightedRandomSampler draws i with probability w_i / sum(w).",
+      "rare_multiplier": 2.0,
+      "stoop_multiplier": null,
+      "changed_factor": "targeted sampling multipliers: rare 2.0x expected count; other classes share tau so total expected draws = n_train"
+    },
+    "target3_x4": {
+      "family": "targeted_three",
+      "definition": "e_c = m_c * n_c, where n_c = fold-train class count and e_c = expected sampler draws per epoch; sum_c e_c = n_train. Boosted classes use m_c = r (rare) and optional m_stoop = s; all remaining classes share tau = (n_train - sum_boosted m_c n_c) / sum_other n_c so their natural mutual ratios are preserved. Per-sample weight = m_c; WeightedRandomSampler draws i with probability w_i / sum(w).",
+      "rare_multiplier": 4.0,
+      "stoop_multiplier": null,
+      "changed_factor": "targeted sampling multipliers: rare 4.0x expected count; other classes share tau so total expected draws = n_train"
+    },
+    "target4_x2_stoop1.5": {
+      "family": "targeted_four",
+      "definition": "e_c = m_c * n_c, where n_c = fold-train class count and e_c = expected sampler draws per epoch; sum_c e_c = n_train. Boosted classes use m_c = r (rare) and optional m_stoop = s; all remaining classes share tau = (n_train - sum_boosted m_c n_c) / sum_other n_c so their natural mutual ratios are preserved. Per-sample weight = m_c; WeightedRandomSampler draws i with probability w_i / sum(w).",
+      "rare_multiplier": 2.0,
+      "stoop_multiplier": 1.5,
+      "changed_factor": "targeted sampling multipliers: rare 2.0x expected count, stoop 1.5x expected count; other classes share tau so total expected draws = n_train"
+    }
+  },
+  "candidate_order": [
+    "alpha0.25",
+    "alpha0.35",
+    "target3_x2",
+    "target3_x4",
+    "target4_x2_stoop1.5"
+  ],
+  "expected_draws_by_fold": {
+    "0": {
+      "train_class_counts": [
+        4654,
+        2410,
+        7759,
+        448,
+        1075,
+        3240,
+        154,
+        210
+      ],
+      "n_train": 19950,
+      "configs": {
+        "alpha0.25": {
+          "class_weights": [
+            0.12107191319920561,
+            0.14272358282066688,
+            0.10654879979708894,
+            0.2173604359724957,
+            0.17464167333864197,
+            0.1325451214611751,
+            0.2838702104880645,
+            0.2626909894424158
+          ],
+          "expected_draw_count_per_epoch": [
+            4412.485361303788,
+            2693.5576510270635,
+            6473.9271385963475,
+            762.5564588234646,
+            1470.1777358554957,
+            3362.9642536433334,
+            342.3371525408742,
+            431.99424820963407
+          ],
+          "expected_draw_fraction": [
+            0.22117721109292168,
+            0.13501542110411346,
+            0.32450762599480437,
+            0.03822338139465988,
+            0.07369311959175417,
+            0.16856963677410192,
+            0.01715975701959269,
+            0.021653847028051832
+          ],
+          "expected_count_ratio_to_natural": [
+            0.9481060080154249,
+            1.1176587763597774,
+            0.8343764839020941,
+            1.7021349527309477,
+            1.3676071961446472,
+            1.0379519301368314,
+            2.2229685229926894,
+            2.057115467664924
+          ]
+        },
+        "alpha0.35": {
+          "class_weights": [
+            0.05203083161920924,
+            0.06550795395607224,
+            0.04350788649376499,
+            0.1180463858489645,
+            0.08689745104436548,
+            0.05906214920835627,
+            0.17154092504482538,
+            0.1538945524036511
+          ],
+          "expected_draw_count_per_epoch": [
+            4260.074719469372,
+            2777.4173736091584,
+            5938.869863954747,
+            930.3808853572041,
+            1643.4086627930164,
+            3366.5442465587757,
+            464.74907995763897,
+            568.555168300085
+          ],
+          "expected_draw_fraction": [
+            0.2135375799232768,
+            0.13921891597038388,
+            0.2976877124789347,
+            0.0466356333512383,
+            0.08237637407483792,
+            0.16874908504054015,
+            0.023295693230959348,
+            0.028499005929828826
+          ],
+          "expected_count_ratio_to_natural": [
+            0.9153576964910555,
+            1.1524553417465389,
+            0.765416917638194,
+            2.0767430476723305,
+            1.52875224445862,
+            1.0390568662218445,
+            3.0178511685560974,
+            2.7074055633337384
+          ]
+        },
+        "target3_x2": {
+          "class_weights": [
+            0.9575713240673006,
+            0.9575713240673006,
+            0.9575713240673006,
+            2.0,
+            0.9575713240673006,
+            0.9575713240673006,
+            2.0,
+            2.0
+          ],
+          "expected_draw_count_per_epoch": [
+            4456.536942209217,
+            2307.7468910021944,
+            7429.795903438186,
+            895.9999999999999,
+            1029.389173372348,
+            3102.531089978054,
+            308.0,
+            420.0
+          ],
+          "expected_draw_fraction": [
+            0.22338531038642692,
+            0.1156765358898343,
+            0.37242084729013464,
+            0.04491228070175438,
+            0.05159845480563148,
+            0.1555153428560428,
+            0.015438596491228071,
+            0.021052631578947368
+          ],
+          "expected_count_ratio_to_natural": [
+            0.9575713240673006,
+            0.9575713240673006,
+            0.9575713240673006,
+            1.9999999999999998,
+            0.9575713240673005,
+            0.9575713240673006,
+            2.0,
+            2.0
+          ]
+        },
+        "target3_x4": {
+          "class_weights": [
+            0.8727139722019019,
+            0.8727139722019019,
+            0.8727139722019019,
+            4.0,
+            0.8727139722019019,
+            0.8727139722019019,
+            4.0,
+            4.0
+          ],
+          "expected_draw_count_per_epoch": [
+            4061.6108266276515,
+            2103.2406730065836,
+            6771.387710314557,
+            1791.9999999999998,
+            938.1675201170444,
+            2827.5932699341624,
+            616.0,
+            840.0
+          ],
+          "expected_draw_fraction": [
+            0.20358951511918053,
+            0.10542559764444027,
+            0.3394179303415818,
+            0.08982456140350877,
+            0.04702594085799722,
+            0.14173399849294047,
+            0.030877192982456142,
+            0.042105263157894736
+          ],
+          "expected_count_ratio_to_natural": [
+            0.8727139722019019,
+            0.8727139722019019,
+            0.8727139722019019,
+            3.9999999999999996,
+            0.8727139722019018,
+            0.8727139722019019,
+            4.0,
+            4.0
+          ]
+        },
+        "target4_x2_stoop1.5": {
+          "class_weights": [
+            0.9252892653490561,
+            0.9252892653490561,
+            0.9252892653490561,
+            2.0,
+            1.5,
+            0.9252892653490561,
+            2.0,
+            2.0
+          ],
+          "expected_draw_count_per_epoch": [
+            4306.296240934507,
+            2229.947129491225,
+            7179.319409843326,
+            895.9999999999999,
+            1612.5,
+            2997.9372197309417,
+            308.0,
+            420.0
+          ],
+          "expected_draw_fraction": [
+            0.21585444816714322,
+            0.1117767984707381,
+            0.3598656345786128,
+            0.04491228070175438,
+            0.08082706766917293,
+            0.1502725423424031,
+            0.015438596491228071,
+            0.021052631578947368
+          ],
+          "expected_count_ratio_to_natural": [
+            0.9252892653490561,
+            0.9252892653490561,
+            0.9252892653490561,
+            1.9999999999999998,
+            1.5,
+            0.9252892653490561,
+            2.0,
+            2.0
+          ]
+        }
+      }
+    },
+    "1": {
+      "train_class_counts": [
+        4151,
+        2170,
+        6926,
+        449,
+        948,
+        3028,
+        267,
+        200
+      ],
+      "n_train": 18139,
+      "configs": {
+        "alpha0.25": {
+          "class_weights": [
+            0.12458386978186127,
+            0.14651600437172244,
+            0.10961737004205521,
+            0.2172393100207715,
+            0.18021789623420184,
+            0.13480656180105013,
+            0.24738432880077602,
+            0.26591479484724945
+          ],
+          "expected_draw_count_per_epoch": [
+            3924.726807820672,
+            2412.9019929936176,
+            5761.78100050217,
+            740.2520819385072,
+            1296.5854231882763,
+            3097.859984693678,
+            501.27763408810694,
+            403.61507477497133
+          ],
+          "expected_draw_fraction": [
+            0.21636952466071294,
+            0.13302287849350117,
+            0.3176460113844297,
+            0.04080997199065589,
+            0.07148053493512742,
+            0.17078449664775777,
+            0.027635351126749377,
+            0.02225123076106573
+          ],
+          "expected_count_ratio_to_natural": [
+            0.9454894743003306,
+            1.1119364023012062,
+            0.8319060064253783,
+            1.6486683339387689,
+            1.367706142603667,
+            1.0230713291590747,
+            1.8774443224273667,
+            2.0180753738748565
+          ]
+        },
+        "alpha0.35": {
+          "class_weights": [
+            0.05415599547963728,
+            0.06795776591229676,
+            0.04527215100071088,
+            0.11795430082069013,
+            0.09080653035159612,
+            0.060477724907107504,
+            0.14148847267097792,
+            0.1565451083457241
+          ],
+          "expected_draw_count_per_epoch": [
+            3785.847307717834,
+            2483.4913069083004,
+            5280.52902167577,
+            891.9159672178848,
+            1449.7370446049854,
+            3084.0054239403776,
+            636.2036216424616,
+            527.2703062923854
+          ],
+          "expected_draw_fraction": [
+            0.20871312132520173,
+            0.13691445542247646,
+            0.2911146712429445,
+            0.0491711763172107,
+            0.07992375790313608,
+            0.17002069705829304,
+            0.035073797984589095,
+            0.029068322746148373
+          ],
+          "expected_count_ratio_to_natural": [
+            0.9120325964147998,
+            1.144466040049908,
+            0.7624211697481621,
+            1.986449815630033,
+            1.5292584858702378,
+            1.0184958467438499,
+            2.3827850997845004,
+            2.636351531461927
+          ]
+        },
+        "target3_x2": {
+          "class_weights": [
+            0.9468153051152529,
+            0.9468153051152529,
+            0.9468153051152529,
+            2.0,
+            0.9468153051152529,
+            0.9468153051152529,
+            2.0,
+            2.0
+          ],
+          "expected_draw_count_per_epoch": [
+            3930.2303315334148,
+            2054.589212100099,
+            6557.642803228242,
+            898.0,
+            897.5809092492598,
+            2866.956743888986,
+            534.0,
+            400.0
+          ],
+          "expected_draw_fraction": [
+            0.21667293299153287,
+            0.11326915552677098,
+            0.3615217378702377,
+            0.0495065880147748,
+            0.049483483612617,
+            0.1580548400622408,
+            0.029439329621258063,
+            0.022051932300567838
+          ],
+          "expected_count_ratio_to_natural": [
+            0.9468153051152529,
+            0.9468153051152529,
+            0.9468153051152529,
+            2.0,
+            0.9468153051152529,
+            0.9468153051152529,
+            2.0,
+            2.0
+          ]
+        },
+        "target3_x4": {
+          "class_weights": [
+            0.8404459153457586,
+            0.8404459153457586,
+            0.8404459153457586,
+            4.0,
+            0.8404459153457586,
+            0.8404459153457586,
+            4.0,
+            4.0
+          ],
+          "expected_draw_count_per_epoch": [
+            3488.6909946002443,
+            1823.7676363002963,
+            5820.928409684724,
+            1796.0,
+            796.7427277477792,
+            2544.8702316669574,
+            1068.0,
+            800.0
+          ],
+          "expected_draw_fraction": [
+            0.19233094407631315,
+            0.1005440011191519,
+            0.32090679804204886,
+            0.0990131760295496,
+            0.04392429173315945,
+            0.14029826515612534,
+            0.058878659242516125,
+            0.044103864601135676
+          ],
+          "expected_count_ratio_to_natural": [
+            0.8404459153457586,
+            0.8404459153457586,
+            0.8404459153457586,
+            4.0,
+            0.8404459153457586,
+            0.8404459153457587,
+            4.0,
+            4.0
+          ]
+        },
+        "target4_x2_stoop1.5": {
+          "class_weights": [
+            0.9145929339477726,
+            0.9145929339477726,
+            0.9145929339477726,
+            2.0,
+            1.5,
+            0.9145929339477726,
+            2.0,
+            2.0
+          ],
+          "expected_draw_count_per_epoch": [
+            3796.4752688172043,
+            1984.6666666666665,
+            6334.470660522274,
+            898.0,
+            1422.0,
+            2769.3874039938555,
+            534.0,
+            400.0
+          ],
+          "expected_draw_fraction": [
+            0.2092990390218427,
+            0.10941433743131741,
+            0.349218295414426,
+            0.0495065880147748,
+            0.07839461932851866,
+            0.15267585886729454,
+            0.029439329621258063,
+            0.022051932300567838
+          ],
+          "expected_count_ratio_to_natural": [
+            0.9145929339477726,
+            0.9145929339477726,
+            0.9145929339477726,
+            2.0,
+            1.5,
+            0.9145929339477726,
+            2.0,
+            2.0
+          ]
+        }
+      }
+    },
+    "2": {
+      "train_class_counts": [
+        4457,
+        2200,
+        7219,
+        149,
+        951,
+        3000,
+        297,
+        206
+      ],
+      "n_train": 18479,
+      "configs": {
+        "alpha0.25": {
+          "class_weights": [
+            0.12238814193211392,
+            0.14601394329159473,
+            0.10848775933718173,
+            0.286222277350845,
+            0.18007560011360804,
+            0.13512001548070343,
+            0.2408856270485351,
+            0.2639570067817139
+          ],
+          "expected_draw_count_per_epoch": [
+            4208.653171739948,
+            2478.438648298249,
+            6042.5317842973855,
+            329.04164178867603,
+            1321.2851375356634,
+            3127.534457357702,
+            551.9865544969979,
+            419.5286044853793
+          ],
+          "expected_draw_fraction": [
+            0.22775329680934836,
+            0.13412190314942632,
+            0.32699452266342255,
+            0.017806247188087886,
+            0.07150198265791782,
+            0.16924803600615304,
+            0.02987101869673672,
+            0.022702992828907368
+          ],
+          "expected_count_ratio_to_natural": [
+            0.9442793744087836,
+            1.1265630219537495,
+            0.837031691965284,
+            2.208333166366953,
+            1.389363972172096,
+            1.0425114857859008,
+            1.8585405875319794,
+            2.0365466237154335
+          ]
+        },
+        "alpha0.35": {
+          "class_weights": [
+            0.05282446144916154,
+            0.06763197371729421,
+            0.04462035645405175,
+            0.17353409133012823,
+            0.09070616780699645,
+            0.06067468926542585,
+            0.13631236183908316,
+            0.15493390705813628
+          ],
+          "expected_draw_count_per_epoch": [
+            4055.1070195891875,
+            2562.7093338492327,
+            5547.97742606013,
+            445.3440790130698,
+            1485.7370178717356,
+            3135.1146230212144,
+            697.2945971926871,
+            549.7159034027447
+          ],
+          "expected_draw_fraction": [
+            0.2194440727089771,
+            0.1386822519535274,
+            0.3002314749748433,
+            0.024100009687378635,
+            0.08040137550039156,
+            0.16965824032800553,
+            0.03773443352955718,
+            0.029748141317319378
+          ],
+          "expected_count_ratio_to_natural": [
+            0.9098288130108116,
+            1.1648678790223785,
+            0.7685243698656503,
+            2.9888864363293277,
+            1.56228918808805,
+            1.0450382076737381,
+            2.347793256541034,
+            2.6685238029259453
+          ]
+        },
+        "target3_x2": {
+          "class_weights": [
+            0.9634262635328434,
+            0.9634262635328434,
+            0.9634262635328434,
+            2.0,
+            0.9634262635328434,
+            0.9634262635328434,
+            2.0,
+            2.0
+          ],
+          "expected_draw_count_per_epoch": [
+            4293.990856565883,
+            2119.5377797722554,
+            6954.974196443598,
+            298.0,
+            916.2183766197342,
+            2890.27879059853,
+            594.0,
+            412.0
+          ],
+          "expected_draw_fraction": [
+            0.23237138679397604,
+            0.11469980950117731,
+            0.3763717839949996,
+            0.016126413766978733,
+            0.0495815994707362,
+            0.15640883113796905,
+            0.032144596569078414,
+            0.02229557876508469
+          ],
+          "expected_count_ratio_to_natural": [
+            0.9634262635328434,
+            0.9634262635328433,
+            0.9634262635328436,
+            2.0,
+            0.9634262635328434,
+            0.9634262635328433,
+            2.0,
+            2.0
+          ]
+        },
+        "target3_x4": {
+          "class_weights": [
+            0.8902787905985303,
+            0.8902787905985303,
+            0.8902787905985303,
+            4.0,
+            0.8902787905985303,
+            0.8902787905985303,
+            4.0,
+            4.0
+          ],
+          "expected_draw_count_per_epoch": [
+            3967.9725696976493,
+            1958.6133393167668,
+            6426.92258933079,
+            596.0,
+            846.6551298592024,
+            2670.836371795591,
+            1188.0,
+            824.0
+          ],
+          "expected_draw_fraction": [
+            0.2147287499159938,
+            0.10599130576961777,
+            0.34779601652312303,
+            0.032252827533957466,
+            0.04581715081223023,
+            0.14453359877675148,
+            0.06428919313815683,
+            0.04459115753016938
+          ],
+          "expected_count_ratio_to_natural": [
+            0.8902787905985302,
+            0.8902787905985303,
+            0.8902787905985303,
+            4.0,
+            0.8902787905985303,
+            0.8902787905985303,
+            4.0,
+            4.0
+          ]
+        },
+        "target4_x2_stoop1.5": {
+          "class_weights": [
+            0.9331891443470016,
+            0.9331891443470016,
+            0.9331891443470016,
+            2.0,
+            1.5,
+            0.9331891443470016,
+            2.0,
+            2.0
+          ],
+          "expected_draw_count_per_epoch": [
+            4159.224016354587,
+            2053.0161175634034,
+            6736.692433041005,
+            298.0,
+            1426.5,
+            2799.5674330410047,
+            594.0,
+            412.0
+          ],
+          "expected_draw_fraction": [
+            0.22507841421909122,
+            0.1110999576580661,
+            0.36455936106071785,
+            0.016126413766978733,
+            0.07719573569998377,
+            0.15149994226099922,
+            0.032144596569078414,
+            0.02229557876508469
+          ],
+          "expected_count_ratio_to_natural": [
+            0.9331891443470017,
+            0.9331891443470015,
+            0.9331891443470016,
+            2.0,
+            1.5,
+            0.9331891443470016,
+            2.0,
+            2.0
+          ]
+        }
+      }
+    }
+  },
+  "gate": {
+    "authority": "research_v2/protocol/oof_metrics.py gate_assessment (PROTOCOL.md §3.2); same thresholds as stage1",
+    "thresholds": {
+      "mean_fold_macro_f1_gain_pp_min": 2.0,
+      "pooled_macro_f1_gain_pp_min": 2.0,
+      "folds_improved_min": 2,
+      "accuracy_drop_pp_max": 1.0,
+      "rare_class_f1_gain_pp_min": 5.0
+    },
+    "G1": "mean_fold_macro_f1_gain_pp >= 2.00 AND pooled_macro_f1_gain_pp >= 2.00",
+    "G2": "at least 2 of 3 folds with per-fold macro-F1 delta > 0",
+    "G3": "pooled accuracy delta >= -1.00pp",
+    "G4": "at least one of operation/tumble/climb_over has pooled F1 delta >= +5.00pp AND recall delta > 0 (all three reported)",
+    "G5": "process: only pre-declared sampler weights differ; data/folds/standardization/features/architecture/optimizer/epoch budget unchanged; all candidates reported",
+    "promotion": "need seed42 pass AND (if seed42 passes) 3-seed mean pass per PROTOCOL §3.3; otherwise not promoted",
+    "no_threshold_relaxation": true
+  },
+  "seed_policy": {
+    "stage_a": "run seed42 for all 5 candidates x 3 folds (15 runs, max 2 concurrent CUDA processes), aggregate OOF with protocol oof_metrics.py, gate each candidate vs stage1 baseline seed42",
+    "if_no_candidate_passes_seed42": "STOP: do not run seeds 43/44; report all five as screening failures",
+    "if_any_candidate_passes_seed42": "for each candidate passing G1-G4 at seed42, run baseline and that candidate with seeds 43 and 44 (3 folds each), identical recipe; apply PROTOCOL §3.3 3-seed mean gate: G1 mean over 3 seeds of (candidate mean_fold - baseline mean_fold) >= 2.00pp AND mean over 3 seeds of (candidate pooled macro-F1 - baseline pooled macro-F1) >= 2.00pp; G2 at least 2 folds where the 3-seed mean per-fold macro-F1 delta > 0; G3 mean over 3 seeds of pooled accuracy delta >= -1.00pp; G4 at least one rare class with 3-seed mean pooled F1 delta >= +5.00pp and 3-seed mean recall delta > 0; plus seed42 must have passed",
+    "reporting": "report mean +/- sample sd (ddof=1, n=3) and every seed value; no seed dropped; no seed fishing",
+    "multiple_comparisons": "5 candidates vs one shared baseline; no multiple-comparison adjustment; all results (including failures) reported; gate is a screen, not a claim of significance"
+  },
+  "artifacts": {
+    "prereg_md": "D:\\kuangshan\\research_v2\\mlp\\stage2\\STAGE2_PREREGISTRATION.md",
+    "spec_json": "D:\\kuangshan\\research_v2\\mlp\\stage2\\stage2_spec.json",
+    "runs": "D:\\kuangshan\\research_v2\\mlp\\stage2\\runs",
+    "oof": "D:\\kuangshan\\research_v2\\mlp\\stage2\\oof",
+    "gate_reports": "D:\\kuangshan\\research_v2\\mlp\\stage2\\protocol_gate_reports",
+    "logs": "D:\\kuangshan\\research_v2\\mlp\\stage2\\logs",
+    "summary": "D:\\kuangshan\\research_v2\\mlp\\stage2\\summary_stage2.json",
+    "results": "D:\\kuangshan\\research_v2\\mlp\\stage2\\RESULTS_stage2.md"
+  },
+  "initial_hashes": {
+    "stage2_configs_py_sha256": "88937c76ceea1eb5ed55ca4aa1b59438c1100b5744dcc1a87ffdde4f8cdc6498",
+    "make_stage2_prereg_py_sha256": "a292d558cd53bdaf990402cb9515b54607c967f52d314871f857f876e47a0b1c"
+  }
+}

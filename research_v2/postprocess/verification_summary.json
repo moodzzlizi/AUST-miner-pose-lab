@@ -1,0 +1,972 @@
+{
+  "schema": "v2-postprocess-verification-v1",
+  "generated_utc": "2026-12-24T15:07:58Z",
+  "status": "PASS",
+  "n_checks": 89,
+  "n_passed": 89,
+  "n_failed": 0,
+  "duration_sec": 5.64,
+  "manifest_sha256": "16fd8a291575b2eb9f72fa5a61aaa017bf29c6124514ed2976ca6ea18105690a",
+  "checks": [
+    {
+      "id": "MAN-01",
+      "category": "manifest",
+      "name": "manifest_sha256.json exists",
+      "passed": true,
+      "detail": "D:\\kuangshan\\research_v2\\postprocess\\manifest_sha256.json"
+    },
+    {
+      "id": "MAN-02",
+      "category": "manifest",
+      "name": "manifest schema/root metadata",
+      "passed": true,
+      "detail": "schema=v2-postprocess-manifest-sha256-v1 root=D:/kuangshan"
+    },
+    {
+      "id": "MAN-03",
+      "category": "manifest",
+      "name": "artifact set equals final postprocess files (excluding manifest+verification summary)",
+      "passed": true,
+      "detail": "actual=20 listed=20 missing_from_manifest=[] extra=[]"
+    },
+    {
+      "id": "MAN-04",
+      "category": "manifest",
+      "name": "every artifact sha256 matches manifest",
+      "passed": true,
+      "detail": "n_artifacts=20 bad=[]"
+    },
+    {
+      "id": "MAN-05",
+      "category": "manifest",
+      "name": "input set equals frozen protocol/OOF inputs",
+      "passed": true,
+      "detail": "expected=23 listed=23 missing=[] extra=[]"
+    },
+    {
+      "id": "MAN-06",
+      "category": "manifest",
+      "name": "every input sha256 matches manifest",
+      "passed": true,
+      "detail": "n_inputs=23 bad=[]"
+    },
+    {
+      "id": "MAN-07",
+      "category": "manifest",
+      "name": "protocol anchor hashes match frozen task-8 verification_summary",
+      "passed": true,
+      "detail": "anchor_entries=10 bad=[]"
+    },
+    {
+      "id": "MAN-08",
+      "category": "manifest",
+      "name": "old split files are not analysis inputs",
+      "passed": true,
+      "detail": "split_like=[]"
+    },
+    {
+      "id": "PROTO-01",
+      "category": "protocol",
+      "name": "oof_metrics.GATE equals the frozen protocol thresholds used by all recomputations",
+      "passed": true,
+      "detail": "GATE={\"mean_fold_macro_f1_gain_pp_min\": 2.0, \"pooled_macro_f1_gain_pp_min\": 2.0, \"folds_improved_min\": 2, \"accuracy_drop_pp_max\": 1.0, \"rare_class_f1_gain_pp_min\": 5.0}"
+    },
+    {
+      "id": "PROTO-02",
+      "category": "protocol",
+      "name": "oof_metrics class order and rare-class list equal the protocol definitions",
+      "passed": true,
+      "detail": "classes=['walking', 'sitting', 'standing', 'operation', 'stoop', 'lean_against', 'tumble', 'climb_over'] rare=['operation', 'tumble', 'climb_over']"
+    },
+    {
+      "id": "MLP-01",
+      "category": "source_mlp",
+      "name": "MLP seed42 OOF dimensions/fold sizes/class support",
+      "passed": true,
+      "detail": "n=28284 fold_sizes=[8334, 10145, 9805] support=[6631, 3390, 10952, 523, 1487, 4634, 359, 308]"
+    },
+    {
+      "id": "MLP-02",
+      "category": "source_mlp",
+      "name": "row_indices equal 0..28283 in logits NPZ and all four MLP OOF NPZs",
+      "passed": true,
+      "detail": "{'logits_npz': True, 'baseline': True, 'alpha0.50': True, 'alpha0.75': True, 'alpha1.00': True}"
+    },
+    {
+      "id": "MLP-03",
+      "category": "source_mlp",
+      "name": "y_true/fold/clip_ids identical across all four MLP configs",
+      "passed": true,
+      "detail": "same_y=True same_fold=True same_clip=True"
+    },
+    {
+      "id": "MLP-04",
+      "category": "source_mlp",
+      "name": "argmax(probs) and argmax(softmax(logits)) equal stored y_pred for every config",
+      "passed": true,
+      "detail": "argmax_prob={'baseline': True, 'alpha0.50': True, 'alpha0.75': True, 'alpha1.00': True} argmax_sm={'baseline': True, 'alpha0.50': True, 'alpha0.75': True, 'alpha1.00': True}"
+    },
+    {
+      "id": "MLP-05",
+      "category": "source_mlp",
+      "name": "prob rows sum to 1 and reconstructed logits reproduce probabilities within 1e-5",
+      "passed": true,
+      "detail": "max_prob_sum_err=1.8e-07 max_softmax_diff=2.1e-06"
+    },
+    {
+      "id": "MLP-06",
+      "category": "source_mlp",
+      "name": "MLP OOF fold labels equal protocol mlp_folds row_to_fold; every fold has all 8 classes nonzero",
+      "passed": true,
+      "detail": "fold_labels_match=True fold_class_support=[[1977, 980, 3193, 75, 412, 1394, 205, 98], [2480, 1220, 4026, 74, 539, 1606, 92, 108], [2174, 1190, 3733, 374, 536, 1634, 62, 102]]"
+    },
+    {
+      "id": "STG-01",
+      "category": "source_stgcn",
+      "name": "STGCN seed42 OOF dimensions/fold sizes/class support",
+      "passed": true,
+      "detail": "n=1936 fold_sizes=[650, 639, 647] support=[212, 374, 896, 34, 61, 296, 52, 11]"
+    },
+    {
+      "id": "STG-02",
+      "category": "source_stgcn",
+      "name": "every cfg/fold has class order, fold tags, clip order and y_true aligned to baseline",
+      "passed": true,
+      "detail": "class_names=True fold_tags=True same_y=True same_fold=True same_names=True"
+    },
+    {
+      "id": "STG-03",
+      "category": "source_stgcn",
+      "name": "argmax probs/logits equals y_pred; prob sums and softmax differences small",
+      "passed": true,
+      "detail": "max_prob_sum_err=4.72e-08 max_softmax_diff=2.98e-08"
+    },
+    {
+      "id": "STG-04",
+      "category": "source_stgcn",
+      "name": "baseline pooled_oof arrays/metric match concatenated per-fold OOF",
+      "passed": true,
+      "detail": "arrays_equal=True pooled_macro_f1=37.607959510 concat_macro_f1=37.607959510"
+    },
+    {
+      "id": "STG-05",
+      "category": "source_stgcn",
+      "name": "every STGCN fold has all 8 classes nonzero",
+      "passed": true,
+      "detail": "[[70, 123, 295, 3, 20, 97, 36, 6], [72, 127, 305, 3, 21, 101, 8, 2], [70, 124, 296, 28, 20, 98, 8, 3]]"
+    },
+    {
+      "id": "GRID-mlp-00",
+      "category": "grid_mlp",
+      "name": "grid metadata seed=42, methods list, 189 rows",
+      "passed": true,
+      "detail": "seed=42 n_rows=189"
+    },
+    {
+      "id": "GRID-mlp-01",
+      "category": "grid_mlp",
+      "name": "baseline_reference equals recomputed baseline compact summary",
+      "passed": true,
+      "detail": "max_abs_diff=0"
+    },
+    {
+      "id": "GRID-mlp-02",
+      "category": "grid_mlp",
+      "name": "grid key set is exactly 3 pairs x 3 methods x 21 weights",
+      "passed": true,
+      "detail": "n_stored=189 missing=[] extra=[]"
+    },
+    {
+      "id": "GRID-mlp-03",
+      "category": "grid_mlp",
+      "name": "all 189 rows: recomputed summary and protocol gate exactly match stored grid",
+      "passed": true,
+      "detail": "rows_compared=189 max_abs_diff=0 n_bad=0 first=[]"
+    },
+    {
+      "id": "GRID-mlp-04",
+      "category": "grid_mlp",
+      "name": "w=0 endpoints equal baseline summary for all pairs and methods",
+      "passed": true,
+      "detail": "n_checked=9 bad=[]"
+    },
+    {
+      "id": "GRID-mlp-05",
+      "category": "grid_mlp",
+      "name": "w=1 endpoints equal each alpha config official OOF summary",
+      "passed": true,
+      "detail": "n_checked=9 bad=[]"
+    },
+    {
+      "id": "GRID-mlp-06",
+      "category": "grid_mlp",
+      "name": "logprob and rawlogit give identical predictions/summaries for all pair x weight",
+      "passed": true,
+      "detail": "n_checked=63 bad=[]"
+    },
+    {
+      "id": "GRID-mlp-07",
+      "category": "grid_mlp",
+      "name": "in-sample gate-pass weight sets match expected (per pair/method)",
+      "passed": true,
+      "detail": "computed={('alpha0.50', 'prob'): [0.5, 0.55, 0.6, 0.65], ('alpha0.50', 'logprob'): [0.6, 0.65, 0.7], ('alpha0.50', 'rawlogit'): [0.6, 0.65, 0.7], ('alpha0.75', 'prob'): [0.45], ('alpha0.75', 'logprob'): [0.5], ('alpha0.75', 'rawlogit'): [0.5], ('alpha1.00', 'prob'): [0.3, 0.35, 0.4], ('alpha1.00', 'logprob'): [0.35, 0.4], ('alpha1.00', 'rawlogit'): [0.35, 0.4]} expected={('alpha0.50', 'prob'): [0.5, 0.55, 0.6, 0.65], ('alpha0.50', 'logprob'): [0.6, 0.65, 0.7], ('alpha0.50', 'rawlogit'): [0.6, 0.65, 0.7], ('alpha0.75', 'prob'): [0.45], ('alpha0.75', 'logprob'): [0.5], ('alpha0.75', 'rawlogit'): [0.5], ('alpha1.00', 'prob'): [0.3, 0.35, 0.4], ('alpha1.00', 'logprob'): [0.35, 0.4], ('alpha1.00', 'rawlogit'): [0.35, 0.4]}"
+    },
+    {
+      "id": "GRID-mlp-08",
+      "category": "grid_mlp",
+      "name": "in-sample main candidate passes protocol gate (exploratory only)",
+      "passed": true,
+      "detail": "key=('alpha0.50', 'prob', 0.6) acc=58.230802 pooled_f1=42.745971 meanfold=42.082894 dmean=2.384480 dpool=3.061615 dacc=-0.657616 folds=[0, 2] rare=['operation', 'tumble', 'climb_over']"
+    },
+    {
+      "id": "GRID-mlp-09",
+      "category": "grid_mlp",
+      "name": "extended MLP alpha1.00 w=.40 anchor passes protocol gate (not primary LOFO)",
+      "passed": true,
+      "detail": "acc=57.940885 pooled_f1=42.963035 meanfold=42.424976 folds=[0, 1, 2] rare=['operation', 'tumble', 'climb_over']"
+    },
+    {
+      "id": "GRID-stgcn-00",
+      "category": "grid_stgcn",
+      "name": "grid metadata seed=42, methods list, 189 rows",
+      "passed": true,
+      "detail": "seed=42 n_rows=189"
+    },
+    {
+      "id": "GRID-stgcn-01",
+      "category": "grid_stgcn",
+      "name": "baseline_reference equals recomputed baseline compact summary",
+      "passed": true,
+      "detail": "max_abs_diff=0"
+    },
+    {
+      "id": "GRID-stgcn-02",
+      "category": "grid_stgcn",
+      "name": "grid key set is exactly 3 pairs x 3 methods x 21 weights",
+      "passed": true,
+      "detail": "n_stored=189 missing=[] extra=[]"
+    },
+    {
+      "id": "GRID-stgcn-03",
+      "category": "grid_stgcn",
+      "name": "all 189 rows: recomputed summary and protocol gate exactly match stored grid",
+      "passed": true,
+      "detail": "rows_compared=189 max_abs_diff=0 n_bad=0 first=[]"
+    },
+    {
+      "id": "GRID-stgcn-04",
+      "category": "grid_stgcn",
+      "name": "w=0 endpoints equal baseline summary for all pairs and methods",
+      "passed": true,
+      "detail": "n_checked=9 bad=[]"
+    },
+    {
+      "id": "GRID-stgcn-05",
+      "category": "grid_stgcn",
+      "name": "w=1 endpoints equal each alpha config official OOF summary",
+      "passed": true,
+      "detail": "n_checked=9 bad=[]"
+    },
+    {
+      "id": "GRID-stgcn-06",
+      "category": "grid_stgcn",
+      "name": "logprob and rawlogit give identical predictions/summaries for all pair x weight",
+      "passed": true,
+      "detail": "n_checked=63 bad=[]"
+    },
+    {
+      "id": "GRID-stgcn-07",
+      "category": "grid_stgcn",
+      "name": "in-sample gate-pass weight sets match expected (per pair/method)",
+      "passed": true,
+      "detail": "computed={('alpha0.50', 'prob'): [], ('alpha0.50', 'logprob'): [0.4, 0.45, 0.5], ('alpha0.50', 'rawlogit'): [0.4, 0.45, 0.5], ('alpha0.75', 'prob'): [0.55, 0.6, 0.65], ('alpha0.75', 'logprob'): [0.75], ('alpha0.75', 'rawlogit'): [0.75], ('alpha1.00', 'prob'): [], ('alpha1.00', 'logprob'): [], ('alpha1.00', 'rawlogit'): []} expected={('alpha0.50', 'prob'): [], ('alpha0.50', 'logprob'): [0.4, 0.45, 0.5], ('alpha0.50', 'rawlogit'): [0.4, 0.45, 0.5], ('alpha0.75', 'prob'): [0.55, 0.6, 0.65], ('alpha0.75', 'logprob'): [0.75], ('alpha0.75', 'rawlogit'): [0.75], ('alpha1.00', 'prob'): [], ('alpha1.00', 'logprob'): [], ('alpha1.00', 'rawlogit'): []}"
+    },
+    {
+      "id": "GRID-stgcn-08",
+      "category": "grid_stgcn",
+      "name": "in-sample main candidate passes protocol gate (exploratory only)",
+      "passed": true,
+      "detail": "key=('alpha0.50', 'logprob', 0.45) acc=63.223140 pooled_f1=40.170589 meanfold=40.838235 dmean=2.990725 dpool=2.562629 dacc=2.376033 folds=[0, 1, 2] rare=['operation']"
+    },
+    {
+      "id": "GRID-stgcn-09",
+      "category": "grid_stgcn",
+      "name": "STGCN alpha1.00 has no gate-passing weight (extended MLP anchor does not transfer)",
+      "passed": true,
+      "detail": "acc=62.706612 pooled_f1=38.642397 meanfold=39.850434 gate_pass=False"
+    },
+    {
+      "id": "NST-mlp-00",
+      "category": "nested_mlp",
+      "name": "nested metadata: schema, seed, 63 candidate family entries",
+      "passed": true,
+      "detail": "schema=v2-postprocess-fold-nested-selection-v1 seed=42 n_candidates=63"
+    },
+    {
+      "id": "NST-mlp-01",
+      "category": "nested_mlp",
+      "name": "LOFO held-out fold selections, selection metrics/gate-like, heldout metrics and top5 recompute exactly",
+      "passed": true,
+      "detail": "max_abs_diff=0 mismatches=[]"
+    },
+    {
+      "id": "NST-mlp-02-rule_A_primary",
+      "category": "nested_mlp",
+      "name": "rule_A_primary: aggregate choices/summary/gate recompute exactly",
+      "passed": true,
+      "detail": "all equal"
+    },
+    {
+      "id": "NST-mlp-02-rule_B_gate_constrained_fallback_baseline",
+      "category": "nested_mlp",
+      "name": "rule_B_gate_constrained_fallback_baseline: aggregate choices/summary/gate recompute exactly",
+      "passed": true,
+      "detail": "all equal"
+    },
+    {
+      "id": "NST-mlp-02-rule_C_accuracy_constrained_posthoc",
+      "category": "nested_mlp",
+      "name": "rule_C_accuracy_constrained_posthoc: aggregate choices/summary/gate recompute exactly",
+      "passed": true,
+      "detail": "all equal"
+    },
+    {
+      "id": "NST-mlp-03",
+      "category": "nested_mlp",
+      "name": "expected gate verdicts: A false, B false, C true (post hoc)",
+      "passed": true,
+      "detail": "got=[False, False, True]"
+    },
+    {
+      "id": "NST-mlp-04",
+      "category": "nested_mlp",
+      "name": "Rule A primary fail reason matches expectation",
+      "passed": true,
+      "detail": "criteria={'mean_fold_macro_f1_gain_pp_ge_2': True, 'pooled_macro_f1_gain_pp_ge_2': True, 'at_least_2_of_3_folds_improved': True, 'accuracy_drop_pp_le_1': False, 'at_least_one_rare_class_clearly_improved': True}"
+    },
+    {
+      "id": "NST-mlp-05",
+      "category": "nested_mlp",
+      "name": "Rule C is explicitly labelled post hoc sensitivity (not confirmatory)",
+      "passed": true,
+      "detail": "methodology mentions posthoc/post hoc"
+    },
+    {
+      "id": "NST-stgcn-00",
+      "category": "nested_stgcn",
+      "name": "nested metadata: schema, seed, 63 candidate family entries",
+      "passed": true,
+      "detail": "schema=v2-postprocess-fold-nested-selection-v1 seed=42 n_candidates=63"
+    },
+    {
+      "id": "NST-stgcn-01",
+      "category": "nested_stgcn",
+      "name": "LOFO held-out fold selections, selection metrics/gate-like, heldout metrics and top5 recompute exactly",
+      "passed": true,
+      "detail": "max_abs_diff=0 mismatches=[]"
+    },
+    {
+      "id": "NST-stgcn-02-rule_A_primary",
+      "category": "nested_stgcn",
+      "name": "rule_A_primary: aggregate choices/summary/gate recompute exactly",
+      "passed": true,
+      "detail": "all equal"
+    },
+    {
+      "id": "NST-stgcn-02-rule_B_gate_constrained_fallback_baseline",
+      "category": "nested_stgcn",
+      "name": "rule_B_gate_constrained_fallback_baseline: aggregate choices/summary/gate recompute exactly",
+      "passed": true,
+      "detail": "all equal"
+    },
+    {
+      "id": "NST-stgcn-02-rule_C_accuracy_constrained_posthoc",
+      "category": "nested_stgcn",
+      "name": "rule_C_accuracy_constrained_posthoc: aggregate choices/summary/gate recompute exactly",
+      "passed": true,
+      "detail": "all equal"
+    },
+    {
+      "id": "NST-stgcn-03",
+      "category": "nested_stgcn",
+      "name": "expected gate verdicts: A false, B false, C false",
+      "passed": true,
+      "detail": "got=[False, False, False]"
+    },
+    {
+      "id": "NST-stgcn-04",
+      "category": "nested_stgcn",
+      "name": "Rule A primary fail reason matches expectation",
+      "passed": true,
+      "detail": "criteria={'mean_fold_macro_f1_gain_pp_ge_2': True, 'pooled_macro_f1_gain_pp_ge_2': False, 'at_least_2_of_3_folds_improved': True, 'accuracy_drop_pp_le_1': True, 'at_least_one_rare_class_clearly_improved': True}"
+    },
+    {
+      "id": "NST-stgcn-05",
+      "category": "nested_stgcn",
+      "name": "Rule C is explicitly labelled post hoc sensitivity (not confirmatory)",
+      "passed": true,
+      "detail": "methodology mentions posthoc/post hoc"
+    },
+    {
+      "id": "THR-00",
+      "category": "threshold",
+      "name": "threshold metadata seed=42, class names, gamma grids exact",
+      "passed": true,
+      "detail": "seed=42 main=41 fused=15"
+    },
+    {
+      "id": "THR-01",
+      "category": "threshold",
+      "name": "empirical OOF prior equals bincount(y)/N",
+      "passed": true,
+      "detail": "max_abs_diff=0"
+    },
+    {
+      "id": "THR-baseline-00",
+      "category": "threshold",
+      "name": "baseline: gamma grid has expected length and values",
+      "passed": true,
+      "detail": "len=41"
+    },
+    {
+      "id": "THR-baseline-01",
+      "category": "threshold",
+      "name": "baseline: every threshold row summary/gate/top-level metrics recompute exactly",
+      "passed": true,
+      "detail": "rows=41 max_abs_diff=0 n_bad=0 first=[]"
+    },
+    {
+      "id": "THR-baseline-02",
+      "category": "threshold",
+      "name": "baseline: pass_gammas and best-by-mean-fold record match recomputation and expectation",
+      "passed": true,
+      "detail": "pass_gammas=[] best={'gamma': 0.25, 'accuracy_pct': 57.96917, 'macro_f1_pct': 40.579457, 'mean_fold_macro_f1_pct': 40.390482, 'gate_pass': False}"
+    },
+    {
+      "id": "THR-alpha0.50-00",
+      "category": "threshold",
+      "name": "alpha0.50: gamma grid has expected length and values",
+      "passed": true,
+      "detail": "len=41"
+    },
+    {
+      "id": "THR-alpha0.50-01",
+      "category": "threshold",
+      "name": "alpha0.50: every threshold row summary/gate/top-level metrics recompute exactly",
+      "passed": true,
+      "detail": "rows=41 max_abs_diff=0 n_bad=0 first=[]"
+    },
+    {
+      "id": "THR-alpha0.50-02",
+      "category": "threshold",
+      "name": "alpha0.50: pass_gammas and best-by-mean-fold record match recomputation and expectation",
+      "passed": true,
+      "detail": "pass_gammas=[] best={'gamma': 0.0, 'accuracy_pct': 56.431198, 'macro_f1_pct': 42.553235, 'mean_fold_macro_f1_pct': 41.835492, 'gate_pass': False}"
+    },
+    {
+      "id": "THR-fused_prob_w0.60-00",
+      "category": "threshold",
+      "name": "fused_prob_w0.60: gamma grid has expected length and values",
+      "passed": true,
+      "detail": "len=15"
+    },
+    {
+      "id": "THR-fused_prob_w0.60-01",
+      "category": "threshold",
+      "name": "fused_prob_w0.60: every threshold row summary/gate/top-level metrics recompute exactly",
+      "passed": true,
+      "detail": "rows=15 max_abs_diff=0 n_bad=0 first=[]"
+    },
+    {
+      "id": "THR-fused_prob_w0.60-02",
+      "category": "threshold",
+      "name": "fused_prob_w0.60: pass_gammas and best-by-mean-fold record match recomputation and expectation",
+      "passed": true,
+      "detail": "pass_gammas=[-0.05, 0.0] best={'gamma': 0.0, 'accuracy_pct': 58.230802, 'macro_f1_pct': 42.745971, 'mean_fold_macro_f1_pct': 42.082894, 'gate_pass': True}"
+    },
+    {
+      "id": "THR-NEST-00",
+      "category": "threshold",
+      "name": "nested (w,gamma) selections and selection_metrics recompute exactly for all three held-out folds",
+      "passed": true,
+      "detail": "n_candidates=315 max_abs_diff=0 mismatches=[]"
+    },
+    {
+      "id": "THR-NEST-01",
+      "category": "threshold",
+      "name": "nested threshold aggregate choices/summary/gate recompute exactly; n_candidates=315",
+      "passed": true,
+      "detail": "mismatch=0 n_candidates=315"
+    },
+    {
+      "id": "THR-NEST-02",
+      "category": "threshold",
+      "name": "nested (w,gamma) selection remains a negative result (gate false; mean-fold gain and accuracy criteria fail)",
+      "passed": true,
+      "detail": "gate_pass=False criteria={'mean_fold_macro_f1_gain_pp_ge_2': False, 'pooled_macro_f1_gain_pp_ge_2': True, 'at_least_2_of_3_folds_improved': True, 'accuracy_drop_pp_le_1': False, 'at_least_one_rare_class_clearly_improved': True} dmean=1.819316 dpool=2.530348 dacc=-1.435441"
+    },
+    {
+      "id": "TTA-00",
+      "category": "tta",
+      "name": "TTA probe NPZ contains expected 12 keys; fold0 subset has 8334 rows",
+      "passed": true,
+      "detail": "n0=8334 missing=[]"
+    },
+    {
+      "id": "TTA-01",
+      "category": "tta",
+      "name": "TTA row_indices/y_true/fold/clip_ids equal MLP fold0 subset; NPZ sha256 equals recorded outputs hash",
+      "passed": true,
+      "detail": "basic=True sha=a08e8826ec597dcb..."
+    },
+    {
+      "id": "TTA-02",
+      "category": "tta",
+      "name": "TTA orig probabilities reproduce MLP fold0 OOF within 1e-5 and orig_reproduction flags match",
+      "passed": true,
+      "detail": "max_orig_diff_vs_oof=1.34e-06 per_cfg={'baseline': 1.3113021850585938e-06, 'alpha0.50': 1.341104507446289e-06} rep_ok=True rep_diff_ok=True"
+    },
+    {
+      "id": "TTA-03",
+      "category": "tta",
+      "name": "all 8 TTA variants (2 configs x orig/flip/tta_prob/tta_logit) recompute to stored metrics",
+      "passed": true,
+      "detail": "n_variants=8 max_abs_diff=0 n_bad=0 first=[]"
+    },
+    {
+      "id": "TTA-04",
+      "category": "tta",
+      "name": "all six delta-vs-orig records recompute from variants",
+      "passed": true,
+      "detail": "n_deltas=6 mismatches=[]"
+    },
+    {
+      "id": "TTA-05",
+      "category": "tta",
+      "name": "horizontal-flip TTA is negative: every flip/TTA variant lowers macro-F1 in both configs; operation F1 drops for TTA_prob",
+      "passed": true,
+      "detail": "{\"baseline\": {\"deltas\": {\"flip\": {\"accuracy_pp\": -5.015598752099834, \"macro_f1_pp\": -6.8186425055486595}, \"tta_prob\": {\"accuracy_pp\": -0.17998560115190543, \"macro_f1_pp\": -2.8369380036656224}, \"tta_logit\": {\"accuracy_pp\": -0.0839932805375625, \"macro_f1_pp\": -3.0354457712835483}}, \"operation_f1_delta_pp\": -15.323166303558459}, \"alpha0.50\": {\"deltas\": {\"flip\": {\"accuracy_pp\": -4.0436765058795245, \"macro_f1_pp\": -6.854662419610037}, \"tta_prob\": {\"accuracy_pp\": 0.5159587233021341, \"macro_f1_pp\": -1.4223985569094069}, \"tta_logit\": {\"accuracy_pp\": 1.3918886489080933, \"macro_f1_pp\": -2.0188237379730225}}, \"operation_f1_delta_pp\": -10.284728213977566}}"
+    },
+    {
+      "id": "TTA-06",
+      "category": "tta",
+      "name": "stored flip invariants hold: double flip recovers input, invalid points stay zero",
+      "passed": true,
+      "detail": "flip_checks={'max_abs_diff_direct_raw_flip_vs_formula': 4.76837158203125e-07, 'max_abs_diff_double_flip_vs_original': 1.1920928955078125e-07, 'invalid_points_all_zero_after_flip': True}"
+    },
+    {
+      "id": "TTA-07",
+      "category": "tta",
+      "name": "orig-vs-flip argmax agreement percentages recompute",
+      "passed": true,
+      "detail": "both configs"
+    },
+    {
+      "id": "SHORT-01",
+      "category": "shortlist",
+      "name": "shortlist top-level status is no_confirmed_reliable_postprocess_candidate and promotion_ready is false",
+      "passed": true,
+      "detail": "overall_status=no_confirmed_reliable_postprocess_candidate promotion_ready=False n_candidates=3"
+    },
+    {
+      "id": "SHORT-02",
+      "category": "shortlist",
+      "name": "candidate ids/order equal the three reported shortlist candidates",
+      "passed": true,
+      "detail": "ids=['mlp_base_plus_alpha050_prob_w060', 'stgcn_base_plus_alpha050_logprob_w045', 'mlp_base_plus_alpha100_prob_w040']"
+    },
+    {
+      "id": "SHORT-03",
+      "category": "shortlist",
+      "name": "candidate statuses: c0/c1 in-sample pass but primary LOFO gate false; c2 extended with no LOFO claim",
+      "passed": true,
+      "detail": "status0=exploratory_in_sample_gate_pass; not confirmed status1=exploratory_in_sample_gate_pass; not confirmed status2=extended_exploratory_only; not covered by primary LOFO"
+    },
+    {
+      "id": "SHORT-04",
+      "category": "shortlist",
+      "name": "c0 Rule C post-hoc sensitivity is present, gate-passing, explicitly not confirmation; absent for c1/c2",
+      "passed": true,
+      "detail": "warning='Rule C chosen post hoc to keep selection-fold accuracy drop <=1pp after Rule A failed; cannot be counted as confirmation' gate=True"
+    },
+    {
+      "id": "SHORT-05",
+      "category": "shortlist",
+      "name": "other tested families carry negative verdicts (threshold prior bias negative, TTA harmful)",
+      "passed": true,
+      "detail": "threshold=negative/no reliable candidate tta=clearly harmful in fold0 single-fold probe"
+    },
+    {
+      "id": "SHORT-06",
+      "category": "shortlist",
+      "name": "candidate in_sample_metrics and in_sample_gate recompute exactly from grid for the three fixed configs",
+      "passed": true,
+      "detail": "n_checked=3 bad=[]"
+    },
+    {
+      "id": "SHORT-07",
+      "category": "shortlist",
+      "name": "shortlist Rule A (c0/c1) and c0 post-hoc aggregate blocks equal recomputed fold-nested aggregates",
+      "passed": true,
+      "detail": "bad=[]"
+    },
+    {
+      "id": "REPORT-01",
+      "category": "shortlist",
+      "name": "REPORT.md exists (>10k chars) and contains the key anchors/negative-result language",
+      "passed": true,
+      "detail": "chars=17571 missing=[]"
+    },
+    {
+      "id": "REPORT-02",
+      "category": "shortlist",
+      "name": "REPORT.md contains no unfinished TODO/FIXME marker",
+      "passed": true,
+      "detail": "checked TODO/FIXME"
+    },
+    {
+      "id": "REPORT-03",
+      "category": "shortlist",
+      "name": "REPORT.md is not byte-empty and is a regular file",
+      "passed": true,
+      "detail": "bytes=23744"
+    }
+  ],
+  "key_numbers": {
+    "manifest_file_sha256": "16fd8a291575b2eb9f72fa5a61aaa017bf29c6124514ed2976ca6ea18105690a",
+    "mlp_support": [
+      6631,
+      3390,
+      10952,
+      523,
+      1487,
+      4634,
+      359,
+      308
+    ],
+    "mlp_fold_sizes": [
+      8334,
+      10145,
+      9805
+    ],
+    "stgcn_support": [
+      212,
+      374,
+      896,
+      34,
+      61,
+      296,
+      52,
+      11
+    ],
+    "stgcn_fold_sizes": [
+      650,
+      639,
+      647
+    ],
+    "mlp_grid_pass_count": 20,
+    "mlp_main_candidate": {
+      "key": [
+        "alpha0.50",
+        "prob",
+        0.6
+      ],
+      "accuracy_pct": 58.2308018667798,
+      "macro_f1_pct": 42.74597114370537,
+      "mean_fold_macro_f1_pct": 42.08289355196851,
+      "gate_pass": true,
+      "mean_fold_gain_pp": 2.3844796700442092,
+      "pooled_f1_gain_pp": 3.061614859851497,
+      "accuracy_delta_pp": -0.6576156130674637,
+      "folds_improved": [
+        0,
+        2
+      ],
+      "rare_classes_improved": [
+        "operation",
+        "tumble",
+        "climb_over"
+      ],
+      "fold_macro_f1": {
+        "0": 43.729574966618415,
+        "1": 42.82027433953853,
+        "2": 39.69883134974859
+      },
+      "fold_accuracy": {
+        "0": 57.63138948884089,
+        "1": 62.917693445046815,
+        "2": 53.89087200407955
+      }
+    },
+    "stgcn_grid_pass_count": 11,
+    "stgcn_main_candidate": {
+      "key": [
+        "alpha0.50",
+        "logprob",
+        0.45
+      ],
+      "accuracy_pct": 63.22314049586777,
+      "macro_f1_pct": 40.1705885409701,
+      "mean_fold_macro_f1_pct": 40.838235162736545,
+      "gate_pass": true,
+      "mean_fold_gain_pp": 2.990724632227187,
+      "pooled_f1_gain_pp": 2.562629030882657,
+      "accuracy_delta_pp": 2.3760330578512345,
+      "folds_improved": [
+        0,
+        1,
+        2
+      ],
+      "rare_classes_improved": [
+        "operation"
+      ],
+      "fold_macro_f1": {
+        "0": 40.76198019003277,
+        "1": 44.45054177148589,
+        "2": 37.30218352669098
+      },
+      "fold_accuracy": {
+        "0": 63.84615384615384,
+        "1": 68.38810641627543,
+        "2": 57.496136012364765
+      }
+    },
+    "mlp_rule_A_primary": {
+      "gate_pass": false,
+      "accuracy_pct": 57.88431622118512,
+      "macro_f1_pct": 42.585631867343075,
+      "mean_fold_macro_f1_pct": 41.88255592481426,
+      "mean_fold_gain_pp": 2.184142042889964,
+      "pooled_f1_gain_pp": 2.9012755834892046,
+      "accuracy_delta_pp": -1.004101258662149,
+      "folds_improved": [
+        0,
+        2
+      ],
+      "rare_classes_improved": [
+        "operation",
+        "tumble",
+        "climb_over"
+      ],
+      "choices": {
+        "0": {
+          "method": "prob",
+          "weight": 0.75,
+          "fallback_baseline": false
+        },
+        "1": {
+          "method": "prob",
+          "weight": 0.6,
+          "fallback_baseline": false
+        },
+        "2": {
+          "method": "prob",
+          "weight": 0.65,
+          "fallback_baseline": false
+        }
+      }
+    },
+    "mlp_rule_B": {
+      "gate_pass": false,
+      "accuracy_pct": 58.57375194456229,
+      "macro_f1_pct": 39.752609036670066,
+      "mean_fold_macro_f1_pct": 39.61858317630303
+    },
+    "mlp_rule_C_posthoc": {
+      "gate_pass": true,
+      "accuracy_pct": 58.08584358647999,
+      "macro_f1_pct": 42.65149882553009,
+      "mean_fold_macro_f1_pct": 41.988822168842795,
+      "mean_fold_gain_pp": 2.2904082869184936,
+      "pooled_f1_gain_pp": 2.9671425416762154,
+      "accuracy_delta_pp": -0.8025738933672755,
+      "folds_improved": [
+        0,
+        2
+      ],
+      "rare_classes_improved": [
+        "operation",
+        "tumble",
+        "climb_over"
+      ]
+    },
+    "stgcn_rule_A_primary": {
+      "gate_pass": false,
+      "accuracy_pct": 63.06818181818182,
+      "macro_f1_pct": 39.45075616481051,
+      "mean_fold_macro_f1_pct": 40.16385916836043,
+      "mean_fold_gain_pp": 2.3163486378510734,
+      "pooled_f1_gain_pp": 1.8427966547230668,
+      "accuracy_delta_pp": 2.221074380165289,
+      "folds_improved": [
+        0,
+        1,
+        2
+      ],
+      "rare_classes_improved": [
+        "operation"
+      ],
+      "choices": {
+        "0": {
+          "method": "logprob",
+          "weight": 0.45,
+          "fallback_baseline": false
+        },
+        "1": {
+          "method": "logprob",
+          "weight": 0.45,
+          "fallback_baseline": false
+        },
+        "2": {
+          "method": "prob",
+          "weight": 0.4,
+          "fallback_baseline": false
+        }
+      }
+    },
+    "stgcn_rule_B": {
+      "gate_pass": false,
+      "accuracy_pct": 62.70661157024794,
+      "macro_f1_pct": 38.76799907659675,
+      "mean_fold_macro_f1_pct": 38.6622812160589
+    },
+    "stgcn_rule_C_posthoc": {
+      "gate_pass": false,
+      "accuracy_pct": 63.06818181818182,
+      "macro_f1_pct": 39.45075616481051,
+      "mean_fold_macro_f1_pct": 40.16385916836043,
+      "mean_fold_gain_pp": 2.3163486378510734,
+      "pooled_f1_gain_pp": 1.8427966547230668,
+      "accuracy_delta_pp": 2.221074380165289,
+      "folds_improved": [
+        0,
+        1,
+        2
+      ],
+      "rare_classes_improved": [
+        "operation"
+      ]
+    },
+    "threshold_scan": {
+      "baseline": {
+        "pass_gammas": [],
+        "best_by_mean_fold": {
+          "gamma": 0.25,
+          "accuracy_pct": 57.96917,
+          "macro_f1_pct": 40.579457,
+          "mean_fold_macro_f1_pct": 40.390482,
+          "gate_pass": false
+        }
+      },
+      "alpha0.50": {
+        "pass_gammas": [],
+        "best_by_mean_fold": {
+          "gamma": 0.0,
+          "accuracy_pct": 56.431198,
+          "macro_f1_pct": 42.553235,
+          "mean_fold_macro_f1_pct": 41.835492,
+          "gate_pass": false
+        }
+      },
+      "fused_prob_w0.60": {
+        "pass_gammas": [
+          -0.05,
+          0.0
+        ],
+        "best_by_mean_fold": {
+          "gamma": 0.0,
+          "accuracy_pct": 58.230802,
+          "macro_f1_pct": 42.745971,
+          "mean_fold_macro_f1_pct": 42.082894,
+          "gate_pass": true
+        }
+      }
+    },
+    "threshold_nested": {
+      "gate_pass": false,
+      "accuracy_pct": 57.45297694809787,
+      "macro_f1_pct": 42.21470460760263,
+      "mean_fold_macro_f1_pct": 41.517729884326855,
+      "mean_fold_gain_pp": 1.8193160024025545,
+      "pooled_f1_gain_pp": 2.5303483237487545,
+      "accuracy_delta_pp": -1.435440531749399,
+      "folds_improved": [
+        0,
+        2
+      ],
+      "rare_classes_improved": [
+        "tumble",
+        "climb_over"
+      ],
+      "choice_by_fold": {
+        "0": {
+          "method": "prob",
+          "weight": 0.75,
+          "gamma": 0.1
+        },
+        "1": {
+          "method": "prob",
+          "weight": 0.6,
+          "gamma": 0.0
+        },
+        "2": {
+          "method": "prob",
+          "weight": 0.9,
+          "gamma": -0.2
+        }
+      }
+    },
+    "tta_fold0": {
+      "n": 8334,
+      "baseline_orig_macro_f1_pct": 39.40548778405047,
+      "baseline_tta_prob_macro_f1_pct": 36.56854978038485,
+      "baseline_orig_accuracy_pct": 58.17134629229662,
+      "baseline_tta_prob_accuracy_pct": 57.99136069114471,
+      "alpha050_orig_macro_f1_pct": 43.33238095669993,
+      "alpha050_tta_prob_macro_f1_pct": 41.90998239979052,
+      "alpha050_orig_accuracy_pct": 55.91552675785937,
+      "alpha050_tta_prob_accuracy_pct": 56.4314854811615,
+      "harmful": {
+        "baseline": {
+          "deltas": {
+            "flip": {
+              "accuracy_pp": -5.015598752099834,
+              "macro_f1_pp": -6.8186425055486595
+            },
+            "tta_prob": {
+              "accuracy_pp": -0.17998560115190543,
+              "macro_f1_pp": -2.8369380036656224
+            },
+            "tta_logit": {
+              "accuracy_pp": -0.0839932805375625,
+              "macro_f1_pp": -3.0354457712835483
+            }
+          },
+          "operation_f1_delta_pp": -15.323166303558459
+        },
+        "alpha0.50": {
+          "deltas": {
+            "flip": {
+              "accuracy_pp": -4.0436765058795245,
+              "macro_f1_pp": -6.854662419610037
+            },
+            "tta_prob": {
+              "accuracy_pp": 0.5159587233021341,
+              "macro_f1_pp": -1.4223985569094069
+            },
+            "tta_logit": {
+              "accuracy_pp": 1.3918886489080933,
+              "macro_f1_pp": -2.0188237379730225
+            }
+          },
+          "operation_f1_delta_pp": -10.284728213977566
+        }
+      }
+    }
+  },
+  "notes": [
+    "Independent recomputation from source OOF NPZ files using the frozen protocol oof_metrics; does not import analyze_fusion or threshold_postprocess.",
+    "All fusion/threshold/nested numbers are exploratory seed42 in-sample or fold-nested analyses; see REPORT.md and candidate_shortlist.json for the no-confirmed-candidate conclusion.",
+    "manifest excludes manifest_sha256.json and this verification_summary.json; all other postprocess files are hashed."
+  ]
+}

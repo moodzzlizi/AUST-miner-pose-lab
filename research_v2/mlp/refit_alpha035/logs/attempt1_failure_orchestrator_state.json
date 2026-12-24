@@ -1,0 +1,48 @@
+{
+  "format": "v2-mlp-refit-orchestrator-state-v1",
+  "task": "task-19",
+  "status": "failed",
+  "started_utc": "2026-12-24T15:23:22Z",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "max_parallel": 1,
+  "epoch_derivation": {
+    "path": "D:\\kuangshan\\research_v2\\mlp\\refit_alpha035\\epoch_derivation.json",
+    "fixed_epochs": {
+      "42": 50,
+      "43": 50,
+      "44": 43
+    }
+  },
+  "runs": {
+    "42": {
+      "seed": 42,
+      "epochs": 50,
+      "exit_code": 1,
+      "elapsed_sec": 50.789,
+      "command": [
+        "D:\\anaconda3.5\\envs\\stgcn\\python.exe",
+        "D:\\kuangshan\\research_v2\\mlp\\refit_alpha035\\refit_alpha035.py",
+        "--seed",
+        "42",
+        "--epochs",
+        "50",
+        "--out-dir",
+        "D:\\kuangshan\\research_v2\\mlp\\refit_alpha035\\seed42",
+        "--epoch-derivation",
+        "D:\\kuangshan\\research_v2\\mlp\\refit_alpha035\\epoch_derivation.json",
+        "--device",
+        "cuda",
+        "--num-threads",
+        "4"
+      ],
+      "log": "D:\\kuangshan\\research_v2\\mlp\\refit_alpha035\\logs\\refit_alpha035_seed42.log",
+      "out_dir": "D:\\kuangshan\\research_v2\\mlp\\refit_alpha035\\seed42",
+      "status": "failed"
+    }
+  },
+  "elapsed_sec": 50.79
+}

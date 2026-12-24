@@ -1,0 +1,359 @@
+{
+ "schema": "v2-postprocess-candidate-shortlist-v1",
+ "generated_utc": "2026-12-24T14:59:18Z",
+ "seed": 42,
+ "overall_status": "no_confirmed_reliable_postprocess_candidate",
+ "promotion_ready": false,
+ "executive_summary": "No post-processing candidate can be called independently validated. All gate-pass numbers are in-sample exploratory selection on the same seed42 OOF. Fold-nested (leave-one-fold-out) selection uses existing OOF and is optimistic; the primary MLP rule-A near-pass misses only accuracy (57.8843% vs required 57.8884%, -0.0041pp); the primary STGCN rule-A misses only pooled macro-F1 (39.4508% vs 39.6080%). No seed43/44 confirmation was run for these fusion/threshold rules. Do not use these numbers as promotion evidence.",
+ "protocol_reference": "research_v2/protocol/PROTOCOL.md + protocol/oof_metrics.py GATE (5 criteria, all must hold)",
+ "candidate_selection_caveat": "Weights/methods were chosen after looking at the same seed42 OOF rows; 189 fusion configurations per dataset were scanned (plus threshold grids), so these are multiple-comparison exploratory results. LOFO Rule A only models weight-selection optimism, not the fact that base-model OOF predictions for the two selection folds were trained on data including the held-out fold. Rule C was introduced post hoc after Rule A failed accuracy.",
+ "candidates": [
+  {
+   "id": "mlp_base_plus_alpha050_prob_w060",
+   "status": "exploratory_in_sample_gate_pass; not confirmed",
+   "role": "primary MLP candidate from the pre-specified baseline+alpha0.50 family",
+   "dataset": "mlp",
+   "unit": "frame instance",
+   "n": 28284,
+   "seed": 42,
+   "definition": "p = (1-0.60)*p_baseline + 0.60*p_alpha0.50, argmax; align rows by row_indices; seed42 OOF",
+   "in_sample_metrics": {
+    "accuracy_pct": 58.2308018667798,
+    "macro_f1_pct": 42.74597114370537,
+    "macro_precision_pct": 42.95768183986317,
+    "macro_recall_pct": 42.96277875919184,
+    "mean_fold_macro_f1_pct": 42.08289355196851,
+    "sd_fold_macro_f1_pp": 2.114124250284795,
+    "per_fold": {
+     "0": {
+      "n_samples": 8334,
+      "accuracy_pct": 57.63138948884089,
+      "macro_f1_pct": 43.729574966618415
+     },
+     "1": {
+      "n_samples": 10145,
+      "accuracy_pct": 62.917693445046815,
+      "macro_f1_pct": 42.82027433953853
+     },
+     "2": {
+      "n_samples": 9805,
+      "accuracy_pct": 53.89087200407955,
+      "macro_f1_pct": 39.69883134974859
+     }
+    }
+   },
+   "in_sample_gate": {
+    "gate_pass": true,
+    "criteria": {
+     "mean_fold_macro_f1_gain_pp_ge_2": true,
+     "pooled_macro_f1_gain_pp_ge_2": true,
+     "at_least_2_of_3_folds_improved": true,
+     "accuracy_drop_pp_le_1": true,
+     "at_least_one_rare_class_clearly_improved": true
+    },
+    "mean_fold_macro_f1_gain_pp": 2.3844796700442092,
+    "pooled_macro_f1_gain_pp": 3.061614859851497,
+    "pooled_accuracy_delta_pp": -0.6576156130674637,
+    "fold_macro_f1_delta_pp": {
+     "0": 4.324087182567937,
+     "1": -0.23949211686382643,
+     "2": 3.068843944428512
+    },
+    "folds_improved": [
+     0,
+     2
+    ],
+    "rare_classes_improved": [
+     "operation",
+     "tumble",
+     "climb_over"
+    ]
+   },
+   "fold_nested_rule_A_primary": {
+    "choice_by_fold": {
+     "0": {
+      "method": "prob",
+      "weight": 0.75,
+      "fallback_baseline": false
+     },
+     "1": {
+      "method": "prob",
+      "weight": 0.6,
+      "fallback_baseline": false
+     },
+     "2": {
+      "method": "prob",
+      "weight": 0.65,
+      "fallback_baseline": false
+     }
+    },
+    "accuracy_pct": 57.88431622118512,
+    "macro_f1_pct": 42.585631867343075,
+    "mean_fold_macro_f1_pct": 41.88255592481426,
+    "gate": {
+     "gate_pass": false,
+     "criteria": {
+      "mean_fold_macro_f1_gain_pp_ge_2": true,
+      "pooled_macro_f1_gain_pp_ge_2": true,
+      "at_least_2_of_3_folds_improved": true,
+      "accuracy_drop_pp_le_1": false,
+      "at_least_one_rare_class_clearly_improved": true
+     },
+     "mean_fold_macro_f1_gain_pp": 2.184142042889964,
+     "pooled_macro_f1_gain_pp": 2.9012755834892046,
+     "pooled_accuracy_delta_pp": -1.004101258662149,
+     "fold_macro_f1_delta_pp": {
+      "0": 4.005288450482353,
+      "1": -0.23949211686382643,
+      "2": 2.786629795051365
+     },
+     "folds_improved": [
+      0,
+      2
+     ],
+     "rare_classes_improved": [
+      "operation",
+      "tumble",
+      "climb_over"
+     ]
+    }
+   },
+   "fold_nested_rule_C_posthoc_sensitivity": {
+    "choice_by_fold": {
+     "0": {
+      "method": "prob",
+      "weight": 0.6,
+      "fallback_baseline": false
+     },
+     "1": {
+      "method": "prob",
+      "weight": 0.6,
+      "fallback_baseline": false
+     },
+     "2": {
+      "method": "prob",
+      "weight": 0.65,
+      "fallback_baseline": false
+     }
+    },
+    "accuracy_pct": 58.08584358647999,
+    "macro_f1_pct": 42.65149882553009,
+    "mean_fold_macro_f1_pct": 41.988822168842795,
+    "gate": {
+     "gate_pass": true,
+     "criteria": {
+      "mean_fold_macro_f1_gain_pp_ge_2": true,
+      "pooled_macro_f1_gain_pp_ge_2": true,
+      "at_least_2_of_3_folds_improved": true,
+      "accuracy_drop_pp_le_1": true,
+      "at_least_one_rare_class_clearly_improved": true
+     },
+     "mean_fold_macro_f1_gain_pp": 2.2904082869184936,
+     "pooled_macro_f1_gain_pp": 2.9671425416762154,
+     "pooled_accuracy_delta_pp": -0.8025738933672755,
+     "fold_macro_f1_delta_pp": {
+      "0": 4.324087182567937,
+      "1": -0.23949211686382643,
+      "2": 2.786629795051365
+     },
+     "folds_improved": [
+      0,
+      2
+     ],
+     "rare_classes_improved": [
+      "operation",
+      "tumble",
+      "climb_over"
+     ]
+    },
+    "warning": "Rule C chosen post hoc to keep selection-fold accuracy drop <=1pp after Rule A failed; cannot be counted as confirmation"
+   },
+   "verdict": "Best exploratory MLP candidate. In-sample gate pass but LOFO Rule A fails G4 by 0.0041pp; Rule C passes only as posthoc sensitivity. Not promotion-ready. If lead decides to confirm, pre-register this exact fixed rule before looking at any seed43/44 numbers."
+  },
+  {
+   "id": "stgcn_base_plus_alpha050_logprob_w045",
+   "status": "exploratory_in_sample_gate_pass; not confirmed",
+   "role": "strongest STGCN exploratory candidate (different M: window prototype; NOT comparable to MLP)",
+   "dataset": "stgcn",
+   "unit": "window prototype",
+   "n": 1936,
+   "seed": 42,
+   "definition": "softmax(0.55*log(p_baseline) + 0.45*log(p_alpha0.50)), argmax; equivalently softmax(0.55*logits_base + 0.45*logits_alpha0.50); same STGCN tuning_v3 folds",
+   "in_sample_metrics": {
+    "accuracy_pct": 63.22314049586777,
+    "macro_f1_pct": 40.1705885409701,
+    "macro_precision_pct": 50.18256722147196,
+    "macro_recall_pct": 37.46364453295597,
+    "mean_fold_macro_f1_pct": 40.838235162736545,
+    "sd_fold_macro_f1_pp": 3.574789156667616,
+    "per_fold": {
+     "0": {
+      "n_samples": 650,
+      "accuracy_pct": 63.84615384615384,
+      "macro_f1_pct": 40.76198019003277
+     },
+     "1": {
+      "n_samples": 639,
+      "accuracy_pct": 68.38810641627543,
+      "macro_f1_pct": 44.45054177148589
+     },
+     "2": {
+      "n_samples": 647,
+      "accuracy_pct": 57.496136012364765,
+      "macro_f1_pct": 37.30218352669098
+     }
+    }
+   },
+   "in_sample_gate": {
+    "gate_pass": true,
+    "criteria": {
+     "mean_fold_macro_f1_gain_pp_ge_2": true,
+     "pooled_macro_f1_gain_pp_ge_2": true,
+     "at_least_2_of_3_folds_improved": true,
+     "accuracy_drop_pp_le_1": true,
+     "at_least_one_rare_class_clearly_improved": true
+    },
+    "mean_fold_macro_f1_gain_pp": 2.990724632227187,
+    "pooled_macro_f1_gain_pp": 2.562629030882657,
+    "pooled_accuracy_delta_pp": 2.3760330578512345,
+    "fold_macro_f1_delta_pp": {
+     "0": 4.504733856904608,
+     "1": 1.3431780327066434,
+     "2": 3.124262007070322
+    },
+    "folds_improved": [
+     0,
+     1,
+     2
+    ],
+    "rare_classes_improved": [
+     "operation"
+    ]
+   },
+   "fold_nested_rule_A_primary": {
+    "choice_by_fold": {
+     "0": {
+      "method": "logprob",
+      "weight": 0.45,
+      "fallback_baseline": false
+     },
+     "1": {
+      "method": "logprob",
+      "weight": 0.45,
+      "fallback_baseline": false
+     },
+     "2": {
+      "method": "prob",
+      "weight": 0.4,
+      "fallback_baseline": false
+     }
+    },
+    "accuracy_pct": 63.06818181818182,
+    "macro_f1_pct": 39.45075616481051,
+    "mean_fold_macro_f1_pct": 40.16385916836043,
+    "gate": {
+     "gate_pass": false,
+     "criteria": {
+      "mean_fold_macro_f1_gain_pp_ge_2": true,
+      "pooled_macro_f1_gain_pp_ge_2": false,
+      "at_least_2_of_3_folds_improved": true,
+      "accuracy_drop_pp_le_1": true,
+      "at_least_one_rare_class_clearly_improved": true
+     },
+     "mean_fold_macro_f1_gain_pp": 2.3163486378510734,
+     "pooled_macro_f1_gain_pp": 1.8427966547230668,
+     "pooled_accuracy_delta_pp": 2.221074380165289,
+     "fold_macro_f1_delta_pp": {
+      "0": 4.504733856904608,
+      "1": 1.3431780327066434,
+      "2": 1.101134023942002
+     },
+     "folds_improved": [
+      0,
+      1,
+      2
+     ],
+     "rare_classes_improved": [
+      "operation"
+     ]
+    }
+   },
+   "verdict": "In-sample 5/5 gate pass; LOFO Rule A fails only G2 (pooled macro-F1 39.4508 vs baseline+2pp=39.6080, -0.157pp). Strongest exploratory STGCN result but not confirmed; do not compare its numbers to MLP frame metrics."
+  },
+  {
+   "id": "mlp_base_plus_alpha100_prob_w040",
+   "status": "extended_exploratory_only; not covered by primary LOFO",
+   "role": "highest mean-fold macro-F1 among 189 in-sample gate passes (extended alpha1.00 pair)",
+   "dataset": "mlp",
+   "unit": "frame instance",
+   "n": 28284,
+   "seed": 42,
+   "definition": "p = (1-0.40)*p_baseline + 0.40*p_alpha1.00, argmax; seed42 OOF",
+   "in_sample_metrics": {
+    "accuracy_pct": 57.94088530618017,
+    "macro_f1_pct": 42.963035389324716,
+    "macro_precision_pct": 42.38994144319657,
+    "macro_recall_pct": 44.051337740782664,
+    "mean_fold_macro_f1_pct": 42.42497640981027,
+    "sd_fold_macro_f1_pp": 3.0113512551814425,
+    "per_fold": {
+     "0": {
+      "n_samples": 8334,
+      "accuracy_pct": 56.86345092392608,
+      "macro_f1_pct": 43.277070992919754
+     },
+     "1": {
+      "n_samples": 10145,
+      "accuracy_pct": 63.37111877772301,
+      "macro_f1_pct": 44.918464611816
+     },
+     "2": {
+      "n_samples": 9805,
+      "accuracy_pct": 53.23814380418154,
+      "macro_f1_pct": 39.07939362469504
+     }
+    }
+   },
+   "in_sample_gate": {
+    "gate_pass": true,
+    "criteria": {
+     "mean_fold_macro_f1_gain_pp_ge_2": true,
+     "pooled_macro_f1_gain_pp_ge_2": true,
+     "at_least_2_of_3_folds_improved": true,
+     "accuracy_drop_pp_le_1": true,
+     "at_least_one_rare_class_clearly_improved": true
+    },
+    "mean_fold_macro_f1_gain_pp": 2.7265625278859673,
+    "pooled_macro_f1_gain_pp": 3.278679105470844,
+    "pooled_accuracy_delta_pp": -0.9475321736670983,
+    "fold_macro_f1_delta_pp": {
+     "0": 3.871583208869278,
+     "1": 1.8586981554136461,
+     "2": 2.449406219374961
+    },
+    "folds_improved": [
+     0,
+     1,
+     2
+    ],
+    "rare_classes_improved": [
+     "operation",
+     "tumble",
+     "climb_over"
+    ]
+   },
+   "verdict": "Included only as a transparent extended-grid observation: a1.00 is an exploratory pair outside the primary LOFO family. Higher multiple-comparison risk; do NOT promote. The top mean-fold row overall (a1.00 prob w=.45, mean-fold 42.466) fails accuracy (dacc -1.27pp)."
+  }
+ ],
+ "other_families_tested": {
+  "threshold_prior_bias": {
+   "status": "negative/no reliable candidate",
+   "detail": "One shared prior-logit-bias gamma: no gate pass for baseline or alpha0.50 across gamma -1..1; fused prob w=.60 pass only gamma -0.05 and 0; LOFO over (w,gamma) fails (mean-fold gain +1.819pp, Acc -1.435pp). See threshold_postprocess.json."
+  },
+  "tta_horizontal_flip": {
+   "status": "clearly harmful in fold0 single-fold probe",
+   "detail": "baseline TTA_prob macro-F1 36.569 vs orig 39.405; alpha0.50 41.910 vs 43.332; operation F1 collapses. Do not use; no 3-fold gate run. See tta_probe.json."
+  }
+ },
+ "recommendation": "Report: no reliable post-processing candidate. Do not represent any candidate as independently generalized. If a confirmatory run is authorized, freeze exactly the fixed MLP candidate definition above (and independently the STGCN one) before looking at seed43/44 results; seeds 43/44 for the MLP alpha configs and fusion rules are not available and would require new GPU training/run. A proper strict nested CV retrain that excludes held-out fold from base-model training is the only clean alternative and was out of scope for this light task."
+}

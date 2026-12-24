@@ -1,0 +1,82 @@
+{
+  "updated_utc": "2026-12-24T14:45:01Z",
+  "elapsed_sec": 450.5,
+  "max_parallel": 2,
+  "done": [
+    {
+      "config": "baseline",
+      "seed": 42,
+      "fold": 1,
+      "elapsed": 68.1
+    },
+    {
+      "config": "baseline",
+      "seed": 42,
+      "fold": 0,
+      "elapsed": 74.1
+    },
+    {
+      "config": "baseline",
+      "seed": 42,
+      "fold": 2,
+      "elapsed": 84.1
+    },
+    {
+      "config": "alpha0.50",
+      "seed": 42,
+      "fold": 0,
+      "elapsed": 88.1
+    },
+    {
+      "config": "alpha0.50",
+      "seed": 42,
+      "fold": 1,
+      "elapsed": 84.1
+    },
+    {
+      "config": "alpha0.50",
+      "seed": 42,
+      "fold": 2,
+      "elapsed": 82.1
+    },
+    {
+      "config": "alpha0.75",
+      "seed": 42,
+      "fold": 0,
+      "elapsed": 84.1
+    },
+    {
+      "config": "alpha0.75",
+      "seed": 42,
+      "fold": 1,
+      "elapsed": 80.1
+    },
+    {
+      "config": "alpha0.75",
+      "seed": 42,
+      "fold": 2,
+      "elapsed": 74.1
+    },
+    {
+      "config": "alpha1.00",
+      "seed": 42,
+      "fold": 0,
+      "elapsed": 78.1
+    },
+    {
+      "config": "alpha1.00",
+      "seed": 42,
+      "fold": 1,
+      "elapsed": 52.0
+    },
+    {
+      "config": "alpha1.00",
+      "seed": 42,
+      "fold": 2,
+      "elapsed": 48.0
+    }
+  ],
+  "failed": [],
+  "running": [],
+  "pending": []
+}

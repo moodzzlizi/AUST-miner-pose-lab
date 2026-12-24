@@ -1,0 +1,9 @@
+true_class,walking,sitting,standing,operation,stoop,lean_against,tumble,climb_over
+walking,608,11,274,7,8,52,1,0
+sitting,3,453,3,2,37,36,0,0
+standing,253,14,1214,22,14,124,0,1
+operation,11,2,15,17,1,4,0,0
+stoop,15,21,8,0,68,35,0,3
+lean_against,49,113,108,0,32,281,0,0
+tumble,67,64,12,1,22,38,8,0
+climb_over,4,12,5,1,18,14,0,0

@@ -1,0 +1,383 @@
+{
+  "schema": "v2-data-tracking-sensitivity-v1",
+  "generated_by": "tracking_sensitivity.py (5 configs) + finalize_tracking_sensitivity.py (parse log -> this JSON)",
+  "note": "Sensitivity only: prepare_data.build_dataset was re-run in a temp directory with alternative IOU_THRESHOLD / AMBIGUITY_MARGIN; all-start strict window counts were recomputed from the variant track inventory. No model was trained. Baseline = IOU 0.30 / AMBIG 0.05. The first run computed all 5 configs and printed them to tracking_sensitivity.log, but a KeyError in the final baseline_reference line prevented JSON write; this file is parsed from that log. tracking_sensitivity.py is patched so a future run writes JSON directly.",
+  "metrics_columns": [
+    "config",
+    "elapsed_s",
+    "tracks",
+    "track_links",
+    "ambiguous_broken",
+    "gap_rejected",
+    "mixed_label_rejected",
+    "short_tracks_skipped",
+    "n_windows_stride4",
+    "stride4_split_clips",
+    "stride4_split_windows",
+    "stride4_clip_window_count_quantiles_0_50_90_100",
+    "allstart_strict_windows",
+    "allstart_strict_clips",
+    "allstart_strict_class_counts",
+    "allstart_gap_rej",
+    "allstart_mixed_rej",
+    "new_clips_vs_baseline",
+    "tracks_any",
+    "tracks_ge8",
+    "tracks_with_strict_window"
+  ],
+  "baseline": {
+    "config": {
+      "IOU_THRESHOLD": 0.3,
+      "AMBIGUITY_MARGIN": 0.05
+    },
+    "tracks": 1908,
+    "track_links": 26376,
+    "ambiguous_broken": 29,
+    "gap_rejected": 1876,
+    "mixed_label_rejected": 1354,
+    "short_tracks_skipped": 1050,
+    "n_windows_stride4": 1936,
+    "stride4_split_clips": {
+      "train": 67,
+      "val": 15,
+      "test": 15
+    },
+    "stride4_split_windows": {
+      "train": 1380,
+      "val": 267,
+      "test": 289
+    },
+    "allstart_strict_windows": 7205,
+    "allstart_strict_clips": 103,
+    "allstart_strict_class_counts": [
+      731,
+      1366,
+      3462,
+      122,
+      207,
+      1091,
+      190,
+      36
+    ],
+    "new_clips_vs_baseline": [
+      "p113",
+      "p167",
+      "p220",
+      "p67",
+      "p83",
+      "p9"
+    ],
+    "tracks_ge8": 858,
+    "tracks_with_strict_window": 568
+  },
+  "results": {
+    "iou0.25_amb0.05": {
+      "config": {
+        "IOU_THRESHOLD": 0.25,
+        "AMBIGUITY_MARGIN": 0.05
+      },
+      "elapsed_s": 172.8,
+      "tracks": 1761,
+      "track_links": 26523,
+      "ambiguous_broken": 40,
+      "gap_rejected": 1974,
+      "mixed_label_rejected": 1361,
+      "short_tracks_skipped": 939,
+      "n_windows_stride4": 1947,
+      "stride4_split_clips": {
+        "train": 68,
+        "val": 15,
+        "test": 15
+      },
+      "stride4_split_windows": {
+        "train": 1345,
+        "val": 326,
+        "test": 276
+      },
+      "stride4_clip_window_count_quantiles_0_50_90_100": [
+        1,
+        8,
+        42,
+        297
+      ],
+      "allstart_strict_windows": 7224,
+      "allstart_strict_clips": 104,
+      "allstart_strict_class_counts": [
+        739,
+        1366,
+        3467,
+        122,
+        207,
+        1091,
+        190,
+        42
+      ],
+      "allstart_gap_rej": 7502,
+      "allstart_mixed_rej": 5145,
+      "new_clips_vs_baseline": [
+        "p113",
+        "p167",
+        "p207",
+        "p220",
+        "p67",
+        "p83",
+        "p9"
+      ],
+      "tracks_any": 1761,
+      "tracks_ge8": 822,
+      "tracks_with_strict_window": 553
+    },
+    "iou0.20_amb0.05": {
+      "config": {
+        "IOU_THRESHOLD": 0.2,
+        "AMBIGUITY_MARGIN": 0.05
+      },
+      "elapsed_s": 49.9,
+      "tracks": 1642,
+      "track_links": 26642,
+      "ambiguous_broken": 54,
+      "gap_rejected": 2055,
+      "mixed_label_rejected": 1390,
+      "short_tracks_skipped": 858,
+      "n_windows_stride4": 1942,
+      "stride4_split_clips": {
+        "train": 69,
+        "val": 15,
+        "test": 15
+      },
+      "stride4_split_windows": {
+        "train": 1304,
+        "val": 269,
+        "test": 369
+      },
+      "stride4_clip_window_count_quantiles_0_50_90_100": [
+        1,
+        7,
+        41,
+        293
+      ],
+      "allstart_strict_windows": 7234,
+      "allstart_strict_clips": 104,
+      "allstart_strict_class_counts": [
+        742,
+        1366,
+        3473,
+        122,
+        207,
+        1092,
+        190,
+        42
+      ],
+      "allstart_gap_rej": 7864,
+      "allstart_mixed_rej": 5246,
+      "new_clips_vs_baseline": [
+        "p113",
+        "p167",
+        "p207",
+        "p220",
+        "p67",
+        "p83",
+        "p9"
+      ],
+      "tracks_any": 1642,
+      "tracks_ge8": 784,
+      "tracks_with_strict_window": 537
+    },
+    "iou0.15_amb0.05": {
+      "config": {
+        "IOU_THRESHOLD": 0.15,
+        "AMBIGUITY_MARGIN": 0.05
+      },
+      "elapsed_s": 186.0,
+      "tracks": 1532,
+      "track_links": 26752,
+      "ambiguous_broken": 57,
+      "gap_rejected": 2150,
+      "mixed_label_rejected": 1408,
+      "short_tracks_skipped": 779,
+      "n_windows_stride4": 1925,
+      "stride4_split_clips": {
+        "train": 68,
+        "val": 14,
+        "test": 14
+      },
+      "stride4_split_windows": {
+        "train": 1316,
+        "val": 256,
+        "test": 353
+      },
+      "stride4_clip_window_count_quantiles_0_50_90_100": [
+        1,
+        7,
+        44,
+        293
+      ],
+      "allstart_strict_windows": 7247,
+      "allstart_strict_clips": 104,
+      "allstart_strict_class_counts": [
+        744,
+        1366,
+        3484,
+        122,
+        207,
+        1092,
+        190,
+        42
+      ],
+      "allstart_gap_rej": 8223,
+      "allstart_mixed_rej": 5324,
+      "new_clips_vs_baseline": [
+        "p113",
+        "p167",
+        "p207",
+        "p220",
+        "p67",
+        "p83",
+        "p9"
+      ],
+      "tracks_any": 1532,
+      "tracks_ge8": 753,
+      "tracks_with_strict_window": 523
+    },
+    "iou0.30_amb0.00": {
+      "config": {
+        "IOU_THRESHOLD": 0.3,
+        "AMBIGUITY_MARGIN": 0.0
+      },
+      "elapsed_s": 28.8,
+      "tracks": 1893,
+      "track_links": 26391,
+      "ambiguous_broken": 14,
+      "gap_rejected": 1884,
+      "mixed_label_rejected": 1360,
+      "short_tracks_skipped": 1037,
+      "n_windows_stride4": 1932,
+      "stride4_split_clips": {
+        "train": 67,
+        "val": 15,
+        "test": 15
+      },
+      "stride4_split_windows": {
+        "train": 1391,
+        "val": 217,
+        "test": 324
+      },
+      "stride4_clip_window_count_quantiles_0_50_90_100": [
+        1,
+        8,
+        44,
+        295
+      ],
+      "allstart_strict_windows": 7206,
+      "allstart_strict_clips": 103,
+      "allstart_strict_class_counts": [
+        731,
+        1366,
+        3463,
+        122,
+        207,
+        1091,
+        190,
+        36
+      ],
+      "allstart_gap_rej": 7121,
+      "allstart_mixed_rej": 5052,
+      "new_clips_vs_baseline": [
+        "p113",
+        "p167",
+        "p220",
+        "p67",
+        "p83",
+        "p9"
+      ],
+      "tracks_any": 1893,
+      "tracks_ge8": 856,
+      "tracks_with_strict_window": 566
+    },
+    "iou0.30_amb0.02": {
+      "config": {
+        "IOU_THRESHOLD": 0.3,
+        "AMBIGUITY_MARGIN": 0.02
+      },
+      "elapsed_s": 29.2,
+      "tracks": 1897,
+      "track_links": 26387,
+      "ambiguous_broken": 18,
+      "gap_rejected": 1882,
+      "mixed_label_rejected": 1359,
+      "short_tracks_skipped": 1040,
+      "n_windows_stride4": 1932,
+      "stride4_split_clips": {
+        "train": 67,
+        "val": 15,
+        "test": 15
+      },
+      "stride4_split_windows": {
+        "train": 1391,
+        "val": 217,
+        "test": 324
+      },
+      "stride4_clip_window_count_quantiles_0_50_90_100": [
+        1,
+        8,
+        44,
+        295
+      ],
+      "allstart_strict_windows": 7205,
+      "allstart_strict_clips": 103,
+      "allstart_strict_class_counts": [
+        731,
+        1366,
+        3462,
+        122,
+        207,
+        1091,
+        190,
+        36
+      ],
+      "allstart_gap_rej": 7121,
+      "allstart_mixed_rej": 5044,
+      "new_clips_vs_baseline": [
+        "p113",
+        "p167",
+        "p220",
+        "p67",
+        "p83",
+        "p9"
+      ],
+      "tracks_any": 1897,
+      "tracks_ge8": 857,
+      "tracks_with_strict_window": 567
+    }
+  },
+  "robustness": {
+    "allstart_strict_windows_min": 7205,
+    "allstart_strict_windows_max": 7247,
+    "allstart_strict_windows_range_vs_baseline": [
+      0,
+      42
+    ],
+    "allstart_strict_clips_range": [
+      103,
+      104
+    ],
+    "allstart_vs_stride4_ratio": {
+      "iou0.25_amb0.05": 3.71,
+      "iou0.20_amb0.05": 3.725,
+      "iou0.15_amb0.05": 3.765,
+      "iou0.30_amb0.00": 3.73,
+      "iou0.30_amb0.02": 3.729
+    },
+    "conclusion": "Allstart strict windows stay 7205-7247 (103-104 clips) across IoU 0.15-0.30 and ambiguity 0.00-0.05; dense-gain conclusion is robust to tracking thresholds."
+  },
+  "baseline_unchanged": {
+    "evidence": "input files' mtimes predate this analysis (session started 2026-12-24 22:33 local); current metrics equal saved v2 prepare_summary; all scripts read-only w.r.t. v2",
+    "track_inventory_v2_sha256": "ed3dc5bcd371d18054caff01584ec67b7dd2d56cdcff6c05cae9ea5768a3023d",
+    "track_inventory_v2_mtime": "2026-12-24T17:39:16.924897",
+    "prepare_summary_v2_sha256": "d35c1a1714c201369e69d742032c50b854cc00ba35ba8e8a8db686e50191b8f4",
+    "prepare_summary_v2_mtime": "2026-12-24T17:39:28.790600",
+    "track_inventory_bytes": 1143059,
+    "prepare_summary_bytes": 5908,
+    "metrics_match_prepare_summary": true
+  }
+}

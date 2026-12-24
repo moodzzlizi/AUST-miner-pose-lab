@@ -1,0 +1,377 @@
+{
+  "format": "v2-mlp-refit-manifest-v1",
+  "schema": "v2-mlp-refit-manifest-v1",
+  "task": "task-19",
+  "owner": "v2-mlp",
+  "created_utc": "2026-12-24T15:34:06Z",
+  "root": "D:\\kuangshan\\research_v2\\mlp\\refit_alpha035",
+  "purpose": "final full-data alpha0.35 refit (3 seeds), in-sample fit only, no holdout; artifact integrity manifest",
+  "excludes": [
+    "refit_manifest.json",
+    "__pycache__/**",
+    "*.pyc"
+  ],
+  "n_files": 36,
+  "total_bytes": 637212,
+  "files": {
+    "_diag_verify.py": {
+      "sha256": "5aba4336003e95689c14fa3dd212a9c8e5dab99862cb0cd0dcd7a19eaa70936d",
+      "bytes": 1573
+    },
+    "derive_refit_epochs.py": {
+      "sha256": "73b47fa05bf06714ed2aacfd60741ea71de2682b3bcc9abd3edd33a975f0d4d0",
+      "bytes": 4173
+    },
+    "epoch_derivation.json": {
+      "sha256": "426321240bbfa8bc6a472ad4824bf6a698c0bcc9f5c2ee8b7da48f38faf3d15f",
+      "bytes": 5672
+    },
+    "logs/attempt1_failure_orchestrator_state.json": {
+      "sha256": "d58983a0c090817f0f1e780c3a6c246e853e98cc2ad382fc5d2d9b3be6654da6",
+      "bytes": 1278
+    },
+    "logs/attempt1_failure_refit_alpha035_seed42.log": {
+      "sha256": "366351f69d7781188c1474048f45ca553b2d567efec9d019e52d07f5b7b9ab11",
+      "bytes": 5879
+    },
+    "logs/attempt1_failure_run_refit.out.log": {
+      "sha256": "535966345acc63b31344f7129d14d37b47d9e41050954dee97e0328f7a0688d7",
+      "bytes": 1256
+    },
+    "logs/refit_alpha035_seed42.log": {
+      "sha256": "128f5a5b38d98d4339c60cc05bac3743432879ab5575c57b9b92499986e676c9",
+      "bytes": 5650
+    },
+    "logs/refit_alpha035_seed43.log": {
+      "sha256": "e641dc270a5ebbb04b87ee15d69cf9cb6c06b4352e1fdb4884d2fcf6cd7e66c8",
+      "bytes": 5650
+    },
+    "logs/refit_alpha035_seed44.log": {
+      "sha256": "51b8e510539838fd9efbc74cdcc75a371c9b10ea3d41ab94ae3ea18f77fe0a18",
+      "bytes": 4957
+    },
+    "logs/run_refit_alpha035.out.log": {
+      "sha256": "e433450e3b41fb2ad9cca89933813bf4006390e4b6aefbb875e11fe72680c812",
+      "bytes": 1100
+    },
+    "make_refit_manifest.py": {
+      "sha256": "f417a6f25422a6acf0515198d696343336df05799d32da4d7e06ac8580d84ade",
+      "bytes": 6444
+    },
+    "orchestrator_state.json": {
+      "sha256": "cffb2e9a0acb5ebff8070c4281a846031e5fe5856833c269262cf42633d682cb",
+      "bytes": 3062
+    },
+    "preflight_refit.py": {
+      "sha256": "d2054ed62776d2b7b6f473103975a0dc0740d5a09d499a27cccd96c80673d62c",
+      "bytes": 2217
+    },
+    "REFIT_ALPHA035.md": {
+      "sha256": "084d941ffb5489318224cae5bacbd5de9253d0491ac7b2e162ec4cbc6eddfc16",
+      "bytes": 21962
+    },
+    "refit_alpha035.py": {
+      "sha256": "d2eb3e438fa352d7047adb589d014ff6a514b09b196c7cd339b1810f00353d39",
+      "bytes": 34822
+    },
+    "run_refit_alpha035.py": {
+      "sha256": "210b61b256346ca7606da38cb1c77bda4144443730d223e1a707ed692da63841",
+      "bytes": 4097
+    },
+    "seed42/checkpoint_verification.json": {
+      "sha256": "113aab87c5b77e5c8053f9a00754b9705e3aeb11814c993f346e980a8ca176e0",
+      "bytes": 3093
+    },
+    "seed42/final_model.pth": {
+      "sha256": "22a2ba0834c08837a2b495a8ea1f4c59b2878569b4353344d465fc977f1bead2",
+      "bytes": 83531
+    },
+    "seed42/fit_metrics.json": {
+      "sha256": "57ae5ccd7f9288faa53dbec878f0fa5886f9cde10546c4de33215ee4a4c8a3c2",
+      "bytes": 9850
+    },
+    "seed42/history.csv": {
+      "sha256": "98da0c90bb28823ed49e939f7aedfe127f908d08ec6cea0fec840012a49819b2",
+      "bytes": 43482
+    },
+    "seed42/run_config.json": {
+      "sha256": "0da45c3dc874f8edd50ff1a130f1c8a491eba84fbe748fde375822c263988f88",
+      "bytes": 11051
+    },
+    "seed42/sampler_epoch_class_counts.csv": {
+      "sha256": "175dcb38fe74bc4f4b009db33aa00d74d5261b24531d971817af50fe1598296b",
+      "bytes": 2111
+    },
+    "seed43/checkpoint_verification.json": {
+      "sha256": "11405fbb96a7e326125b0b691ba755a3e888ddf7bb7581e958b7f6275b9594f3",
+      "bytes": 3092
+    },
+    "seed43/final_model.pth": {
+      "sha256": "86afd78984913f3aa9e126fe97bfe89f63f318a8c4edd7c99bc2d2c8ab6b7b08",
+      "bytes": 83531
+    },
+    "seed43/fit_metrics.json": {
+      "sha256": "35aada8851f1e9a72c22beecb6c64f8822775a48d237f67b1e30c5f1e2b5b2dc",
+      "bytes": 9843
+    },
+    "seed43/history.csv": {
+      "sha256": "42390239f42e27f4a1ee236fdc443c6b836887b266c818116f8c77d971a8ab65",
+      "bytes": 43300
+    },
+    "seed43/run_config.json": {
+      "sha256": "4177e9631b4e38ddaa135899f988523240b9fb0f5e7ba6cf2c888e88851f479e",
+      "bytes": 11052
+    },
+    "seed43/sampler_epoch_class_counts.csv": {
+      "sha256": "008113da50ec14087b22fe46f1573f8f29749069b98cda15e9a06e82042caa6d",
+      "bytes": 2111
+    },
+    "seed44/checkpoint_verification.json": {
+      "sha256": "fd072b252a0e3d50c2db0fa54efb9b73b3e67222c7c0938900491bb55e9ad930",
+      "bytes": 3094
+    },
+    "seed44/final_model.pth": {
+      "sha256": "4b8f1aaa4652bc7f6d04d9626fab8e42c33b1242849aa7c064aa1bcf0ca50e65",
+      "bytes": 83531
+    },
+    "seed44/fit_metrics.json": {
+      "sha256": "06577f61281440c94367b95003a70bfa5aa608ef90f7a3330b4fabe7478725c9",
+      "bytes": 9835
+    },
+    "seed44/history.csv": {
+      "sha256": "a2329c6ecc85644c26ef08c345574e86ab7eac25ebced74982b965cd44967a5c",
+      "bytes": 37604
+    },
+    "seed44/run_config.json": {
+      "sha256": "1b820cf03957f9ca5a0e6c48d2a787a082fd30a38e7355cd0cd6c4f419f7016b",
+      "bytes": 11048
+    },
+    "seed44/sampler_epoch_class_counts.csv": {
+      "sha256": "f7b865c8d45524ce2f76fc94eebf3ab6c71a466468d7f551bfcfbf4378ec9ee4",
+      "bytes": 1824
+    },
+    "validate_refit_alpha035.py": {
+      "sha256": "2d5bd486ad0132d84222edc670e83b700e4a19403d21702918d9ae72396e65a8",
+      "bytes": 31744
+    },
+    "validation_refit.json": {
+      "sha256": "20148b6d945ab5752779b61080865dd7abec6eaabfdb612afa80818120e3129a",
+      "bytes": 42693
+    }
+  },
+  "critical_settings": {
+    "task": "task-19",
+    "candidate_from_promoted_stage2_only": "alpha0.35",
+    "alpha": 0.35,
+    "variant": "M0",
+    "full_data_refit": true,
+    "has_holdout": false,
+    "validation_used": false,
+    "old_test_used": false,
+    "test_evaluated": false,
+    "fit_metrics_are_in_sample": true,
+    "fit_metrics_are_generalization": false,
+    "fit_metrics_are_oof": false,
+    "epochs": {
+      "42": 50,
+      "43": 50,
+      "44": 43
+    },
+    "checkpoint_selection": "none; save last epoch checkpoint per seed",
+    "full_data_refit_scope": {
+      "n_rows": 28284,
+      "n_clips": 153,
+      "uses_all_rows": true,
+      "uses_all_clips": true,
+      "clip_ids_sha256_sorted": "20f6593bccb3bfeea14a41b32b97b5bbb7f14be74d3d1448e7dae9a4d4133180",
+      "row_indices_sha256": "0b22018773a9d55bb127b27858f793876e72b2ae4ef7dc6159766e1e3f2d81f1"
+    },
+    "normalization": {
+      "mean_x": 0.0012060291905323182,
+      "mean_y": -0.11604626566108718,
+      "std_x": 0.18752421255623214,
+      "std_y": 0.48050153901637477,
+      "n_valid_points": 395815,
+      "n_valid_rows": 28284,
+      "n_invalid_rows": 0
+    },
+    "sampler": {
+      "formula": "w_c = n_c^(-0.35), n_c from all 28284 rows / 153 clips",
+      "class_weights": [
+        0.04596712483581111,
+        0.05813398652571127,
+        0.0385635758654763,
+        0.11182126703522785,
+        0.07756953017686655,
+        0.05210931805723918,
+        0.12756071444889922,
+        0.13458828192866845
+      ],
+      "expected_draw_fraction": [
+        0.21363335254076368,
+        0.13812506379057418,
+        0.2960147968373728,
+        0.04098913802980613,
+        0.0808434460016759,
+        0.1692443218107814,
+        0.03209623412828918,
+        0.029053646860736762
+      ],
+      "type": "WeightedRandomSampler",
+      "replacement": true,
+      "num_samples_per_epoch": 28284
+    },
+    "in_sample_fit_metrics_3seed_mean_sd": {
+      "loss": {
+        "values": [
+          0.7857376057109339,
+          0.7759421444600078,
+          0.8052294411259348
+        ],
+        "mean": 0.7889697304322921,
+        "sd_ddof1": 0.01490876953877536
+      },
+      "accuracy": {
+        "values": [
+          0.6984514212982605,
+          0.7012445198698911,
+          0.6913095743176354
+        ],
+        "mean": 0.6970018384952624,
+        "sd_ddof1": 0.005123646505042328
+      },
+      "macro_precision": {
+        "values": [
+          0.6601620482392968,
+          0.6671535979887966,
+          0.632508790104594
+        ],
+        "mean": 0.6532748121108958,
+        "sd_ddof1": 0.018320512941770752
+      },
+      "macro_recall": {
+        "values": [
+          0.6782682038487688,
+          0.6675896231995622,
+          0.6616456386484376
+        ],
+        "mean": 0.6691678218989229,
+        "sd_ddof1": 0.008422912311713424
+      },
+      "macro_f1": {
+        "values": [
+          0.6585076261575382,
+          0.6567299794450069,
+          0.6381844213613143
+        ],
+        "mean": 0.6511406756546197,
+        "sd_ddof1": 0.01125559420658198
+      },
+      "weighted_f1": {
+        "values": [
+          0.6957597296757554,
+          0.6973244646150194,
+          0.6876373383328318
+        ],
+        "mean": 0.6935738442078688,
+        "sd_ddof1": 0.005200353388068982
+      }
+    },
+    "scope_warning": "IN-SAMPLE fit metrics only; not generalization/OOF/test; only stage2 3-fold OOF is generalization evidence.",
+    "epoch_derivation_sha256": "426321240bbfa8bc6a472ad4824bf6a698c0bcc9f5c2ee8b7da48f38faf3d15f",
+    "fixed_epochs": {
+      "42": 50,
+      "43": 50,
+      "44": 43
+    }
+  },
+  "source_hashes": {
+    "data_files_sha256": {
+      "features.npy": "3ab9779f71098f9c88a52ac5da822e3123eb6c2424499ccabde42b436227a7c3",
+      "labels.npy": "c9be12af5fb7a4f802f52151d5575cddbd032ea9ca9774b868db7b38da639dc7",
+      "samples.jsonl": "780a055b4fcaf4e332fa626d6b4844d1cbd176b023a2af6f7fb9b19ad6a865bf",
+      "dataset_meta.json": "b99e9ceb109ccf70f41953b6127b5fc17c8e9b20f59ee41877111126755b7889"
+    },
+    "legacy_sources_sha256": {
+      "model_mlp.py": "6e9039852e1df145776a81822626a83ddc279746ed7a399732f058a659e008a6",
+      "train_mlp.py": "61119a9581367f2e86fb34ce8f3f95904c53a674d8b91540b79deef03a009725"
+    },
+    "stage2_sources_sha256": {
+      "stage2_configs.py": "88937c76ceea1eb5ed55ca4aa1b59438c1100b5744dcc1a87ffdde4f8cdc6498",
+      "cv_train_mlp_stage2.py": "851e526b70d725ac77c3f77f4fe4282844f5d2f1374a3c1837027a7be119e230"
+    },
+    "protocol": {
+      "path": "D:\\kuangshan\\research_v2\\protocol\\mlp_folds.json",
+      "sha256": "33bd329eb2b17d1edce9ac05e4e96232382b6025753a7c8f4e5bad222ec81416",
+      "schema": "v2-mlp-folds-v1",
+      "seed": 20261224,
+      "usage": "read-only to assert the full 153-clip universe; fold assignments are NOT used in the full-data refit"
+    }
+  },
+  "stage_manifests": {
+    "stage1": {
+      "manifest": "D:\\kuangshan\\research_v2\\mlp\\manifest_sha256.json",
+      "schema": "v2-mlp-manifest-sha256-v1",
+      "root": "D:\\kuangshan\\research_v2\\mlp",
+      "n_files": 111,
+      "n_checked": 111,
+      "n_missing": 0,
+      "n_mismatch": 0,
+      "missing": [],
+      "mismatch": [],
+      "intact": true
+    },
+    "stage2": {
+      "manifest": "D:\\kuangshan\\research_v2\\mlp\\stage2\\manifest_sha256.json",
+      "schema": "v2-mlp-stage2-manifest-sha256-v1",
+      "root": "D:\\kuangshan\\research_v2\\mlp\\stage2",
+      "n_files": 245,
+      "n_checked": 245,
+      "n_missing": 0,
+      "n_mismatch": 0,
+      "missing": [],
+      "mismatch": [],
+      "intact": true
+    },
+    "stage2_top_level_copies": {
+      "RESULTS_stage2.md": {
+        "intact": true,
+        "sha256": "b40283e01537158845ee62c8ff581720feb36ca7714b312ce2044235a54b8da4"
+      },
+      "summary_stage2.json": {
+        "intact": true,
+        "sha256": "d26211982348f4f1ace50cccd01536b8faed3eaa3754ad25149a80ebb7647f86"
+      }
+    }
+  },
+  "validation": {
+    "path": "validation_refit.json",
+    "sha256": "20148b6d945ab5752779b61080865dd7abec6eaabfdb612afa80818120e3129a",
+    "bytes": 42693,
+    "pass": true,
+    "n_checks": 252,
+    "n_checks_passed": 252,
+    "n_errors": 0
+  },
+  "report": {
+    "path": "REFIT_ALPHA035.md",
+    "sha256": "084d941ffb5489318224cae5bacbd5de9253d0491ac7b2e162ec4cbc6eddfc16",
+    "bytes": 21962
+  },
+  "checkpoint_sha256": {
+    "seed42": "22a2ba0834c08837a2b495a8ea1f4c59b2878569b4353344d465fc977f1bead2",
+    "seed43": "86afd78984913f3aa9e126fe97bfe89f63f318a8c4edd7c99bc2d2c8ab6b7b08",
+    "seed44": "4b8f1aaa4652bc7f6d04d9626fab8e42c33b1242849aa7c064aa1bcf0ca50e65"
+  },
+  "successful_run_state": {
+    "status": "completed",
+    "elapsed_sec": 118.139,
+    "started_utc": "2026-12-24T15:25:06Z",
+    "finished_utc": "2026-12-24T15:27:04Z",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  }
+}

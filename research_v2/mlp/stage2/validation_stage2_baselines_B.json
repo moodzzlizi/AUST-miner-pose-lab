@@ -1,0 +1,68 @@
+{
+ "schema": "v2-mlp-stage2-baseline-validation-B-v1",
+ "seeds": [
+  43,
+  44
+ ],
+ "n_runs_expected": 6,
+ "n_runs_found": 6,
+ "errors": [],
+ "pass": true,
+ "runs": [
+  {
+   "seed": 43,
+   "fold": 0,
+   "best_epoch": 52,
+   "val_macro_f1": 0.395443770328449,
+   "val_accuracy": 0.58207343412527,
+   "val_loss": 1.083266045453882,
+   "elapsed_sec": 81.425
+  },
+  {
+   "seed": 43,
+   "fold": 1,
+   "best_epoch": 59,
+   "val_macro_f1": 0.4315595431597925,
+   "val_accuracy": 0.6320354854608181,
+   "val_loss": 1.0211086174841288,
+   "elapsed_sec": 79.166
+  },
+  {
+   "seed": 43,
+   "fold": 2,
+   "best_epoch": 53,
+   "val_macro_f1": 0.3573275907704827,
+   "val_accuracy": 0.539622641509434,
+   "val_loss": 1.2491803472836003,
+   "elapsed_sec": 61.045
+  },
+  {
+   "seed": 44,
+   "fold": 0,
+   "best_epoch": 60,
+   "val_macro_f1": 0.3942195543941769,
+   "val_accuracy": 0.5862730981521478,
+   "val_loss": 1.0826370177121365,
+   "elapsed_sec": 65.465
+  },
+  {
+   "seed": 44,
+   "fold": 1,
+   "best_epoch": 51,
+   "val_macro_f1": 0.4267504050180786,
+   "val_accuracy": 0.6329226219812716,
+   "val_loss": 1.0292073339708572,
+   "elapsed_sec": 64.382
+  },
+  {
+   "seed": 44,
+   "fold": 2,
+   "best_epoch": 58,
+   "val_macro_f1": 0.35533714044225406,
+   "val_accuracy": 0.5358490566037736,
+   "val_loss": 1.2346082083003245,
+   "elapsed_sec": 79.733
+  }
+ ],
+ "note": "Stage-B baselines were trained by frozen stage-1 cv_train_mlp.py because the stage-2 trainer has no baseline branch. Recipe identity: all run_config fields other than run-specific ones equal the stage-1 seed42 baseline for the same fold; args equal except seed/out_dir. Standard checks: 60 epochs, best epoch rule, checkpoint recompute, argmax, fold membership, labels, old_test_used=false."
+}

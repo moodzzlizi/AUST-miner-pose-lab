@@ -1,0 +1,341 @@
+{
+  "format": "v2-mlp-refit-run-v1",
+  "status": "completed",
+  "started_utc": "2026-12-24T15:25:55Z",
+  "task": "task-19",
+  "stage": "refit_alpha035",
+  "purpose": "final full-data refit of the promoted stage-2 alpha0.35 MLP recipe (no hyperparameter change, no selection)",
+  "seed": 43,
+  "config": "alpha0.35",
+  "alpha": 0.35,
+  "variant": "M0",
+  "full_data_refit": true,
+  "has_holdout": false,
+  "validation_used": false,
+  "old_test_used": false,
+  "test_evaluated": false,
+  "checkpoint_selection": "none: save last epoch checkpoint; epoch count fixed from stage-2 CV best-epoch mean",
+  "fit_metrics_are_in_sample": true,
+  "fit_metrics_are_generalization": false,
+  "fit_metrics_are_oof": false,
+  "fit_metrics_note": "Every fit_* / fit metric is evaluated on the same 28284 rows used for training; it is an in-sample fit statistic, NOT a generalization or OOF estimate.",
+  "epochs": 50,
+  "epoch_derivation": {
+    "path": "D:\\kuangshan\\research_v2\\mlp\\refit_alpha035\\epoch_derivation.json",
+    "sha256": "426321240bbfa8bc6a472ad4824bf6a698c0bcc9f5c2ee8b7da48f38faf3d15f",
+    "rule": "int(floor(mean + 0.5)); no early stopping, no selection on refit",
+    "seed_fold_best_epochs": [
+      41,
+      57,
+      53
+    ],
+    "seed_mean": 50.333333333333336,
+    "rounded_fixed_epochs": 50
+  },
+  "args": {
+    "seed": 43,
+    "epochs": 50,
+    "out_dir": "D:\\kuangshan\\research_v2\\mlp\\refit_alpha035\\seed43",
+    "data_dir": "D:\\kuangshan\\data\\mlp_dslmf_v1",
+    "folds_json": "D:\\kuangshan\\research_v2\\protocol\\mlp_folds.json",
+    "epoch_derivation": "D:\\kuangshan\\research_v2\\mlp\\refit_alpha035\\epoch_derivation.json",
+    "device": "cuda",
+    "num_threads": 4,
+    "overwrite": true
+  },
+  "protocol": {
+    "path": "D:\\kuangshan\\research_v2\\protocol\\mlp_folds.json",
+    "sha256": "33bd329eb2b17d1edce9ac05e4e96232382b6025753a7c8f4e5bad222ec81416",
+    "schema": "v2-mlp-folds-v1",
+    "seed": 20261224,
+    "usage": "read-only to assert the full 153-clip universe; fold assignments are NOT used in the full-data refit"
+  },
+  "data_files_sha256": {
+    "features.npy": "3ab9779f71098f9c88a52ac5da822e3123eb6c2424499ccabde42b436227a7c3",
+    "labels.npy": "c9be12af5fb7a4f802f52151d5575cddbd032ea9ca9774b868db7b38da639dc7",
+    "samples.jsonl": "780a055b4fcaf4e332fa626d6b4844d1cbd176b023a2af6f7fb9b19ad6a865bf",
+    "dataset_meta.json": "b99e9ceb109ccf70f41953b6127b5fc17c8e9b20f59ee41877111126755b7889"
+  },
+  "legacy_sources_sha256": {
+    "model_mlp.py": "6e9039852e1df145776a81822626a83ddc279746ed7a399732f058a659e008a6",
+    "train_mlp.py": "61119a9581367f2e86fb34ce8f3f95904c53a674d8b91540b79deef03a009725"
+  },
+  "stage2_sources_sha256": {
+    "stage2_configs.py": "88937c76ceea1eb5ed55ca4aa1b59438c1100b5744dcc1a87ffdde4f8cdc6498",
+    "cv_train_mlp_stage2.py": "851e526b70d725ac77c3f77f4fe4282844f5d2f1374a3c1837027a7be119e230"
+  },
+  "dataset_scope": {
+    "n_rows": 28284,
+    "n_clips": 153,
+    "uses_all_rows": true,
+    "uses_all_clips": true,
+    "clip_ids_sha256_sorted": "20f6593bccb3bfeea14a41b32b97b5bbb7f14be74d3d1448e7dae9a4d4133180",
+    "row_indices_sha256": "0b22018773a9d55bb127b27858f793876e72b2ae4ef7dc6159766e1e3f2d81f1"
+  },
+  "class_names": [
+    "walking",
+    "sitting",
+    "standing",
+    "operation",
+    "stoop",
+    "lean_against",
+    "tumble",
+    "climb_over"
+  ],
+  "class_counts_full_data": [
+    6631,
+    3390,
+    10952,
+    523,
+    1487,
+    4634,
+    359,
+    308
+  ],
+  "normalization": {
+    "method": "invert old mlp_dslmf_v1 train-107 standardization to x_norm/y_norm on valid points, then fit ONE global mean/std on ALL valid points of all 28284 rows (153 clips), ddof=0, and apply to all rows",
+    "fit_scope": "full data: all 153 clips / 28284 rows; all valid_mask==1 keypoints; no holdout",
+    "fit_rows": "all 28284 rows (no split)",
+    "fit_points": "all valid_mask>0.5 points only (x,y jointly)",
+    "old_stats_source": "data/mlp_dslmf_v1/dataset_meta.json standardization (old train-107 split)",
+    "old_mean": [
+      0.0009866577909566885,
+      -0.11909850187276706
+    ],
+    "old_std": [
+      0.18440833372765947,
+      0.48463969433935117
+    ],
+    "old_n_points": 277863,
+    "old_n_samples": 19855,
+    "full_data_mean": [
+      0.0012060291905323182,
+      -0.11604626566108718
+    ],
+    "full_data_std": [
+      0.18752421255623214,
+      0.48050153901637477
+    ],
+    "mean_x": 0.0012060291905323182,
+    "mean_y": -0.11604626566108718,
+    "std_x": 0.18752421255623214,
+    "std_y": 0.48050153901637477,
+    "mean": [
+      0.0012060291905323182,
+      -0.11604626566108718
+    ],
+    "std": [
+      0.18752421255623214,
+      0.48050153901637477
+    ],
+    "ddof": 0,
+    "n_rows": 28284,
+    "n_clips": 153,
+    "n_valid_points": 395815,
+    "n_valid_rows": 28284,
+    "n_invalid_rows": 0,
+    "valid_points_per_class": [
+      92808,
+      47455,
+      153252,
+      7322,
+      20818,
+      64828,
+      5022,
+      4310
+    ],
+    "valid_rows_per_class": [
+      6631,
+      3390,
+      10952,
+      523,
+      1487,
+      4634,
+      359,
+      308
+    ],
+    "valid_point_rule": "valid_mask>0.5",
+    "formula": "x_norm = x_std*old_std_x + old_mean_x ; x_new = (x_norm - full_data_mean_x)/full_data_std_x (same for y)",
+    "invalid_points": "all four channels remain 0",
+    "conf_mask_untouched": true,
+    "delta_old_to_new_mean": [
+      0.00021937139957562963,
+      0.003052236211679882
+    ],
+    "delta_old_to_new_std": [
+      0.0031158788285726713,
+      -0.0041381553229764
+    ],
+    "max_abs_diff_vs_original_xstd_ystd": 0.09752798080444336,
+    "equivalent_to_original": false,
+    "after_refit": {
+      "mean_x": -2.0412791319370372e-11,
+      "std_x": 1.0000000001280656,
+      "mean_y": -7.721840599999088e-11,
+      "std_y": 1.0000000001896459
+    },
+    "leakage_guard": "not applicable by design: full-data refit uses every available row for normalization, sampler and training; there is no holdout and fit metrics are in-sample only"
+  },
+  "sampler": {
+    "family": "alpha",
+    "alpha": 0.35,
+    "class_weight_formula": "w_c = n_c^(-0.35) using full-data class counts of all 28284 rows (153 clips)",
+    "type": "WeightedRandomSampler",
+    "replacement": true,
+    "num_samples_per_epoch": 28284,
+    "weights_source": "all 28284 rows (153 clips) full-data labels; full-data refit",
+    "class_weights": [
+      0.04596712483581111,
+      0.05813398652571127,
+      0.0385635758654763,
+      0.11182126703522785,
+      0.07756953017686655,
+      0.05210931805723918,
+      0.12756071444889922,
+      0.13458828192866845
+    ],
+    "expected_draw_count_per_epoch": [
+      6042.40574326296,
+      3906.7293042526003,
+      8372.482513748253,
+      1159.3367800350366,
+      2286.576026711401,
+      4786.906398096141,
+      907.8098860845312,
+      821.7533478090786
+    ],
+    "expected_draw_fraction": [
+      0.21363335254076368,
+      0.13812506379057418,
+      0.2960147968373728,
+      0.04098913802980613,
+      0.0808434460016759,
+      0.1692443218107814,
+      0.03209623412828918,
+      0.029053646860736762
+    ],
+    "expected_count_ratio_to_natural": [
+      0.9112359739500768,
+      1.152427523378348,
+      0.7644706458864365,
+      2.2167051243499745,
+      1.5377108451320787,
+      1.0329966331670568,
+      2.5287183456393625,
+      2.668030350029476
+    ],
+    "class_weight_mean_per_sample": 0.050444809193111895,
+    "generator": "torch.Generator(device='cpu').manual_seed(seed), persistent across epochs",
+    "draw_order": "WeightedRandomSampler(weights=sample_weights, num_samples=len(train), replacement=True, generator=g)",
+    "sample_weights_definition": "sample_weights = class_weights[y_train] (float64); no other weighting/loss change",
+    "weights_mean_normalized": false,
+    "full_data_refit": true,
+    "data_scope": "all 153 clips / 28284 rows; no holdout",
+    "source_formula_note": "identical formula to stage-2 alpha0.35; only the input class counts are the full-data counts"
+  },
+  "model_config": {
+    "variant": "M0",
+    "in_dim": 56,
+    "num_classes": 8,
+    "hidden_dims": [
+      128,
+      64
+    ],
+    "dropout": [
+      0.3,
+      0.2
+    ],
+    "hidden_activation": "relu",
+    "batchnorm": true,
+    "output": "softmax_probabilities (forward); logits via forward_logits"
+  },
+  "param_count": 16456,
+  "optimizer": {
+    "name": "adamw",
+    "lr": 0.001,
+    "weight_decay": 0.0001
+  },
+  "loss": {
+    "train_objective": "plain CE (weight=None), label_smoothing=0.0",
+    "fit_eval_loss": "plain unweighted CE on all 28284 rows at epoch end (model.eval(); in-sample)",
+    "selection": "none - fixed epoch count, save final epoch checkpoint"
+  },
+  "label_smoothing": 0.0,
+  "class_weighting": "none (class weighting is only via WeightedRandomSampler, same as stage2 alpha0.35)",
+  "batch_size": 128,
+  "dropout": [
+    0.3,
+    0.2
+  ],
+  "deterministic": true,
+  "torch_num_threads": 4,
+  "device": "cuda",
+  "environment": {
+    "python": "3.12.13",
+    "torch": "2.13.0+cu126",
+    "numpy": "2.5.1",
+    "platform": "Windows-11-10.0.26100-SP0",
+    "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "cuda": "12.6"
+  },
+  "reference_cv": {
+    "promoted_candidate": "alpha0.35",
+    "stage2_summary": "D:\\kuangshan\\research_v2\\mlp\\stage2\\summary_stage2.json"
+  },
+  "finished_utc": "2026-12-24T15:26:27Z",
+  "elapsed_sec": 34.409,
+  "training_loop_elapsed_sec": 31.974,
+  "epochs_completed": 50,
+  "final_epoch": 50,
+  "early_stopped": false,
+  "final_checkpoint": "final_model.pth",
+  "final_checkpoint_epoch": 50,
+  "sampler_audit": {
+    "total_draws": 1414200,
+    "draws_expected_per_epoch": [
+      6042.40574326296,
+      3906.7293042526003,
+      8372.482513748253,
+      1159.3367800350366,
+      2286.576026711401,
+      4786.906398096141,
+      907.8098860845312,
+      821.7533478090786
+    ],
+    "expected_draw_fraction": [
+      0.21363335254076368,
+      0.13812506379057418,
+      0.2960147968373728,
+      0.04098913802980613,
+      0.0808434460016759,
+      0.1692443218107814,
+      0.03209623412828918,
+      0.029053646860736762
+    ],
+    "observed_draw_count_total": [
+      302083,
+      195529,
+      418464,
+      57955,
+      115036,
+      238682,
+      45600,
+      40851
+    ],
+    "observed_draw_fraction": [
+      0.2136069862819969,
+      0.13826120774996464,
+      0.29590156979210863,
+      0.040980766511101684,
+      0.08134351576863244,
+      0.16877527930985717,
+      0.03224437844717862,
+      0.02888629613915995
+    ],
+    "max_abs_fraction_deviation_pp": 0.05000697669565457,
+    "epochs_counted": 50,
+    "per_epoch_total_is_n_rows": true
+  },
+  "peak_gpu_memory_allocated_bytes": 67752960,
+  "peak_gpu_memory_reserved_bytes": 69206016
+}

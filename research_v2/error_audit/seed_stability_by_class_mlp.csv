@@ -1,0 +1,9 @@
+label_name,support,errors,all_wrong,all_wrong_share_of_errors,all_wrong_share_of_class
+climb_over,54,54,54,1.0,1.0
+lean_against,583,302,259,0.8576,0.4443
+operation,50,33,33,1.0,0.66
+sitting,534,81,50,0.6173,0.0936
+standing,1642,428,259,0.6051,0.1577
+stoop,150,82,64,0.7805,0.4267
+tumble,212,204,202,0.9902,0.9528
+walking,961,353,296,0.8385,0.308
