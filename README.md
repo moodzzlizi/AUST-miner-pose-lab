@@ -28,7 +28,7 @@ cd miner_system
 # 或：powershell -NoProfile -ExecutionPolicy Bypass -File .\start_demo.ps1 -Port 8000 -OpenBrowser
 ~~~
 
-然后打开 <http://127.0.0.1:8000/>，接口文档见 <http://127.0.0.1:8000/docs>。命令行：
+然后打开git中的软件包，接口文档见内置html或者软件说明书。命令行：
 
 ~~~powershell
 & 'D:\anaconda3.5\envs\stgcn\python.exe' -m miner_demo.cli image --input 'D:\kuangshan\demo_samples\photos\photo_12_p24_10.jpg' --out photo_result.json
@@ -108,6 +108,6 @@ cd miner_system
 
 ## 课程设计与团队
 
-本项目是课程设计，不是商业产品。开发流程与分工、课程要求对照、数据许可边界、每一轮协议/失败/采纳原因都记录在 [docs/EXPERIMENT_LOG.md](docs/EXPERIMENT_LOG.md)。开发人员：张子怡（系统框架与前端）、胡柳青（RTMPose/数据规范）、徐从东（STGCN/MLP 调试与软件封装）、章舒彤（指标对比）。代码与报告由团队共同完成；原始 CrowdPose、DsLMF 图像与 YOLO 标签不随仓库分发，请通过其官方来源获取并遵守各自许可。
+本项目是课程设计，不是商业产品。开发流程与分工、课程要求对照、数据许可边界、每一轮协议/失败/采纳原因都记录在 [docs/EXPERIMENT_LOG.md](docs/EXPERIMENT_LOG.md)。开发人员：AUST - CongDong Xu完成；原始 CrowdPose、DsLMF 数据集与 YOLO 标签不随仓库分发，请通过其官方来源获取并遵守各自许可。
 
-如果这个课程原型对你有帮助，请通过仓库 Issues 交流。仓库当前为课程展示源码，**尚无正式 LICENSE 文件**；转载/再分发前请先联系作者。  
+如果这个课程原型对你有帮助，请通过邮箱moodzzlizi@163.com交流。仓库当前为课程展示源码，**尚无正式 LICENSE 文件**；转载/再分发前请先联系作者。  
