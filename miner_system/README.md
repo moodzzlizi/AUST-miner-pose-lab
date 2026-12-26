@@ -1,5 +1,7 @@
 # 矿工姿态与行为识别 Demo
 
+> **v2.0.0 完整便携版（2026-12-26）**：自带 Python 3.12 + CUDA/PyTorch 环境的完整软件已发布在 [GitHub Release v2.0.0](https://github.com/moodzzlizi/AUST-miner-pose-lab/releases/tag/v2.0.0)。下载全部分卷、合并解压后双击根目录 `启动软件.exe`，无需安装 Python/Conda；源码构建见 `portable_build/README.md`。
+
 > 课程设计的最小可运行端到端垂直切片（2026-12-25）。  
 > 这是研究与演示系统，**不是安全告警产品**；行为概率、关键点置信度和演示危险分不是同一件事。
 >
@@ -87,8 +89,8 @@ RTMPose 逐点 confidence、行为 softmax 概率、危险分应当分开显示�
 示例：
 
 ~~~powershell
-& 'D:/anaconda3.5/envs/stgcn/python.exe' -m miner_demo.cli image --input 'D:/kuangshan/demo_samples/photos/photo_12_p24_10.jpg' --out 'D:/kuangshan/miner_system/runtime/cli_acceptance/photo_result.json'
-& 'D:/anaconda3.5/envs/stgcn/python.exe' -m miner_demo.cli video --input 'D:/kuangshan/demo_samples/videos/video_10_p28_655-678.mp4' --out 'D:/kuangshan/miner_system/runtime/cli_acceptance/video_result.json'
+& 'D:/anaconda3.5/envs/stgcn/python.exe' -m miner_demo.cli image --input 'D:/kuangshan/demo_samples/photos/photo_01_0005075.jpg' --out 'D:/kuangshan/miner_system/runtime/cli_acceptance/photo_result.json'
+& 'D:/anaconda3.5/envs/stgcn/python.exe' -m miner_demo.cli video --input 'D:/kuangshan/demo_samples/videos/video_01_p214_210-233.mp4' --out 'D:/kuangshan/miner_system/runtime/cli_acceptance/video_result.json'
 ~~~
 
 CLI 另有 serve（--host/--port/--log-level）与 metadata（--out）。运行目录建议是 D:/kuangshan/miner_system。
@@ -100,7 +102,7 @@ status 可能为 completed / no_person / partial / insufficient_temporal；不�
 
 ## 6. 验收样本与证据
 
-D:/kuangshan/demo_samples 含 20 张原图 + 20 段 24 帧 H.264 视频（编码时基 8 fps；不是源摄像头 FPS），以及 manifest.json、manifest.csv、README.md。视频是按上游 clip 帧号取连续段后编码，不是凭空拼帧；照片来自未用于视频的其他 clip。两者都源于 DsLMF miner_behavior 研究数据，其中一些 clip 已用于模型训练，只用于**展示和工程验收**，不是独立测试，更不能报精度。
+D:/kuangshan/demo_samples 含 20 张原图 + 20 段 24 帧 H.264 视频（编码时基 8 fps；不是源摄像头 FPS），以及 manifest.json、manifest.csv、README.md。视频是按上游 clip 帧号取连续段后编码，不是凭空拼帧；本轮质量优先重选了样例，照片覆盖 6 类、视频覆盖 4 类；20 段视频来自 16 个 clip，与照片有 6 个 clip 相交（其中 photo_07 的帧 398 在 video_05 片段内）。两者都源于 DsLMF miner_behavior 研究数据，其中一些 clip 已用于模型训练，只用于**展示和工程验收**，不是独立测试，更不能报精度。
 
 - 单测 11/11 通过：miner_demo/tests/test_core.py。
 - CLI 与 HTTP 真实验收产物：runtime/cli_acceptance、runtime/qa、runtime/validation_checks.json、DEMO_REPORT.md。
@@ -137,7 +139,7 @@ D:/kuangshan/demo_samples 含 20 张原图 + 20 段 24 帧 H.264 视频（编码
 
 - Sticky 顶部通栏导航：开发日志、核心代码展示、API 调用文档、软件下载、GitHub 链接；宽屏另有右侧章节轨道，滚动高亮当前章节。
 - #home 是第一屏：照片/视频模式切换、拖拽或选择文件、分析按钮、骨架/框叠加、概率、置信度和演示危险分。
-- #devlog：6 章放在固定高度的框内独立滚动；左侧节点 / 01–06 进度 / 上一章 / 下一章与框内滚动同步，支持键盘。第2章是系统架构图（张子怡）、第3章胡柳青、第4章徐从东、第5章章舒彤、第6章技术难点。
+- #devlog：6 章按“整体开发思路 → 数据处理 → 模型训练 → 模型调优 → 系统框架搭建 → 难点和取舍”放在固定高度的框内独立滚动；左侧节点 / 01–06 进度 / 上一章 / 下一章与框内滚动同步，支持键盘。
 - #api-docs：快速开始 / 照片分析 / 视频分析 / 响应字段 / 错误码 5 个标签；base URL 自动为当前 origin；代码块带复制。字段以 /openapi.json 为准。
 - #code：已接入真实 GitHub 仓库链接 https://github.com/moodzzlizi/AUST-miner-pose-lab；六个主要目录（vision / classifiers / frontend / stgcn_work tuning_v3 / mlp_work / research_v2 final）分别链接到仓库内 tree/main 目录，不虚构源码片段。顶部 GitHub 菜单与下载区 GitHub 卡也指向该仓库；页脚保留 #github 卡内锚点。
 - #download：与 GitHub 卡并排。miner_demo/frontend/downloads/miner_demo_offline_20261225.zip 是约324 MiB的直接下载包，包含 .vendor、所有权重、必要训练代码、20+20 样例与启动脚本；**不含**约5 GB的 Python/Conda 环境、训练数据和 runtime。解压与启动看 OFFLINE_README.md，load_config 会把绝对路径重定位到解压根。zip 由 scripts/build_offline_bundle.py 构建，大小/hash/文件清单记录在 runtime/offline_bundle_summary.json（不在 zip 内）。包里的副本没有该 zip 自身，副本上的下载链接会404，这是预期。GitHub Release v1.1.0 也以 5 个分卷附件提供该包（包内随附 docs/REPRODUCTION_GUIDE.md）：下载全部分卷并按 Release 页面的 copy /b 命令按序合并（合计 339,395,257 字节，合并后 SHA-256 97de74b0…）。

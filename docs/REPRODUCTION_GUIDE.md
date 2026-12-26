@@ -1,5 +1,7 @@
 # 复现说明指南
 
+> **v2.0.0 完整便携版快速入口（2026-12-26）**：不想安装 Python/Conda 的读者，请在 [GitHub Release v2.0.0](https://github.com/moodzzlizi/AUST-miner-pose-lab/releases/tag/v2.0.0) 下载全部分卷，合并并解压后双击根目录 `启动软件.exe`。包内自带 Python 3.12、CUDA torch、MMPose、检测器和权重；下文第 2 节的环境安装仅用于从源码复现/训练。
+
 > 课题：矿工姿态估计与不安全行为识别系统设计（课程设计）  
 > 仓库：<https://github.com/moodzzlizi/AUST-miner-pose-lab>  
 > 适用对象：希望复核最终选型、重新训练或从原始数据重建骨架与行为数据的同学。  
@@ -33,8 +35,9 @@ cd D:\kuangshan\miner_system
 # 打开 http://127.0.0.1:8000/ ，用 demo_samples 中的图片或视频上传
 ```
 
-- 仓库根目录的 Git checkout 已包含模型权重、源码与派生特征，但**不包含** `.vendor` 目录与 `.torch_home` 检测器缓存。它们体积大且由 `.gitignore` 排除。
-- 在这些目录缺失的机器上，先从 GitHub Release 下载 v1.1.0 离线包：<https://github.com/moodzzlizi/AUST-miner-pose-lab/releases/tag/v1.1.0>。它是 5 个分卷（part001–part004 各 67,879,052 字节，part005 为 67,879,049 字节），下载后放在同一目录并连接，再解压到工作区。该刷新包已包含本指南、README 与六个真实 GitHub 目录链接。
+- **首选完整便携版**：[GitHub Release v2.0.0](https://github.com/moodzzlizi/AUST-miner-pose-lab/releases/tag/v2.0.0) 自带 Python/CUDA 环境和全部推理依赖（约 5.9 GB 解压），解压后双击 `启动软件.exe` 即可；无需执行下文安装。
+- 如果只在源码仓库工作：Git checkout 已包含模型权重、源码与派生特征，但**不包含** `.vendor` 目录与 `.torch_home` 检测器缓存（由 `.gitignore` 排除）。已有 Python 3.12 + CUDA 环境时可用下方历史 v1.1.0 离线依赖包补齐这些目录。
+- **仅补依赖目录（旧 v1.1.0，不含 Python 运行时）**：下载历史离线包：<https://github.com/moodzzlizi/AUST-miner-pose-lab/releases/tag/v1.1.0>。它是 5 个分卷（part001–part004 各 67,879,052 字节，part005 为 67,879,049 字节），下载后放在同一目录并连接，再解压到工作区。该刷新包已包含本指南、README 与六个真实 GitHub 目录链接。
 
 ```powershell
 copy /b miner_demo_offline_20261225.zip.part001+miner_demo_offline_20261225.zip.part002+miner_demo_offline_20261225.zip.part003+miner_demo_offline_20261225.zip.part004+miner_demo_offline_20261225.zip.part005 miner_demo_offline_20261225.zip
@@ -47,11 +50,11 @@ copy /b miner_demo_offline_20261225.zip.part001+miner_demo_offline_20261225.zip.
 
 ### 2.2 不启界面，直接验证推理接口
 
-在 `miner_system` 目录执行（样例照片是 photo_12）：
+在 `miner_system` 目录执行（样例照片是 photo_01）：
 
 ```powershell
-& $py -m miner_demo.cli image --input D:\kuangshan\demo_samples\photos\photo_12_p24_10.jpg --out D:\kuangshan\demo_samples\_repro_photo.json
-& $py -m miner_demo.cli video --input D:\kuangshan\demo_samples\videos\video_10_p28_655-678.mp4 --out D:\kuangshan\demo_samples\_repro_video.json
+& $py -m miner_demo.cli image --input D:\kuangshan\demo_samples\photos\photo_01_0005075.jpg --out D:\kuangshan\demo_samples\_repro_photo.json
+& $py -m miner_demo.cli video --input D:\kuangshan\demo_samples\videos\video_01_p214_210-233.mp4 --out D:\kuangshan\demo_samples\_repro_video.json
 ```
 
 输出分为 `photo completed / partial / no_person` 或 `video insufficient_temporal / no_person` 等状态。行为概率、关键点置信度与演示启发式“提示危险分”是三件不同的事：危险分只是可配置的演示提示，不是安全裁定。

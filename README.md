@@ -1,5 +1,7 @@
 # AUST-miner-pose-lab · 矿工姿态与不安全行为识别
 
+> **v2.0.0 完整便携版（2026-12-26）**：**自带 Python 3.12 + CUDA/PyTorch 运行环境**，解压后双击 `启动软件.exe`，自动启动同版官网并打开浏览器，无需安装 Python/Conda/CUDA Toolkit。从 **[GitHub Release v2.0.0](https://github.com/moodzzlizi/AUST-miner-pose-lab/releases/tag/v2.0.0)** 下载全部分卷和校验文件，按 Release 的命令合并解压即可；运行要求与说明见包内 `PORTABLE_README.md`、`使用说明.txt`。
+
 本项目面向井下矿工姿态与行为识别。系统先通过人体检测与 RTMPose-M 提取 14 个关键点，再按输入类型分流：单张照片由改进 MLP 输出行为概率，视频帧序列由 STGCN 基于 8 帧骨架窗口识别 8 类行为。项目包含数据处理、模型训练评估、FastAPI 接口、前端可视化、离线演示和完整实验报告。当前成果仅用于课程设计与原型演示，不构成生产级安全告警系统。
 
 [![官网首页](docs/assets/site_home.png)](docs/assets/site_home.png)
@@ -19,6 +21,14 @@
 
 **行为类别（固定顺序）**：步行 walking、坐姿 sitting、站立 standing、操作 operation、俯身 stoop、倚靠 lean_against、摔倒 tumble、攀爬 climb_over。
 
+## v2.0.0 下载（完整软件，自带环境）
+
+- **[GitHub Release v2.0.0](https://github.com/moodzzlizi/AUST-miner-pose-lab/releases/tag/v2.0.0)** 提供完整便携包：`MinerPoseLab_Portable_v2.0.0_Windows_x64.zip` 的分卷（`.part001`、`.part002`）与校验文件。
+- GitHub 单个 Release 资产上限 2 GB，因此完整 ZIP 分成两卷。把全部分卷下载到**同一个目录**，按 Release 页面给出的命令合并后再解压；不要只复制 exe，也不要在压缩软件预览窗口中直接运行。
+- 解压后进入 `MinerPoseLab_Portable_v2.0.0`，双击根目录 `启动软件.exe`。启动器会选本机空闲端口、启动 FastAPI、等待模型加载并打开浏览器；仅绑定 127.0.0.1，关闭黑窗即停止后台服务。
+- 包内自带 Python 3.12.13、CUDA torch 2.13.0+cu126、torchvision、MMPose、检测器缓存、最终分类权重、官网和 20 张照片 + 20 段视频样例。运行要求：Windows 10/11 x64 + NVIDIA 独显 8GB 级及驱动；本机 RTX 4070 Laptop 实测，RTX 4060 8GB 未实机。无 CPU 回退。
+- 完整构建脚本与启动器源码：[miner_system/portable_build/](miner_system/portable_build/)；验收细节见 [docs/PORTABLE_V2.0.0_VERIFICATION.md](docs/PORTABLE_V2.0.0_VERIFICATION.md)。旧 v1.1.0 离线依赖包不含运行时，仅作历史留档。
+
 ## 快速开始
 
 本机已配置好的环境在 D:/anaconda3.5/envs/stgcn（Python 3.12.13，torch 2.13.0+cu126，CUDA 可用，RTX 4070 Laptop GPU）。在当前工作目录：
@@ -32,13 +42,13 @@ cd miner_system
 然后打开git中的软件包，接口文档见内置html或者软件说明书。命令行：
 
 ~~~powershell
-& 'D:\anaconda3.5\envs\stgcn\python.exe' -m miner_demo.cli image --input 'D:\kuangshan\demo_samples\photos\photo_12_p24_10.jpg' --out photo_result.json
-& 'D:\anaconda3.5\envs\stgcn\python.exe' -m miner_demo.cli video --input 'D:\kuangshan\demo_samples\videos\video_10_p28_655-678.mp4' --out video_result.json
+& 'D:\anaconda3.5\envs\stgcn\python.exe' -m miner_demo.cli image --input 'D:\kuangshan\demo_samples\photos\photo_01_0005075.jpg' --out photo_result.json
+& 'D:\anaconda3.5\envs\stgcn\python.exe' -m miner_demo.cli video --input 'D:\kuangshan\demo_samples\videos\video_01_p214_210-233.mp4' --out video_result.json
 ~~~
 
-**全新克隆注意**：仓库包含最终权重、数据特征、源码和报告；体积大的 .vendor（MMPose 依赖隔离区）与检测器缓存 .torch_home 不随 Git 提交。新机器请按 [miner_system/README.md](miner_system/README.md) 安装，或使用团队交付的离线 zip（323.7 MiB，包含 .vendor、检测器/RTMPose/分类权重、样例、启动脚本与复现指南，不含约 5GB 的 Python/Conda 环境本体）。离线包不在 Git 中，已以 5 个分卷附件发布在 **[GitHub Release v1.1.0](https://github.com/moodzzlizi/AUST-miner-pose-lab/releases/tag/v1.1.0)**（miner_demo_offline_20261225.zip.part001 … part005，合计 339,395,257 字节）。下载全部 5 卷到同一目录后，按 Release 页面的 copy /b 命令按序合并；合并后的 SHA-256 为 97de74b0…（完整值与分卷校验见 Release）。
+**全新克隆注意**：源码仓库包含最终权重、数据特征、源码和报告；体积大的 `.vendor`（MMPose 依赖隔离区）与检测器缓存 `.torch_home` 不随 Git 提交。新机器请直接下载 **[v2.0.0 完整便携包](https://github.com/moodzzlizi/AUST-miner-pose-lab/releases/tag/v2.0.0)**（自带 Python/CUDA 环境、依赖、权重与官网，解压即可运行）。若已有 Python 3.12 + CUDA 环境，也可以按 [miner_system/README.md](miner_system/README.md) 安装；历史 [v1.1.0 离线依赖包](https://github.com/moodzzlizi/AUST-miner-pose-lab/releases/tag/v1.1.0) 不含 Python/Conda，仅作旧环境留档。
 
-**验收样本**：[demo_samples/](demo_samples/) 有 20 张照片 + 20 个 H.264 24 帧视频，均为本课题 DsLMF miner_behavior 同源数据的展示样例，**不是独立测试集，不报准确率**。每项来自不同 clip，来源与 hash 在 manifest。
+**验收样本**：[demo_samples/](demo_samples/) 有 20 张照片 + 20 个 H.264 24 帧视频，均为本课题 DsLMF miner_behavior 同源数据的展示样例，**不是独立测试集，不报准确率**。本轮质量优先重选的样例覆盖照片 6 类、视频 4 类；20 段视频来自 16 个 clip，照片与视频有 6 个 clip 相交，其中 `photo_07` 的帧 398 还落在 `video_05` 的片段内。来源、重叠与 hash 见 [demo_samples/README.md](demo_samples/README.md) 和 manifest 的 `quality_evidence`。
 
 ## 两条可替换的推理链路
 

@@ -51,3 +51,7 @@ research_v2/mlp/__pycache__/
 *.tmp
 *.bak
 *.log.tmp
+
+# Reproducible local output: never commit the 6 GB staged portable runtime or giant ZIP
+/portable_build/
+/portable_verify/

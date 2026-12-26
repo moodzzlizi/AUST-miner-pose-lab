@@ -1,0 +1,2457 @@
+<!doctype html>
+<html lang="zh-CN" data-static-preview="true">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="矿工姿态与行为识别：单文件静态展示版，不接收文件、不连接推理服务。">
+  <title>矿工姿态与行为识别 · MINER POSE LAB（离线展示版）</title>
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiM1ZmUyYzEiLz48cGF0aCBkPSJNMTQgNDZWMThoOWw5IDEzIDktMTNoOXYyOGgtOFYzMWwtOCAxMWgtNGwtOC0xMXYxNXoiIGZpbGw9IiMwMzE5MTQiLz48L3N2Zz4K" type="image/svg+xml">
+  <style data-inline-source="styles.css">
+  :root{
+    --bg:#071018; --bg-soft:#0b1724; --panel:#0f1b29; --panel-2:#122235;
+    --line:rgba(143,177,206,.16); --line-strong:rgba(143,177,206,.28);
+    --text:#e9f2f8; --muted:#93a8bc; --faint:#6f8498;
+    --accent:#5fe2c1; --accent-ink:#06211b; --blue:#86b7ff; --warn:#ffbd76; --danger:#ff8f8f;
+    --font:"Microsoft YaHei UI","Microsoft YaHei","Segoe UI",system-ui,sans-serif;
+    --mono:"Cascadia Code","Consolas","SFMono-Regular",monospace;
+    --radius:20px;
+  }
+  *{box-sizing:border-box}
+  html{color-scheme:dark;scroll-behavior:smooth}
+  body{margin:0;min-height:100vh;font-family:var(--font);font-size:14px;line-height:1.6;color:var(--text);
+    background:radial-gradient(1000px 700px at 88% -8%,rgba(32,121,114,.26),transparent 65%),radial-gradient(800px 700px at 0% 30%,rgba(38,64,137,.18),transparent 65%),var(--bg);
+    overflow-x:hidden}
+  [hidden]{display:none!important}
+  button,input{font:inherit}
+  button{cursor:pointer}
+  ::selection{background:rgba(95,226,193,.3)}
+  a{color:inherit}
+  .ambient{position:fixed;z-index:-1;border-radius:999px;filter:blur(100px);pointer-events:none;opacity:.75}
+  .ambient-one{width:520px;height:520px;right:-180px;top:80px;background:rgba(29,115,105,.22)}
+  .ambient-two{width:480px;height:480px;left:-200px;top:760px;background:rgba(57,81,167,.17)}
+  
+  .site-header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:20px;
+    padding:14px 34px;background:rgba(7,16,24,.76);border-bottom:1px solid var(--line);backdrop-filter:blur(18px)}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .brand-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(140deg,var(--accent),#296e9a);color:#031914;
+    font-weight:800;letter-spacing:-.05em;font-size:20px;box-shadow:0 0 26px rgba(95,226,193,.22)}
+  .brand-text{display:flex;flex-direction:column;line-height:1.35}
+  .brand-text strong{font-size:10px;letter-spacing:.2em;color:var(--accent);font-family:var(--mono)}
+  .brand-text small{font-size:13px;color:var(--text);letter-spacing:.04em}
+  .header-tags{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-end}
+  .chip{display:inline-flex;align-items:center;min-height:30px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);font-size:11.5px;color:var(--muted);white-space:nowrap}
+  .chip-idle{opacity:.9}
+  .chip-ok{border-color:rgba(95,226,193,.32);color:var(--accent);background:rgba(95,226,193,.07)}
+  .chip-warn{border-color:rgba(255,189,118,.27);color:var(--warn);background:rgba(255,189,118,.06)}
+  .shell{width:min(1460px,100%);margin:0 auto;padding:0 32px 52px}
+  
+  .hero{display:flex;align-items:flex-end;justify-content:space-between;gap:38px;flex-wrap:wrap;padding:60px 4px 38px}
+  .hero-copy{max-width:900px}
+  .eyebrow{margin:0 0 10px;color:var(--accent);font-size:10.5px;font-weight:700;letter-spacing:.17em;font-family:var(--mono);text-transform:uppercase}
+  .hero h1{font-size:clamp(42px,5.7vw,82px);line-height:1.03;letter-spacing:-.045em;margin:0 0 22px;font-weight:750}
+  .hero h1 span{color:var(--accent);text-shadow:0 0 42px rgba(95,226,193,.27)}
+  .hero-lede{max-width:800px;margin:0;color:var(--muted);font-size:16px;line-height:1.85}
+  .hero-stats{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:6px}
+  .hero-stat{min-width:122px;padding:14px 18px 12px;border-left:1px solid var(--line-strong);background:linear-gradient(90deg,rgba(95,226,193,.04),transparent)}
+  .hero-stat b{display:block;font-size:31px;line-height:1.1;letter-spacing:-.04em;color:var(--text)}
+  .hero-stat span{font-size:11.5px;color:var(--muted);white-space:nowrap}
+  
+  .panel{background:linear-gradient(145deg,rgba(18,32,48,.97),rgba(11,22,35,.97));border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 22px 70px rgba(0,0,0,.15)}
+  .control-layout{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(320px,.66fr);gap:20px;align-items:stretch}
+  .upload-panel{padding:26px 28px}
+  .mode-tabs{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:14px;background:rgba(3,10,18,.5)}
+  .mode-tab{display:flex;align-items:center;gap:8px;border:0;border-radius:11px;background:transparent;color:var(--muted);padding:8px 15px;font-size:13px;transition:.18s ease}
+  .mode-tab span{font-size:15px;font-weight:650}
+  .mode-tab small{font-size:10.5px;letter-spacing:.02em;opacity:.8}
+  .mode-tab:hover{color:var(--text)}
+  .mode-tab.is-active{background:linear-gradient(135deg,var(--accent),#7ec4c9);color:var(--accent-ink);box-shadow:0 5px 22px rgba(95,226,193,.15)}
+  .panel-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin:26px 0 8px}
+  .panel-heading h2{font-size:26px;line-height:1.25;letter-spacing:-.025em;margin:0}
+  .model-chip{display:inline-flex;align-items:center;flex-shrink:0;min-height:28px;padding:4px 11px;border:1px solid var(--line);border-radius:999px;font-family:var(--mono);font-size:10.5px;color:var(--accent);white-space:nowrap;letter-spacing:.01em}
+  .model-chip-video{color:var(--blue);border-color:rgba(134,183,255,.26)}
+  .sub{margin:0 0 16px;color:var(--muted);font-size:13px;line-height:1.75;max-width:800px}
+  .drop-zone{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:260px;padding:24px;border:1.5px dashed rgba(134,177,207,.32);border-radius:18px;
+    background:radial-gradient(circle at 50% 45%,rgba(95,226,193,.055),transparent 63%),rgba(6,16,26,.36);cursor:pointer;transition:border-color .18s ease, background .18s ease, transform .18s ease;text-align:center}
+  .drop-zone:hover,.drop-zone.is-dragging{border-color:var(--accent);background:rgba(95,226,193,.07)}
+  .drop-zone:hover{transform:translateY(-1px)}
+  .drop-zone.has-file{border-style:solid;border-color:rgba(95,226,193,.45)}
+  .drop-icon{display:grid;place-items:center;width:60px;height:60px;margin-bottom:6px;border-radius:50%;background:rgba(95,226,193,.1);border:1px solid rgba(95,226,193,.25);font-size:30px;line-height:1;color:var(--accent)}
+  .drop-zone strong{font-size:18px;letter-spacing:-.01em}
+  .hint{font-size:11.5px;color:var(--faint);letter-spacing:.01em}
+  .file-chosen{margin-top:5px;font-size:12px;color:var(--muted);max-width:95%;overflow-wrap:anywhere}
+  .file-chosen.has-file-text{color:var(--accent);font-family:var(--mono)}
+  .button-row{display:flex;gap:10px;align-items:center;margin-top:15px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 17px;border:1px solid var(--line-strong);border-radius:11px;color:var(--text);background:rgba(255,255,255,.02);font-size:13px;transition:.16s ease}
+  .btn:hover{background:rgba(255,255,255,.06);border-color:rgba(160,200,230,.45)}
+  .btn:disabled{opacity:.36;cursor:not-allowed}
+  .btn-primary{min-width:170px;border:0;background:linear-gradient(135deg,var(--accent),#7bc1d1);color:#03231c;font-weight:700}
+  .btn-primary:hover{filter:brightness(1.08);background:linear-gradient(135deg,var(--accent),#7bc1d1)}
+  .btn-primary span{margin-left:8px}
+  .btn-icon{min-width:42px;padding:8px 10px}
+  .busy{display:flex;align-items:center;gap:12px;margin-top:16px;padding:14px 16px;border-radius:13px;border:1px solid rgba(95,226,193,.24);background:rgba(95,226,193,.055)}
+  .busy strong{display:block;font-size:13px}
+  .busy span{display:block;font-size:11.5px;color:var(--muted)}
+  .spinner{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid rgba(95,226,193,.16);border-top-color:var(--accent);animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .alert{margin-top:14px;border-radius:12px;padding:11px 14px;font-size:12.5px;line-height:1.7;overflow-wrap:anywhere}
+  .alert strong{display:block;margin-bottom:3px}
+  .alert ul{margin:0;padding-left:18px}
+  .alert-error{border:1px solid rgba(255,143,143,.32);background:rgba(255,143,143,.08);color:#ffd2d2}
+  .alert-warn{margin:18px 0 0;border:1px solid rgba(255,189,118,.25);background:rgba(255,189,118,.055);color:#ffe0b8}
+  .privacy{margin:16px 0 0;color:var(--faint);font-size:11px}
+  .privacy span{color:var(--accent);margin-right:5px}
+  
+  .guide-panel{padding:27px 28px;display:flex;flex-direction:column}
+  .guide-panel h2{font-size:23px;letter-spacing:-.02em;line-height:1.35;margin:0 0 12px}
+  .guide-item{display:flex;gap:14px;padding:15px 0;border-top:1px solid var(--line)}
+  .guide-num{color:var(--accent);font-family:var(--mono);font-size:11px;letter-spacing:.02em;padding-top:2px}
+  .guide-item b{font-size:14px}
+  .guide-item p{margin:4px 0 0;color:var(--muted);font-size:12px;line-height:1.75}
+  .guide-note{margin:4px 0 16px;padding:12px 14px;border-left:2px solid var(--warn);background:rgba(255,189,118,.055);color:#e3c7a2;font-size:11.5px;line-height:1.75}
+  .guide-paths{display:grid;grid-template-columns:auto 1fr;gap:7px 12px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted)}
+  .guide-paths code{font-family:var(--mono);color:var(--faint);justify-self:end;font-size:10.5px;text-align:right}
+  
+  .result-area{display:flex;flex-direction:column;gap:20px;margin-top:26px;scroll-margin-top:76px}
+  .result-head{padding:24px 27px}
+  .result-head-top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+  .result-title-wrap{min-width:0}
+  .result-title-wrap h2{font-size:26px;line-height:1.25;letter-spacing:-.02em;margin:0 0 8px;overflow-wrap:anywhere}
+  .result-meta{margin:0;color:var(--muted);font-size:11.5px;line-height:1.6;overflow-wrap:anywhere}
+  .result-meta code{font-family:var(--mono);color:var(--blue);font-size:10.5px}
+  .result-tags{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+  .status-pill{display:inline-flex;align-items:center;min-height:30px;padding:4px 12px;border-radius:999px;font-size:11.5px;white-space:nowrap}
+  .status-ok{border:1px solid rgba(95,226,193,.35);background:rgba(95,226,193,.1);color:var(--accent)}
+  .status-warn{border:1px solid rgba(255,189,118,.32);background:rgba(255,189,118,.08);color:var(--warn)}
+  .status-muted{border:1px solid var(--line);color:var(--muted)}
+  .summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin-top:20px}
+  .summary-metric{min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(6,14,24,.32)}
+  .summary-label{display:block;font-size:10.5px;letter-spacing:.03em;color:var(--faint)}
+  .summary-metric strong{display:block;font-size:23px;letter-spacing:-.03em;line-height:1.35;color:var(--text);font-weight:650;overflow-wrap:anywhere}
+  .summary-metric strong small{font-size:11px;font-weight:400;color:var(--muted);letter-spacing:0;margin-left:3px}
+  .summary-note{display:block;font-size:10px;color:var(--faint);line-height:1.45;margin-top:1px}
+  .caveat{margin:16px 0 0;color:var(--faint);font-size:11px;line-height:1.7}
+  
+  .result-grid{display:grid;grid-template-columns:minmax(0,1.53fr) minmax(350px,.87fr);gap:20px;align-items:start}
+  .viewer-panel{padding:22px 24px;min-width:0}
+  .viewer-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:14px}
+  .viewer-head h3{margin:0;font-size:19px;letter-spacing:-.015em}
+  .viewer-hint{font-size:10.5px;color:var(--faint);text-align:right;padding-top:4px}
+  .viewer-stage{overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#050c14}
+  .photo-stage canvas{display:block;width:100%;height:auto;max-height:76vh;object-fit:contain;background:#050c14}
+  .video-stage{padding:0}
+  .video-frame{position:relative;background:#000;line-height:0}
+  #videoPlayer{display:block;width:100%;height:auto;background:#000}
+  #videoCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .viewer-note{margin:11px 0 0;color:var(--faint);font-size:10.5px;line-height:1.75}
+  .legend-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin:0 3px 0 5px}
+  .dot-hi{background:#f7fbff}.dot-mid{background:#ffd36d}.dot-lo{background:#ff8b7b}
+  .transport-row{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .frame-range{flex:1;min-width:130px;accent-color:var(--accent);height:20px}
+  .frame-label{font-family:var(--mono);font-size:10.5px;color:var(--muted);white-space:nowrap}
+  
+  .detail-panel{padding:22px 22px;align-self:start;position:sticky;top:82px;max-height:calc(100vh - 98px);overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(143,177,206,.3) transparent}
+  .detail-head{display:flex;align-items:flex-start;justify-content:space-between;gap:13px;margin-bottom:15px}
+  .detail-head h3{margin:0;font-size:19px;letter-spacing:-.02em;line-height:1.35}
+  .detail-block{margin-top:16px}
+  .detail-block h3{margin:0;font-size:13px}
+  .label-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+  .small{font-size:10.5px;color:var(--faint);font-weight:400}
+  .person-selector{display:grid;gap:7px;margin:6px 0 15px}
+  .person-option{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:11px;background:rgba(5,14,24,.32);color:var(--text);text-align:left;transition:.15s ease}
+  .person-option:hover{border-color:var(--line-strong);background:rgba(255,255,255,.03)}
+  .person-option.is-active{border-color:rgba(95,226,193,.55);background:rgba(95,226,193,.07)}
+  .person-index{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:8px;background:rgba(95,226,193,.12);font-family:var(--mono);font-size:11px;color:var(--accent)}
+  .person-option-main{display:flex;flex-direction:column;min-width:0;flex:1}
+  .person-option-main b{font-size:13px}
+  .person-option-main small{font-size:10px;color:var(--faint)}
+  .person-option-pct{font-family:var(--mono);font-size:13px;color:var(--accent)}
+  .prob-list{display:grid;gap:6px}
+  .prob-row{display:grid;gap:2px}
+  .prob-label{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;color:var(--muted)}
+  .prob-label b{color:var(--text);font-family:var(--mono);font-size:10.5px;font-weight:500}
+  .prob-row.is-top .prob-label span,.prob-row.is-top .prob-label b{color:var(--accent)}
+  .prob-track{height:4px;border-radius:999px;background:rgba(143,177,206,.13);overflow:hidden}
+  .prob-track i{display:block;height:100%;border-radius:inherit;background:rgba(143,177,206,.5)}
+  .prob-row.is-top .prob-track i{background:var(--accent)}
+  .risk-card{margin-top:17px;padding:14px 16px 13px;border:1px solid var(--line);border-left:3px solid var(--risk-color);border-radius:12px;background:rgba(5,14,24,.28)}
+  .risk-low{--risk-color:#5fe2c1}.risk-medium{--risk-color:#ffcf7a}.risk-high{--risk-color:#ff9672}.risk-critical{--risk-color:#ff6c7f}
+  .risk-top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--muted);font-size:11px}
+  .risk-badge{padding:2px 8px;border-radius:999px;border:1px solid var(--risk-color);color:var(--risk-color);font-size:10px;white-space:nowrap}
+  .risk-value{font-size:38px;line-height:1.15;letter-spacing:-.05em;font-weight:650;color:var(--risk-color);margin-top:4px}
+  .risk-value small{font-size:12px;font-weight:400;color:var(--muted);letter-spacing:0;margin-left:4px}
+  .risk-track{height:5px;border-radius:999px;background:rgba(143,177,206,.13);overflow:hidden}
+  .risk-track i{display:block;height:100%;border-radius:inherit;background:var(--risk-color)}
+  .risk-caption{margin:8px 0 0;color:var(--faint);font-size:10px;line-height:1.55}
+  .quality-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0 12px}
+  .quality-strip div{padding:8px 9px;border:1px solid var(--line);border-radius:9px;background:rgba(5,14,24,.25)}
+  .quality-strip span{display:block;color:var(--faint);font-size:9.5px;line-height:1.4}
+  .quality-strip b{display:block;font-size:16px;line-height:1.45;letter-spacing:-.02em;overflow-wrap:anywhere}
+  .quality-strip b small{font-size:9px;font-weight:400;color:var(--faint);letter-spacing:0}
+  .kp-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}
+  .kp-row{display:grid;grid-template-columns:36px 1fr 28px;align-items:center;gap:5px;font-size:10px;line-height:1.7}
+  .kp-name{color:var(--muted)}
+  .kp-bar{display:block;height:3px;border-radius:999px;background:rgba(143,177,206,.13);overflow:hidden}
+  .kp-bar i{display:block;height:100%;border-radius:inherit}
+  .kp-hi .kp-bar i{background:#f7fbff}.kp-mid .kp-bar i{background:#ffd36d}.kp-lo .kp-bar i{background:#ff8b7b}
+  .kp-val{text-align:right;color:var(--muted);font-family:var(--mono);font-size:9px}
+  .kp-row.is-invalid .kp-val{grid-column:2/4;text-align:left;color:#ff9e9e}
+  .detail-foot{margin:14px 0 0;color:var(--faint);font-size:10px;line-height:1.65}
+  .empty-state{padding:18px;border:1px dashed var(--line-strong);border-radius:12px;color:var(--muted);font-size:12px}
+  .empty-state strong{display:block;margin-bottom:4px;color:var(--text)}
+  .empty-state p,.empty-note p{margin:0;line-height:1.7}
+  .empty-note{margin:5px 0;color:var(--faint);font-size:11px;line-height:1.7}
+  
+  .frame-pill{display:inline-flex;align-items:center;padding:2px 8px;border:1px solid var(--line-strong);border-radius:999px;font-family:var(--mono);font-size:10px;color:var(--accent);background:rgba(95,226,193,.06)}
+  .frame-box{padding:9px 0 2px;border-bottom:1px solid var(--line)}
+  .frame-box-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+  .frame-person{display:flex;align-items:center;gap:6px;padding:3px 0;font-size:11px;min-width:0}
+  .track-tag{display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:27px;padding:1px 4px;border:1px solid;border-radius:6px;font-family:var(--mono);font-size:9px;line-height:1.6}
+  .fp-text{flex:1;min-width:0;overflow-wrap:anywhere}
+  .fp-text b{color:var(--text);font-weight:600}.fp-text span{color:var(--accent);font-family:var(--mono);font-size:10px};.fp-text small{color:var(--warn);font-size:9px}
+  .fp-conf{flex:none;font-size:9PX;color:var(--faint);white-space:nowrap}
+  .window-detail{margin-top:6px}
+  .window-detail-head{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}
+  .window-detail-head b{font-size:13px;font-weight:600}
+  .window-block{margin-top:18px;padding-top:13px;border-top:1px solid var(--line)}
+  .count-pill{display:inline-block;padding:1px 6px;border-radius:999px;background:rgba(134,183,255,.12);color:var(--blue);font-size:10px;font-family:var(--mono)}
+  .window-list{display:grid;gap:6px;max-height:370px;overflow:auto;padding-right:4px;scrollbar-width:thin}
+  .window-item{display:grid;gap:2px;width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:rgba(5,14,24,.27);color:var(--text);text-align:left;transition:.15s ease}
+  .window-item:hover{background:rgba(255,255,255,.04);border-color:var(--line-strong)}
+  .window-item.is-active{border-color:var(--accent);background:rgba(95,226,193,.07);box-shadow:0 0 0 1px rgba(95,226,193,.14) inset}
+  .win-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .win-top b{font-size:13px}
+  .win-pct{font-family:var(--mono);font-size:11px;color:var(--accent)}
+  .win-meta{font-size:10px;color:var(--faint)}
+  .win-risk{font-size:10px}
+  .risk-text-low{color:var(--accent)}.risk-text-medium{color:#ffcf7a}.risk-text-high{color:#ff9672}.risk-text-critical{color:#ff6c7f}
+  
+  .telemetry-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .tech-panel{padding:21px 24px;min-width:0}
+  .tech-panel h3{margin:0;font-size:18px;letter-spacing:-.02em}
+  .tech-total{font-family:var(--mono);font-size:21px;color:var(--accent)}
+  .timing-list{display:grid;gap:10px;margin-top:15px}
+  .timing-row{display:grid;grid-template-columns:96px 1fr 78px;align-items:center;gap:10px;font-size:11px}
+  .timing-row span{color:var(--muted);white-space:nowrap}
+  .timing-row b{text-align:right;font-family:var(--mono);font-weight:500;font-size:10.5px;color:var(--text)}
+  .timing-track{height:5px;border-radius:999px;background:rgba(143,177,206,.13);overflow:hidden}
+  .timing-track i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--accent),#78b3e5)}
+  .tech-note{margin:15px 0 0;color:var(--faint);font-size:10px;line-height:1.7}
+  .perf-list{margin-top:12px}
+  .perf-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:5px 0;border-bottom:1px solid rgba(143,177,206,.08);font-size:11px}
+  .perf-row span{color:var(--muted);flex:none}
+  .perf-row b{text-align:right;font-size:11px;font-weight:500;overflow-wrap:anywhere}
+  .notes-details{margin-top:12px;font-size:11px;color:var(--muted)}
+  .notes-details summary{cursor:pointer;color:var(--accent);width:fit-content}
+  .notes-list{margin:8px 0 0;padding-left:18px;line-height:1.75}
+  .notes-list li{margin-bottom:5px}
+  
+  .raw-panel{padding:0;overflow:hidden}
+  .raw-panel summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;padding:15px 22px;list-style:none;font-size:12.5px;color:var(--muted)}
+  .raw-panel summary::-webkit-details-marker{display:none}
+  .raw-panel summary strong{color:var(--text);font-size:13px;margin-right:8px}
+  .raw-panel summary small{font-family:var(--mono);font-size:10px;color:var(--faint);font-weight:400}
+  .raw-panel pre{margin:0;padding:15px 22px 20px;border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;line-height:1.65;color:#b9d3df;max-height:460px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+  
+  .model-snapshot{display:grid;gap:18px;margin-top:44px;padding-top:10px}
+  .section-heading{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;flex-wrap:wrap}
+  .section-heading h2{font-size:30px;line-height:1.25;letter-spacing:-.035em;margin:0 0 12px}
+  .section-heading p:last-child{max-width:790px;margin:0;color:var(--muted);font-size:12.5px;line-height:1.8}
+  .source-chip{flex:none;display:inline-flex;padding:4px 11px;border:1px solid var(--line);border-radius:999px;color:var(--faint);font-family:var(--mono);font-size:10.5px}
+  .model-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .model-card{padding:23px 25px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(150deg,rgba(20,37,55,.75),rgba(11,22,35,.8))}
+  .model-photo{border-top-color:rgba(95,226,193,.55);border-top-width:2px}
+  .model-video{border-top-color:rgba(134,183,255,.55);border-top-width:2px}
+  .model-card-head{display:flex;gap:11px;align-items:center}
+  .model-card-head h3{margin:0;font-size:15px;line-height:1.5;letter-spacing:-.01em}
+  .model-badge{display:grid;place-items:center;flex:none;min-width:44px;height:26px;padding:0 8px;border-radius:8px;font-size:11px;font-weight:650}
+  .model-photo .model-badge{color:var(--accent-ink);background:var(--accent)}
+  .model-video .model-badge{color:#071627;background:var(--blue)}
+  .model-arch{margin:11px 0 0;color:var(--faint);font-size:11.5px;line-height:1.7}
+  .model-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:15px 0 11px}
+  .model-metric{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(4,13,23,.32)}
+  .model-metric span,.model-metric small{display:block;font-size:9.5px;color:var(--faint);line-height:1.45}
+  .model-metric strong{display:block;font-size:23px;line-height:1.35;letter-spacing:-.035em;font-weight:650}
+  .model-compare{margin:0;color:var(--muted);font-size:11.5px;line-height:1.75}
+  .model-compare b{font-weight:600}
+  .delta-pos{color:var(--accent)}.delta-neg{color:var(--warn)}
+  .model-foot{margin:9px 0 0;color:var(--faint);font-size:10.5px;line-height:1.7}
+  .model-data-line{display:flex;flex-wrap:wrap;gap:7px 22px;color:var(--faint);font-size:10.5px;padding:0 2px}
+  .limitation-details{border:1px solid var(--line);border-radius:14px;padding:14px 19px;background:rgba(11,22,35,.5);color:var(--muted);font-size:11.5px}
+  .limitation-details summary{cursor:pointer;color:var(--warn);width:fit-content}
+  .limitation-details ul{margin:10px 0 0;padding-left:18px;line-height:1.85}
+  .site-footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:38px;padding-top:19px;border-top:1px solid var(--line);color:var(--faint);font-size:10.5px}
+  
+  @media(max-width:1080px){
+    .control-layout,.result-grid,.telemetry-grid,.model-grid{grid-template-columns:1fr}
+    .detail-panel{position:static;max-height:none}
+    .hero{padding-top:42px}
+    .hero-stats{padding-bottom:0}
+  }
+  @media(max-width:720px){
+    .site-header{position:static;padding:13px 16px;align-items:flex-start;flex-direction:column;gap:9px}
+    .shell{padding:0 16px 36px}
+    .hero{padding:34px 3px 26px;gap:22px}
+    .hero h1{font-size:42px}
+    .hero-lede{font-size:14px}
+    .hero-stat{min-width:111px;padding:10px 12px}
+    .upload-panel,.guide-panel,.result-head,.viewer-panel,.detail-panel,.tech-panel{padding:18px 16px}
+    .panel-heading{flex-direction:column;gap:8px;margin-top:20px}
+    .panel-heading h2{font-size:23px}
+    .mode-tab{padding:8px 10px;gap:6px;flex:1}
+    .mode-tabs{display:flex}
+    .drop-zone{min-height:220px;padding:18px}
+    .result-head-top,.viewer-head{flex-direction:column;gap:10px}
+    .result-tags{justify-content:flex-start}
+    .viewer-hint{text-align:left;padding-top:0}
+    .summary-grid{grid-template-columns:repeat(2,1fr)}
+    .model-metrics{grid-template-columns:1fr 1fr}
+    .kp-grid{grid-template-columns:1fr}
+    .timing-row{grid-template-columns:82px 1fr 66px}
+    .quality-strip{gap:5px}
+    .model-snapshot{margin-top:30px}
+    .section-heading h2{font-size:24px}
+    .model-card{padding:17px}
+  }
+  @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation-duration:.001s!important;transition:none!important}}
+  
+  </style>
+  <style data-inline-source="site.css">
+  /* Miner Pose Lab · official-site long-scroll front-end (loaded after styles.css) */
+  :root{--site-pad:32px}
+  html{scroll-padding-top:84px}
+  .site-topbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px 26px;min-height:64px;padding:10px 30px;z-index:100;background:rgba(4,12,20,.86);box-shadow:0 10px 40px rgba(0,0,0,.16)}
+  .site-topbar .brand{flex:none}
+  .site-topbar .brand-mark{width:36px;height:36px}
+  .top-nav{display:flex;justify-content:center;align-items:center;gap:2px;min-width:0}
+  .top-link{position:relative;display:inline-flex;align-items:center;min-height:36px;padding:7px 14px;border-radius:999px;color:var(--muted);font-size:13px;font-weight:600;letter-spacing:.01em;text-decoration:none;white-space:nowrap;transition:color .16s ease,background .16s ease}
+  .top-link:hover{color:var(--text);background:rgba(255,255,255,.045)}
+  .top-link.is-active{color:var(--accent);background:rgba(95,226,193,.085)}
+  .top-link.is-active::after{content:"";position:absolute;left:50%;bottom:2px;width:14px;height:2px;border-radius:9px;background:var(--accent);transform:translateX(-50%)}
+  .site-topbar .header-tags{justify-content:flex-end;flex-wrap:nowrap}
+  
+  .section-rail{position:fixed;right:14px;top:50%;z-index:55;display:flex;flex-direction:column;gap:2px;padding:7px 5px;border:1px solid var(--line);border-radius:20px;background:rgba(6,15,24,.72);backdrop-filter:blur(14px);transform:translateY(-50%)}
+  .section-rail a{display:flex;align-items:center;justify-content:flex-end;gap:6px;min-height:29px;padding:4px 8px;border-radius:15px;color:var(--faint);text-decoration:none;transition:.15s}
+  .section-rail a span{font:9px/1 var(--mono)}
+  .section-rail a i{font-style:normal;font-size:10px;white-space:nowrap}
+  .section-rail a:hover{color:var(--text)}
+  .section-rail a.is-active{color:var(--accent);background:rgba(95,226,193,.09)}
+  @media(max-width:1700px){.section-rail{display:none}}
+  
+  .site-section{position:relative;scroll-margin-top:82px}
+  .site-section>.shell{position:relative;z-index:1}
+  .section-head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.72fr);gap:28px 56px;align-items:end;margin-bottom:30px}
+  .section-index{margin:0 0 13px;font:10.5px/1.5 var(--mono);letter-spacing:.17em;color:var(--faint);text-transform:uppercase}
+  .section-index span{color:var(--accent)}
+  .section-head h2{margin:0;font-size:clamp(34px,4.1vw,60px);line-height:1.1;letter-spacing:-.045em;font-weight:740}
+  .section-lead{max-width:530px;margin:0 0 4px;color:var(--muted);font-size:14px;line-height:1.85}
+  
+  /* ---------- 01 home / uploader ---------- */
+  .home-section{padding-bottom:20px}
+  .home-mark{display:flex;align-items:center;gap:10px;padding-top:26px;color:var(--faint);font:10.5px/1.4 var(--mono);letter-spacing:.13em;text-transform:uppercase}
+  .home-mark span{color:var(--accent)}
+  .hero-home{padding:30px 4px 28px;align-items:center;gap:32px}
+  .hero-home .hero-copy{max-width:880px}
+  .hero-home h1{font-size:clamp(42px,4.95vw,72px);margin-bottom:16px}
+  .hero-home .hero-lede{font-size:15px;line-height:1.85;max-width:760px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:19px}
+  .hero-action{display:inline-flex;align-items:center;gap:10px;padding:7px 13px;border:1px solid rgba(95,226,193,.32);border-radius:999px;color:var(--accent);text-decoration:none;font-size:12px;font-weight:600;background:rgba(95,226,193,.045);transition:.16s}
+  .hero-action:hover{background:rgba(95,226,193,.11);border-color:rgba(95,226,193,.55)}
+  .hero-action-quiet{color:var(--blue);border-color:rgba(134,183,255,.26);background:rgba(134,183,255,.035)}
+  .hero-action-quiet:hover{background:rgba(134,183,255,.085);border-color:rgba(134,183,255,.5)}
+  .hero-proof{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;color:var(--faint);font:10px/1.4 var(--mono)}
+  .hero-proof span{padding:2px 7px;border:1px solid var(--line);border-radius:5px;background:rgba(255,255,255,.015)}
+  .hero-home .hero-stats{align-self:flex-start;padding-top:8px}
+  .home-next{display:flex;justify-content:center;padding-top:27px}
+  .home-next a{display:inline-flex;align-items:center;gap:10px;padding:9px 16px;border-bottom:1px solid var(--line);color:var(--muted);font-size:12px;text-decoration:none;transition:.16s}
+  .home-next a:hover{color:var(--accent);border-color:rgba(95,226,193,.5)}
+  
+  /* ---------- 02 dev log ---------- */
+  .devlog-section{padding:98px 0 58px;border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(95,226,193,.028),transparent 26%),radial-gradient(900px 500px at 85% 5%,rgba(34,96,137,.12),transparent 65%)}
+  .devlog-shell{display:grid;grid-template-columns:288px minmax(0,1fr);gap:18px;align-items:start}
+  .devlog-rail{position:sticky;top:88px;padding:19px 16px 14px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(160deg,rgba(14,30,45,.92),rgba(8,18,29,.88));box-shadow:0 20px 50px rgba(0,0,0,.15)}
+  .rail-head{display:flex;justify-content:space-between;align-items:center;padding:0 8px 12px;border-bottom:1px solid var(--line);font-family:var(--mono)}
+  .rail-head span{color:var(--faint);font-size:9.5px;letter-spacing:.13em}
+  .rail-head b{color:var(--accent);font-size:11px}
+  .devlog-nodes{list-style:none;margin:9px 0 0;padding:0;display:grid;gap:2px}
+  .devlog-node{display:flex;align-items:center;gap:10px;width:100%;padding:9px 8px;border:1px solid transparent;border-radius:12px;background:transparent;color:var(--muted);text-align:left;transition:background .16s,border-color .16s,color .16s}
+  .devlog-node:hover{color:var(--text);background:rgba(255,255,255,.035)}
+  .devlog-node.is-active{color:var(--text);border-color:rgba(95,226,193,.28);background:rgba(95,226,193,.075)}
+  .node-num{flex:none;min-width:25px;font:10px/1.4 var(--mono);color:var(--faint)}
+  .devlog-node.is-active .node-num{color:var(--accent)}
+  .node-copy{display:flex;flex-direction:column;gap:1px;min-width:0}
+  .node-copy b{font-size:12.5px;font-weight:650;line-height:1.45}
+  .node-copy small{font-size:10px;color:var(--faint);line-height:1.4}
+  .devlog-controls{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+  .devlog-step{min-height:34px;padding:5px 4px;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.02);color:var(--muted);font-size:10.5px}
+  .devlog-step:hover:not(:disabled){color:var(--accent);border-color:rgba(95,226,193,.4)}
+  .devlog-step:disabled{opacity:.3;cursor:not-allowed}
+  .devlog-hint{margin:10px 4px 0;color:var(--faint);font-size:9.5px;line-height:1.7;text-align:center}
+  
+  .devlog-scroller{position:relative;height:clamp(600px,calc(100vh - 174px),760px);overflow-y:auto;border:1px solid var(--line);border-radius:22px;background:linear-gradient(152deg,rgba(17,33,50,.97),rgba(8,19,31,.97));box-shadow:0 26px 65px rgba(0,0,0,.18);scroll-snap-type:y mandatory;scroll-behavior:smooth;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(95,226,193,.32) rgba(255,255,255,.03);outline:none}
+  .devlog-scroller:focus-visible{border-color:rgba(95,226,193,.58);box-shadow:0 0 0 3px rgba(95,226,193,.11)}
+  .devlog-chapter{min-height:100%;padding:26px 30px 28px;scroll-snap-align:start;scroll-snap-stop:always;box-sizing:border-box;display:flex;flex-direction:column}
+  .devlog-chapter+.devlog-chapter{border-top:1px solid var(--line)}
+  .chapter-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
+  .chapter-kicker{margin:0 0 4px;color:var(--accent);font:9.5px/1.5 var(--mono);letter-spacing:.15em}
+  .chapter-head h3{margin:0;font-size:clamp(24px,2.25vw,34px);line-height:1.2;letter-spacing:-.025em}
+  .owner-chip{flex:none;display:inline-flex;align-items:center;min-height:26px;padding:3px 10px;border:1px solid rgba(134,183,255,.27);border-radius:999px;background:rgba(134,183,255,.06);color:var(--blue);font-size:10.5px;white-space:nowrap}
+  .chapter-lead{margin:13px 0 15px;color:var(--muted);font-size:13.4px;line-height:1.82;max-width:990px}
+  .chapter-note{margin:11px 0 0;padding:8px 11px;border-left:2px solid rgba(134,183,255,.45);background:rgba(134,183,255,.045);color:var(--faint);font-size:11px;line-height:1.7}
+  .chapter-quote{margin:15px 0 0;padding:10px 16px;border-left:3px solid var(--accent);background:rgba(95,226,193,.05);color:#bfddda;font-size:13px;line-height:1.7}
+  
+  /* chapter 01 */
+  .phase-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+  .phase-card{padding:12px 13px;border:1px solid var(--line);border-radius:13px;background:rgba(5,14,24,.32)}
+  .phase-card>span{font:9.5px/1.4 var(--mono);color:var(--accent);letter-spacing:.07em}
+  .phase-card h4{margin:4px 0 5px;font-size:14px}
+  .phase-card p{margin:0;color:var(--muted);font-size:11.7px;line-height:1.72}
+  .team-line{display:flex;flex-wrap:wrap;align-items:center;gap:5px 12px;margin-top:13px;padding-top:11px;border-top:1px solid var(--line);font-size:11.5px}
+  .team-line>span{color:var(--faint);font-family:var(--mono);font-size:9.5px;letter-spacing:.1em}
+  .team-line b{color:var(--text);font-weight:600}
+  .team-line i{font-style:normal;color:var(--faint);margin-left:auto}
+  
+  /* chapter 02 */
+  .framework-figure{margin:0;padding:12px 13px 11px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,rgba(4,12,21,.65),rgba(10,27,37,.47))}
+  .arch-topline{display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1.45fr) 20px minmax(0,1.3fr);gap:4px;align-items:stretch}
+  .arch-node{padding:8px 10px;border:1px solid var(--line-strong);border-radius:10px;background:rgba(10,24,38,.68);min-width:0}
+  .arch-node-input{border-color:rgba(95,226,193,.42);background:rgba(95,226,193,.065)}
+  .arch-node small{display:block;margin-bottom:2px;font:9px/1.4 var(--mono);letter-spacing:.08em;color:var(--accent)}
+  .arch-node b{display:block;font-size:12.5px;line-height:1.45}
+  .arch-node>span{display:block;color:var(--faint);font-size:9.5px;line-height:1.45}
+  .arch-arrow{display:grid;place-items:center;color:var(--accent);font-size:18px;line-height:1}
+  .arch-branches{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  .arch-path{padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:rgba(5,14,24,.35)}
+  .arch-path-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+  .arch-path-head span{font:9px/1.4 var(--mono);letter-spacing:.12em;color:var(--accent)}
+  .arch-path-head strong{font-size:11.5px;font-weight:600}
+  .arch-path-video .arch-path-head span{color:var(--blue)}
+  .arch-flow{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:10.4px;line-height:1.4}
+  .arch-flow span{padding:3px 6px;border:1px solid var(--line);border-radius:6px;white-space:nowrap}
+  .arch-flow i{font-style:normal;color:var(--faint)}
+  .arch-output{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;padding:7px 10px;border:1px solid rgba(95,226,193,.25);border-radius:9px;background:rgba(95,226,193,.045)}
+  .arch-output span{font:9px/1.4 var(--mono);letter-spacing:.08em;color:var(--accent)}
+  .arch-output b{font-size:11px;font-weight:500;color:#cde3dc}
+  .figure-caption{margin:6px 0 9px;color:var(--faint);font-size:10px;line-height:1.55}
+  .arch-notes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .arch-notes>div{padding:8px 11px;border:1px solid var(--line);border-radius:10px;background:rgba(5,14,24,.23)}
+  .arch-notes span{font:9px/1.4 var(--mono);letter-spacing:.1em;color:var(--accent)}
+  .arch-notes p{margin:2px 0 0;color:var(--muted);font-size:10.8px;line-height:1.65}
+  .arch-notes code{font-family:var(--mono);color:var(--blue);font-size:10px}
+  
+  /* chapter 03 */
+  .model-why-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+  .model-why{padding:11px 12px;border:1px solid var(--line);border-radius:13px;background:rgba(5,14,24,.29)}
+  .model-why header{display:flex;align-items:center;gap:7px;margin-bottom:5px}
+  .model-why header span{font:10px/1.4 var(--mono);color:var(--accent)}
+  .model-why h4{margin:0;font-size:14.5px}
+  .model-why p{margin:4px 0 0;color:var(--muted);font-size:11px;line-height:1.7}
+  .model-why p b{color:var(--text);font-weight:600}
+  .model-why em{display:block;margin-top:5px;color:var(--faint);font-size:9.5px;font-style:normal;font-family:var(--mono);line-height:1.45}
+  .pseudo-box{margin-top:10px;padding:11px 13px;border:1px solid var(--line);border-radius:13px;background:rgba(4,13,23,.28)}
+  .pseudo-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+  .pseudo-head>span{font:9.5px/1.4 var(--mono);letter-spacing:.1em;color:var(--accent)}
+  .pseudo-head b{color:var(--warn);font-size:10px;font-weight:600}
+  .pseudo-steps{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:5px 16px;margin:0;padding:0}
+  .pseudo-steps li{display:flex;gap:7px;align-items:flex-start}
+  .pseudo-steps li>span{display:grid;place-items:center;flex:none;width:17px;height:17px;margin-top:1px;border-radius:50%;background:rgba(95,226,193,.13);color:var(--accent);font:9px/1 var(--mono)}
+  .pseudo-steps p{margin:0;color:var(--muted);font-size:10.8px;line-height:1.65}
+  .pseudo-steps p b{color:var(--text)}
+  
+  /* chapter 04 */
+  .pipeline-list{display:grid;gap:6px}
+  .pipe-item{display:flex;gap:10px;align-items:flex-start;padding:8px 11px;border:1px solid var(--line);border-radius:11px;background:rgba(4,13,23,.26)}
+  .pipe-item>span{display:grid;place-items:center;flex:none;width:21px;height:21px;border-radius:7px;background:rgba(95,226,193,.1);color:var(--accent);font:10px/1 var(--mono)}
+  .pipe-item h4{margin:0 0 2px;font-size:12.5px}
+  .pipe-item p{margin:0;color:var(--muted);font-size:10.8px;line-height:1.67}
+  .pipe-item code{font-family:var(--mono);font-size:10px;color:var(--blue)}
+  .weight-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:9px}
+  .weight-card{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(140deg,rgba(95,226,193,.045),rgba(5,14,24,.25))}
+  .weight-card>span{font:9px/1.4 var(--mono);letter-spacing:.08em;color:var(--accent)}
+  .weight-card h4{margin:2px 0 2px;font-size:14px}
+  .weight-card b{display:block;color:#d9ece8;font-size:11px;font-weight:600;line-height:1.55}
+  .weight-card small{display:block;margin-top:3px;color:var(--faint);font-size:9.7px;line-height:1.55}
+  .encap-line{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:9px;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:rgba(2,10,19,.32)}
+  .encap-line span{font:9.5px/1.4 var(--mono);color:var(--faint)}
+  .encap-line code{font-family:var(--mono);font-size:9.8px;color:var(--blue);white-space:normal}
+  
+  /* chapter 05 */
+  .diag-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .diag-grid>div{padding:9px 11px;border:1px solid var(--line);border-radius:11px;background:rgba(4,13,23,.28)}
+  .diag-grid span{display:block;color:var(--faint);font:9.5px/1.5 var(--mono);letter-spacing:.03em}
+  .diag-grid b{display:block;font-size:23px;line-height:1.2;letter-spacing:-.03em}
+  .diag-grid small{display:block;color:var(--muted);font-size:9.5px;line-height:1.45}
+  .diag-grid em{display:block;margin-top:2px;color:var(--warn);font-size:9.5px;font-style:normal;line-height:1.6}
+  .gain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+  .gain-card{padding:9px 11px;border:1px solid var(--line);border-radius:11px;background:rgba(95,226,193,.03)}
+  .gain-card p{margin:0 0 4px;font-size:11.5px}
+  .gain-card p span{display:block;color:var(--faint);font:9px/1.5 var(--mono);letter-spacing:.06em}
+  .gain-card p b{font-size:12px}
+  .gain-card small{display:block;color:var(--muted);font-size:10px;line-height:1.65}
+  .gain-neg{border-color:rgba(255,189,118,.18);background:rgba(255,189,118,.035)}
+  .table-scroll{overflow-x:auto;margin-top:10px;border:1px solid var(--line);border-radius:11px}
+  .metric-table{width:100%;min-width:680px;border-collapse:collapse;font-size:11.5px;line-height:1.5}
+  .metric-table th,.metric-table td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:center}
+  .metric-table thead th{background:rgba(255,255,255,.025);color:var(--faint);font-weight:500;font-size:10px}
+  .metric-table tbody th{text-align:left;color:var(--text);font-weight:600;white-space:nowrap}
+  .metric-table td b{font-size:15px;display:block;line-height:1.2}
+  .metric-table small{display:block;color:var(--accent);font-size:9px}
+  .metric-table tbody tr:last-child th,.metric-table tbody tr:last-child td{border-bottom:0}
+  .metric-foot{margin:5px 0 0;color:var(--faint);font-size:9.8px;line-height:1.55}
+  
+  /* v2 dev-log additions: chapter links, positive/negative comparison tables */
+  .journey-link{display:inline-block;margin-left:4px;color:var(--accent);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(95,226,193,.4)}
+  .journey-link:hover{border-bottom-color:currentColor}
+  .model-why a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(95,226,193,.28)}
+  .model-why a:hover{border-bottom-color:currentColor}
+  .subhead{margin:15px 0 2px;color:var(--text);font-size:12.5px;line-height:1.5;letter-spacing:-.01em}
+  .metric-table small.negative{color:var(--warn)}
+  .metric-pair{display:block;white-space:nowrap;color:var(--faint);font:10.8px/1.5 var(--mono)}
+  .metric-table .metric-pair strong{display:inline;color:var(--text);font-size:14.5px;line-height:1.2}
+  .metric-table td.verdict{text-align:left;font-size:9.8px;line-height:1.55;color:var(--muted)}
+  .metric-table td.verdict b{display:block;font-size:10.6px;line-height:1.45;white-space:nowrap}
+  .metric-table.ablation-table td{text-align:left;font-size:10px;line-height:1.6;color:var(--muted)}
+  .metric-table.ablation-table td:last-child{color:var(--warn);font-weight:600;white-space:nowrap;font-size:10.3px}
+  .rare-line{display:flex;flex-wrap:wrap;gap:4px 13px;align-items:baseline;margin:7px 0 0;color:var(--muted);font-size:10px;line-height:1.5}
+  .rare-line span{font-family:var(--mono);color:var(--faint);font-size:9px}
+  .rare-line b{font-family:var(--mono);font-weight:500;color:var(--accent);font-size:10px}
+  .course-check{margin-top:9px;padding:10px 12px;border:1px solid rgba(95,226,193,.23);border-radius:11px;background:rgba(95,226,193,.035)}
+  .course-check h4{margin:0 0 6px;color:var(--text);font-size:11.5px}
+  .req-chips{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:5px}
+  .req-chips span{padding:2px 6px;border:1px solid var(--line);border-radius:5px;background:rgba(3,11,20,.28);color:var(--accent);font-size:9px}
+  .course-check p{margin:3px 0 0;color:var(--muted);font-size:9.8px;line-height:1.6}
+  .course-check b{color:var(--text)}
+  .req-gap{color:var(--warn)!important}
+  
+  /* chapter 06 */
+  .difficulty-list{display:grid;gap:6px}
+  .difficulty-list article{display:flex;gap:11px;padding:8px 11px;border:1px solid var(--line);border-radius:11px;background:rgba(4,13,23,.26)}
+  .difficulty-list article>span{flex:none;color:var(--accent);font:10px/1.7 var(--mono)}
+  .difficulty-list h4{margin:0 0 2px;font-size:12.5px}
+  .difficulty-list p{margin:0;color:var(--muted);font-size:10.8px;line-height:1.68}
+  .retro-banner{display:flex;flex-wrap:wrap;gap:5px 12px;align-items:baseline;margin-top:10px;padding:10px 13px;border:1px solid rgba(255,189,118,.22);border-radius:11px;background:rgba(255,189,118,.04)}
+  .retro-banner span{font:9px/1.5 var(--mono);letter-spacing:.1em;color:var(--warn)}
+  .retro-banner b{font-size:12.5px}
+  .retro-banner i{font-style:normal;color:var(--faint);font-size:10px;margin-left:auto}
+  
+  /* ---------- 03 code placeholder ---------- */
+  .code-section{padding:96px 0 52px;border-top:1px solid var(--line)}
+  .code-placeholder{position:relative;overflow:hidden;padding:44px 28px 38px;border:1.5px dashed rgba(95,226,193,.32);border-radius:28px;background:radial-gradient(600px 300px at 50% 10%,rgba(95,226,193,.09),transparent 70%),linear-gradient(155deg,rgba(12,29,43,.7),rgba(5,15,24,.6));text-align:center}
+  .code-placeholder::before{content:"{ }";position:absolute;right:36px;top:2px;color:rgba(95,226,193,.055);font:170px/1 var(--mono);pointer-events:none}
+  .code-placeholder-mark{position:relative;display:inline-grid;place-items:center;width:72px;height:72px;border-radius:20px;border:1px solid rgba(95,226,193,.27);background:rgba(95,226,193,.08);color:var(--accent);font:22px/1 var(--mono)}
+  .code-placeholder .eyebrow{position:relative;margin-top:16px}
+  .code-placeholder h3{position:relative;margin:3px 0 9px;font-size:clamp(24px,3vw,36px);letter-spacing:-.03em}
+  .code-placeholder>p:not(.eyebrow){position:relative;max-width:640px;margin:0 auto;color:var(--muted);font-size:13px;line-height:1.8}
+  .repo-slots{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:7px;max-width:930px;margin:20px auto 18px}
+  .repo-slots a{padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:rgba(4,13,23,.4);color:var(--faint);font:10px/1.5 var(--mono);text-decoration:none}
+  .repo-slots a:hover{border-color:rgba(95,226,193,.55);background:rgba(95,226,193,.08);color:var(--accent)}
+  .repo-slots a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .placeholder-tag{position:relative;display:inline-flex;padding:5px 12px;border:1px solid var(--line);border-radius:999px;color:var(--warn);font-size:10.5px;background:rgba(255,189,118,.04)}
+  .repo-link-inline{color:inherit;text-decoration:none}
+  .repo-link-inline:hover,.repo-link-inline:focus-visible{text-decoration:underline}
+  
+  /* ---------- 04 API docs ---------- */
+  .docs-section{padding:96px 0 54px;border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(134,183,255,.02),transparent 30%)}
+  .docs-root{padding:20px 24px 24px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(155deg,rgba(16,31,48,.92),rgba(7,18,29,.93));box-shadow:0 20px 60px rgba(0,0,0,.13)}
+  .docs-basebar{display:flex;flex-wrap:wrap;align-items:center;gap:7px 10px;margin:0 0 14px;font-size:11px;color:var(--muted)}
+  .docs-basebar>span:first-child{font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;color:var(--faint)}
+  .docs-basebar code{padding:3px 9px;border:1px solid var(--line);border-radius:6px;background:rgba(2,10,19,.45);color:var(--accent);font-family:var(--mono);font-size:11px}
+  .docs-auth{display:inline-flex;align-items:center;gap:5px;margin-left:auto;color:var(--faint);font-size:10px}
+  .docs-auth i{width:5px;height:5px;border-radius:50%;background:var(--warn);display:inline-block}
+  .docs-tabs{display:flex;flex-wrap:wrap;gap:3px;padding-bottom:11px;border-bottom:1px solid var(--line)}
+  .doc-tab{padding:7px 12px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--muted);font-size:12px}
+  .doc-tab:hover{color:var(--text);background:rgba(255,255,255,.04)}
+  .doc-tab.is-active{color:var(--accent-ink);background:linear-gradient(135deg,var(--accent),#78c5cf);font-weight:650}
+  .doc-pane{padding-top:18px}
+  .doc-pane>p{max-width:900px;margin:0 0 12px;color:var(--muted);font-size:12.5px;line-height:1.85}
+  .doc-pane code{font-family:var(--mono);font-size:.93em;color:#c0e5dd}
+  .doc-h3{margin:0 0 9px;font-size:15px;letter-spacing:.01em}
+  .doc-callout{margin:11px 0;padding:10px 13px;border-left:2px solid rgba(134,183,255,.45);border-radius:0 9px 9px 0;background:rgba(134,183,255,.045);font-size:11.5px;line-height:1.75;color:var(--muted)}
+  .doc-callout b{display:block;color:var(--text);font-size:12px}
+  .doc-callout p{margin:2px 0 0}
+  .endpoint-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+  .endpoint-table{width:100%;min-width:580px;border-collapse:collapse;font-size:11.5px}
+  .endpoint-table th,.endpoint-table td{padding:8px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  .endpoint-table th{background:rgba(255,255,255,.025);color:var(--faint);font-size:10px;font-weight:500}
+  .endpoint-table tr:last-child td{border-bottom:0}
+  .endpoint-table td:first-child{color:var(--accent);font-family:var(--mono);font-size:10.5px}
+  .endpoint-table code{white-space:nowrap}
+  .code-wrap{margin:11px 0;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#050d16}
+  .code-head{display:flex;justify-content:space-between;align-items:center;padding:7px 10px 7px 14px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.025)}
+  .code-head span{color:var(--faint);font:10px/1.5 var(--mono);letter-spacing:.04em}
+  .copy-btn{padding:4px 9px;border:1px solid var(--line);border-radius:6px;background:rgba(255,255,255,.025);color:var(--muted);font-size:10px}
+  .copy-btn:hover{color:var(--accent);border-color:rgba(95,226,193,.38)}
+  .copy-btn.is-copied{color:var(--accent)}
+  .code-block{max-height:365px;margin:0;padding:13px 15px 15px;overflow:auto;color:#d2e7ee;font:11.5px/1.65 var(--mono);white-space:pre;tab-size:2}
+  .code-block code{font:inherit;color:inherit}
+  .doc-endpoint{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:0 0 12px}
+  .doc-endpoint span{padding:2px 7px;border-radius:5px;background:var(--accent);color:var(--accent-ink);font:10px/1.5 var(--mono);font-weight:700}
+  .doc-endpoint code{color:var(--text);font-size:14px}
+  .doc-endpoint em{color:var(--faint);font-size:10px;font-style:normal}
+  .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+  .field-grid>div{display:grid;grid-template-columns:175px 1fr;gap:9px;padding:8px 0;border-top:1px solid var(--line);font-size:11px;line-height:1.65}
+  .field-grid>div>code{font-size:10.5px;color:var(--accent);overflow-wrap:anywhere}
+  .field-grid span{color:var(--muted)}
+  .field-grid span code{font-size:10px}
+  
+  /* ---------- 05 download ---------- */
+  .download-section{padding:96px 0 52px;border-top:1px solid var(--line)}
+  .download-grid{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:18px}
+  .download-card{display:flex;flex-direction:column;min-width:0;padding:23px 25px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(150deg,rgba(15,31,47,.9),rgba(8,18,29,.85))}
+  .github-card{scroll-margin-top:90px}
+  .card-topline{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .open-badge{padding:3px 9px;border:1px solid rgba(95,226,193,.35);border-radius:999px;color:var(--accent);font:9.5px/1.5 var(--mono);letter-spacing:.08em;background:rgba(95,226,193,.07)}
+  .open-badge-soft{color:var(--blue);border-color:rgba(134,183,255,.3);background:rgba(134,183,255,.06)}
+  .card-index{color:var(--faint);font:9.5px/1.5 var(--mono);letter-spacing:.1em}
+  .github-mark{margin:16px 0 4px;color:var(--accent)}
+  .github-card h3,.software-card h3{margin:5px 0 9px;font-size:26px;line-height:1.25;letter-spacing:-.025em}
+  .download-card>p{color:var(--muted);font-size:12.3px;line-height:1.8;margin:0 0 11px}
+  .github-placeholder{display:flex;align-items:center;gap:7px;margin:4px 0 16px;padding:11px 13px;border:1px dashed var(--line-strong);border-radius:10px;background:rgba(3,11,20,.36);color:var(--faint);font:11px/1.5 var(--mono)}
+  .github-placeholder b{color:var(--muted);font-weight:500}
+  .btn-disabled{opacity:.55;cursor:not-allowed;text-decoration:none;pointer-events:none;align-self:flex-start}
+  .software-card .eyebrow{margin:0 0 1px;color:var(--accent)}
+  .software-card h3{font-size:clamp(26px,2.6vw,38px)}
+  .download-btn{align-self:stretch;justify-content:space-between;min-height:48px;margin:4px 0 14px;text-decoration:none}
+  .download-meta{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0 0 11px;color:var(--faint);font-size:10.5px}
+  .download-meta code{font-family:var(--mono);color:var(--muted);font-size:10px}
+  .download-meta b{font-weight:500;color:var(--muted)}
+  .download-details{padding-top:8px;border-top:1px solid var(--line);color:var(--muted);font-size:11px;line-height:1.7}
+  .download-details summary{cursor:pointer;color:var(--accent);font-size:11px}
+  .download-details p{margin:7px 0 0}
+  .download-note{margin:12px 0 0!important;color:var(--faint)!important;font-size:10.5px!important;line-height:1.7!important}
+  .download-foot{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px 16px;margin-top:18px;padding:13px 16px;border:1px solid rgba(255,189,118,.18);border-radius:12px;background:rgba(255,189,118,.035)}
+  .download-foot span{color:var(--warn);font:10px/1.6 var(--mono);letter-spacing:.04em;white-space:nowrap}
+  .download-foot p{margin:0;color:var(--faint);font-size:10.5px;line-height:1.7;flex:1;min-width:260px}
+  .site-footer-big{margin:0;padding:35px 0 26px;border-top:1px solid var(--line);background:rgba(4,12,20,.35)}
+  .footer-inner{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) auto;gap:25px 40px;align-items:center}
+  .footer-inner .brand .brand-mark{width:34px;height:34px}
+  .footer-inner>.shell{display:contents}
+  .footer-inner .brand+p{margin:8px 0 0;color:var(--faint);font-size:10.5px;line-height:1.6}
+  .footer-inner nav{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:11.5px}
+  .footer-inner nav a{color:var(--muted);text-decoration:none}
+  .footer-inner nav a:hover{color:var(--accent)}
+  .footer-legal{margin:0;color:var(--faint);font-size:10px;line-height:1.75;text-align:right;white-space:nowrap}
+  
+  /* responsive */
+  @media(max-width:1250px){
+    .site-topbar{gap:12px 14px;padding:10px 22px}
+    .top-link{padding:7px 10px;font-size:12px}
+    .topbar-warn{display:none}
+    .devlog-shell{grid-template-columns:255px minmax(0,1fr)}
+    .devlog-chapter{padding:24px 25px 25px}
+    .arch-node b{font-size:11.5px}
+    .arch-node>span{font-size:9px}
+  }
+  @media(max-width:1060px){
+    .site-topbar{grid-template-columns:1fr auto;row-gap:7px}
+    .top-nav{grid-column:1/-1;justify-content:flex-start;overflow-x:auto;padding-bottom:2px}
+    .header-tags{min-width:0}
+    .section-head{grid-template-columns:1fr;gap:12px}
+    .section-lead{max-width:760px}
+    .devlog-shell{grid-template-columns:1fr}
+    .devlog-rail{position:static}
+    .devlog-nodes{grid-template-columns:repeat(3,1fr)}
+    .devlog-hint{text-align:left}
+    .devlog-scroller{height:760px}
+    .download-grid{grid-template-columns:1fr}
+    .footer-inner{grid-template-columns:1fr 1fr}
+    .footer-legal{grid-column:1/-1;text-align:left}
+  }
+  @media(max-width:760px){
+    .site-topbar{position:static}
+    .site-topbar{padding:10px 16px}
+    .site-topbar .brand-text strong{font-size:9px}
+    .site-topbar .header-tags .chip{font-size:10px;padding:3px 8px;min-height:26px}
+    .top-link{font-size:11.5px;padding:6px 9px}
+    .home-mark{padding-top:18px}
+    .hero-home{padding:22px 3px 23px;gap:18px}
+    .hero-home h1{font-size:40px}
+    .hero-home .hero-lede{font-size:13.5px}
+    .hero-home .hero-stats{padding-top:0}
+    .site-section>.shell{padding-left:16px;padding-right:16px}
+    .section-head h2{font-size:33px}
+    .devlog-section,.docs-section,.download-section,.code-section{padding-top:56px}
+    .devlog-nodes{grid-template-columns:1fr 1fr}
+    .devlog-rail{padding:15px 12px 12px}
+    .devlog-chapter{padding:20px 17px 22px}
+    .phase-grid,.model-why-grid,.weight-grid,.diag-grid,.gain-grid{grid-template-columns:1fr}
+    .arch-topline{grid-template-columns:1fr}
+    .arch-arrow{display:none}
+    .arch-branches,.arch-notes,.pseudo-steps,.field-grid{grid-template-columns:1fr}
+    .pseudo-steps{grid-template-columns:1fr 1fr}
+    .devlog-scroller{height:820px}
+    .docs-root{padding:15px 14px 19px}
+    .docs-basebar code{font-size:10px}
+    .docs-auth{margin-left:0;flex-basis:100%}
+    .code-block{font-size:10.5px}
+    .field-grid>div{grid-template-columns:1fr;gap:2px}
+    .footer-inner{grid-template-columns:1fr}
+    .footer-legal{grid-column:auto}
+    .footer-inner>.shell{display:grid;grid-template-columns:1fr;gap:16px}
+    .footer-inner .brand+p{margin-top:6px}
+    .site-footer-big{padding:25px 0 18px}
+  }
+  @media(prefers-reduced-motion:reduce){.devlog-scroller{scroll-behavior:auto}.top-link,.hero-action,.devlog-node{transition:none}}
+  
+  </style>
+  <style data-inline-source="static-preview.css">
+
+/* static-preview-only affordance: keep the official colours/layout */
+html[data-static-preview="true"] #dropZone { cursor: not-allowed; }
+html[data-static-preview="true"] #errorBox.static-preview-notice { opacity: .95; }
+  </style>
+  <script data-inline-source="static-preview-prelude.js">
+  /* Static-preview data boundary: only the frozen health/model-card snapshot is visible. */
+  (function () {
+    "use strict";
+    window.__STATIC_PREVIEW__ = true;
+    window.__STATIC_MODEL_CARD__ = {"schema":"miner_demo_model_card_v1","title":"矿工姿态与行为识别 · 演示模型卡","updated":"2026-12-25","note":"指标为课程研究阶段同源数据的分组交叉验证结果；不是新的独立测试，也不是全部集成成员合并后的实测成绩。MLP与STGCN的样本单位、划分和支持数不同，不能横向排名。","data":{"source":"DsLMF miner_behavior（原始YOLO标注）+ RTMPose-M伪骨架（无人工关键点真值）","clips":153,"images":24704,"instances":28284,"stgcn_windows":7195,"stgcn_clips":97,"mlp_instances":28284,"classes":["walking","sitting","standing","operation","stoop","lean_against","tumble","climb_over"]},"photo":{"name":"MLP M0 + α=0.35 稀有类训练过采样（三seed refit集成推理）","input":"56维 = 14点 × (x_std,y_std,confidence,valid_mask)","architecture":"56→128→64→8 (ReLU/BN/Dropout), M0 baseline","params_per_model":16456,"ensemble_members":3,"cv_3seed":{"accuracy":0.5769457408193089,"pooled_macro_f1":0.42902090462254155,"mean_fold_macro_f1":0.42162622894362123,"protocol":"153 clip分组3折OOF；每折best权重；3seed"},"baseline_3seed":{"pooled_macro_f1":0.39236850654380206,"mean_fold_macro_f1":0.39462115784121804,"accuracy":0.5865624852684675},"note":"全量refit的拟合指标不是泛化成绩。","source":"research_v2/final/final_summary.json"},"video":{"name":"STGCN B0 D97 (dense all-start windows) + horizontal-flip augmentation","input":"(4,8,14,1) = x_std,y_std,confidence,valid_mask","architecture":"官方STGCN B0，CrowdPose14骨架图，T=8","params_per_model":2631328,"ensemble_members":9,"ensemble_scope":"3 seeds × 3 fold-specific checkpoints，每个成员用自己fold-train标准化；不是新集成评估","cv_3seed":{"accuracy":0.6538800092656937,"pooled_macro_f1":0.39566362299009145,"mean_fold_macro_f1":0.3952237797383961,"windows":7195,"protocol":"97 clip分组3折；D97同源重叠窗（3.72×）"},"baseline_3seed":{"accuracy":0.6086170952050035,"pooled_macro_f1":0.34881682816570203,"mean_fold_macro_f1":0.34760371663118766},"note":"用户按综合指标优先选择了D97；未通过原预注册稀有类门槛G5（operation/tumble/climb_over）。旧test不作为选择依据。","source":"research_v2/final/final_summary.json"},"speed_reference":{"note":"以下是历史同结构单模型CUDA事件benchmark，仅分类器前向，不含检测/RTMPose/跟踪/窗口/API。当前9模型/3模型集成端到端以每次job返回的timings_ms为准。","mlp_m0_ms_per_sample_batch1":0.2144,"stgcn_ms_per_window_batch1":3.438},"limitations":["照片仅单帧MLP，无时间轴，不执行STGCN/跟踪。","视频需同轨连续T=8帧；检测漏检、关键点低质量与跟踪断轨会影响结果。","危险分=100×Σ p_c w_c 为演示启发式权重，未经安全负责人确认。","关键点置信度是模型分数，不是定位精度；无人工关键点GT，不能报PCK/OKS。","稀有类绝对F1低，不可自动告警或用于安全裁定。"]};
+    var previewHealth = {status: "ok", model_loaded: false, device: null, edition: "static-preview"};
+    function jsonResponse(data, status) {
+      return new Response(JSON.stringify(data), {
+        status: status || 200,
+        headers: {"Content-Type": "application/json; charset=utf-8"}
+      });
+    }
+    window.fetch = function (input) {
+      var raw = typeof input === "string" ? input : ((input && input.url) || "");
+      var pathname = "";
+      try { pathname = new URL(raw, document.baseURI).pathname; } catch (err) {}
+      // Windows file:// URLs resolve an absolute-looking relative path with the drive prefix
+      // (e.g. /D:/api/v1/health); match the API suffix instead of requiring an origin pathname.
+      if (pathname.endsWith("/api/v1/health")) return Promise.resolve(jsonResponse(previewHealth));
+      if (pathname.endsWith("/api/v1/model-card")) return Promise.resolve(jsonResponse(window.__STATIC_MODEL_CARD__));
+      if (pathname.indexOf("/api/v1/analyze/") >= 0) {
+        return Promise.resolve(jsonResponse({detail: "静态展示版不支持数据输入和模型推理。"}, 400));
+      }
+      return Promise.reject(new Error("静态展示版不发起网络请求"));
+    };
+  })();
+  </script>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <header class="site-header site-topbar">
+    <a class="brand" href="#home" aria-label="矿工姿态与行为识别 · 首页">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span class="brand-text"><strong>MINER POSE LAB</strong><small>矿工姿态与行为识别</small></span>
+    </a>
+    <nav class="top-nav" aria-label="主要导航">
+      <a class="top-link" href="#devlog">开发日志</a>
+      <a class="top-link" href="#code">核心代码展示</a>
+      <a class="top-link" href="#api-docs">API 调用文档</a>
+      <a class="top-link" href="#download">软件下载</a>
+      <a class="top-link top-link-external" href="https://github.com/moodzzlizi/AUST-miner-pose-lab" target="_blank" rel="noopener noreferrer" title="在新标签页打开 GitHub 仓库">GitHub 链接</a>
+    </nav>
+    <div class="header-tags">
+      <span id="healthChip" class="chip chip-idle" role="status">正在检查服务…</span>
+      <span class="chip chip-warn topbar-warn">课程演示 · 非安全告警</span>
+    </div>
+  </header>
+
+  <nav class="section-rail" aria-label="页内章节进度">
+    <a href="#home" data-section-rail="home"><span>01</span><i>首页</i></a>
+    <a href="#devlog" data-section-rail="devlog"><span>02</span><i>开发日志</i></a>
+    <a href="#code" data-section-rail="code"><span>03</span><i>核心代码</i></a>
+    <a href="#api-docs" data-section-rail="api-docs"><span>04</span><i>API 文档</i></a>
+    <a href="#download" data-section-rail="download"><span>05</span><i>下载</i></a>
+  </nav>
+
+  <main>
+    <section id="home" class="site-section home-section" aria-labelledby="homeTitle">
+      <div class="shell">
+        <div class="home-mark"><span>01</span> 首页 · 在线体验</div>
+        <div class="hero hero-home">
+          <div class="hero-copy">
+            <p class="eyebrow">COURSE DESIGN · TWO-STAGE PIPELINE</p>
+            <h1 id="homeTitle">让每一帧姿态，<span>被读懂。</span></h1>
+            <p class="hero-lede">上传一张井下照片或一段短视频。系统先识别人体并估计 14 个骨架关键点，再按输入类型调用单帧 MLP 或时序 STGCN，返回行为概率和一份独立的提示危险分。</p>
+            <div class="hero-actions">
+              <a class="hero-action" href="#devlog">阅读开发日志 <span aria-hidden="true">↓</span></a>
+              <a class="hero-action hero-action-quiet" href="#api-docs">查看 API 调用文档 <span aria-hidden="true">↗</span></a>
+            </div>
+            <p class="hero-proof"><span>RTMPose-M</span><span>MLP M0</span><span>STGCN B0</span><span>FastAPI</span><span>HTML / Canvas</span></p>
+          </div>
+          <div class="hero-stats" aria-label="系统概览">
+            <div class="hero-stat"><b>14</b><span>RTMPose 关键点</span></div>
+            <div class="hero-stat"><b>8</b><span>行为类别</span></div>
+            <div class="hero-stat"><b>2</b><span>独立行为入口</span></div>
+          </div>
+        </div>
+
+        <div class="control-layout">
+          <section class="panel upload-panel" aria-labelledby="uploadTitle">
+            <div class="mode-tabs" role="tablist" aria-label="输入类型">
+              <button id="modePhoto" class="mode-tab is-active" type="button" role="tab" aria-selected="true" data-mode="photo"><span>照片</span><small>单帧 MLP</small></button>
+              <button id="modeVideo" class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="video"><span>视频</span><small>STGCN 时序</small></button>
+            </div>
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow" id="uploadKicker">PHOTO · SINGLE-FRAME</p>
+                <h2 id="uploadTitle">上传一张井下照片</h2>
+              </div>
+              <span class="model-chip" id="uploadModelChip">MLP M0 × 3</span>
+            </div>
+            <p class="sub" id="uploadHelp">人物检测 → RTMPose 14 点 → 56 维骨架特征 → 单帧行为分类。照片没有时间轴，不执行 STGCN。</p>
+            <label id="dropZone" class="drop-zone" for="fileInput">
+              <span class="drop-icon" aria-hidden="true">＋</span>
+              <strong id="dropTitle">拖入照片，或点击选择</strong>
+              <span class="hint" id="fileHint">JPG / PNG / WEBP · 最大 100 MiB</span>
+              <span id="fileChosen" class="file-chosen">尚未选择文件</span>
+              <input id="fileInput" type="file" hidden aria-describedby="uploadHelp fileHint">
+            </label>
+            <div class="button-row">
+              <button id="analyzeBtn" class="btn btn-primary" type="button" disabled>开始分析 <span aria-hidden="true">→</span></button>
+              <button id="clearBtn" class="btn" type="button">重置</button>
+            </div>
+            <div id="busyBox" class="busy" hidden aria-live="polite">
+              <div class="spinner" aria-hidden="true"></div>
+              <div><strong id="busyTitle">正在分析…</strong><span id="busyText">请稍候，模型首次加载可能需要数秒。</span></div>
+            </div>
+            <div id="errorBox" class="alert alert-error" hidden role="alert"></div>
+            <p class="privacy"><span aria-hidden="true">●</span> 文件只保存在本机 <code>runtime/jobs</code>，不发送到云端。</p>
+          </section>
+
+          <aside class="panel guide-panel" aria-label="处理流程">
+            <p class="eyebrow">HOW IT WORKS</p>
+            <h2>两条输入，两类模型</h2>
+            <div class="guide-item">
+              <span class="guide-num">01</span>
+              <div><b>照片 → 单帧 MLP</b><p>人体检测 → RTMPose → 56 维骨架特征 → 三 seed M0 集成 → 行为概率与提示分。</p></div>
+            </div>
+            <div class="guide-item">
+              <span class="guide-num">02</span>
+              <div><b>视频 → STGCN</b><p>逐帧检测与姿态 → IoU/姿态匹配跟踪 → 同轨 T=8 连续窗 → 九成员集成。</p></div>
+            </div>
+            <div class="guide-note">危险分 = 100 × Σ p<sub>c</sub> w<sub>c</sub>，是配置化的演示启发式，不是伤害概率、安全裁定或真实告警。</div>
+            <div class="guide-paths">
+              <span>照片</span><code>快速单帧</code>
+              <span>视频</span><code>需要 8 帧同轨连续</code>
+            </div>
+          </aside>
+        </div>
+
+        <section id="resultArea" class="result-area" hidden aria-live="polite" aria-label="分析结果"></section>
+        <section id="modelSnapshot" class="model-snapshot" aria-label="模型卡"></section>
+
+        <div class="home-next"><a href="#devlog">继续下滚 · 阅读六章开发日志 <span aria-hidden="true">↓</span></a></div>
+      </div>
+    </section>
+
+    <section id="devlog" class="site-section devlog-section" aria-labelledby="devlogHeading">
+      <div class="shell">
+        <header class="section-head">
+          <div>
+            <p class="section-index"><span>02</span> / DEVELOPMENT LOG</p>
+            <h2 id="devlogHeading">开发日志：从一张骨架图，<br>到一套能运行的软件。</h2>
+          </div>
+          <p class="section-lead">六个章节，按“整体开发思路 → 数据处理 → 模型训练 → 模型调优 → 系统框架搭建 → 难点和取舍”展开。右侧是一块可独立滚动的阅读窗口；点击左侧节点，或直接在框内滚动切换章节。</p>
+        </header>
+
+        <div class="devlog-shell">
+          <aside class="devlog-rail" aria-label="开发日志章节导航">
+            <div class="rail-head"><span>CHAPTERS</span><b id="devlogProgress">01 / 06</b></div>
+            <ol class="devlog-nodes">
+              <li><button class="devlog-node is-active" type="button" data-chapter="0" aria-current="step"><span class="node-num">01</span><span class="node-copy"><b>整体开发思路</b><small>两组并行 · 数据与软件</small></span></button></li>
+              <li><button class="devlog-node" type="button" data-chapter="1"><span class="node-num">02</span><span class="node-copy"><b>数据处理</b><small>清洗 · 伪标注 · 置信度</small></span></button></li>
+              <li><button class="devlog-node" type="button" data-chapter="2"><span class="node-num">03</span><span class="node-copy"><b>模型训练</b><small>统一输入 · MLP 与 STGCN</small></span></button></li>
+              <li><button class="devlog-node" type="button" data-chapter="3"><span class="node-num">04</span><span class="node-copy"><b>模型调优</b><small>过拟合 · 稀有类 · 正负增益</small></span></button></li>
+              <li><button class="devlog-node" type="button" data-chapter="4"><span class="node-num">05</span><span class="node-copy"><b>系统框架搭建</b><small>API · 权重组装 · 双链路</small></span></button></li>
+              <li><button class="devlog-node" type="button" data-chapter="5"><span class="node-num">06</span><span class="node-copy"><b>难点和取舍</b><small>边界 · 限制 · 下一步</small></span></button></li>
+            </ol>
+            <div class="devlog-controls">
+              <button id="devlogPrev" class="devlog-step" type="button" disabled>↑ 上一章</button>
+              <button id="devlogNext" class="devlog-step" type="button">下一章 ↓</button>
+            </div>
+            <p class="devlog-hint">右侧章节框内滚动 / 触控板滑动<br>左侧节点同步高亮</p>
+          </aside>
+
+          <div id="devlogScroller" class="devlog-scroller" tabindex="0" aria-label="开发日志章节，可在框内上下滚动">
+            <article class="devlog-chapter" data-chapter="0" aria-labelledby="devlogTitle0">
+              <div class="chapter-head">
+                <div><p class="chapter-kicker">CHAPTER 01 · 整体开发思路</p><h3 id="devlogTitle0">两组并行起步，汇合到一条两级 pipeline</h3></div>
+                <span class="owner-chip">01 / IDEA</span>
+              </div>
+              <p class="chapter-lead">课题要求先估计人体骨骼关键点，再依据骨架判断井下行为，最后做成可调用的系统。我们没有一开始就把所有模型钉死：一组调查数据并讨论模型，另一组确定软件的接口形态与开发流程；两条线最后在统一数据格式和 API 上汇合。</p>
+
+              <div class="phase-grid">
+                <div class="phase-card"><span>01 · 数据调研</span><h4>先定 CrowdPose 与 DsLMF</h4><p>一组按论文和官方链接调研、下载数据，经比较后敲定两个来源：CrowdPose 的 14 点人体姿态标注用于上游关键点，DsLMF miner_behavior 子集用于井下行为分类；两者分别承担“骨架监督”和“场景行为标签”。</p></div>
+                <div class="phase-card"><span>02 · 模型初选</span><h4>RTMPose-M + 改进 MLP</h4><p>初定“先取点、再分类”：RTMPose-M 输出 14 个关键点与逐点置信度，改进的单帧 MLP 把 56 维骨架特征分成 8 类行为。优点是轻、链路清楚；局限是只读一帧，无法表达视频动作。</p></div>
+                <div class="phase-card"><span>03 · 软件框架</span><h4>先封装 API，再接页面</h4><p>另一组比较后选择“API 为边界”：FastAPI 统一接收文件、返回 JSON，网页、CLI 和外部脚本都走同一条 pipeline。前端用 HTML / CSS / JS + Canvas 展示骨架、类别概率和提示危险分，模型内部不写进页面。</p></div>
+                <div class="phase-card"><span>04 · 共同目标</span><h4>图片与视频两条闭环</h4><p>图片：检测框 → RTMPose 关键点 → 分类模型 → 行为与提示危险分。视频：逐帧姿态 → 跟踪 → 连续窗 → STGCN。系统同时展示关键点置信度、行为概率和风险，但明确它们是三个不同的量。</p></div>
+              </div>
+
+              <div class="model-why-grid">
+                <div class="model-why"><header><span>01</span><h4>RTMPose-M</h4></header><p><b>优点</b>：有 MMPose 的 CrowdPose 14 点配置，top-down 先框人再取点；SimCC 同时给出坐标和逐点置信度，作为统一的关键点入口。</p><p><b>局限</b>：依赖检测框；CrowdPose 与井下有域差，伪标注误差还会沿两级链路传下去。</p><em>姿态上游 · 14 点 · 逐点置信度</em></div>
+                <div class="model-why"><header><span>02</span><h4>改进 MLP（M0）</h4></header><p><b>优点</b>：16,456 参数，单帧 56 维输入就能分类、推理成本低；照片没有时间轴，也能独立处理。</p><p><b>局限</b>：展平 14 点丢掉图结构，也没有时序信息；对遮挡、视角和类别不平衡敏感。</p><em>单帧行为 · 56 → 128 → 64 → 8 · 3 seeds</em></div>
+                <div class="model-why"><header><span>03</span><h4>STGCN（后来补上）</h4></header><p><b>优点</b>：用 14 点解剖连接作为图结构，再做时间卷积；适合视频帧序列，训练成本相对可控，能补上 MLP 的静态短板。</p><p><b>局限</b>：必须先有稳定 track 与连续窗口；窗口短、标签不一致或伪骨架质量差时很难学到稳定特征。</p><em>视频行为 · T=8 · 4 通道 · 2,631,328 参数/成员</em></div>
+              </div>
+
+              <p class="chapter-note"><b>“置信度 + 多维打分”的口径：</b>页面会展示关键点置信度、行为 softmax 概率和提示危险分。当前实现里，危险分 = 100 × Σ（行为概率 × 预设类别权重），是一个可解释的演示启发式；关键点置信度用于质量展示和输入可靠性，不冒充“危险概率”，也不是安全裁定。</p>
+              <blockquote class="chapter-quote">先跑通“骨架 → 行为 → 接口”的最小垂直切片，再用实验决定哪些模块值得加强。</blockquote>
+            </article>
+
+            <article class="devlog-chapter" data-chapter="1" aria-labelledby="devlogTitle1">
+              <div class="chapter-head">
+                <div><p class="chapter-kicker">CHAPTER 02 · 数据处理</p><h3 id="devlogTitle1">从公开数据下载，到带置信度的伪标注</h3></div>
+                <span class="owner-chip">02 / DATA</span>
+              </div>
+              <p class="chapter-lead">数据下载直接走论文与官方项目给出的链接。CrowdPose 有 14 点人工关键点，可以直接部署环境、训练或微调 RTMPose-M；DsLMF miner_behavior 只有行为框、没有可供判定的骨架点，因此需要程序先清掉坏标注，再用 RTMPose 生成伪标注。训练日志见下方 <a class="journey-link" href="#code">核心代码展示 →</a>。</p>
+
+              <div class="model-why-grid">
+                <div class="model-why"><header><span>01</span><h4>方法：先把“可用性”定义清楚</h4></header><p><b>数据入口：</b>使用 <a class="journey-link" href="https://github.com/Jeff-sjtu/CrowdPose" target="_blank" rel="noopener noreferrer">CrowdPose 官方仓库</a>、<a class="journey-link" href="https://doi.org/10.6084/m9.figshare.22654945.v1" target="_blank" rel="noopener noreferrer">DsLMF Figshare</a> 及论文给出的入口；在独立 Python 3.12 + PyTorch CUDA 环境里部署 MMPose，训练日志和配置随仓库保存。</p><p><b>有效点：</b>valid_mask = 坐标有限 ∧ 点在画面内 ∧ 0 ≤ conf ≤ 1。无效点的四通道一律置 0，不补点、不插值；低置信度但合法的点保留。</p></div>
+                <div class="model-why"><header><span>02</span><h4>流程：微调、清标注、再伪标注</h4></header><p><b>① 训练上游：</b>在 CrowdPose 上训练 / 微调 RTMPose-M，权重冻结后只做推理。</p><p><b>② 清原始标注：</b>以 DsLMF 的 YOLO 行为框为候选框，逐实例输出 14 个 (x, y, confidence)；从 24,709 图中剔除 4 个无有效框和 1 个标签异常文件。</p><p><b>③ 写门控变量：</b>把逐点 confidence 与 valid_mask 一起写入 JSON，作为下游四通道输入的一部分。</p></div>
+                <div class="model-why"><header><span>03</span><h4>结果：24,704 张可用伪骨架</h4></header><p>清洗后保留 <b>153 个 clip、24,704 张图、28,284 个有效行为实例</b>，每个实例 14 × (x, y, confidence)。</p><p>全部点置信度均值约 0.415，≥0.3 的点约 65%，≥0.5 的点约 35%。这说明很多骨架点只能“带不确定性使用”，不能当成人工真值。</p><em>伪标注 = 模型推断 · 没有人工关键点 GT</em></div>
+              </div>
+
+              <div class="pseudo-box">
+                <div class="pseudo-head"><span>RTMPose → DsLMF 伪标注：置信度怎样进入下游</span><b>置信度 ≠ 正确率</b></div>
+                <ol class="pseudo-steps">
+                  <li><span>1</span><p><b>双通道表达</b>：每个关节同时有 confidence 和 valid_mask；置信度不是“过滤后扔掉”，而是模型必须看到的可靠性信号。</p></li>
+                  <li><span>2</span><p><b>统一四通道</b>：下游使用 x_std、y_std、confidence、valid_mask；单帧 MLP 是 14×4=56 维，时序 STGCN 是 (N, 4, T=8, 14, 1)。</p></li>
+                  <li><span>3</span><p><b>门控动机</b>：质量低的节点在消息传递或池化里少传一些信息；是否奏效必须做消融。第 04 章的负结果说明，门控不是自动有效的。</p></li>
+                  <li><span>4</span><p><b>评测边界</b>：没有人工关键点 GT，不能报 PCK / OKS，也不能把 RTMPose 的 model score 叫做标注正确率。</p></li>
+                </ol>
+              </div>
+              <p class="chapter-note"><b>为什么要清掉旧 split：</b>旧 train / val 的 139 / 153 个 clip 被混用，同一段视频的相邻帧同时进训练与验证，数字会虚高。后续改为按 clip 分组三折：MLP 使用 153 个 clip，STGCN 使用其中 97 个能组成连续窗的 clip；旧 test 冻结，不再用于选参。</p>
+            </article>
+
+            <article class="devlog-chapter" data-chapter="2" aria-labelledby="devlogTitle2">
+              <div class="chapter-head">
+                <div><p class="chapter-kicker">CHAPTER 03 · 模型训练</p><h3 id="devlogTitle2">先让 MLP 读懂一帧，再让 STGCN 读懂一段时间</h3></div>
+                <span class="owner-chip">03 / TRAIN</span>
+              </div>
+              <p class="chapter-lead">伪标注已经带骨架和置信度，下一步是整理统一输入，让它能直接接住上游的输出。团队先训练单帧 MLP，得到第一组 Acc / Macro-F1；但 MLP 是静态模型，系统没法利用视频的时序信息，而 DsLMF 本身就是矿井监控视频切出的帧。所以我们又多做了 STGCN：既能把连续帧变成新的时序样本，也适合视频行为评估。</p>
+
+              <div class="pipeline-list">
+                <div class="pipe-item"><span>1</span><div><h4>统一输入：先解决“怎么喂给模型”</h4><p>坐标转为相对目标框的 <code>x_std, y_std</code>，加上逐点 <code>confidence</code>、<code>valid_mask</code> 共 4 通道；标准化统计量只在每一折的训练集上拟合。MLP 输入一帧 14×4 = 56 维；STGCN 输入 <code>(N, 4, T=8, 14, 1)</code>，窗口要求同一 track、帧号严格相邻、窗内行为标签相同。严格窗 1,936 个 / 97 clips，后续 D97 密集取窗 7,195 个 / 同 97 clips。</p></div></div>
+                <div class="pipe-item"><span>2</span><div><h4>MLP M0：先把单帧行为分类跑通</h4><p>56 → 128 → 64 → 8，带 BatchNorm、ReLU 与 Dropout(.3,.2)，每个成员 16,456 参数。初训 3 seeds 用 eval mode 重算：<b>训练集 Acc 70.24 / Macro-F1 61.27</b>，验证集 <b>61.67 / 38.83</b>。训练 Acc 已经进入 70–80% 左右，但两者差很大：这不是泛化成绩，恰好暴露出过拟合。</p></div></div>
+                <div class="pipe-item"><span>3</span><div><h4>STGCN：补上视频的时序能力</h4><p>选择 STGCN 的两个理由：① DsLMF 原图本来来自视频帧，同一人连续帧可以构成新时序样本；② 骨架天然是图，STGCN 的邻接图 + 时间卷积训练成本可控、适合视频行为。我们复现官方 ST-GCN 的 B0 结构并适配接口：CrowdPose 14 点图、4 输入通道、8 类，2,631,328 参数/成员。</p></div></div>
+                <div class="pipe-item"><span>4</span><div><h4>跟踪与切窗：不给 STGCN 拼“假的人”</h4><p>跨帧先做 IoU ≥ .30、代价 <code>1−IoU + .10×姿态距离</code> 的匈牙利匹配；有抢配或余量 &lt; .05 就断链，掉帧不接回，也不跨 clip。共得到约 1,908 条推导 track。track 是程序匹配不是人工身份真值，因此不能报 MOTA / IDF1。这样切出的窗口才进入训练与 OOF 评估。</p></div></div>
+              </div>
+
+              <div class="course-check">
+                <h4>这一阶段留下的基线 · 以及为什么要进下一章</h4>
+                <div class="req-chips"><span>MLP M0：16,456 参数</span><span>STGCN B0：2,631,328 参数</span><span>8 类 softmax</span><span>Macro-F1 为主指标</span><span>按 clip 分组三折</span></div>
+                <p><b>读法：</b>两类模型的样本单位不同——MLP 一个实例、STGCN 一个 T=8 窗口，不能拿两行 OOF 直接排名。训练时我们看 Accuracy 和每类 F1，但稀有类很少，所以调优统一看 Macro-F1、pooled OOF 与 mean-fold 两套口径。</p>
+                <p class="req-gap"><b>尚待解决：</b>训练集和 OOF 差距大、operation / tumble / climb_over 常被错分。接下来先固定比较口径，再分别尝试正则化、置信度门控与稀有类过采样。</p>
+              </div>
+            </article>
+
+            <article class="devlog-chapter" data-chapter="3" aria-labelledby="devlogTitle3">
+              <div class="chapter-head">
+                <div><p class="chapter-kicker">CHAPTER 04 · 模型调优</p><h3 id="devlogTitle3">模型调优：先修口径，再分清正增益与负增益</h3></div>
+                <span class="owner-chip">04 / TUNING</span>
+              </div>
+              <p class="chapter-lead">从 CrowdPose 换到 DsLMF 后，两个模型都出现明显过拟合和分类精度不高；DsLMF 的类别分布又不均，operation、tumble 等稀有姿态更难学。我们围绕“抑制过拟合”和“提升稀有类”提出多条候选办法，但先用同一套 clip 分组三折 OOF 和同折基线比较：改善才算正增益，没稳定改善就如实放进负结果。</p>
+
+              <div class="diag-grid">
+                <div><span>STGCN 过拟合</span><b>84.64 / 72.78</b><small>训练折 Acc / Macro-F1（AUG 9 个折最佳）</small><em>OOF 61.36 / 37.98 → F1 差 34.80pp</em></div>
+                <div><span>MLP 初训（旧 split）</span><b>70.24 / 61.27</b><small>train Acc / Macro-F1（eval mode）</small><em>val 61.67 / 38.83 → F1 差 22.44pp</em></div>
+                <div><span>长尾数据</span><b>9 · 6 · 26</b><small>operation / tumble / climb_over 的 clip 数</small><em>少数类少且跨折不稳</em></div>
+              </div>
+
+              <p class="chapter-note"><b>先把尺子固定：</b>按 clip 分组三折、同一折的验证 clip 与训练互斥；每折只用训练折重新拟合 z-score；旧 train / val 混过 139 / 153 个 clip，旧 test 也冻结，不再参与选参。三折训练 / 验证是<b>评估口径与防泄漏设置</b>，不是单独能“提分”的方法。过拟合的候选则包括：权重衰减、Dropout、<b>标签平滑（label smoothing，对应讨论中的“最大似然平滑”）</b>和置信度归一化门控 C1N / C2N；稀有类的候选是按类加权的过采样，w<sub>c</sub> ∝ n<sub>c</sub><sup>−α</sup>，<b>只重采样训练集</b>，验证分布不动。</p>
+
+              <h4 class="subhead">正增益 · 同折基线对比</h4>
+              <div class="table-scroll" tabindex="0" aria-label="正增益候选与同折基线指标表">
+                <table class="metric-table metric-compare">
+                  <thead><tr><th>正增益候选（3 seeds 均值）</th><th>Accuracy<br><small>基线 → 候选</small></th><th>Macro-F1<br><small>pooled OOF，基线 → 候选</small></th><th>判定 / 代价</th></tr></thead>
+                  <tbody>
+                    <tr><th>MLP M0 · α=.35 过采样</th><td><span class="metric-pair">58.66 → <strong>57.69</strong></span><small class="negative">−0.96pp</small></td><td><span class="metric-pair">39.24 → <strong>42.90</strong></span><small>+3.67pp</small></td><td class="verdict"><b>唯一通过预注册门限</b><small>mean-fold F1 +2.70pp；Acc 略降</small></td></tr>
+                    <tr><th>STGCN B0 · 训练增强 AUG<br><small>1,936 严格窗</small></th><td><span class="metric-pair">58.49 → <strong>61.36</strong></span><small>+2.88pp</small></td><td><span class="metric-pair">36.44 → <strong>37.98</strong></span><small>+1.54pp</small></td><td class="verdict"><b>v3 唯一保留候选</b><small>后被 D97 + AUG 取代</small></td></tr>
+                    <tr><th>STGCN B0 · D97 + AUG<br><small>7,195 窗 / 97 clips</small></th><td><span class="metric-pair">60.86 → <strong>65.39</strong></span><small>+4.53pp</small></td><td><span class="metric-pair">34.88 → <strong>39.57</strong></span><small>+4.68pp</small></td><td class="verdict"><b>用户按综合优先选用</b><small>mean-fold +4.76pp；原 G5 未过</small></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="metric-foot">单位：%。三行不能横向排名：MLP 的单位是帧实例，STGCN 是窗口；STGCN 的 D97 是同一批 97 clip 的全部合法起点，3.72× 窗口重叠，不是新增独立数据。D97 的同折基线是旧 C0 checkpoint 在 D97 上诊断性重标准化推理，非 D97 重训；MLP seed44 的 Acc 降幅 1.0642pp 略超单 seed 门，但 3seed 均值通过，需披露。所有数字是 OOF，不是 demo 9 成员集成成绩。</p>
+              <p class="rare-line"><span>稀有类 F1 · MLP α.35（3seed 均值）</span><b>operation 19.72 → 30.69</b><b>tumble 13.91 → 24.46</b><b>climb_over 0.41 → 9.51</b></p>
+              <p class="chapter-note"><b>正增益的含义有边界：</b>MLP α=.35 的三折 mean-fold F1 39.46 → 42.16，三折都升；但 Acc 58.66 → 57.69，稀有类 F1 虽然提高、绝对值仍低，不能说“已经解决”。STGCN AUG 的训练增强是左右镜像并交换关键点、σ=.01 坐标抖动、5% 有效关节四通道清零；D97 + AUG 还增加了重叠窗。AUG 的最终 D97 预注册 G5 稀有类门失败（tumble F1 −7.43pp、climb −3.34pp、operation +1.76pp），选它是用户按综合优先的调整，不是“过门”。</p>
+
+              <h4 class="subhead">负增益 / 未晋级 · 不装进系统</h4>
+              <div class="table-scroll" tabindex="0" aria-label="负增益与未晋级尝试的对照表">
+                <table class="metric-table ablation-table">
+                  <thead><tr><th>未晋级 / 负增益尝试</th><th>同折基线与候选的对照</th><th>判定</th></tr></thead>
+                  <tbody>
+                    <tr><th>正则化组合（STGCN）</th><td>同 97 clip 同预算的 pooled F1：NB0 36.44；AUG 37.98；AUG + label smoothing .05 + dropout .3 + weight decay 5e-4 只有 37.01。另有 label smoothing .05/.10、dropout .3/.5、weight decay 5e-4/1e-3、mild class weights 及组合，都没稳定超过 AUG。</td><td>未晋级</td></tr>
+                    <tr><th>置信度归一化门控</th><td>初轮 STGCN 3seed val F1：B0 41.17 → C1 40.03 / C2 39.95；后来归一化门控 C1N / C2N 也没赢 AUG。MLP 的 M1 门控注意力（4,009 参数）val F1 38.83 → 32.72，比 M0 差。</td><td>负增益，不采用</td></tr>
+                    <tr><th>STGCN 类过采样</th><td>1,936 严格窗上 α=.5/.75/1.0 都没过；D97 的 α=.35 与 targeted-three 也未过原 G5 稀有类门。只有 MLP 的 α=.35 晋升；MLP 的 α=.50/.75/1.0、.25 与 targeted-three/four 同样未晋升。</td><td>未晋级</td></tr>
+                    <tr><th>水平翻转 TTA / 后处理</th><td>水平翻转 TTA 的 fold0 Macro-F1：baseline 39.41 → 36.57；α=.35 43.33 → 41.91。阈值与概率融合也没有通过 fold-nested 复核。</td><td>不并入系统</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="metric-foot">表中所有“负增益 / 未晋级”都是负结果，不是没有跑。三折训练、置信度归一化、标签平滑和正则化都做过候选对照；没有证据的项不会写进模型卡或 demo 集成。</p>
+            </article>
+
+            <article class="devlog-chapter" data-chapter="4" aria-labelledby="devlogTitle4">
+              <div class="chapter-head">
+                <div><p class="chapter-kicker">CHAPTER 05 · 系统框架搭建</p><h3 id="devlogTitle4">系统框架搭建：把两条推理链装进同一个 API</h3></div>
+                <span class="owner-chip">05 / SYSTEM</span>
+              </div>
+              <p class="chapter-lead">上一章的对比表帮我们决定“用什么权重、哪些方法不要”，这一章回答怎样把权重变成可调用的软件。开发顺序是：先定 API 与统一 JSON，再封装两条推理链，再组装训练权重与启动入口，最后把网页接上并做端到端测试。</p>
+
+              <figure class="framework-figure" aria-label="矿工姿态与行为识别软件运行框架图">
+                <div class="arch-topline">
+                  <div class="arch-node arch-node-input"><small>01 · 输入</small><b>照片 / 视频</b><span>multipart · file</span></div>
+                  <span class="arch-arrow" aria-hidden="true">→</span>
+                  <div class="arch-node"><small>02 · 前端</small><b>HTML / CSS / JS / Canvas</b><span>上传 · 播放 · 骨架叠加</span></div>
+                  <span class="arch-arrow" aria-hidden="true">↔</span>
+                  <div class="arch-node"><small>03 · 后端</small><b>FastAPI /api/v1</b><span>接口 · job 结果落盘</span></div>
+                </div>
+                <div class="arch-branches">
+                  <div class="arch-path arch-path-photo">
+                    <div class="arch-path-head"><span>PHOTO</span><strong>单帧 → MLP</strong></div>
+                    <div class="arch-flow"><span>Faster R-CNN</span><i>→</i><span>RTMPose-M · 14 点</span><i>→</i><span>56 维特征</span><i>→</i><span>MLP M0 × 3</span></div>
+                  </div>
+                  <div class="arch-path arch-path-video">
+                    <div class="arch-path-head"><span>VIDEO</span><strong>时序 → STGCN</strong></div>
+                    <div class="arch-flow"><span>逐帧检测 / 姿态</span><i>→</i><span>IoU + 姿态跟踪</span><i>→</i><span>T=8 同轨窗</span><i>→</i><span>STGCN × 9</span></div>
+                  </div>
+                </div>
+                <div class="arch-output"><span>统一 JSON 输出</span><b>行为概率 · 逐点置信度 · 14 点骨架 · 逐帧轨迹 · 演示提示危险分</b></div>
+              </figure>
+              <p class="figure-caption">图 01 · 系统总览：同一个 API 入口按输入类型走两条推理链；前端只消费 JSON，提示危险分只是演示启发式。</p>
+
+              <div class="arch-notes">
+                <div><span>01 · API 边界</span><p><code>POST /api/v1/analyze/image | video</code> 接收 multipart；结果以 JSON 返回，并落入 <code>runtime/jobs/&lt;id&gt;</code>。网页、CLI 和调用方共用同一条 pipeline。</p></div>
+                <div><span>02 · 两条链路</span><p>照片：检测 → RTMPose → 56 维 → MLP。视频：逐帧检测 / 姿态 → IoU + 姿态跟踪 → T=8、线上 stride=1 的滑窗 → STGCN。单张照片不会假装走 STGCN。</p></div>
+                <div><span>03 · 前端搭建</span><p>原生 HTML / CSS / JS + Canvas：上传与模式切换、bbox / 骨架叠加、行为概率条、逐帧轨迹与窗口判定；同时整合开发日志、API 文档和下载页。</p></div>
+                <div><span>04 · 结果口径</span><p><code>photo.persons[]</code> 或 <code>video.window_predictions[]</code> 带类别与 8 类概率、bbox、关键点、风险提示。关键点 conf、行为 softmax、危险分是三组不同量。</p></div>
+              </div>
+
+              <div class="weight-grid">
+                <div class="weight-card"><span>01 / POSE</span><h4>RTMPose-M</h4><b>CrowdPose · 14 点</b><small>检测器与姿态权重分开；两条链路共同的上游，不参与集成平均。</small></div>
+                <div class="weight-card"><span>02 / PHOTO</span><h4>MLP M0 × 3</h4><b>16,456 参数 / 成员</b><small>α=.35 过采样的 3 个 seed 全量 refit 权重；部署时对各成员 softmax 取平均。</small></div>
+                <div class="weight-card"><span>03 / VIDEO</span><h4>STGCN B0 × 9</h4><b>2,631,328 参数 / 成员</b><small>D97 + AUG 的 3 seeds × 3 folds 折最佳；每折使用自己的训练集标准化，没有 D97 全量 refit。</small></div>
+              </div>
+              <div class="encap-line"><span>完整系统的封装路径</span><code>detector → pose → tracker → preprocess → MLP / STGCN → risk → FastAPI / CLI → start_demo.ps1 → 浏览器页面与离线包</code></div>
+
+              <div class="course-check">
+                <h4>两条推理链的封装测试 · 让软件真的跑得通</h4>
+                <p><b>接口与路径：</b>图片 / 视频两个接口、health / metadata / model-card / jobs 查询和 CLI 一起接通；输出经过结构校验，单测覆盖预处理、跟踪、模型加载、风险与接口错误路径。</p>
+                <p><b>验收样例：</b><code>photo_12_p24_10.jpg</code> 检出 2 人并给出各自骨架与概率；<code>video_10_p28_655-678.mp4</code> 24 帧解码出 13 条 track、15 个 T=8 窗口（其中 2 帧未检出人体，不算失败）；浏览器检查了照片 / 视频上传、结果展示与页面响应式。</p>
+                <p class="req-gap"><b>交付形态：</b>开发期用 <code>start_demo.ps1</code> 启动本地服务；完整离线包包含前端、源码、依赖 vendor、模型权重和启动脚本，但不含 Python / Conda 本体。验收样例和 demo 都是同源数据，不是独立测试成绩。</p>
+              </div>
+            </article>
+
+            <article class="devlog-chapter" data-chapter="5" aria-labelledby="devlogTitle5">
+              <div class="chapter-head">
+                <div><p class="chapter-kicker">CHAPTER 06 · 难点和取舍</p><h3 id="devlogTitle5">从对比表读出边界：哪些问题还没有解决</h3></div>
+                <span class="owner-chip">06 / LIMITS</span>
+              </div>
+              <p class="chapter-lead">上一章的正 / 负增益表不仅说明“什么有效”，也暴露了“有效到什么程度、代价是什么”。下面这些限制目前仍没有完全解决，因此被明确写进结果口径和系统边界，而不是用一句“模型效果不错”盖过去。</p>
+
+              <div class="difficulty-list">
+                <article><span>01</span><div><h4>提升不全赢：MLP 的 F1 上升，但 Acc 略降</h4><p>α=.35 过采样把 pooled Macro-F1 从 39.24 提到 42.90（+3.67pp）、mean-fold 从 39.46 到 42.16，却把 Acc 从 58.66 拉到 57.69（−0.96pp）；seed44 的 Acc 下降 1.0642pp，略超单 seed 门槛。稀有类 F1 虽提升到 operation 30.69、tumble 24.46、climb_over 9.51，绝对值仍低。因此只能说“唯一通过预注册的候选”，不能说模型已经解决稀有类。</p></div></article>
+                <article><span>02</span><div><h4>STGCN 的 D97 + AUG 并未通过原门限</h4><p>它把 Acc 60.86→65.39、pooled F1 34.88→39.57，三折都升；但提升来自同一批 97 clip 的 7,195 个重叠窗（3.72×，并非独立新数据），原预注册 G5 的稀有类门失败：tumble F1 −7.43pp、climb −3.34pp、operation +1.76pp。D97 基线还是诊断性重标准化，最终视频用 9 个折最佳权重，没有 D97 全量 refit。选用它是用户按综合指标优先的取舍，不能写成“全面通过”。</p></div></article>
+                <article><span>03</span><div><h4>域差异、伪标注与没有人工真值</h4><p>CrowdPose 的日常场景不等于井下的强光、遮挡、粉尘和监控视角；RTMPose 的关键点是伪标注，误差会沿两级链路传递。数据里没有人工关键点、检测框或身份真值，所以不能报 PCK / OKS、mAP、MOTA / IDF1，更不能把逐点 confidence 当作定位正确率。矿工行为也没有更好的公开矿山替代数据，团队最终保留 DsLMF 的场景真实性。</p></div></article>
+                <article><span>04</span><div><h4>短 clip、长尾类别与持续过拟合</h4><p>153 个 clip 中只有 97 个能组成严格 T=8 连续窗口，留下 1,936 窗；operation / tumble / climb_over 的 clip 数只有 9 / 6 / 26。过采样只是重复有限样本，不能制造新的独立证据。过拟合仍在：STGCN 训练折 84.64 / 72.78 对 OOF 61.36 / 37.98；MLP 初训 train 70.24 / 61.27 对 val 61.67 / 38.83，说明高训练分不能当最终效果。</p></div></article>
+                <article><span>05</span><div><h4>度量口径与选择偏差仍有限</h4><p>多数结果来自同一批 clip 的多轮三折 CV：它们不是新的独立测试，反复按验证结果选参会带来选择偏差；MLP（帧实例）与 STGCN（窗口）的单位不同，不能拿两个 OOF 横向排名。旧 test 曾参与历史选参，已经冻结。demo 的 3 + 9 成员集成也没有独立泛化成绩，不能把这组 OOF 数字当成部署实测。</p></div></article>
+                <article><span>06</span><div><h4>工程路线的取舍：保留可替换模块，但只做演示</h4><p>开发进程过半时，我们放弃了原先的 YOLOv7 端到端两层路线，改成可替换的 RTMPose + 跟踪 + 分类链路，虽然带来返工，但接口、权重和评估口径更清楚。提示危险分是 100×Σ（行为概率×预设类别权重）的配置化启发式，没有经过安全验证；它只供课程演示，不是伤害概率、安全裁定或真实告警。</p></div></article>
+              </div>
+              <div class="retro-banner"><span>RETRO</span><b>结果有边界，系统才可以被信任。</b><i>演示 ≠ 安全告警系统。下一步仍需要独立测试、更多矿山数据与人工关键点 / 跟踪真值。</i></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="code" class="site-section code-section" aria-labelledby="codeHeading">
+      <div class="shell">
+        <header class="section-head">
+          <div><p class="section-index"><span>03</span> / CODE PREVIEW</p><h2 id="codeHeading">核心代码展示</h2></div>
+          <p class="section-lead">核心代码已上传到 GitHub。下方列出仓库内的主要模块目录，点击即可查看源码、实现与版本记录。</p>
+        </header>
+        <div class="code-placeholder" role="group" aria-label="GitHub 仓库模块入口">
+          <div class="code-placeholder-mark" aria-hidden="true">&lt;/&gt;</div>
+          <p class="eyebrow">REPOSITORY PREVIEW · PUBLIC</p>
+          <h3>核心代码仓库已接入</h3>
+          <p>完整源码、实验记录与最终权重都在 GitHub。本页展示仓库入口，不复制源码内容。</p>
+          <div class="repo-slots" aria-label="仓库主要代码目录">
+            <a href="https://github.com/moodzzlizi/AUST-miner-pose-lab/tree/main/miner_system/miner_demo/vision" target="_blank" rel="noopener noreferrer">miner_system / miner_demo / vision ↗</a>
+            <a href="https://github.com/moodzzlizi/AUST-miner-pose-lab/tree/main/miner_system/miner_demo/classifiers" target="_blank" rel="noopener noreferrer">miner_system / miner_demo / classifiers ↗</a>
+            <a href="https://github.com/moodzzlizi/AUST-miner-pose-lab/tree/main/miner_system/miner_demo/frontend" target="_blank" rel="noopener noreferrer">miner_system / miner_demo / frontend ↗</a>
+            <a href="https://github.com/moodzzlizi/AUST-miner-pose-lab/tree/main/stgcn_work/tuning_v3" target="_blank" rel="noopener noreferrer">stgcn_work / tuning_v3 ↗</a>
+            <a href="https://github.com/moodzzlizi/AUST-miner-pose-lab/tree/main/mlp_work" target="_blank" rel="noopener noreferrer">mlp_work ↗</a>
+            <a href="https://github.com/moodzzlizi/AUST-miner-pose-lab/tree/main/research_v2/final" target="_blank" rel="noopener noreferrer">research_v2 / final ↗</a>
+          </div>
+          <div class="placeholder-tag"><a class="repo-link-inline" href="https://github.com/moodzzlizi/AUST-miner-pose-lab" target="_blank" rel="noopener noreferrer">打开 GitHub 仓库 · moodzzlizi/AUST-miner-pose-lab ↗</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="api-docs" class="site-section docs-section" aria-labelledby="apiHeading">
+      <div class="shell">
+        <header class="section-head">
+          <div><p class="section-index"><span>04</span> / API DOCS</p><h2 id="apiHeading">API 调用文档</h2></div>
+          <p class="section-lead">已完成 FastAPI 封装。上传一个文件、拿到一份 JSON；不需要先学模型内部。下面是可直接复制的调用示例。</p>
+        </header>
+
+        <div class="docs-root">
+          <div class="docs-basebar"><span>BASE URL</span><code data-api-base>http://127.0.0.1:8000</code><span class="docs-auth"><i></i> 本地 Demo · 未启用鉴权，勿暴露公网</span></div>
+
+          <div class="docs-tabs" role="tablist" aria-label="API 文档章节">
+            <button class="doc-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="doc-overview" id="tab-overview" data-doc="overview">快速开始</button>
+            <button class="doc-tab" type="button" role="tab" aria-selected="false" aria-controls="doc-photo" id="tab-photo" data-doc="photo">照片分析</button>
+            <button class="doc-tab" type="button" role="tab" aria-selected="false" aria-controls="doc-video" id="tab-video" data-doc="video">视频分析</button>
+            <button class="doc-tab" type="button" role="tab" aria-selected="false" aria-controls="doc-response" id="tab-response" data-doc="response">响应字段</button>
+            <button class="doc-tab" type="button" role="tab" aria-selected="false" aria-controls="doc-errors" id="tab-errors" data-doc="errors">错误码</button>
+          </div>
+
+          <div class="doc-panes">
+            <section class="doc-pane" data-doc-pane="overview" id="doc-overview" role="tabpanel" aria-labelledby="tab-overview">
+              <div class="doc-callout"><b>调用三件事</b><p>读取 <code>BASE URL</code> → <code>GET /api/v1/health</code> 确认服务就绪 → <code>POST /api/v1/analyze/image</code> 或 <code>/video</code> 提交 multipart 的 <code>file</code> 字段。接口返回 job_id 与 result；长视频是同步请求，默认超时请设为 ≥120 秒。</p></div>
+              <h3 class="doc-h3">端点总览</h3>
+              <div class="endpoint-scroll" tabindex="0"><table class="endpoint-table"><thead><tr><th>方法</th><th>路径</th><th>用途</th></tr></thead><tbody>
+                <tr><td>GET</td><td><code>/api/v1/health</code></td><td>服务状态、设备、模型是否已加载</td></tr>
+                <tr><td>GET</td><td><code>/api/v1/metadata</code></td><td>类别、关键点、模型与限制</td></tr>
+                <tr><td>GET</td><td><code>/api/v1/model-card</code></td><td>模型卡：CV 指标与边界说明</td></tr>
+                <tr><td>POST</td><td><code>/api/v1/analyze/image</code></td><td>照片 → 单帧 MLP</td></tr>
+                <tr><td>POST</td><td><code>/api/v1/analyze/video</code></td><td>短视频 → STGCN</td></tr>
+                <tr><td>GET</td><td><code>/api/v1/jobs/{job_id}/result</code></td><td>读取已保存的结果 JSON</td></tr>
+                <tr><td>GET</td><td><code>/docs</code></td><td>Swagger 交互测试页</td></tr>
+              </tbody></table></div>
+              <div class="code-wrap"><div class="code-head"><span>启动与健康检查 · bash</span><button class="copy-btn" type="button" data-copy="code-overview">复制</button></div><pre class="code-block" id="code-overview"><code># 在 D:\kuangshan\miner_system 下启动
+powershell -ExecutionPolicy Bypass -File .\start_demo.ps1 -Port 8000
+# 浏览器访问 http://127.0.0.1:8000/
+curl http://127.0.0.1:8000/api/v1/health
+curl http://127.0.0.1:8000/api/v1/model-card</code></pre></div>
+            </section>
+
+            <section class="doc-pane" data-doc-pane="photo" id="doc-photo" role="tabpanel" aria-labelledby="tab-photo" hidden>
+              <div class="doc-endpoint"><span>POST</span><code>/api/v1/analyze/image</code><em>multipart/form-data</em></div>
+              <p>上传一张照片。服务端会做 人体检测 → RTMPose 14 点 → 单帧 MLP。字段只有 <code>file</code>；支持 JPG / PNG / WEBP 等图片格式，最大 100 MiB。照片没有时间轴，因此不会执行 STGCN。</p>
+              <div class="doc-callout"><b>照片的状态值</b><p><code>completed</code> 表示有人物且至少一个实例得到了行为；<code>partial</code> 表示有检测但关键点不足或没有有效行为；<code>no_person</code> 表示未检测到人体。</p></div>
+              <div class="code-wrap"><div class="code-head"><span>Python · httpx</span><button class="copy-btn" type="button" data-copy="code-photo">复制</button></div><pre class="code-block" id="code-photo"><code>import httpx
+
+with open("photo_12_p24_10.jpg", "rb") as f:
+    r = httpx.post(
+        "http://127.0.0.1:8000/api/v1/analyze/image",
+        files={"file": ("photo.jpg", f, "image/jpeg")},
+        timeout=120,
+    )
+data = r.json()
+result = data["result"]
+print(result["status"], len(result["photo"]["persons"]))
+
+for p in result["photo"]["persons"]:
+    b = p.get("behavior")
+    print(p["person_id"], b["name_cn"] if b else None,
+          b["probability"] if b else None, p["risk"]["score"] if p.get("risk") else None)</code></pre></div>
+              <div class="code-wrap"><div class="code-head"><span>curl · 示例</span><button class="copy-btn" type="button" data-copy="code-photo-curl">复制</button></div><pre class="code-block" id="code-photo-curl"><code>curl -X POST "http://127.0.0.1:8000/api/v1/analyze/image" ^
+  -F "file=@D:/kuangshan/demo_samples/photos/photo_12_p24_10.jpg"</code></pre></div>
+            </section>
+
+            <section class="doc-pane" data-doc-pane="video" id="doc-video" role="tabpanel" aria-labelledby="tab-video" hidden>
+              <div class="doc-endpoint"><span>POST</span><code>/api/v1/analyze/video</code><em>multipart/form-data</em></div>
+              <p>上传一段短视频。服务端逐帧做人检测与姿态估计，用 IoU + 姿态距离跟踪，再取同一 track 的 T=8 连续窗口做 STGCN 分类。字段同样只有 <code>file</code>，最大 100 MiB。</p>
+              <div class="doc-callout"><b>视频的状态值</b><p><code>completed</code> 表示至少形成一个 T=8 同轨窗；<code>insufficient_temporal</code> 表示有骨架但时序窗口不足；<code>no_person</code> 表示没有人体。窗口出现前的逐帧 person 字段中，<code>behavior</code> 可以是 <code>null</code>。</p></div>
+              <div class="code-wrap"><div class="code-head"><span>Python · httpx</span><button class="copy-btn" type="button" data-copy="code-video">复制</button></div><pre class="code-block" id="code-video"><code>import httpx
+
+with open("video_10_p28_655-678.mp4", "rb") as f:
+    r = httpx.post(
+        "http://127.0.0.1:8000/api/v1/analyze/video",
+        files={"file": ("video.mp4", f, "video/mp4")},
+        timeout=180,
+    )
+result = r.json()["result"]
+print(result["status"], len(result["video"]["window_predictions"]))
+for w in result["video"]["window_predictions"][-3:]:
+    print(w["track_id"], w["window_end_frame"], w["name_cn"], w["probability"])</code></pre></div>
+              <div class="doc-callout"><b>时间轴说明</b><p>Demo 把上传的视频按容器帧率读取并回放（离线样例以 8 fps 编码）。DsLMF 原始数据没有官方 FPS 与时间戳；编码帧率只是演示时基，不是源视频的真实帧率。</p></div>
+            </section>
+
+            <section class="doc-pane" data-doc-pane="response" id="doc-response" role="tabpanel" aria-labelledby="tab-response" hidden>
+              <h3 class="doc-h3">核心响应字段</h3>
+              <div class="field-grid">
+                <div><code>job_id</code><span>12 位十六进制任务号；结果保存到 <code>runtime/jobs/&lt;job_id&gt;/result.json</code>。</span></div>
+                <div><code>result.mode</code><span><code>photo</code> 或 <code>video</code>；与 status、timings 一起构成统一外壳。</span></div>
+                <div><code>result.photo.persons[]</code><span><code>bbox</code>、<code>detection_score</code>、<code>keypoints</code>（14 × [x,y,confidence,valid]）、<code>keypoint_quality</code>、<code>behavior</code>、<code>risk</code>。</span></div>
+                <div><code>result.video.frames[]</code><span>每帧的 <code>index</code>、<code>timestamp_s</code>、<code>persons</code>；persons 带 <code>track_id</code> 与逐点骨架，暂时没有窗口时 behavior 为 null。</span></div>
+                <div><code>window_predictions[]</code><span>同轨 T=8 窗口：起止帧、<code>name</code>、<code>probability</code>、8 维 <code>probabilities</code>（顺序为 class_names）、<code>risk_score</code>。</span></div>
+                <div><code>behavior.probabilities</code><span>8 类顺序：walking, sitting, standing, operation, stoop, lean_against, tumble, climb_over。</span></div>
+                <div><code>behavior.probability</code><span>模型 softmax 概率，未经校准；不是危险分数，也不是置信度。</span></div>
+                <div><code>risk</code><span>演示规则分：100 × Σ p<sub>c</sub> w<sub>c</sub>，<code>validated=false</code>。与逐点 confidence、行为概率分开显示。</span></div>
+                <div><code>timings_ms</code><span>decode / detect / pose / track / classify 等阶段耗时；<code>performance</code> 还有 wall、端到端 FPS 与 GPU 峰值显存。</span></div>
+              </div>
+              <div class="code-wrap"><div class="code-head"><span>响应结构 · 节选</span><button class="copy-btn" type="button" data-copy="code-response">复制</button></div><pre class="code-block" id="code-response"><code>{
+  "job_id": "3cd0f317390f",
+  "result": {
+    "mode": "video",
+    "status": "completed",
+    "video": {
+      "frames": [ { "index": 0, "timestamp_s": 0.0, "persons": [] } ],
+      "tracks": [ { "track_id": 1, "first_frame": 2, "last_frame": 23, "windows": 15 } ],
+      "window_predictions": [
+        { "track_id": 1, "window_start_frame": 2, "window_end_frame": 9,
+          "name": "standing", "name_cn": "站立",
+          "probability": 0.8723,
+          "probabilities": [ "8 个数，和为 1" ],
+          "risk_score": 11.852, "risk_level": "low" }
+      ]
+    },
+    "timings_ms": { "detect": 1040.988, "pose": 777.623, "classify": 779.347 },
+    "performance": { "fps_end_to_end": 8.733 }
+  }
+}</code></pre></div>
+            </section>
+
+            <section class="doc-pane" data-doc-pane="errors" id="doc-errors" role="tabpanel" aria-labelledby="tab-errors" hidden>
+              <h3 class="doc-h3">HTTP 状态与错误</h3>
+              <div class="endpoint-scroll" tabindex="0"><table class="endpoint-table"><thead><tr><th>HTTP</th><th>场景 / JSON</th></tr></thead><tbody>
+                <tr><td>200</td><td>请求已完成；也请继续检查 <code>result.status</code>（例如 <code>no_person</code> 不是 HTTP 错误）。</td></tr>
+                <tr><td>400</td><td>空文件，或推理失败：<code>{"detail":"image inference failed: ..."}</code></td></tr>
+                <tr><td>413</td><td>上传文件超过 100 MiB。</td></tr>
+                <tr><td>415</td><td>文件扩展名不在允许集合：图片 jpg/jpeg/png/bmp/webp；视频 mp4/avi/mov/mkv/webm。</td></tr>
+                <tr><td>404</td><td>任务或结果不存在。</td></tr>
+                <tr><td>422</td><td>multipart 字段不符合 FastAPI 的参数要求（缺 <code>file</code> 等）。</td></tr>
+              </tbody></table></div>
+              <div class="doc-callout"><b>边界提醒</b><p>当前是本地单机 Demo：没有登录、API Key 或限流；推理请求串行。不要把端口暴露到公网。演示危险分不等同于安全告警。</p></div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="download" class="site-section download-section" aria-labelledby="downloadHeading">
+      <div class="shell">
+        <header class="section-head">
+          <div><p class="section-index"><span>05</span> / OPEN SOURCE &amp; DOWNLOAD</p><h2 id="downloadHeading">开源与离线下载</h2></div>
+          <p class="section-lead">课程设计软件以离线包交付，不依赖上线服务器。左侧是开源 GitHub 仓库，右侧是离线工程包，两者并排。</p>
+        </header>
+        <div class="download-grid">
+          <article id="github" class="download-card github-card">
+            <div class="card-topline"><span class="open-badge open-badge-soft">OPEN SOURCE</span><span class="card-index">A / GITHUB</span></div>
+            <div class="github-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="48" height="48"><path fill="currentColor" d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.57.1.78-.25.78-.55v-1.93c-3.17.69-3.84-1.36-3.84-1.36-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.69.08-.69 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.67 1.24 3.32.95.1-.74.4-1.24.72-1.52-2.53-.29-5.2-1.27-5.2-5.63 0-1.24.44-2.26 1.17-3.06-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.17a10.9 10.9 0 0 1 5.72 0c2.18-1.48 3.14-1.17 3.14-1.17.62 1.57.23 2.73.11 3.02.73.8 1.17 1.82 1.17 3.06 0 4.37-2.67 5.33-5.22 5.62.41.36.78 1.05.78 2.12v3.14c0 .3.2.66.79.55A11.4 11.4 0 0 0 12 .8Z"/></svg></div>
+            <h3>GitHub · AUST Miner Pose Lab</h3>
+            <p>课程设计完整源码、实验记录、最终权重与演示材料已开源托管在 GitHub。</p>
+            <div class="github-placeholder"><span>github.com/</span><b>moodzzlizi/AUST-miner-pose-lab</b></div>
+            <a class="btn btn-primary" href="https://github.com/moodzzlizi/AUST-miner-pose-lab" target="_blank" rel="noopener noreferrer">打开 GitHub 仓库 <span aria-hidden="true">↗</span></a>
+          </article>
+
+          <article class="download-card software-card">
+            <div class="card-topline"><span class="open-badge">OFFLINE RELEASE</span><span class="card-index">B / DOWNLOAD</span></div>
+            <p class="eyebrow">MINER POSE LAB · LOCAL BUNDLE</p>
+            <h3>矿工姿态与行为识别<br>完整离线工程包</h3>
+            <p>包含前端、FastAPI 服务、检测 / 姿态 / 跟踪 / 分类封装、已训练权重、验收样例和启动脚本。解压后使用本机 <code>stgcn</code> 环境即可运行。</p>
+            <a id="downloadLink" class="btn btn-primary download-btn" href="https://github.com/moodzzlizi/AUST-miner-pose-lab/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer">在 GitHub 查看软件包 <span aria-hidden="true">↗</span></a>
+            <div class="download-meta"><span>文件</span><code>miner_demo_offline_20261225.zip</code><span>大小</span><b id="downloadSize">v1.1.0 · 约 323.7 MiB</b><span>目标</span><b>Windows · 本机离线</b></div>
+            <details class="download-details"><summary>包内有什么 / 怎么启动</summary><p>视频与图片示例在 <code>demo_samples/</code>；模型权重在 <code>research_v2/final/deliverables/</code>；<code>miner_system/</code> 内包含页面、服务、依赖缓存与启动脚本。</p><p>解压到 <code>D:/kuangshan</code> 后运行 <code>start_demo.cmd</code>，或执行 <code>start_demo.ps1 -Port 8000 -OpenBrowser</code>。详细说明见包内 <code>README_OFFLINE.md</code>。</p></details>
+            <p class="download-note">离线包不包含 Python / Conda 环境本体：本机已有 <code>D:/anaconda3.5/envs/stgcn</code>；换机器请按包内说明准备环境。仅课程演示，非安全告警系统。</p>
+          </article>
+        </div>
+        <div class="download-foot"><span>验证与诚实说明</span><p>页面保留模型卡的适用范围：单帧 MLP 与视频 STGCN 的 OOF 口径不同，指标不能直接横比；Demo 集成没有另做为独立评估。危险分是配置化的演示启发式，未经安全负责人确认。</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer site-footer-big">
+    <div class="shell footer-inner">
+      <div><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">M</span><span class="brand-text"><strong>MINER POSE LAB</strong><small>矿工姿态与行为识别</small></span></a><p>课程设计 · 从像素到骨架，从骨架到行为，再到可复查的演示。</p></div>
+      <nav aria-label="页脚导航"><a href="#devlog">开发日志</a><a href="#code">核心代码展示</a><a href="#api-docs">API 调用文档</a><a href="#download">软件下载</a><a href="#github">GitHub 链接</a></nav>
+      <p class="footer-legal">课程研究演示 · 非安全告警系统<br>© 2026 MINER POSE LAB</p>
+    </div>
+  </footer>
+  <script data-inline-source="app.js">
+'use strict';
+
+/* Miner Pose Lab · small vanilla-JS frontend for the local FastAPI demo. */
+
+const state = {
+  mode: 'photo',
+  file: null,
+  result: null,
+  jobId: null,
+  objectUrl: null,
+  token: 0,
+  busy: false,
+  abort: null,
+  selectedPerson: 0,
+  selectedWindowIndex: null,
+  selectedTrack: null,
+  currentFrame: 0,
+  photoImage: null,
+  video: null,
+  videoCanvas: null,
+  videoFps: 8,
+  rafId: null,
+  modelCard: null
+};
+
+const $ = (id) => document.getElementById(id);
+
+const STATUS = {
+  completed: {label: '分析完成', cls: 'ok'},
+  partial: {label: '部分完成 · 有人无有效骨架', cls: 'warn'},
+  no_person: {label: '未检测到人体', cls: 'muted'},
+  insufficient_temporal: {label: '时序不足 · 未形成 T=8 同轨窗', cls: 'warn'}
+};
+
+const CLASS_CN = {
+  walking: '行走', sitting: '坐姿', standing: '站立', operation: '操作',
+  stoop: '俯身', lean_against: '倚靠', tumble: '摔倒', climb_over: '攀爬'
+};
+
+const KP_CN = {
+  left_shoulder: '左肩', right_shoulder: '右肩', left_elbow: '左肘', right_elbow: '右肘',
+  left_wrist: '左腕', right_wrist: '右腕', left_hip: '左髋', right_hip: '右髋',
+  left_knee: '左膝', right_knee: '右膝', left_ankle: '左踝', right_ankle: '右踝',
+  top_head: '头顶', neck: '颈部'
+};
+
+const TIMING_LABEL = {decode: '视频解码', detect: '人体检测', pose: 'RTMPose 姿态', track: '跨帧跟踪', classify: '行为分类'};
+const RISK_LABEL = {low: '低（演示）', medium: '中（演示）', high: '高（演示）', critical: '极高（演示）'};
+const TRACK_COLORS = ['#5fe2c1', '#86b7ff', '#ffcf7a', '#ff9e9e', '#b9a6ff', '#7fe1e7', '#ffc16b', '#a0d96b'];
+
+const MODES = {
+  photo: {
+    kicker: 'PHOTO · SINGLE-FRAME', title: '上传一张井下照片',
+    help: '人物检测 → RTMPose 14 点 → 56 维骨架特征 → 单帧行为分类。照片没有时间轴，不执行 STGCN。',
+    chip: 'MLP M0 × 3', accept: 'image/*', hint: 'JPG / PNG / WEBP · 最大 100 MiB',
+    drop: '拖入照片，或点击选择', busyTitle: '正在分析照片…',
+    busyText: '人体检测 → RTMPose → 单帧 MLP，首次加载模型可能需要数秒。'
+  },
+  video: {
+    kicker: 'VIDEO · TEMPORAL', title: '上传一段井下短视频',
+    help: '逐帧人体检测 → RTMPose → 跨帧跟踪 → 同一轨迹的 T=8 连续窗口 → STGCN。少于 8 帧同轨窗时只显示骨架，不产生时序行为。',
+    chip: 'STGCN B0 × 9', accept: 'video/*', hint: 'MP4 / MOV / AVI / WEBM · 最大 100 MiB',
+    drop: '拖入视频，或点击选择', busyTitle: '正在分析视频…',
+    busyText: '逐帧检测与姿态 → 跟踪 → T=8 窗口 → STGCN，24 帧样例通常几秒。'
+  }
+};
+
+function esc(value) {
+  return String(value == null ? '' : value).replace(/[&<>"']/g, (ch) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[ch]));
+}
+function isNum(v) { return typeof v === 'number' && Number.isFinite(v); }
+function pct(v, digits = 1) {
+  if (v == null || !Number.isFinite(Number(v))) return '—';
+  return (Number(v) * 100).toFixed(digits) + '%';
+}
+function fmtMs(v) {
+  if (!isNum(Number(v))) return '—';
+  const n = Number(v);
+  if (n < 1) return n.toFixed(2) + ' ms';
+  if (n < 100) return n.toFixed(1) + ' ms';
+  return Math.round(n) + ' ms';
+}
+function fmtBytes(n) {
+  if (!isNum(Number(n))) return '';
+  if (n >= 1048576) return (n / 1048576).toFixed(1) + ' MiB';
+  if (n >= 1024) return (n / 1024).toFixed(1) + ' KiB';
+  return Math.round(n) + ' B';
+}
+function fmtTime(iso) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? iso : d.toLocaleString('zh-CN', {hour12: false});
+}
+function trackColor(trackId) {
+  const n = Math.max(1, Number(trackId) || 1);
+  return TRACK_COLORS[(n - 1) % TRACK_COLORS.length];
+}
+
+/* ---------- health / model card -------------------------------------------------- */
+
+async function refreshHealth() {
+  const chip = $('healthChip');
+  try {
+    const r = await fetch('/api/v1/health', {cache: 'no-store'});
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const h = await r.json();
+    chip.classList.remove('chip-idle');
+    if (h.model_loaded) {
+      chip.classList.add('chip-ok');
+      chip.textContent = '模型已加载 · ' + (h.device === 'cuda' ? 'CUDA' : 'CPU');
+    } else {
+      chip.classList.add('chip-ok');
+      chip.textContent = '服务正常 · 模型待加载';
+    }
+  } catch (err) {
+    chip.className = 'chip chip-idle';
+    chip.textContent = '服务未连接';
+  }
+}
+
+async function loadModelCard() {
+  const host = $('modelSnapshot');
+  try {
+    const r = await fetch('/api/v1/model-card', {cache: 'no-store'});
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    state.modelCard = await r.json();
+    host.innerHTML = modelCardHtml(state.modelCard);
+  } catch (err) {
+    host.innerHTML = '<div class="panel"><p class="empty-note">模型卡暂时无法读取。请确认本地服务正在运行。</p></div>';
+  }
+}
+
+function metric(label, value, sub) {
+  return '<div class="model-metric"><span>' + esc(label) + '</span><strong>' + esc(value) + '</strong>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</div>';
+}
+function deltaLine(label, current, base, unit) {
+  const d = (Number(current) - Number(base)) * (unit === '%' ? 100 : 1);
+  const sign = d >= 0 ? '+' : '';
+  const cls = d >= 0 ? 'delta-pos' : 'delta-neg';
+  return '<span>' + esc(label) + '</span> <b class="' + cls + '">' + sign + d.toFixed(2) + (unit === '%' ? 'pp' : '') + '</b>';
+}
+
+function modelCardHtml(card) {
+  const ph = card.photo;
+  const vi = card.video;
+  const phd = (ph.cv_3seed.pooled_macro_f1 - ph.baseline_3seed.pooled_macro_f1) * 100;
+  const vid = (vi.cv_3seed.pooled_macro_f1 - vi.baseline_3seed.pooled_macro_f1) * 100;
+  const via = (vi.cv_3seed.accuracy - vi.baseline_3seed.accuracy) * 100;
+  const lim = (card.limitations || []).map((s) => '<li>' + esc(s) + '</li>').join('');
+  return [
+    '<div class="section-heading">',
+    '  <div><p class="eyebrow">MODEL CARD · 先看边界，再看数字</p><h2>成绩与边界，放在同一屏。</h2>',
+    '  <p>以下为课程研究阶段同源数据的分组交叉验证，不是新的独立测试，也不是当前集成部署的实测成绩。照片 MLP 与视频 STGCN 的评估单位不同，不能横向排名。</p></div>',
+    '  <span class="source-chip">' + esc(card.updated || '') + '</span>',
+    '</div>',
+    '<div class="model-grid">',
+    '  <article class="model-card model-photo">',
+    '    <div class="model-card-head"><span class="model-badge">照片</span><h3>' + esc(ph.name) + '</h3></div>',
+    '    <p class="model-arch">' + esc(ph.architecture) + '</p>',
+    '    <div class="model-metrics">' + metric('Accuracy', pct(ph.cv_3seed.accuracy, 2), '3seed OOF') + metric('Macro-F1', pct(ph.cv_3seed.pooled_macro_f1, 2), 'pooled') + metric('Macro-F1', pct(ph.cv_3seed.mean_fold_macro_f1, 2), 'mean-fold') + '</div>',
+    '    <p class="model-compare">相对同折基线：pooled Macro-F1 <b class="delta-pos">+' + phd.toFixed(2) + 'pp</b>；Accuracy −0.96pp（预注册门限内）。</p>',
+    '    <p class="model-foot">输入 ' + esc(ph.input) + ' · 单模型 ' + Number(ph.params_per_model).toLocaleString() + ' 参数 · 集成 ' + ph.ensemble_members + ' 个三seed refit 权重</p>',
+    '  </article>',
+    '  <article class="model-card model-video">',
+    '    <div class="model-card-head"><span class="model-badge">视频</span><h3>' + esc(vi.name) + '</h3></div>',
+    '    <p class="model-arch">' + esc(vi.architecture) + '</p>',
+    '    <div class="model-metrics">' + metric('Accuracy', pct(vi.cv_3seed.accuracy, 2), '3seed OOF') + metric('Macro-F1', pct(vi.cv_3seed.pooled_macro_f1, 2), 'pooled') + metric('Macro-F1', pct(vi.cv_3seed.mean_fold_macro_f1, 2), 'mean-fold') + '</div>',
+    '    <p class="model-compare">相对同折基线：Accuracy <b class="delta-pos">+' + via.toFixed(2) + 'pp</b>，pooled Macro-F1 <b class="delta-pos">+' + vid.toFixed(2) + 'pp</b>。按用户优先级选用 D97；<b>未通过原预注册 G5 稀有类门槛</b>。</p>',
+    '    <p class="model-foot">输入 ' + esc(vi.input) + ' · 单模型 ' + Number(vi.params_per_model).toLocaleString() + ' 参数 · ' + vi.ensemble_members + ' 个 fold/seed 成员，每个用自己 fold-train 标准化</p>',
+    '  </article>',
+    '</div>',
+    '<div class="model-data-line"><span>数据：' + Number(card.data.images).toLocaleString() + ' 张图 · ' + Number(card.data.instances).toLocaleString() + ' 个实例 · ' + card.data.clips + ' 个 clip</span><span>STGCN：' + Number(card.data.stgcn_windows).toLocaleString() + ' 个 D97 窗 / ' + card.data.stgcn_clips + ' clip</span><span>类别：' + esc((card.data.classes || []).join(' / ')) + '</span></div>',
+    '<details class="limitation-details"><summary>限制与不作声明</summary><ul>' + lim + '</ul></details>'
+  ].join('');
+}
+
+/* ---------- state changes -------------------------------------------------------- */
+
+function setError(message) {
+  const box = $('errorBox');
+  if (!message) { box.hidden = true; box.textContent = ''; return; }
+  box.hidden = false; box.textContent = message;
+}
+
+function setBusy(on, mode) {
+  state.busy = on;
+  $('busyBox').hidden = !on;
+  if (on) {
+    const m = MODES[mode || state.mode];
+    $('busyTitle').textContent = m.busyTitle;
+    $('busyText').textContent = m.busyText;
+  }
+  $('analyzeBtn').disabled = on || !state.file;
+  $('clearBtn').textContent = on ? '取消分析' : '重置';
+}
+
+function normalizeMode(result) {
+  return result && result.mode === 'video' ? 'video' : 'photo';
+}
+
+function teardownResult() {
+  if (state.rafId) { cancelAnimationFrame(state.rafId); state.rafId = null; }
+  if (state.video) { try { state.video.pause(); } catch (err) {} }
+  if (state.objectUrl) { URL.revokeObjectURL(state.objectUrl); state.objectUrl = null; }
+  state.result = null; state.jobId = null; state.photoImage = null;
+  state.video = null; state.videoCanvas = null; state.rafId = null;
+  state.selectedPerson = 0; state.selectedWindowIndex = null; state.selectedTrack = null;
+  state.currentFrame = 0;
+  const area = $('resultArea'); area.hidden = true; area.innerHTML = '';
+}
+
+function abortPending() {
+  if (state.abort) { try { state.abort.abort(); } catch (err) {} state.abort = null; }
+  state.busy = false;
+  const box = $('busyBox'); if (box) box.hidden = true;
+  const btn = $('clearBtn'); if (btn) btn.textContent = '重置';
+}
+
+function resetFileInput() {
+  state.file = null;
+  $('fileInput').value = '';
+  $('dropZone').classList.remove('has-file');
+  const chosen = $('fileChosen');
+  if (chosen) { chosen.textContent = '尚未选择文件'; chosen.classList.remove('has-file-text'); }
+  $('analyzeBtn').disabled = true;
+}
+
+function resetAll() {
+  abortPending();
+  state.token += 1;
+  teardownResult();
+  resetFileInput();
+  setError('');
+}
+
+function setMode(mode) {
+  if (mode !== 'photo' && mode !== 'video') return;
+  if (state.mode === mode && !state.result) return;
+  abortPending();
+  state.token += 1;
+  teardownResult();
+  state.mode = mode;
+  resetFileInput();
+  setError('');
+  const cfg = MODES[mode];
+  $('modePhoto').classList.toggle('is-active', mode === 'photo');
+  $('modeVideo').classList.toggle('is-active', mode === 'video');
+  $('modePhoto').setAttribute('aria-selected', String(mode === 'photo'));
+  $('modeVideo').setAttribute('aria-selected', String(mode === 'video'));
+  $('uploadKicker').textContent = cfg.kicker;
+  $('uploadTitle').textContent = cfg.title;
+  $('uploadHelp').textContent = cfg.help;
+  $('uploadModelChip').textContent = cfg.chip;
+  $('uploadModelChip').className = 'model-chip' + (mode === 'video' ? ' model-chip-video' : '');
+  $('dropTitle').textContent = cfg.drop;
+  $('fileHint').textContent = cfg.hint;
+  $('fileInput').accept = cfg.accept;
+  $('fileInput').value = '';
+}
+
+function chooseFile(file) {
+  if (!file) return;
+  const ext = ((file.name.split('.').pop() || '') + '').toLowerCase();
+  const allowed = state.mode === 'photo' ? ['jpg', 'jpeg', 'png', 'bmp', 'webp'] : ['mp4', 'avi', 'mov', 'mkv', 'webm'];
+  if (allowed.indexOf(ext) < 0) {
+    setError(state.mode === 'photo' ? '当前是照片入口，请选择 JPG / PNG / WEBP。若要分析视频，请先切到“视频”。' : '当前是视频入口，请选择 MP4 / MOV / AVI / WEBM。若要分析照片，请先切到“照片”。');
+    state.file = null; $('analyzeBtn').disabled = true; return;
+  }
+  if (file.size > 100 * 1024 * 1024) {
+    setError('文件超过 100 MiB 上限，请压缩或剪辑后再试。');
+    state.file = null; $('analyzeBtn').disabled = true; return;
+  }
+  setError('');
+  state.file = file;
+  $('fileChosen').textContent = file.name + ' · ' + fmtBytes(file.size);
+  $('fileChosen').classList.add('has-file-text');
+  $('dropZone').classList.add('has-file');
+  $('analyzeBtn').disabled = false;
+}
+
+/* ---------- request --------------------------------------------------------------- */
+
+async function startAnalyze() {
+  if (state.busy || !state.file) return;
+  const mode = state.mode;
+  const ac = new AbortController();
+  state.abort = ac;
+  const token = ++state.token;
+  teardownResult();
+  setError('');
+  setBusy(true, mode);
+  const fd = new FormData();
+  fd.append('file', state.file, state.file.name);
+  try {
+    const endpoint = mode === 'photo' ? '/api/v1/analyze/image' : '/api/v1/analyze/video';
+    const response = await fetch(endpoint, {method: 'POST', body: fd, signal: ac.signal});
+    let payload = null;
+    try { payload = await response.json(); } catch (err) { /* non-JSON error body */ }
+    if (!response.ok) {
+      const detail = payload && (payload.detail || payload.message) ? (payload.detail || payload.message) : ('HTTP ' + response.status);
+      throw new Error(typeof detail === 'string' ? detail : JSON.stringify(detail));
+    }
+    if (token !== state.token) return;
+    state.result = payload.result;
+    state.jobId = payload.job_id;
+    state.objectUrl = URL.createObjectURL(state.file);
+    showResult(payload.result, token);
+    refreshHealth();
+  } catch (err) {
+    if (err && err.name === 'AbortError') return;
+    if (token !== state.token) return;
+    setError('分析失败：' + (err && err.message ? err.message : String(err)));
+    refreshHealth();
+  } finally {
+    if (state.abort === ac) state.abort = null;
+    state.busy = false;
+    if (token === state.token) setBusy(false, mode);
+  }
+}
+
+/* ---------- summary rendering ---------------------------------------------------- */
+
+function summaryMetric(label, value, unit, note) {
+  return '<div class="summary-metric"><span class="summary-label">' + esc(label) + '</span><strong>' + esc(value) + (unit ? '<small>' + esc(unit) + '</small>' : '') + '</strong>' + (note ? '<span class="summary-note">' + esc(note) + '</span>' : '') + '</div>';
+}
+
+function highest(values) {
+  const arr = values.filter((v) => isNum(v));
+  return arr.length ? Math.max.apply(null, arr) : null;
+}
+
+function renderSummary(res) {
+  const isPhoto = res.mode === 'photo';
+  const si = STATUS[res.status] || {label: res.status || '未知状态', cls: 'muted'};
+  const persons = isPhoto ? (res.photo && res.photo.persons ? res.photo.persons : []) : [];
+  const wins = isPhoto ? [] : ((res.video && res.video.window_predictions) || []);
+  const maxProb = isPhoto ? highest(persons.map((p) => p.behavior && p.behavior.probability)) : highest(wins.map((w) => w.probability));
+  const maxRisk = isPhoto ? highest(persons.map((p) => p.risk && p.risk.score)) : highest(wins.map((w) => w.risk_score));
+  const metrics = [];
+  if (isPhoto) {
+    metrics.push(summaryMetric('检出人员', persons.length ? String(persons.length) : '0', '人', '检测分数 ≥ 0.30'));
+    metrics.push(summaryMetric('最高行为概率', maxProb == null ? '—' : pct(maxProb), '', '单帧 MLP · 未校准'));
+    metrics.push(summaryMetric('最高提示危险分', maxRisk == null ? '—' : maxRisk.toFixed(1), '/100', '演示启发式'));
+    metrics.push(summaryMetric('端到端耗时', fmtMs(res.timings_ms_total), '', '含检测 + 姿态 + 分类'));
+  } else {
+    const nFrames = res.video.frame_count;
+    const tracks = res.video.tracks || [];
+    metrics.push(summaryMetric('解码帧数', String(nFrames), '帧', res.input.fps ? res.input.fps.toFixed(1) + ' fps 容器时基' : '输入未报告 FPS'));
+    metrics.push(summaryMetric('人体轨迹', String(tracks.length), '条', '经相邻帧匹配、歧义即断'));
+    metrics.push(summaryMetric('时序窗口', String(wins.length), '个', 'T=8 · stride ' + res.video.window_stride));
+    metrics.push(summaryMetric('最高行为概率', maxProb == null ? '—' : pct(maxProb), '', 'STGCN 集成 · 未校准'));
+    metrics.push(summaryMetric('最高提示危险分', maxRisk == null ? '—' : maxRisk.toFixed(1), '/100', '演示启发式'));
+    metrics.push(summaryMetric('端到端 FPS', isNum(res.performance.fps_end_to_end) ? Number(res.performance.fps_end_to_end).toFixed(2) : '—', '帧/秒', '含检测 + 姿态 + 跟踪 + 分类'));
+  }
+  const warnings = (res.warnings || []).length ? '<div class="alert alert-warn"><strong>提示（' + res.warnings.length + '）</strong><ul>' + res.warnings.map((w) => '<li>' + esc(w) + '</li>').join('') + '</ul></div>' : '';
+  const type = isPhoto ? '单帧 MLP × 3' : 'STGCN × 9';
+  const device = res.device_name ? ' · ' + esc(res.device_name) : '';
+  return [
+    '<section class="panel result-head">',
+    '  <div class="result-head-top">',
+    '    <div class="result-title-wrap">',
+    '      <p class="eyebrow">RESULT · ' + (isPhoto ? 'PHOTO / MLP' : 'VIDEO / STGCN') + '</p>',
+    '      <h2>' + esc(res.filename) + '</h2>',
+    '      <p class="result-meta">任务 <code>' + esc(res.job_id || res.jobId || '—') + '</code> · ' + esc(fmtTime(res.created_at)) + ' · ' + esc(res.input.width) + '×' + esc(res.input.height) + device + '</p>',
+    '    </div>',
+    '    <div class="result-tags"><span class="status-pill status-' + esc(si.cls) + '">' + esc(si.label) + '</span><span class="model-chip">' + type + '</span></div>',
+    '  </div>',
+    '  <div class="summary-grid">' + metrics.join('') + '</div>',
+    warnings,
+    '  <p class="caveat">关键点置信度、行为 softmax 概率和提示危险分是三个不同的量。' + esc(res.risk_policy && res.risk_policy.confidence_note ? ' ' + res.risk_policy.confidence_note : '') + '</p>',
+    '</section>'
+  ].join('\n');
+}
+
+/* ---------- generic probability / risk blocks ----------------------------------- */
+
+function probabilityRows(probabilities, classNames) {
+  if (!Array.isArray(probabilities) || !probabilities.length) return '<p class="empty-note">没有概率向量。</p>';
+  const max = Math.max.apply(null, probabilities.map(Number));
+  const rows = probabilities.map((v, i) => ({v: Number(v), i: i})).sort((a, b) => b.v - a.v);
+  return rows.map((row) => {
+    const nm = CLASS_CN[classNames[row.i]] || classNames[row.i] || ('class ' + row.i);
+    const width = Math.max(0, Math.min(100, row.v * 100)).toFixed(1);
+    return '<div class="prob-row' + (row.v === max ? ' is-top' : '') + '"><div class="prob-label"><span>' + esc(nm) + '</span><b>' + pct(row.v) + '</b></div><div class="prob-track"><i style="width:' + width + '%"></i></div></div>';
+  }).join('');
+}
+
+function riskBlock(risk, label) {
+  if (!risk) return '<p class="empty-note">无有效骨架，未产生提示危险分。</p>';
+  const lv = RISK_LABEL[risk.level] ? risk.level : 'low';
+  const score = Number(risk.score);
+  const width = Number.isFinite(score) ? Math.max(0, Math.min(100, score)).toFixed(1) : '0.0';
+  const lvText = risk.level_cn || RISK_LABEL[lv] || lv;
+  return '<div class="risk-card risk-' + lv + '">' +
+    '<div class="risk-top"><span>' + esc(label || '提示危险分（演示）') + '</span><span class="risk-badge">' + esc(lvText) + '</span></div>' +
+    '<div class="risk-value">' + (Number.isFinite(score) ? score.toFixed(1) : '—') + '<small>/100</small></div>' +
+    '<div class="risk-track"><i style="width:' + width + '%"></i></div>' +
+    '<p class="risk-caption">100 × Σ 行为概率 × 类别权重 · 演示启发式，不是伤害概率或安全裁定</p></div>';
+}
+
+function keypointGrid(person, res) {
+  return person.keypoints.map((kp, i) => {
+    const rawName = res.keypoint_names[i] || ('point ' + i);
+    const name = KP_CN[rawName] || rawName;
+    const valid = Boolean(kp[3]);
+    if (!valid) return '<div class="kp-row is-invalid"><span class="kp-name">' + esc(name) + '</span><span class="kp-val">无效</span></div>';
+    const c = Number.isFinite(Number(kp[2])) ? Math.max(0, Math.min(1, Number(kp[2]))) : 0;
+    const cls = c >= 0.5 ? 'hi' : c >= 0.3 ? 'mid' : 'lo';
+    return '<div class="kp-row kp-' + cls + '"><span class="kp-name">' + esc(name) + '</span><span class="kp-bar"><i style="width:' + (c * 100).toFixed(0) + '%"></i></span><span class="kp-val">' + Math.round(c * 100) + '%</span></div>';
+  }).join('');
+}
+
+/* ---------- photo ----------------------------------------------------------------- */
+
+function photoMarkup(res) {
+  return [
+    '<div class="result-grid">',
+    '  <article class="panel viewer-panel">',
+    '    <div class="viewer-head"><div><p class="eyebrow">POSE & BEHAVIOUR OVERLAY</p><h3>骨架与行为标注</h3></div><span class="viewer-hint">点击右侧人员卡片可切换</span></div>',
+    '    <div class="viewer-stage photo-stage"><canvas id="photoCanvas" aria-label="照片上的检测框与关键点叠加"></canvas></div>',
+    '    <p class="viewer-note">框：检测器预测的人体框。线：14 点骨架（仅 valid mask 点参与训练输入）。点色：<span class="legend-dot dot-hi"></span>≥ 0.5 <span class="legend-dot dot-mid"></span>≥ 0.3 <span class="legend-dot dot-lo"></span>&lt; 0.3；无效点不画。</p>',
+    '  </article>',
+    '  <aside class="panel detail-panel" id="detailPanel"></aside>',
+    '</div>'
+  ].join('\n');
+}
+
+function renderPhotoDetail(res) {
+  const detail = $('detailPanel');
+  if (!detail) return;
+  const persons = (res.photo && res.photo.persons) || [];
+  if (!persons.length) {
+    detail.innerHTML = '<div class="detail-head"><div><p class="eyebrow">PERSON DETAIL</p><h3>未检出可显示的人员</h3></div></div><div class="empty-state"><strong>没有达到检测阈值的人体框</strong><p>可换一张更清晰的照片；也可以查看上方 warnings。此处不生成行为或危险分。</p></div>';
+    return;
+  }
+  if (state.selectedPerson < 0 || state.selectedPerson >= persons.length) state.selectedPerson = 0;
+  const p = persons[state.selectedPerson];
+  const beh = p.behavior;
+  const name = beh ? beh.name_cn : '未分类';
+  const selector = persons.map((pp, i) => {
+    const b = pp.behavior;
+    return '<button type="button" class="person-option' + (i === state.selectedPerson ? ' is-active' : '') + '" data-photo-person="' + i + '" aria-pressed="' + (i === state.selectedPerson ? 'true' : 'false') + '">' +
+      '<span class="person-index">P' + pp.person_id + '</span>' +
+      '<span class="person-option-main"><b>' + esc(b ? b.name_cn : '未分类') + '</b><small>' + pct(pp.detection_score, 0) + ' 检测分</small></span>' +
+      '<span class="person-option-pct">' + (b ? pct(b.probability, 0) : '—') + '</span></button>';
+  }).join('');
+  const q = p.keypoint_quality || {};
+  const validMean = q.valid_mean_keypoint_confidence == null ? q.mean_keypoint_confidence : q.valid_mean_keypoint_confidence;
+  const probSection = beh ? ('<div class="detail-block"><div class="label-row"><h3>行为概率</h3><span class="small">8 类 · 3seed softmax 平均</span></div>' + probabilityRows(beh.probabilities, res.class_names) + '</div>') : '<div class="empty-state"><strong>没有合法关键点，不输出行为与危险分。</strong><p>valid mask 为 0 的点不进入 MLP。</p></div>';
+  detail.innerHTML = [
+    '<div class="detail-head"><div><p class="eyebrow">PERSON DETAIL</p><h3>人员 #' + p.person_id + ' · ' + esc(name) + '</h3></div><span class="model-chip">MLP × 3</span></div>',
+    '<div class="person-selector" aria-label="选择人员">' + selector + '</div>',
+    probSection,
+    riskBlock(p.risk, '提示危险分（演示）'),
+    '<div class="detail-block"><div class="label-row"><h3>关键点质量</h3><span class="small">valid mask：有限值 ∧ 画面内 ∧ conf ∈ [0,1]</span></div>',
+    '  <div class="quality-strip"><div><span>有效点</span><b>' + Number(q.valid_keypoints || 0) + '<small>/14</small></b></div><div><span>有效点均值</span><b>' + pct(validMean, 0) + '</b></div><div><span>检测分数</span><b>' + pct(p.detection_score, 0) + '</b></div></div>',
+    '  <div class="kp-grid">' + keypointGrid(p, res) + '</div>',
+    '</div>',
+    '<p class="detail-foot">点置信度是 RTMPose 的模型分数，不是定位误差；未对关键点人工真值计算 PCK/OKS。无效点不进入四通道特征。</p>'
+  ].join('\n');
+}
+
+function setupPhoto(res, token) {
+  const img = new Image();
+  img.onload = () => {
+    if (token !== state.token) return;
+    state.photoImage = img;
+    const canvas = $('photoCanvas');
+    if (!canvas) return;
+    const targetW = Math.min(1280, img.naturalWidth || res.input.width || 1280);
+    const targetH = Math.max(1, Math.round((img.naturalHeight || res.input.height || 720) * targetW / Math.max(1, img.naturalWidth || res.input.width || 1280)));
+    canvas.width = targetW; canvas.height = targetH;
+    drawPhoto();
+  };
+  img.onerror = () => { if (token === state.token) setError('浏览器无法读取这张图片的预览；结果 JSON 仍已保存。'); };
+  img.src = state.objectUrl;
+}
+
+function drawPerson(ctx, person, res, scale, opts) {
+  const cw = ctx.canvas.width;
+  const bbox = person.bbox || [0, 0, 0, 0];
+  const x1 = bbox[0] * scale, y1 = bbox[1] * scale, x2 = bbox[2] * scale, y2 = bbox[3] * scale;
+  const color = opts.color;
+  const selected = !!opts.selected;
+  ctx.save();
+  ctx.globalAlpha = selected ? 1 : 0.58;
+  ctx.strokeStyle = color;
+  ctx.lineWidth = Math.max(2, cw / 440) * (selected ? 1.35 : 1);
+  ctx.strokeRect(x1, y1, Math.max(1, x2 - x1), Math.max(1, y2 - y1));
+  const kps = person.keypoints || [];
+  const edges = res.skeleton_edges || [];
+  for (const edge of edges) {
+    const a = edge[0], b = edge[1];
+    if (!kps[a] || !kps[b] || !kps[a][3] || !kps[b][3]) continue;
+    ctx.beginPath(); ctx.moveTo(kps[a][0] * scale, kps[a][1] * scale); ctx.lineTo(kps[b][0] * scale, kps[b][1] * scale); ctx.stroke();
+  }
+  const rad = Math.max(2.2, cw / 450);
+  for (let i = 0; i < kps.length; i++) {
+    const kp = kps[i];
+    if (!kp[3]) continue;
+    const conf = Number.isFinite(Number(kp[2])) ? Number(kp[2]) : 0;
+    ctx.beginPath(); ctx.arc(kp[0] * scale, kp[1] * scale, rad, 0, Math.PI * 2);
+    ctx.fillStyle = conf >= 0.5 ? '#f7fbff' : conf >= 0.3 ? '#ffd36d' : '#ff8b7b';
+    ctx.fill();
+  }
+  ctx.restore();
+  // label drawn at full opacity so it stays readable
+  let label = '';
+  const beh = person.behavior;
+  if (res.mode === 'photo') {
+    label = (beh ? beh.name_cn + ' ' + pct(beh.probability, 0) : '未分类') + ' · P' + (person.person_id == null ? '?' : person.person_id);
+  } else {
+    label = 'T' + person.track_id + ' ' + (beh ? beh.name_cn + ' ' + pct(beh.probability, 0) + ((beh.age_frames || 0) > 0 ? ' · 旧窗+' + beh.age_frames : '') : '待 T=8 窗口');
+  }
+  const font = Math.max(12, Math.round(cw / 68));
+  ctx.save();
+  ctx.font = '600 ' + font + 'px "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", sans-serif';
+  ctx.textBaseline = 'middle';
+  const tw = ctx.measureText(label).width;
+  const pad = Math.max(4, Math.round(font * 0.25));
+  const lx = Math.max(0, Math.min(x1, cw - tw - pad * 2));
+  const ly = Math.max(0, y1 - font * 1.55);
+  ctx.fillStyle = 'rgba(3, 10, 18, 0.84)';
+  ctx.fillRect(lx, ly, tw + pad * 2, font * 1.55);
+  ctx.fillStyle = color;
+  ctx.fillText(label, lx + pad, ly + font * 0.8);
+  ctx.restore();
+}
+
+function drawPhoto() {
+  const canvas = $('photoCanvas');
+  const img = state.photoImage;
+  const res = state.result;
+  if (!canvas || !img || !res || res.mode !== 'photo') return;
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+  const persons = (res.photo && res.photo.persons) || [];
+  const scale = canvas.width / Math.max(1, Number(res.input.width) || img.naturalWidth || canvas.width);
+  const order = persons.map((_, i) => i).filter((i) => i !== state.selectedPerson);
+  if (persons[state.selectedPerson]) order.push(state.selectedPerson); // selected drawn last / on top
+  for (const i of order) {
+    const p = persons[i];
+    drawPerson(ctx, p, res, scale, {color: i === state.selectedPerson ? '#5fe2c1' : '#9bb2c8', selected: i === state.selectedPerson});
+  }
+}
+
+/* ---------- video ---------------------------------------------------------------- */
+
+function videoMarkup(res) {
+  const n = res.video.frame_count || 0;
+  return [
+    '<div class="result-grid">',
+    '  <article class="panel viewer-panel">',
+    '    <div class="viewer-head"><div><p class="eyebrow">TEMPORAL SKELETON OVERLAY</p><h3>逐帧骨架与窗口判定</h3></div><span class="viewer-hint">播放或拖动帧；点击右侧窗口跳到末帧</span></div>',
+    '    <div class="viewer-stage video-stage"><div class="video-frame"><video id="videoPlayer" controls muted playsinline preload="metadata" aria-label="原始输入视频"></video><canvas id="videoCanvas" aria-label="视频帧上的检测框与关键点叠加"></canvas></div></div>',
+    '    <div class="transport-row">',
+    '      <button id="prevFrame" class="btn btn-icon" type="button" title="上一帧" aria-label="上一帧">◀</button>',
+    '      <button id="togglePlay" class="btn" type="button">▶ 播放</button>',
+    '      <button id="nextFrame" class="btn btn-icon" type="button" title="下一帧" aria-label="下一帧">▶</button>',
+    '      <input id="frameRange" class="frame-range" type="range" min="0" max="' + Math.max(0, n - 1) + '" step="1" value="0" aria-label="选择视频帧">',
+    '      <span id="frameLabel" class="frame-label">帧 0 / ' + Math.max(0, n - 1) + '</span>',
+    '    </div>',
+    '    <p class="viewer-note">点色：<span class="legend-dot dot-hi"></span>≥ 0.5 <span class="legend-dot dot-mid"></span>≥ 0.3 <span class="legend-dot dot-lo"></span>&lt; 0.3；无效点不画。行为标注来自最近一个与该轨迹同轨的 T=8 窗口；旧窗会标出 +N 帧。</p>',
+    '  </article>',
+    '  <aside class="panel detail-panel" id="detailPanel"></aside>',
+    '</div>'
+  ].join('\n');
+}
+
+function chooseInitialWindow(res) {
+  const windows = (res.video && res.video.window_predictions) || [];
+  if (!windows.length) return null;
+  const counts = {};
+  for (const w of windows) counts[w.track_id] = (counts[w.track_id] || 0) + 1;
+  let bestTrack = null, bestCount = -1;
+  for (const k of Object.keys(counts)) if (counts[k] > bestCount) { bestCount = counts[k]; bestTrack = Number(k); }
+  const c = windows.map((w, i) => ({w: w, i: i})).filter((o) => o.w.track_id === bestTrack);
+  c.sort((a, b) => (b.w.window_end_frame - a.w.window_end_frame) || (b.i - a.i));
+  return c.length ? c[0].i : null;
+}
+
+function windowButtonHtml(w, i, active) {
+  const lv = RISK_LABEL[w.risk_level] ? w.risk_level : 'low';
+  return '<button type="button" class="window-item' + (active ? ' is-active' : '') + '" data-window-index="' + i + '" aria-pressed="' + (active ? 'true' : 'false') + '">' +
+    '<span class="win-top"><b>' + esc(w.name_cn) + '</b><span class="win-pct">' + pct(w.probability, 0) + '</span></span>' +
+    '<span class="win-meta">T' + w.track_id + ' · 帧 ' + w.window_start_frame + '–' + w.window_end_frame + '</span>' +
+    '<span class="win-risk risk-text-' + lv + '">提示 ' + Number(w.risk_score).toFixed(1) + ' · ' + esc(RISK_LABEL[lv]) + '</span></button>';
+}
+
+function renderVideoDetail(res) {
+  const detail = $('detailPanel');
+  if (!detail) return;
+  const wins = (res.video.window_predictions || []);
+  const ordered = wins.map((w, i) => ({w: w, i: i}));
+  ordered.sort((a, b) => (b.w.window_end_frame - a.w.window_end_frame) || (b.i - a.i));
+  const list = ordered.length ? ordered.map((o) => windowButtonHtml(o.w, o.i, o.i === state.selectedWindowIndex)).join('') : '<p class="empty-note">还没有任何轨迹达到 T=8 连续窗口。请查看逐帧骨架；行为与危险分不生成。</p>';
+  detail.innerHTML = [
+    '<div class="detail-head"><div><p class="eyebrow">VIDEO DETAIL</p><h3>逐帧观察与窗口判定</h3></div><span class="model-chip">STGCN × 9</span></div>',
+    '<div id="currentFrameBox"></div>',
+    '<div id="selectedWindowBox"></div>',
+    '<div class="window-block"><div class="label-row"><h3>全部时序窗口 <span class="count-pill">' + wins.length + '</span></h3><span class="small">点击跳到末帧</span></div><div class="window-list" id="windowList">' + list + '</div></div>'
+  ].join('\n');
+}
+
+function frameBoxHtml(res, index) {
+  const fr = res.video.frames[index] || {persons: []};
+  const persons = fr.persons || [];
+  const rows = persons.map((p) => {
+    const beh = p.behavior;
+    const text = beh ? ('<b>' + esc(beh.name_cn) + '</b> <span>' + pct(beh.probability, 0) + '</span>' + ((beh.age_frames || 0) > 0 ? ' <small>旧窗 +' + beh.age_frames + '</small>' : '')) : '<span class="muted">等待 T=8 连续帧…</span>';
+    const mq = p.keypoint_quality && p.keypoint_quality.valid_mean_keypoint_confidence;
+    return '<div class="frame-person"><span class="track-tag" style="border-color:' + trackColor(p.track_id) + '">T' + p.track_id + '</span><span class="fp-text">' + text + '</span><span class="fp-conf">点均值 ' + pct(mq, 0) + '</span></div>';
+  }).join('');
+  return '<div class="frame-box"><div class="frame-box-head"><span class="frame-pill">帧 ' + index + '</span><span class="small">' + persons.length + ' 人' + (fr.timestamp_s == null ? '' : ' · t=' + Number(fr.timestamp_s).toFixed(2) + 's') + '</span></div>' + (persons.length ? rows : '<p class="empty-note">当前帧未检测到人体。</p>') + '</div>';
+}
+
+function updateWindowDetail(res) {
+  const box = $('selectedWindowBox');
+  if (!box) return;
+  const idx = state.selectedWindowIndex;
+  if (idx == null || !res.video.window_predictions || !res.video.window_predictions[idx]) {
+    box.innerHTML = '<div class="empty-note">从下方选择一个窗口，查看该 T=8 窗的 8 类概率与提示分。</div>';
+    return;
+  }
+  const w = res.video.window_predictions[idx];
+  const pseudoRisk = {score: w.risk_score, level: w.risk_level, level_cn: RISK_LABEL[w.risk_level] || w.risk_level};
+  box.innerHTML = '<div class="window-detail"><div class="window-detail-head"><span class="eyebrow">SELECTED WINDOW</span><b>轨迹 ' + w.track_id + ' · 帧 ' + w.window_start_frame + ' → ' + w.window_end_frame + '</b></div>' +
+    '<div class="detail-block"><div class="label-row"><h3>' + esc(w.name_cn) + ' · ' + pct(w.probability, 1) + '</h3><span class="small">STGCN 9 成员平均</span></div>' + probabilityRows(w.probabilities, res.class_names) + '</div>' +
+    riskBlock(pseudoRisk, '窗口提示危险分（演示）') + '</div>';
+}
+
+function syncWindowButtons() {
+  const nodes = document.querySelectorAll('#detailPanel [data-window-index]');
+  nodes.forEach((b) => {
+    const on = Number(b.dataset.windowIndex) === state.selectedWindowIndex;
+    b.classList.toggle('is-active', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+
+function selectWindow(index, seek) {
+  const res = state.result;
+  if (!res || res.mode !== 'video') return;
+  const w = res.video.window_predictions[index];
+  if (!w) return;
+  state.selectedWindowIndex = index;
+  state.selectedTrack = w.track_id;
+  if (state.video && !state.video.paused) state.video.pause();
+  updateWindowDetail(res);
+  syncWindowButtons();
+  setFrame(w.window_end_frame, seek !== false);
+}
+
+function setFrame(index, seek) {
+  const res = state.result;
+  if (!res || res.mode !== 'video') return;
+  const n = Math.max(1, res.video.frame_count || res.video.frames.length || 1);
+  index = Math.max(0, Math.min(n - 1, Math.round(Number(index) || 0)));
+  state.currentFrame = index;
+  const range = $('frameRange');
+  if (range) { range.max = String(Math.max(0, n - 1)); range.value = String(index); }
+  const label = $('frameLabel');
+  if (label) label.textContent = '帧 ' + index + ' / ' + Math.max(0, n - 1);
+  const box = $('currentFrameBox');
+  if (box) box.innerHTML = frameBoxHtml(res, index);
+  drawVideoFrame(index);
+  if (seek) {
+    const v = state.video;
+    const fps = state.videoFps || 8;
+    if (v && v.readyState >= 1) {
+      const t = (index + 0.25) / fps;
+      const maxT = v.duration && Number.isFinite(v.duration) ? Math.max(0, v.duration - 0.005) : t;
+      v.currentTime = Math.min(Math.max(0, t), maxT);
+    }
+  }
+}
+
+function drawVideoFrame(index) {
+  const canvas = $('videoCanvas');
+  const res = state.result;
+  if (!canvas || !res || res.mode !== 'video') return;
+  const frames = res.video.frames || [];
+  const fr = frames[index];
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  if (!fr) return;
+  const scale = canvas.width / Math.max(1, Number(res.input.width) || canvas.width);
+  const ps = fr.persons || [];
+  const order = ps.map((_, i) => i).filter((i) => ps[i].track_id !== state.selectedTrack);
+  const selectedIdx = ps.findIndex((p) => p.track_id === state.selectedTrack);
+  if (selectedIdx >= 0) order.push(selectedIdx);
+  for (const i of order) {
+    const p = ps[i];
+    const sel = p.track_id === state.selectedTrack;
+    drawPerson(ctx, p, res, scale, {color: trackColor(p.track_id), selected: sel});
+  }
+}
+
+function syncFromClock() {
+  const v = state.video;
+  if (!v) return;
+  const fps = state.videoFps || 8;
+  const n = Math.max(1, state.result.video.frame_count || state.result.video.frames.length || 1);
+  const idx = Math.max(0, Math.min(n - 1, Math.floor(v.currentTime * fps + 0.0001)));
+  if (idx !== state.currentFrame) setFrame(idx, false);
+}
+
+function rafLoop() {
+  const v = state.video;
+  if (!v) return;
+  syncFromClock();
+  if (!v.paused && !v.ended) state.rafId = requestAnimationFrame(rafLoop);
+  else state.rafId = null;
+}
+
+function updatePlayButton() {
+  const v = state.video, btn = $('togglePlay');
+  if (v && btn) btn.textContent = v.paused ? '▶ 播放' : '❚❚ 暂停';
+}
+
+function setupVideo(res, token) {
+  const v = $('videoPlayer');
+  const canvas = $('videoCanvas');
+  if (!v || !canvas) return;
+  state.video = v;
+  state.videoCanvas = canvas;
+  const fps = Number(res.video.fps || res.input.fps || 8);
+  state.videoFps = Number.isFinite(fps) && fps > 0 ? fps : 8;
+  state.currentFrame = 0;
+
+  renderVideoDetail(res);
+  const initial = chooseInitialWindow(res);
+  state.selectedWindowIndex = initial;
+  state.selectedTrack = initial == null ? null : res.video.window_predictions[initial].track_id;
+  if (initial != null) updateWindowDetail(res); else updateWindowDetail(res);
+  const startFrame = initial == null ? 0 : res.video.window_predictions[initial].window_end_frame;
+  canvas.width = Math.max(1, Number(res.input.width) || 1);
+  canvas.height = Math.max(1, Number(res.input.height) || 1);
+
+  v.addEventListener('loadedmetadata', () => {
+    if (token !== state.token) return;
+    if (v.videoWidth) canvas.width = v.videoWidth;
+    if (v.videoHeight) canvas.height = v.videoHeight;
+    setFrame(startFrame, true);
+  });
+  v.addEventListener('timeupdate', () => { if (token === state.token) syncFromClock(); });
+  v.addEventListener('seeked', () => { if (token === state.token) syncFromClock(); });
+  v.addEventListener('play', () => { updatePlayButton(); if (state.rafId) cancelAnimationFrame(state.rafId); state.rafId = requestAnimationFrame(rafLoop); });
+  v.addEventListener('pause', () => { updatePlayButton(); if (state.rafId) { cancelAnimationFrame(state.rafId); state.rafId = null; } });
+  v.addEventListener('ended', () => { updatePlayButton(); });
+  v.addEventListener('error', () => { if (token === state.token) setError('浏览器无法解码这个视频。请试用 H.264 MP4，或查看后端是否返回了结果。'); });
+
+  $('togglePlay').addEventListener('click', () => {
+    if (v.paused) v.play().catch((err) => setError('无法播放：' + err.message));
+    else v.pause();
+  });
+  $('prevFrame').addEventListener('click', () => { v.pause(); setFrame(state.currentFrame - 1, true); });
+  $('nextFrame').addEventListener('click', () => { v.pause(); setFrame(state.currentFrame + 1, true); });
+  $('frameRange').addEventListener('input', (ev) => { v.pause(); setFrame(Number(ev.target.value), true); });
+
+  v.src = state.objectUrl;
+  setFrame(startFrame, false);
+  updatePlayButton();
+  syncWindowButtons();
+}
+
+function onDetailClick(ev) {
+  const pBtn = ev.target.closest ? ev.target.closest('[data-photo-person]') : null;
+  if (pBtn && state.result && state.result.mode === 'photo') {
+    state.selectedPerson = Number(pBtn.dataset.photoPerson);
+    renderPhotoDetail(state.result);
+    drawPhoto();
+    return;
+  }
+  const wBtn = ev.target.closest ? ev.target.closest('[data-window-index]') : null;
+  if (wBtn && state.result && state.result.mode === 'video') {
+    selectWindow(Number(wBtn.dataset.windowIndex), true);
+  }
+}
+
+/* ---------- technical panels and raw JSON ---------------------------------------- */
+
+function renderTechnical(res) {
+  const entries = Object.entries(res.timings_ms || {}).sort((a, b) => Number(b[1]) - Number(a[1]));
+  const total = Number(res.timings_ms_total) || 0;
+  const timingRows = entries.length ? entries.map(([k, v]) => {
+    const width = total > 0 ? Math.max(0.8, Math.min(100, Number(v) / total * 100)) : 0.8;
+    return '<div class="timing-row"><span>' + esc(TIMING_LABEL[k] || k) + '</span><div class="timing-track"><i style="width:' + width.toFixed(1) + '%"></i></div><b>' + esc(fmtMs(v)) + '</b></div>';
+  }).join('') : '<p class="empty-note">没有耗时数据。</p>';
+  const perf = res.performance || {};
+  const perfRows = [];
+  perfRows.push(['端到端 wall', fmtMs(perf.wall_ms)]);
+  if (perf.frames != null) perfRows.push(['解码帧数', String(perf.frames)]);
+  if (perf.fps_end_to_end != null) perfRows.push(['端到端 FPS', Number(perf.fps_end_to_end).toFixed(2) + ' 帧/秒']);
+  if (perf.mean_ms_per_frame != null) perfRows.push(['平均每帧', fmtMs(perf.mean_ms_per_frame)]);
+  if (perf.gpu_peak_allocated_mib != null) perfRows.push(['GPU 峰值 allocated', Number(perf.gpu_peak_allocated_mib).toFixed(2) + ' MiB']);
+  if (perf.gpu_peak_reserved_mib != null) perfRows.push(['GPU 峰值 reserved', Number(perf.gpu_peak_reserved_mib).toFixed(2) + ' MiB']);
+  perfRows.push(['推理设备', res.device_name || res.device || '—']);
+  const perfHtml = perfRows.map((r) => '<div class="perf-row"><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></div>').join('');
+  const notes = (res.mode === 'video' ? (res.video && res.video.notes) || [] : (res.photo && res.photo.notes) || []);
+  if (res.mode === 'video' && res.input && res.input.fps_note) notes.push(res.input.fps_note);
+  const notesHtml = notes.map((s) => '<li>' + esc(s) + '</li>').join('');
+  const memo = perf.memory_note ? '<p class="tech-note">' + esc(perf.memory_note) + '</p>' : '';
+  return [
+    '<div class="telemetry-grid">',
+    '  <section class="panel tech-panel">',
+    '    <div class="label-row"><div><p class="eyebrow">LATENCY</p><h3>耗时分解</h3></div><span class="tech-total">' + esc(fmtMs(res.timings_ms_total)) + '</span></div>',
+    '    <div class="timing-list">' + timingRows + '</div>',
+    '    <p class="tech-note">按本次请求实测，包含必要的 CUDA 同步；其他 GPU 负载下会变化。端到端 FPS 是解码帧数 ÷ 墙钟秒数，不等于模型吞吐。</p>',
+    '  </section>',
+    '  <section class="panel tech-panel">',
+    '    <div class="label-row"><div><p class="eyebrow">RUNTIME</p><h3>运行信息</h3></div></div>',
+    '    <div class="perf-list">' + perfHtml + '</div>',
+    memo,
+    notesHtml ? '<details class="notes-details"><summary>输入与时序说明</summary><ul class="notes-list">' + notesHtml + '</ul></details>' : '',
+    '  </section>',
+    '</div>'
+  ].join('\n');
+}
+
+function rawMarkup() {
+  return '<details class="panel raw-panel"><summary><span><strong>API 原始 JSON</strong> <small>miner-demo-1.0</small></span><span class="small">点击展开</span></summary><pre id="rawJson"></pre></details>';
+}
+
+/* ---------- result assembly ------------------------------------------------------- */
+
+function showResult(res, token) {
+  state.result = res;
+  state.selectedPerson = 0;
+  state.selectedWindowIndex = null;
+  state.selectedTrack = null;
+  state.currentFrame = 0;
+  const isPhoto = res.mode === 'photo';
+  const markup = renderSummary(res) + (isPhoto ? photoMarkup(res) : videoMarkup(res)) + renderTechnical(res) + rawMarkup();
+  const area = $('resultArea');
+  area.innerHTML = markup;
+  const raw = $('rawJson'); if (raw) raw.textContent = JSON.stringify(res, null, 2);
+  area.hidden = false;
+  const detail = $('detailPanel'); if (detail) detail.addEventListener('click', onDetailClick);
+  if (isPhoto) {
+    renderPhotoDetail(res);
+    setupPhoto(res, token);
+  } else {
+    setupVideo(res, token);
+  }
+  try { area.scrollIntoView({behavior: 'smooth', block: 'start'}); } catch (err) {}
+}
+
+/* ---------- wiring ---------------------------------------------------------------- */
+
+function init() {
+  document.querySelectorAll('.mode-tab').forEach((btn) => btn.addEventListener('click', () => setMode(btn.dataset.mode)));
+  $('fileInput').addEventListener('change', (ev) => chooseFile(ev.target.files && ev.target.files[0]));
+  $('analyzeBtn').addEventListener('click', startAnalyze);
+  $('clearBtn').addEventListener('click', () => { if (state.busy) resetAll(); else { resetAll(); setMode(state.mode); } });
+  const dz = $('dropZone');
+  ['dragenter', 'dragover'].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.add('is-dragging'); }));
+  ['dragleave', 'drop'].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.remove('is-dragging'); }));
+  dz.addEventListener('drop', (e) => { chooseFile(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]); });
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && state.busy) resetAll(); });
+  state.mode = null; // force initial setMode to apply accept attribute and labels
+  setMode('photo');
+  refreshHealth();
+  loadModelCard();
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+
+</script>
+  <script data-inline-source="site.js">
+/* Miner Pose Lab site-layer interactions. Loaded after app.js; the uploader/result logic remains in app.js. */
+(function () {
+  'use strict';
+
+  const byId = (id) => document.getElementById(id);
+  const $$ = (selector, root) => Array.from((root || document).querySelectorAll(selector));
+  const reducedMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const scrollMode = () => reducedMotion() ? 'auto' : 'smooth';
+
+  /* ------------------------------------------------------------------
+     1. Long-scroll navigation: top menu + right-hand section rail
+     ------------------------------------------------------------------ */
+  const sectionIds = ['home', 'devlog', 'code', 'api-docs', 'download'];
+  const sectionLinks = $$('.top-link').filter((a) => {
+    const href = a.getAttribute('href') || '';
+    return sectionIds.includes(href.replace(/^#/, ''));
+  });
+  const railLinks = $$('.section-rail [data-section-rail]');
+
+  function currentSection() {
+    const threshold = Math.max(120, window.innerHeight * 0.36);
+    let active = sectionIds[0];
+    for (const id of sectionIds) {
+      const el = byId(id);
+      if (!el) continue;
+      if (el.getBoundingClientRect().top <= threshold) active = id;
+    }
+    // At the very bottom, the small download section can be below the 36% line.
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+      active = sectionIds[sectionIds.length - 1];
+    }
+    return active;
+  }
+
+  function setSectionActive(id) {
+    for (const a of sectionLinks) {
+      const on = (a.getAttribute('href') || '') === '#' + id;
+      a.classList.toggle('is-active', on);
+      if (on) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    }
+    for (const a of railLinks) {
+      const target = a.getAttribute('data-section-rail');
+      const on = target === id;
+      a.classList.toggle('is-active', on);
+      if (on) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    }
+  }
+
+  let sectionFrame = 0;
+  function scheduleSectionSync() {
+    if (sectionFrame) return;
+    sectionFrame = window.requestAnimationFrame(() => {
+      sectionFrame = 0;
+      setSectionActive(currentSection());
+    });
+  }
+  window.addEventListener('scroll', scheduleSectionSync, {passive: true});
+  window.addEventListener('resize', scheduleSectionSync, {passive: true});
+  // The GitHub menu item is now an external repository link (not part of sectionLinks).
+  // The footer GitHub link still jumps to the repository card via #github.
+
+  /* ------------------------------------------------------------------
+     2. Dev log: clickable chapter rail + a self-contained scroll view
+     ------------------------------------------------------------------ */
+  const devScroller = byId('devlogScroller');
+  const chapters = $$('.devlog-chapter', devScroller || document);
+  const devNodes = $$('.devlog-node');
+  const devProgress = byId('devlogProgress');
+  const devPrev = byId('devlogPrev');
+  const devNext = byId('devlogNext');
+  let devIndex = 0;
+  let devFrame = 0;
+
+  function setDevIndex(index) {
+    if (!chapters.length) return;
+    const safe = Math.max(0, Math.min(chapters.length - 1, Number(index) || 0));
+    devIndex = safe;
+    devNodes.forEach((node) => {
+      const on = Number(node.dataset.chapter) === safe;
+      node.classList.toggle('is-active', on);
+      if (on) node.setAttribute('aria-current', 'step');
+      else node.removeAttribute('aria-current');
+    });
+    if (devProgress) devProgress.textContent = String(safe + 1).padStart(2, '0') + ' / ' + String(chapters.length).padStart(2, '0');
+    if (devPrev) devPrev.disabled = safe === 0;
+    if (devNext) devNext.disabled = safe === chapters.length - 1;
+  }
+
+  function readDevIndex() {
+    if (!devScroller || !chapters.length) return 0;
+    if (devScroller.scrollTop + devScroller.clientHeight >= devScroller.scrollHeight - 2) return chapters.length - 1;
+    const threshold = devScroller.scrollTop + Math.max(90, devScroller.clientHeight * 0.32);
+    let idx = 0;
+    for (let i = 0; i < chapters.length; i += 1) {
+      if (chapters[i].offsetTop <= threshold) idx = i;
+    }
+    return idx;
+  }
+
+  function scheduleDevSync() {
+    if (devFrame) return;
+    devFrame = window.requestAnimationFrame(() => {
+      devFrame = 0;
+      setDevIndex(readDevIndex());
+    });
+  }
+
+  function scrollToChapter(index) {
+    if (!devScroller || !chapters.length) return;
+    const safe = Math.max(0, Math.min(chapters.length - 1, Number(index) || 0));
+    const ch = chapters[safe];
+    const top = ch.getBoundingClientRect().top - devScroller.getBoundingClientRect().top + devScroller.scrollTop;
+    devScroller.scrollTo({top: Math.max(0, top), behavior: scrollMode()});
+    setDevIndex(safe);
+  }
+
+  if (devScroller && chapters.length) {
+    devScroller.addEventListener('scroll', scheduleDevSync, {passive: true});
+    devScroller.addEventListener('keydown', (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      let target = null;
+      if (event.key === 'ArrowDown' || event.key === 'PageDown') target = devIndex + 1;
+      else if (event.key === 'ArrowUp' || event.key === 'PageUp') target = devIndex - 1;
+      else if (event.key === 'Home') target = 0;
+      else if (event.key === 'End') target = chapters.length - 1;
+      if (target === null) return;
+      event.preventDefault();
+      scrollToChapter(target);
+    });
+  }
+  for (const node of devNodes) {
+    node.addEventListener('click', () => scrollToChapter(Number(node.dataset.chapter)));
+  }
+  if (devPrev) devPrev.addEventListener('click', () => scrollToChapter(devIndex - 1));
+  if (devNext) devNext.addEventListener('click', () => scrollToChapter(devIndex + 1));
+  window.addEventListener('resize', () => { if (devScroller && chapters.length) scheduleDevSync(); }, {passive: true});
+
+  /* ------------------------------------------------------------------
+     3. API docs: tabbed examples and field tables
+     ------------------------------------------------------------------ */
+  const docTabs = $$('.doc-tab');
+  const docPanes = $$('.doc-pane');
+
+  function activateDoc(key, options) {
+    const focus = options && options.focus;
+    let selectedTab = null;
+    for (const tab of docTabs) {
+      const on = tab.dataset.doc === key;
+      tab.classList.toggle('is-active', on);
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.tabIndex = on ? 0 : -1;
+      if (on) selectedTab = tab;
+    }
+    for (const pane of docPanes) {
+      const on = pane.dataset.docPane === key;
+      pane.hidden = !on;
+      pane.setAttribute('aria-hidden', on ? 'false' : 'true');
+    }
+    if (focus && selectedTab) selectedTab.focus();
+  }
+
+  for (const tab of docTabs) {
+    tab.tabIndex = tab.getAttribute('aria-selected') === 'true' ? 0 : -1;
+    tab.addEventListener('click', () => activateDoc(tab.dataset.doc));
+    tab.addEventListener('keydown', (event) => {
+      const index = docTabs.indexOf(tab);
+      let next = null;
+      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (index + 1) % docTabs.length;
+      else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (index - 1 + docTabs.length) % docTabs.length;
+      else if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = docTabs.length - 1;
+      if (next === null) return;
+      event.preventDefault();
+      activateDoc(docTabs[next].dataset.doc, {focus: true});
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     4. Copy buttons for API snippets
+     ------------------------------------------------------------------ */
+  async function writeClipboard(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      try { await navigator.clipboard.writeText(text); return true; } catch (err) { /* fall through */ }
+    }
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  for (const button of $$('.copy-btn[data-copy]')) {
+    button.addEventListener('click', async () => {
+      const block = byId(button.dataset.copy);
+      if (!block) return;
+      const original = button.textContent;
+      try {
+        const ok = await writeClipboard(block.textContent || '');
+        button.textContent = ok ? '已复制 ✓' : '复制失败';
+        button.classList.toggle('is-copied', !!ok);
+      } catch (err) {
+        button.textContent = '复制失败';
+      }
+      window.setTimeout(() => { button.textContent = original; button.classList.remove('is-copied'); }, 1700);
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     5. Use the origin that actually served the page in API examples
+     ------------------------------------------------------------------ */
+  if (location.protocol === 'http:' || location.protocol === 'https:') {
+    for (const node of $$('[data-api-base]')) node.textContent = location.origin;
+  }
+
+  /* ------------------------------------------------------------------
+     6. The offline archive is optional until build; fill the real size when available
+     ------------------------------------------------------------------ */
+  function prettyBytes(bytes) {
+    if (!Number.isFinite(bytes) || bytes <= 0) return null;
+    if (bytes >= 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(1) + ' MiB';
+    if (bytes >= 1024) return Math.round(bytes / 1024) + ' KiB';
+    return bytes + ' B';
+  }
+  async function refreshDownloadSize() {
+    const link = byId('downloadLink');
+    const size = byId('downloadSize');
+    if (!link || !size) return;
+    try {
+      const response = await fetch(link.href, {method: 'HEAD', cache: 'no-store'});
+      if (!response.ok) return;
+      const n = Number(response.headers.get('content-length'));
+      const pretty = prettyBytes(n);
+      if (pretty) size.textContent = pretty;
+    } catch (err) { /* the static “待构建” label stays visible */ }
+  }
+  refreshDownloadSize();
+
+  /* ------------------------------------------------------------------
+     Initial state
+     ------------------------------------------------------------------ */
+  setSectionActive(currentSection());
+  setDevIndex(0);
+})();
+
+</script>
+  <script data-inline-source="static-preview-installer.js">
+/* Static-preview UI: same page, but the data-input controls never reach the model path. */
+(function () {
+  "use strict";
+  var NOTICE = "静态展示版：仅展示页面，不支持文件选择、拖拽或模型推理。";
+  function byId(id) { return document.getElementById(id); }
+  function restoreCopy() {
+    var title = byId("dropTitle");
+    var hint = byId("fileHint");
+    var chosen = byId("fileChosen");
+    if (title) title.textContent = "静态展示版 · 不支持数据输入";
+    if (hint) hint.textContent = "可浏览页面内容；文件选择、拖拽与推理已禁用";
+    if (chosen) chosen.textContent = "无需连接服务，无需 GPU";
+    var dz = byId("dropZone");
+    if (dz) { dz.setAttribute("aria-disabled", "true"); dz.style.cursor = "not-allowed"; dz.classList.remove("is-dragging"); }
+    var file = byId("fileInput");
+    if (file) file.disabled = true;
+    var analyze = byId("analyzeBtn");
+    if (analyze) analyze.disabled = true;
+    var privacy = document.querySelector(".upload-panel .privacy");
+    if (privacy) privacy.textContent = "● 静态展示版不读取文件、不发送数据，也不进行模型推理。";
+  }
+  function showNotice() {
+    var box = byId("errorBox");
+    if (!box) return;
+    box.hidden = false;
+    box.textContent = NOTICE;
+    box.classList.add("static-preview-notice");
+    // The notice sits below the buttons, just below the fold at 1440px. Bring it
+    // minimally into view once, so a click cannot appear to do nothing.
+    var rect = box.getBoundingClientRect();
+    if (rect.bottom > window.innerHeight || rect.top < 0) {
+      box.scrollIntoView({block: "nearest", behavior: "smooth"});
+    }
+  }
+  function block(ev) {
+    ev.preventDefault();
+    ev.stopImmediatePropagation();
+  }
+  function install() {
+    restoreCopy();
+    var chip = byId("healthChip");
+    if (chip) {
+      chip.classList.remove("chip-idle");
+      chip.classList.add("chip-ok");
+      chip.textContent = "静态展示版 · 不进行推理";
+    }
+    document.querySelectorAll(".mode-tab").forEach(function (btn) {
+      btn.addEventListener("click", function () { setTimeout(restoreCopy, 0); });
+    });
+    var clear = byId("clearBtn");
+    if (clear) clear.addEventListener("click", function () { setTimeout(restoreCopy, 0); });
+    var dz = byId("dropZone");
+    if (dz) {
+      ["dragenter", "dragover", "dragleave", "drop"].forEach(function (name) {
+        dz.addEventListener(name, function (ev) { block(ev); showNotice(); restoreCopy(); }, true);
+      });
+      dz.addEventListener("click", function (ev) { block(ev); showNotice(); }, true);
+    }
+    var file = byId("fileInput");
+    if (file) {
+      file.addEventListener("click", function (ev) { block(ev); showNotice(); }, true);
+      file.addEventListener("change", function (ev) { block(ev); showNotice(); restoreCopy(); }, true);
+    }
+    window.addEventListener("dragover", function (ev) { ev.preventDefault(); }, true);
+    window.addEventListener("drop", function (ev) { ev.preventDefault(); }, true);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(install, 0); });
+  else setTimeout(install, 0);
+})();
+</script>
+</body>
+</html>

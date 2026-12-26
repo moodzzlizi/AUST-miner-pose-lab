@@ -130,19 +130,19 @@
             <p class="section-index"><span>02</span> / DEVELOPMENT LOG</p>
             <h2 id="devlogHeading">开发日志：从一张骨架图，<br>到一套能运行的软件。</h2>
           </div>
-          <p class="section-lead">六个章节，按“搭建 → 数据 → 训练 → 调优 → 复盘”的路径记录课程设计。右侧是一块可独立滚动的阅读窗口；点击左侧节点，或直接在框内滚动切换章节。</p>
+          <p class="section-lead">六个章节，按“整体开发思路 → 数据处理 → 模型训练 → 模型调优 → 系统框架搭建 → 难点和取舍”展开。右侧是一块可独立滚动的阅读窗口；点击左侧节点，或直接在框内滚动切换章节。</p>
         </header>
 
         <div class="devlog-shell">
           <aside class="devlog-rail" aria-label="开发日志章节导航">
             <div class="rail-head"><span>CHAPTERS</span><b id="devlogProgress">01 / 06</b></div>
             <ol class="devlog-nodes">
-              <li><button class="devlog-node is-active" type="button" data-chapter="0" aria-current="step"><span class="node-num">01</span><span class="node-copy"><b>框架初步搭建</b><small>团队 · 数据 · 分工</small></span></button></li>
-              <li><button class="devlog-node" type="button" data-chapter="1"><span class="node-num">02</span><span class="node-copy"><b>系统细节与框架图</b><small>张子怡</small></span></button></li>
-              <li><button class="devlog-node" type="button" data-chapter="2"><span class="node-num">03</span><span class="node-copy"><b>数据处理与模型开发</b><small>胡柳青</small></span></button></li>
-              <li><button class="devlog-node" type="button" data-chapter="3"><span class="node-num">04</span><span class="node-copy"><b>MLP / STGCN 调试</b><small>徐从东</small></span></button></li>
-              <li><button class="devlog-node" type="button" data-chapter="4"><span class="node-num">05</span><span class="node-copy"><b>指标提升</b><small>章舒彤</small></span></button></li>
-              <li><button class="devlog-node" type="button" data-chapter="5"><span class="node-num">06</span><span class="node-copy"><b>技术难点与取舍</b><small>团队复盘</small></span></button></li>
+              <li><button class="devlog-node is-active" type="button" data-chapter="0" aria-current="step"><span class="node-num">01</span><span class="node-copy"><b>整体开发思路</b><small>两组并行 · 数据与软件</small></span></button></li>
+              <li><button class="devlog-node" type="button" data-chapter="1"><span class="node-num">02</span><span class="node-copy"><b>数据处理</b><small>清洗 · 伪标注 · 置信度</small></span></button></li>
+              <li><button class="devlog-node" type="button" data-chapter="2"><span class="node-num">03</span><span class="node-copy"><b>模型训练</b><small>统一输入 · MLP 与 STGCN</small></span></button></li>
+              <li><button class="devlog-node" type="button" data-chapter="3"><span class="node-num">04</span><span class="node-copy"><b>模型调优</b><small>过拟合 · 稀有类 · 正负增益</small></span></button></li>
+              <li><button class="devlog-node" type="button" data-chapter="4"><span class="node-num">05</span><span class="node-copy"><b>系统框架搭建</b><small>API · 权重组装 · 双链路</small></span></button></li>
+              <li><button class="devlog-node" type="button" data-chapter="5"><span class="node-num">06</span><span class="node-copy"><b>难点和取舍</b><small>边界 · 限制 · 下一步</small></span></button></li>
             </ol>
             <div class="devlog-controls">
               <button id="devlogPrev" class="devlog-step" type="button" disabled>↑ 上一章</button>
@@ -154,26 +154,126 @@
           <div id="devlogScroller" class="devlog-scroller" tabindex="0" aria-label="开发日志章节，可在框内上下滚动">
             <article class="devlog-chapter" data-chapter="0" aria-labelledby="devlogTitle0">
               <div class="chapter-head">
-                <div><p class="chapter-kicker">CHAPTER 01 · 共同起点</p><h3 id="devlogTitle0">先把问题拆成能协作的四段</h3></div>
-                <span class="owner-chip">团队协作</span>
+                <div><p class="chapter-kicker">CHAPTER 01 · 整体开发思路</p><h3 id="devlogTitle0">两组并行起步，汇合到一条两级 pipeline</h3></div>
+                <span class="owner-chip">01 / IDEA</span>
               </div>
-              <p class="chapter-lead">四名成员共同商议课题主题和推进步骤，从“姿态估计 → 行为分类”的两级 pipeline 出发，把数据、模型、系统与迭代拆成能分别验收的工作。</p>
+              <p class="chapter-lead">课题要求先估计人体骨骼关键点，再依据骨架判断井下行为，最后做成可调用的系统。我们没有一开始就把所有模型钉死：一组调查数据并讨论模型，另一组确定软件的接口形态与开发流程；两条线最后在统一数据格式和 API 上汇合。</p>
+
               <div class="phase-grid">
-                <div class="phase-card"><span>01 · DATA</span><h4>数据与分工</h4><p>下载并核对 CrowdPose 与 DsLMF：14 点骨架、8 类行为、文件名序列关系、标注质量与划分。</p></div>
-                <div class="phase-card"><span>02 · MODEL</span><h4>模型训练与调试</h4><p>先训练 RTMPose-M，再对 DsLMF 做骨架伪标注；并行实现单帧 MLP 与时序 STGCN。</p></div>
-                <div class="phase-card"><span>03 · BUILD</span><h4>软件搭建与封装</h4><p>统一输入、输出与模型接口，封装 FastAPI / CLI，并把网页的骨架、概率与结果图片接起来。</p></div>
-                <div class="phase-card"><span>04 · IMPROVE</span><h4>系统改进提升</h4><p>误差审计 → clip 分组三折 CV → 过采样与增强 → 同折复验，更新模型卡并记录剩余风险。</p></div>
+                <div class="phase-card"><span>01 · 数据调研</span><h4>先定 CrowdPose 与 DsLMF</h4><p>一组按论文和官方链接调研、下载数据，经比较后敲定两个来源：CrowdPose 的 14 点人体姿态标注用于上游关键点，DsLMF miner_behavior 子集用于井下行为分类；两者分别承担“骨架监督”和“场景行为标签”。</p></div>
+                <div class="phase-card"><span>02 · 模型初选</span><h4>RTMPose-M + 改进 MLP</h4><p>初定“先取点、再分类”：RTMPose-M 输出 14 个关键点与逐点置信度，改进的单帧 MLP 把 56 维骨架特征分成 8 类行为。优点是轻、链路清楚；局限是只读一帧，无法表达视频动作。</p></div>
+                <div class="phase-card"><span>03 · 软件框架</span><h4>先封装 API，再接页面</h4><p>另一组比较后选择“API 为边界”：FastAPI 统一接收文件、返回 JSON，网页、CLI 和外部脚本都走同一条 pipeline。前端用 HTML / CSS / JS + Canvas 展示骨架、类别概率和提示危险分，模型内部不写进页面。</p></div>
+                <div class="phase-card"><span>04 · 共同目标</span><h4>图片与视频两条闭环</h4><p>图片：检测框 → RTMPose 关键点 → 分类模型 → 行为与提示危险分。视频：逐帧姿态 → 跟踪 → 连续窗 → STGCN。系统同时展示关键点置信度、行为概率和风险，但明确它们是三个不同的量。</p></div>
               </div>
-              <div class="team-line"><span>开发成员</span><b>张子怡 · 胡柳青 · 徐从东 · 章舒彤</b><i>数据 → 模型 → 软件 → 指标，一条可复查的链路。</i></div>
-              <blockquote class="chapter-quote">“先做能跑通的最小垂直切片，后续每一项都当作可单独复验的附加任务。”</blockquote>
+
+              <div class="model-why-grid">
+                <div class="model-why"><header><span>01</span><h4>RTMPose-M</h4></header><p><b>优点</b>：有 MMPose 的 CrowdPose 14 点配置，top-down 先框人再取点；SimCC 同时给出坐标和逐点置信度，作为统一的关键点入口。</p><p><b>局限</b>：依赖检测框；CrowdPose 与井下有域差，伪标注误差还会沿两级链路传下去。</p><em>姿态上游 · 14 点 · 逐点置信度</em></div>
+                <div class="model-why"><header><span>02</span><h4>改进 MLP（M0）</h4></header><p><b>优点</b>：16,456 参数，单帧 56 维输入就能分类、推理成本低；照片没有时间轴，也能独立处理。</p><p><b>局限</b>：展平 14 点丢掉图结构，也没有时序信息；对遮挡、视角和类别不平衡敏感。</p><em>单帧行为 · 56 → 128 → 64 → 8 · 3 seeds</em></div>
+                <div class="model-why"><header><span>03</span><h4>STGCN（后来补上）</h4></header><p><b>优点</b>：用 14 点解剖连接作为图结构，再做时间卷积；适合视频帧序列，训练成本相对可控，能补上 MLP 的静态短板。</p><p><b>局限</b>：必须先有稳定 track 与连续窗口；窗口短、标签不一致或伪骨架质量差时很难学到稳定特征。</p><em>视频行为 · T=8 · 4 通道 · 2,631,328 参数/成员</em></div>
+              </div>
+
+              <p class="chapter-note"><b>“置信度 + 多维打分”的口径：</b>页面会展示关键点置信度、行为 softmax 概率和提示危险分。当前实现里，危险分 = 100 × Σ（行为概率 × 预设类别权重），是一个可解释的演示启发式；关键点置信度用于质量展示和输入可靠性，不冒充“危险概率”，也不是安全裁定。</p>
+              <blockquote class="chapter-quote">先跑通“骨架 → 行为 → 接口”的最小垂直切片，再用实验决定哪些模块值得加强。</blockquote>
             </article>
 
             <article class="devlog-chapter" data-chapter="1" aria-labelledby="devlogTitle1">
               <div class="chapter-head">
-                <div><p class="chapter-kicker">CHAPTER 02 · 系统细节</p><h3 id="devlogTitle1">一张图看懂：前端、后端与数据流</h3></div>
-                <span class="owner-chip">开发人员 · 张子怡</span>
+                <div><p class="chapter-kicker">CHAPTER 02 · 数据处理</p><h3 id="devlogTitle1">从公开数据下载，到带置信度的伪标注</h3></div>
+                <span class="owner-chip">02 / DATA</span>
               </div>
-              <p class="chapter-lead">对课题的理解：把像素变成人体、把人体变成 14 点骨架、把骨架交给行为分类器，最后回到页面上做可视化。前端负责交互与展示，后端负责推理与落盘，两者只通过 JSON 约定通信。</p>
+              <p class="chapter-lead">数据下载直接走论文与官方项目给出的链接。CrowdPose 有 14 点人工关键点，可以直接部署环境、训练或微调 RTMPose-M；DsLMF miner_behavior 只有行为框、没有可供判定的骨架点，因此需要程序先清掉坏标注，再用 RTMPose 生成伪标注。训练日志见下方 <a class="journey-link" href="#code">核心代码展示 →</a>。</p>
+
+              <div class="model-why-grid">
+                <div class="model-why"><header><span>01</span><h4>方法：先把“可用性”定义清楚</h4></header><p><b>数据入口：</b>使用 <a class="journey-link" href="https://github.com/Jeff-sjtu/CrowdPose" target="_blank" rel="noopener noreferrer">CrowdPose 官方仓库</a>、<a class="journey-link" href="https://doi.org/10.6084/m9.figshare.22654945.v1" target="_blank" rel="noopener noreferrer">DsLMF Figshare</a> 及论文给出的入口；在独立 Python 3.12 + PyTorch CUDA 环境里部署 MMPose，训练日志和配置随仓库保存。</p><p><b>有效点：</b>valid_mask = 坐标有限 ∧ 点在画面内 ∧ 0 ≤ conf ≤ 1。无效点的四通道一律置 0，不补点、不插值；低置信度但合法的点保留。</p></div>
+                <div class="model-why"><header><span>02</span><h4>流程：微调、清标注、再伪标注</h4></header><p><b>① 训练上游：</b>在 CrowdPose 上训练 / 微调 RTMPose-M，权重冻结后只做推理。</p><p><b>② 清原始标注：</b>以 DsLMF 的 YOLO 行为框为候选框，逐实例输出 14 个 (x, y, confidence)；从 24,709 图中剔除 4 个无有效框和 1 个标签异常文件。</p><p><b>③ 写门控变量：</b>把逐点 confidence 与 valid_mask 一起写入 JSON，作为下游四通道输入的一部分。</p></div>
+                <div class="model-why"><header><span>03</span><h4>结果：24,704 张可用伪骨架</h4></header><p>清洗后保留 <b>153 个 clip、24,704 张图、28,284 个有效行为实例</b>，每个实例 14 × (x, y, confidence)。</p><p>全部点置信度均值约 0.415，≥0.3 的点约 65%，≥0.5 的点约 35%。这说明很多骨架点只能“带不确定性使用”，不能当成人工真值。</p><em>伪标注 = 模型推断 · 没有人工关键点 GT</em></div>
+              </div>
+
+              <div class="pseudo-box">
+                <div class="pseudo-head"><span>RTMPose → DsLMF 伪标注：置信度怎样进入下游</span><b>置信度 ≠ 正确率</b></div>
+                <ol class="pseudo-steps">
+                  <li><span>1</span><p><b>双通道表达</b>：每个关节同时有 confidence 和 valid_mask；置信度不是“过滤后扔掉”，而是模型必须看到的可靠性信号。</p></li>
+                  <li><span>2</span><p><b>统一四通道</b>：下游使用 x_std、y_std、confidence、valid_mask；单帧 MLP 是 14×4=56 维，时序 STGCN 是 (N, 4, T=8, 14, 1)。</p></li>
+                  <li><span>3</span><p><b>门控动机</b>：质量低的节点在消息传递或池化里少传一些信息；是否奏效必须做消融。第 04 章的负结果说明，门控不是自动有效的。</p></li>
+                  <li><span>4</span><p><b>评测边界</b>：没有人工关键点 GT，不能报 PCK / OKS，也不能把 RTMPose 的 model score 叫做标注正确率。</p></li>
+                </ol>
+              </div>
+              <p class="chapter-note"><b>为什么要清掉旧 split：</b>旧 train / val 的 139 / 153 个 clip 被混用，同一段视频的相邻帧同时进训练与验证，数字会虚高。后续改为按 clip 分组三折：MLP 使用 153 个 clip，STGCN 使用其中 97 个能组成连续窗的 clip；旧 test 冻结，不再用于选参。</p>
+            </article>
+
+            <article class="devlog-chapter" data-chapter="2" aria-labelledby="devlogTitle2">
+              <div class="chapter-head">
+                <div><p class="chapter-kicker">CHAPTER 03 · 模型训练</p><h3 id="devlogTitle2">先让 MLP 读懂一帧，再让 STGCN 读懂一段时间</h3></div>
+                <span class="owner-chip">03 / TRAIN</span>
+              </div>
+              <p class="chapter-lead">伪标注已经带骨架和置信度，下一步是整理统一输入，让它能直接接住上游的输出。团队先训练单帧 MLP，得到第一组 Acc / Macro-F1；但 MLP 是静态模型，系统没法利用视频的时序信息，而 DsLMF 本身就是矿井监控视频切出的帧。所以我们又多做了 STGCN：既能把连续帧变成新的时序样本，也适合视频行为评估。</p>
+
+              <div class="pipeline-list">
+                <div class="pipe-item"><span>1</span><div><h4>统一输入：先解决“怎么喂给模型”</h4><p>坐标转为相对目标框的 <code>x_std, y_std</code>，加上逐点 <code>confidence</code>、<code>valid_mask</code> 共 4 通道；标准化统计量只在每一折的训练集上拟合。MLP 输入一帧 14×4 = 56 维；STGCN 输入 <code>(N, 4, T=8, 14, 1)</code>，窗口要求同一 track、帧号严格相邻、窗内行为标签相同。严格窗 1,936 个 / 97 clips，后续 D97 密集取窗 7,195 个 / 同 97 clips。</p></div></div>
+                <div class="pipe-item"><span>2</span><div><h4>MLP M0：先把单帧行为分类跑通</h4><p>56 → 128 → 64 → 8，带 BatchNorm、ReLU 与 Dropout(.3,.2)，每个成员 16,456 参数。初训 3 seeds 用 eval mode 重算：<b>训练集 Acc 70.24 / Macro-F1 61.27</b>，验证集 <b>61.67 / 38.83</b>。训练 Acc 已经进入 70–80% 左右，但两者差很大：这不是泛化成绩，恰好暴露出过拟合。</p></div></div>
+                <div class="pipe-item"><span>3</span><div><h4>STGCN：补上视频的时序能力</h4><p>选择 STGCN 的两个理由：① DsLMF 原图本来来自视频帧，同一人连续帧可以构成新时序样本；② 骨架天然是图，STGCN 的邻接图 + 时间卷积训练成本可控、适合视频行为。我们复现官方 ST-GCN 的 B0 结构并适配接口：CrowdPose 14 点图、4 输入通道、8 类，2,631,328 参数/成员。</p></div></div>
+                <div class="pipe-item"><span>4</span><div><h4>跟踪与切窗：不给 STGCN 拼“假的人”</h4><p>跨帧先做 IoU ≥ .30、代价 <code>1−IoU + .10×姿态距离</code> 的匈牙利匹配；有抢配或余量 &lt; .05 就断链，掉帧不接回，也不跨 clip。共得到约 1,908 条推导 track。track 是程序匹配不是人工身份真值，因此不能报 MOTA / IDF1。这样切出的窗口才进入训练与 OOF 评估。</p></div></div>
+              </div>
+
+              <div class="course-check">
+                <h4>这一阶段留下的基线 · 以及为什么要进下一章</h4>
+                <div class="req-chips"><span>MLP M0：16,456 参数</span><span>STGCN B0：2,631,328 参数</span><span>8 类 softmax</span><span>Macro-F1 为主指标</span><span>按 clip 分组三折</span></div>
+                <p><b>读法：</b>两类模型的样本单位不同——MLP 一个实例、STGCN 一个 T=8 窗口，不能拿两行 OOF 直接排名。训练时我们看 Accuracy 和每类 F1，但稀有类很少，所以调优统一看 Macro-F1、pooled OOF 与 mean-fold 两套口径。</p>
+                <p class="req-gap"><b>尚待解决：</b>训练集和 OOF 差距大、operation / tumble / climb_over 常被错分。接下来先固定比较口径，再分别尝试正则化、置信度门控与稀有类过采样。</p>
+              </div>
+            </article>
+
+            <article class="devlog-chapter" data-chapter="3" aria-labelledby="devlogTitle3">
+              <div class="chapter-head">
+                <div><p class="chapter-kicker">CHAPTER 04 · 模型调优</p><h3 id="devlogTitle3">模型调优：先修口径，再分清正增益与负增益</h3></div>
+                <span class="owner-chip">04 / TUNING</span>
+              </div>
+              <p class="chapter-lead">从 CrowdPose 换到 DsLMF 后，两个模型都出现明显过拟合和分类精度不高；DsLMF 的类别分布又不均，operation、tumble 等稀有姿态更难学。我们围绕“抑制过拟合”和“提升稀有类”提出多条候选办法，但先用同一套 clip 分组三折 OOF 和同折基线比较：改善才算正增益，没稳定改善就如实放进负结果。</p>
+
+              <div class="diag-grid">
+                <div><span>STGCN 过拟合</span><b>84.64 / 72.78</b><small>训练折 Acc / Macro-F1（AUG 9 个折最佳）</small><em>OOF 61.36 / 37.98 → F1 差 34.80pp</em></div>
+                <div><span>MLP 初训（旧 split）</span><b>70.24 / 61.27</b><small>train Acc / Macro-F1（eval mode）</small><em>val 61.67 / 38.83 → F1 差 22.44pp</em></div>
+                <div><span>长尾数据</span><b>9 · 6 · 26</b><small>operation / tumble / climb_over 的 clip 数</small><em>少数类少且跨折不稳</em></div>
+              </div>
+
+              <p class="chapter-note"><b>先把尺子固定：</b>按 clip 分组三折、同一折的验证 clip 与训练互斥；每折只用训练折重新拟合 z-score；旧 train / val 混过 139 / 153 个 clip，旧 test 也冻结，不再参与选参。三折训练 / 验证是<b>评估口径与防泄漏设置</b>，不是单独能“提分”的方法。过拟合的候选则包括：权重衰减、Dropout、<b>标签平滑（label smoothing，对应讨论中的“最大似然平滑”）</b>和置信度归一化门控 C1N / C2N；稀有类的候选是按类加权的过采样，w<sub>c</sub> ∝ n<sub>c</sub><sup>−α</sup>，<b>只重采样训练集</b>，验证分布不动。</p>
+
+              <h4 class="subhead">正增益 · 同折基线对比</h4>
+              <div class="table-scroll" tabindex="0" aria-label="正增益候选与同折基线指标表">
+                <table class="metric-table metric-compare">
+                  <thead><tr><th>正增益候选（3 seeds 均值）</th><th>Accuracy<br><small>基线 → 候选</small></th><th>Macro-F1<br><small>pooled OOF，基线 → 候选</small></th><th>判定 / 代价</th></tr></thead>
+                  <tbody>
+                    <tr><th>MLP M0 · α=.35 过采样</th><td><span class="metric-pair">58.66 → <strong>57.69</strong></span><small class="negative">−0.96pp</small></td><td><span class="metric-pair">39.24 → <strong>42.90</strong></span><small>+3.67pp</small></td><td class="verdict"><b>唯一通过预注册门限</b><small>mean-fold F1 +2.70pp；Acc 略降</small></td></tr>
+                    <tr><th>STGCN B0 · 训练增强 AUG<br><small>1,936 严格窗</small></th><td><span class="metric-pair">58.49 → <strong>61.36</strong></span><small>+2.88pp</small></td><td><span class="metric-pair">36.44 → <strong>37.98</strong></span><small>+1.54pp</small></td><td class="verdict"><b>v3 唯一保留候选</b><small>后被 D97 + AUG 取代</small></td></tr>
+                    <tr><th>STGCN B0 · D97 + AUG<br><small>7,195 窗 / 97 clips</small></th><td><span class="metric-pair">60.86 → <strong>65.39</strong></span><small>+4.53pp</small></td><td><span class="metric-pair">34.88 → <strong>39.57</strong></span><small>+4.68pp</small></td><td class="verdict"><b>用户按综合优先选用</b><small>mean-fold +4.76pp；原 G5 未过</small></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="metric-foot">单位：%。三行不能横向排名：MLP 的单位是帧实例，STGCN 是窗口；STGCN 的 D97 是同一批 97 clip 的全部合法起点，3.72× 窗口重叠，不是新增独立数据。D97 的同折基线是旧 C0 checkpoint 在 D97 上诊断性重标准化推理，非 D97 重训；MLP seed44 的 Acc 降幅 1.0642pp 略超单 seed 门，但 3seed 均值通过，需披露。所有数字是 OOF，不是 demo 9 成员集成成绩。</p>
+              <p class="rare-line"><span>稀有类 F1 · MLP α.35（3seed 均值）</span><b>operation 19.72 → 30.69</b><b>tumble 13.91 → 24.46</b><b>climb_over 0.41 → 9.51</b></p>
+              <p class="chapter-note"><b>正增益的含义有边界：</b>MLP α=.35 的三折 mean-fold F1 39.46 → 42.16，三折都升；但 Acc 58.66 → 57.69，稀有类 F1 虽然提高、绝对值仍低，不能说“已经解决”。STGCN AUG 的训练增强是左右镜像并交换关键点、σ=.01 坐标抖动、5% 有效关节四通道清零；D97 + AUG 还增加了重叠窗。AUG 的最终 D97 预注册 G5 稀有类门失败（tumble F1 −7.43pp、climb −3.34pp、operation +1.76pp），选它是用户按综合优先的调整，不是“过门”。</p>
+
+              <h4 class="subhead">负增益 / 未晋级 · 不装进系统</h4>
+              <div class="table-scroll" tabindex="0" aria-label="负增益与未晋级尝试的对照表">
+                <table class="metric-table ablation-table">
+                  <thead><tr><th>未晋级 / 负增益尝试</th><th>同折基线与候选的对照</th><th>判定</th></tr></thead>
+                  <tbody>
+                    <tr><th>正则化组合（STGCN）</th><td>同 97 clip 同预算的 pooled F1：NB0 36.44；AUG 37.98；AUG + label smoothing .05 + dropout .3 + weight decay 5e-4 只有 37.01。另有 label smoothing .05/.10、dropout .3/.5、weight decay 5e-4/1e-3、mild class weights 及组合，都没稳定超过 AUG。</td><td>未晋级</td></tr>
+                    <tr><th>置信度归一化门控</th><td>初轮 STGCN 3seed val F1：B0 41.17 → C1 40.03 / C2 39.95；后来归一化门控 C1N / C2N 也没赢 AUG。MLP 的 M1 门控注意力（4,009 参数）val F1 38.83 → 32.72，比 M0 差。</td><td>负增益，不采用</td></tr>
+                    <tr><th>STGCN 类过采样</th><td>1,936 严格窗上 α=.5/.75/1.0 都没过；D97 的 α=.35 与 targeted-three 也未过原 G5 稀有类门。只有 MLP 的 α=.35 晋升；MLP 的 α=.50/.75/1.0、.25 与 targeted-three/four 同样未晋升。</td><td>未晋级</td></tr>
+                    <tr><th>水平翻转 TTA / 后处理</th><td>水平翻转 TTA 的 fold0 Macro-F1：baseline 39.41 → 36.57；α=.35 43.33 → 41.91。阈值与概率融合也没有通过 fold-nested 复核。</td><td>不并入系统</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="metric-foot">表中所有“负增益 / 未晋级”都是负结果，不是没有跑。三折训练、置信度归一化、标签平滑和正则化都做过候选对照；没有证据的项不会写进模型卡或 demo 集成。</p>
+            </article>
+
+            <article class="devlog-chapter" data-chapter="4" aria-labelledby="devlogTitle4">
+              <div class="chapter-head">
+                <div><p class="chapter-kicker">CHAPTER 05 · 系统框架搭建</p><h3 id="devlogTitle4">系统框架搭建：把两条推理链装进同一个 API</h3></div>
+                <span class="owner-chip">05 / SYSTEM</span>
+              </div>
+              <p class="chapter-lead">上一章的对比表帮我们决定“用什么权重、哪些方法不要”，这一章回答怎样把权重变成可调用的软件。开发顺序是：先定 API 与统一 JSON，再封装两条推理链，再组装训练权重与启动入口，最后把网页接上并做端到端测试。</p>
 
               <figure class="framework-figure" aria-label="矿工姿态与行为识别软件运行框架图">
                 <div class="arch-topline">
@@ -190,120 +290,51 @@
                   </div>
                   <div class="arch-path arch-path-video">
                     <div class="arch-path-head"><span>VIDEO</span><strong>时序 → STGCN</strong></div>
-                    <div class="arch-flow"><span>逐帧检测 / 姿态</span><i>→</i><span>IoU 跟踪</span><i>→</i><span>T=8 同轨窗</span><i>→</i><span>STGCN × 9</span></div>
+                    <div class="arch-flow"><span>逐帧检测 / 姿态</span><i>→</i><span>IoU + 姿态跟踪</span><i>→</i><span>T=8 同轨窗</span><i>→</i><span>STGCN × 9</span></div>
                   </div>
                 </div>
                 <div class="arch-output"><span>统一 JSON 输出</span><b>行为概率 · 逐点置信度 · 14 点骨架 · 逐帧轨迹 · 演示提示危险分</b></div>
               </figure>
-              <p class="figure-caption">图 01 · 课题理解与软件运行原理。感知模型与前端解耦；页面只消费接口返回的 JSON。</p>
+              <p class="figure-caption">图 01 · 系统总览：同一个 API 入口按输入类型走两条推理链；前端只消费 JSON，提示危险分只是演示启发式。</p>
 
               <div class="arch-notes">
-                <div><span>输入</span><p>照片或带扩展名的视频文件。照片走单帧 MLP；视频逐帧检测并组成 T=8 同轨连续窗后走 STGCN。</p></div>
-                <div><span>输出</span><p><code>photo.persons[]</code> 或 <code>video.frames[]</code> / <code>window_predictions[]</code>：类别、8 类概率、逐点置信度、bbox 与提示危险分。</p></div>
-              </div>
-            </article>
-
-            <article class="devlog-chapter" data-chapter="2" aria-labelledby="devlogTitle2">
-              <div class="chapter-head">
-                <div><p class="chapter-kicker">CHAPTER 03 · DATA &amp; MODELS</p><h3 id="devlogTitle2">三个模型，各管一段</h3></div>
-                <span class="owner-chip">开发人员 · 胡柳青</span>
-              </div>
-              <p class="chapter-lead">选择标准是能否接住矿山场景的数据：RTMPose 把像素变成 14 个点，STGCN 读同一个人一段时间内的骨架，MLP 只读一帧；没有时间轴的照片不会假装是视频。</p>
-
-              <div class="model-why-grid">
-                <div class="model-why"><header><span>01</span><h4>RTMPose-M</h4></header><p><b>为什么</b>：CrowdPose 有 14 点官方配置，top-down 先框人再取点，SimCC 同时给出坐标和逐点置信度，适合作为统一关键点入口。</p><p><b>做什么</b>：在 CrowdPose 上训练 / 微调，再用它对 DsLMF 的候选框做推理，产出伪标注。</p><em>14 点 · SimCC · 256×192</em></div>
-                <div class="model-why"><header><span>02</span><h4>STGCN</h4></header><p><b>为什么</b>：骨架天然是图，固定邻接矩阵能显式利用 14 个关节的解剖连接；时间卷积处理一段同一人的姿势变化。</p><p><b>做什么</b>：视频行为主模型；输入同一 track 的 T=8 连续窗，输出 8 类概率。</p><em>2,631,328 参数 / 成员 · B0 · 9 权重集成</em></div>
-                <div class="model-why"><header><span>03</span><h4>MLP M0</h4></header><p><b>为什么</b>：单张照片没有时间轴；把 14 个带置信度的归一化点展成 56 维，极轻量地完成单帧行为分类。</p><p><b>做什么</b>：照片专用：56 → 128 → 64 → 8；不代替视频 STGCN。</p><em>16,456 参数 / 成员 · 3 权重集成</em></div>
-              </div>
-
-              <div class="pseudo-box">
-                <div class="pseudo-head"><span>RTMPose → DsLMF 伪标注</span><b>伪标注 ≠ ground truth</b></div>
-                <ol class="pseudo-steps">
-                  <li><span>1</span><p><b>训练</b>：用 CrowdPose 的 14 点标注训练 / 微调 RTMPose-M，权重冻结后再做推理。</p></li>
-                  <li><span>2</span><p><b>输入框</b>：读 DsLMF 的 YOLO 框，转为 top-down 的 xyxy 候选框，逐实例估计 14 点 + confidence。</p></li>
-                  <li><span>3</span><p><b>产出</b>：24,709 张图生成骨架 JSON；排除 4 个 no_valid_bbox 与 1 个标签异常文件后，保留 24,704 图 / 28,284 个有效行为实例。</p></li>
-                  <li><span>4</span><p><b>清洗</b>：valid = 有限值 + 图内坐标 + confidence∈[0,1]；越界点记 mask=0、不插值；conf 只表达不确定性。</p></li>
-                </ol>
-              </div>
-              <p class="chapter-note">域差异是事实：CrowdPose 是日常场景，DsLMF 是井下监控；没有人工关键点真值，因此不能报 PCK / OKS，也不把 RTMPose 的置信度叫做“正确率”。</p>
-            </article>
-
-            <article class="devlog-chapter" data-chapter="3" aria-labelledby="devlogTitle3">
-              <div class="chapter-head">
-                <div><p class="chapter-kicker">CHAPTER 04 · TRAINING INTERFACE</p><h3 id="devlogTitle3">把标注框变成模型吃得下的张量</h3></div>
-                <span class="owner-chip">开发人员 · 徐从东</span>
-              </div>
-              <p class="chapter-lead">把 STGCN、MLP 真正接上，关键不是“喂坐标”，而是让人物可追踪、窗口不掺假、标准化只从训练集来。</p>
-
-              <div class="pipeline-list">
-                <div class="pipe-item"><span>1</span><div><h4>跨帧跟踪</h4><p>IoU ≥ 0.30 + 0.10 × 姿态距离，匈牙利匹配；被抢配或余量 &lt; 0.05 就断链。掉一帧即新 track；不跨 clip、不跨轨拼接。</p></div></div>
-                <div class="pipe-item"><span>2</span><div><h4>STGCN 的接口</h4><p>同一 track 连续 T=8 帧、步长 4、窗内行为标签一致 → float32 <code>(N, 4, 8, 14, 1)</code>：x_std、y_std、confidence、valid_mask。严格窗 1,936 个 / 97 clips；最终 D97 dense 7,195 窗 / 同 97 clips。</p></div></div>
-                <div class="pipe-item"><span>3</span><div><h4>MLP 的接口</h4><p>每个实例一帧：14 × (x_std, y_std, confidence, valid_mask) = 56 维；28,284 实例；按 clip 分组三折（107 / 23 / 23 clips），每折重拟合训练统计量。</p></div></div>
+                <div><span>01 · API 边界</span><p><code>POST /api/v1/analyze/image | video</code> 接收 multipart；结果以 JSON 返回，并落入 <code>runtime/jobs/&lt;id&gt;</code>。网页、CLI 和调用方共用同一条 pipeline。</p></div>
+                <div><span>02 · 两条链路</span><p>照片：检测 → RTMPose → 56 维 → MLP。视频：逐帧检测 / 姿态 → IoU + 姿态跟踪 → T=8、线上 stride=1 的滑窗 → STGCN。单张照片不会假装走 STGCN。</p></div>
+                <div><span>03 · 前端搭建</span><p>原生 HTML / CSS / JS + Canvas：上传与模式切换、bbox / 骨架叠加、行为概率条、逐帧轨迹与窗口判定；同时整合开发日志、API 文档和下载页。</p></div>
+                <div><span>04 · 结果口径</span><p><code>photo.persons[]</code> 或 <code>video.window_predictions[]</code> 带类别与 8 类概率、bbox、关键点、风险提示。关键点 conf、行为 softmax、危险分是三组不同量。</p></div>
               </div>
 
               <div class="weight-grid">
-                <div class="weight-card"><span>01 / POSE</span><h4>RTMPose-M</h4><b>CrowdPose · 14 点</b><small>检测器与姿态权重分开；软件里再组合。</small></div>
-                <div class="weight-card"><span>02 / PHOTO</span><h4>MLP M0</h4><b>16,456 参数 / 成员</b><small>α=0.35 重采样 · 3 seeds → 3 个权重（全量 refit，仅作最终部署）</small></div>
-                <div class="weight-card"><span>03 / VIDEO</span><h4>STGCN B0</h4><b>2,631,328 参数 / 成员</b><small>D97 + augment · 3 seeds × 3 folds → 9 个权重；每个 fold 带自己的训练集标准化统计。</small></div>
+                <div class="weight-card"><span>01 / POSE</span><h4>RTMPose-M</h4><b>CrowdPose · 14 点</b><small>检测器与姿态权重分开；两条链路共同的上游，不参与集成平均。</small></div>
+                <div class="weight-card"><span>02 / PHOTO</span><h4>MLP M0 × 3</h4><b>16,456 参数 / 成员</b><small>α=.35 过采样的 3 个 seed 全量 refit 权重；部署时对各成员 softmax 取平均。</small></div>
+                <div class="weight-card"><span>03 / VIDEO</span><h4>STGCN B0 × 9</h4><b>2,631,328 参数 / 成员</b><small>D97 + AUG 的 3 seeds × 3 folds 折最佳；每折使用自己的训练集标准化，没有 D97 全量 refit。</small></div>
               </div>
-
-              <div class="encap-line"><span>后续软件的预封装</span><code>detector → pose → tracker → preprocess → MLP / STGCN → risk → FastAPI / CLI</code></div>
-              <p class="chapter-note">旧 train / val 有 139 / 153 个 clip 混合，是序列泄漏；后来全部按 clip 重划三折，旧 test 也不再用来选参。窗口和样本都去重到 track / clip 级别记录，不把同一段的重叠窗当作独立证据。</p>
-            </article>
-
-            <article class="devlog-chapter" data-chapter="4" aria-labelledby="devlogTitle4">
-              <div class="chapter-head">
-                <div><p class="chapter-kicker">CHAPTER 05 · METRICS</p><h3 id="devlogTitle4">先修口径，再看提升</h3></div>
-                <span class="owner-chip">开发人员 · 章舒彤</span>
-              </div>
-              <p class="chapter-lead">初训暴露了过拟合与稀有类欠学习。我们冻结旧 test，只按 clip 分组三折 CV 的同折基线比较；下列数字是 OOF（每折只由其余两折训练），不是独立测试，也不是 demo 集成复测。</p>
-
-              <div class="diag-grid">
-                <div><span>STGCN 过拟合</span><b>84.64 / 72.78</b><small>训练折 Acc / Macro-F1</small><em>OOF 61.36 / 37.98 → 差 34.80pp (F1)</em></div>
-                <div><span>MLP 初训</span><b>70.24 / 61.27</b><small>train Acc / Macro-F1</small><em>val 61.67 / 38.83 → 明显过拟合</em></div>
-                <div><span>长尾数据</span><b>9 · 6 · 26</b><small>operation / tumble / climb_over 的 clip 数</small><em>少数类少且跨折不稳</em></div>
-              </div>
-
-              <div class="gain-grid">
-                <div class="gain-card"><p><span>措施 A</span><b>STGCN：只训练时增强</b></p><small>左右镜像 + 左右关键点互换；坐标抖动 σ=.01；5% 有效关节四通道清零。D97 把所有起点作为窗口：7,195 窗 / 97 clips（3.72× 重叠，不是新独立样本）。</small></div>
-                <div class="gain-card"><p><span>措施 B</span><b>MLP：α=.35 类重采样</b></p><small>只对每折训练集：有放回采样、w<sub>c</sub> ∝ n<sub>c</sub><sup>−.35</sup>、num_samples = n_train；验证分布始终不动。</small></div>
-                <div class="gain-card gain-neg"><p><span>已试未晋级</span><b>只保留有证据的改动</b></p><small>label smoothing .05/.10、dropout .3、weight decay 5e-4、mild class weights、C1/C2 置信度门控、左右翻转 TTA：没有稳定增益或负收益。</small></div>
-              </div>
-
-              <div class="table-scroll" tabindex="0" aria-label="最终模型与同折基线指标表">
-                <table class="metric-table">
-                  <thead><tr><th>最终候选（3 seeds 均值）</th><th>Acc</th><th>Macro-F1<br><small>pooled OOF</small></th><th>mean-fold F1</th><th>同折基线 → Δ</th></tr></thead>
-                  <tbody>
-                    <tr><th>MLP M0 · α0.35</th><td><b>57.69</b><small>−0.96pp</small></td><td><b>42.90</b><small>+3.67pp</small></td><td>42.16<small>+2.70pp</small></td><td>58.66 / 39.24 / 39.46</td></tr>
-                    <tr><th>STGCN D97 · AUG</th><td><b>65.39</b><small>+4.53pp</small></td><td><b>39.57</b><small>+4.68pp</small></td><td>39.52<small>+4.76pp</small></td><td>60.86 / 34.88 / 34.76</td></tr>
-                  </tbody>
-                </table>
-              </div>
-              <p class="metric-foot">单位：%。两行任务和数据口径不同，不能直接横比。STGCN 的 D97 是用户按“综合指标优先”选用的最终候选，未通过原预注册 G5 稀有类门；MLP seed44 的 Acc 门限也差 0.064pp 内未过。不得把这组 OOF 数字当成 demo 集成或独立测试成绩。</p>
-              <p class="rare-line"><span>稀有类 F1 · MLP α.35（3seed 均值）</span><b>operation 19.72 → 30.69</b><b>tumble 13.91 → 24.46</b><b>climb_over 0.41 → 9.51</b></p>
+              <div class="encap-line"><span>完整系统的封装路径</span><code>detector → pose → tracker → preprocess → MLP / STGCN → risk → FastAPI / CLI → start_demo.ps1 → 浏览器页面与离线包</code></div>
 
               <div class="course-check">
-                <h4>课程设计要求的指标 · 当前交付对照</h4>
-                <div class="req-chips"><span>Accuracy</span><span>Macro-F1</span><span>逐类 P/R/F1</span><span>混淆矩阵</span><span>参数量</span><span>FPS / 显存</span><span>训练日志 + 权重</span><span>API / CLI</span></div>
-                <p><b>已交付</b>：分类 Acc / Macro-F1 / 逐类指标 / 混淆矩阵；参数 16,456（MLP 每成员）/ 2,631,328（STGCN 每成员）；单模型前向历史参考 0.214 ms / 3.438 ms 每窗（bs1）；演示端到端单次实测约 8.7–12.6 FPS（24 帧样本，随负载变化）。</p>
-                <p class="req-gap"><b>未完成或不可报</b>：检测 mAP、关键点 PCK / OKS（无关键点真值）、跟踪 MOTA / IDF1（无身份真值）。旧 test 已参与过历史选参，不再称作独立测试。</p>
+                <h4>两条推理链的封装测试 · 让软件真的跑得通</h4>
+                <p><b>接口与路径：</b>图片 / 视频两个接口、health / metadata / model-card / jobs 查询和 CLI 一起接通；输出经过结构校验，单测覆盖预处理、跟踪、模型加载、风险与接口错误路径。</p>
+                <p><b>验收样例：</b><code>photo_12_p24_10.jpg</code> 检出 2 人并给出各自骨架与概率；<code>video_10_p28_655-678.mp4</code> 24 帧解码出 13 条 track、15 个 T=8 窗口（其中 2 帧未检出人体，不算失败）；浏览器检查了照片 / 视频上传、结果展示与页面响应式。</p>
+                <p class="req-gap"><b>交付形态：</b>开发期用 <code>start_demo.ps1</code> 启动本地服务；完整离线包包含前端、源码、依赖 vendor、模型权重和启动脚本，但不含 Python / Conda 本体。验收样例和 demo 都是同源数据，不是独立测试成绩。</p>
               </div>
             </article>
 
             <article class="devlog-chapter" data-chapter="5" aria-labelledby="devlogTitle5">
               <div class="chapter-head">
-                <div><p class="chapter-kicker">CHAPTER 06 · RETROSPECTIVE</p><h3 id="devlogTitle5">技术难点：我们接受的那些限制</h3></div>
-                <span class="owner-chip">团队复盘</span>
+                <div><p class="chapter-kicker">CHAPTER 06 · 难点和取舍</p><h3 id="devlogTitle5">从对比表读出边界：哪些问题还没有解决</h3></div>
+                <span class="owner-chip">06 / LIMITS</span>
               </div>
-              <p class="chapter-lead">复盘不是把问题藏起来，而是把边界写进系统。下面这些取舍，直接决定了今天的指标和界面里能说什么、不能说什么。</p>
+              <p class="chapter-lead">上一章的正 / 负增益表不仅说明“什么有效”，也暴露了“有效到什么程度、代价是什么”。下面这些限制目前仍没有完全解决，因此被明确写进结果口径和系统边界，而不是用一句“模型效果不错”盖过去。</p>
+
               <div class="difficulty-list">
-                <article><span>01</span><div><h4>域差异：CrowdPose ≠ 井下</h4><p>CrowdPose 是日常场景标注，和井下强光、遮挡、粉尘、监控视角不同；跨域后关键点质量下降，不能把 CrowdPose 的高分当作矿山场景的成绩。</p></div></article>
-                <article><span>02</span><div><h4>没有更好的矿山数据替代</h4><p>为了保留矿山场景，团队评估后继续用 DsLMF，而没有换成其他公开数据；代价是第二个行为模型受限于数据规模、长尾类别与短 clip。</p></div></article>
-                <article><span>03</span><div><h4>第二模型的监督来自伪标注</h4><p>RTMPose 在 CrowdPose 上学到的姿态被用来给 DsLMF 打点，误差会沿“伪标注 → 行为模型”传递；没有人工关键点真值，不能报 PCK / OKS，也不能说标注是完美的。</p></div></article>
-                <article><span>04</span><div><h4>流程过半，放弃 YOLOv7 端到端两层路线</h4><p>开发进程过半时只能放弃原 YOLOv7 端到端两层数据处理方式，改走可替换的 RTMPose + 跟踪 + 分类模块链路；这一步带来了返工，也让后续权重、接口和评估口径更清楚。</p></div></article>
-                <article><span>05</span><div><h4>短窗与稀有类的客观上限</h4><p>T=8 连续、同 track、窗内标签一致才形成训练窗：153 个 clip 中仅有 97 个产生 1,936 个严格窗。operation 等稀有类数量很少，过采样只能重复，不能制造新的独立证据。</p></div></article>
+                <article><span>01</span><div><h4>提升不全赢：MLP 的 F1 上升，但 Acc 略降</h4><p>α=.35 过采样把 pooled Macro-F1 从 39.24 提到 42.90（+3.67pp）、mean-fold 从 39.46 到 42.16，却把 Acc 从 58.66 拉到 57.69（−0.96pp）；seed44 的 Acc 下降 1.0642pp，略超单 seed 门槛。稀有类 F1 虽提升到 operation 30.69、tumble 24.46、climb_over 9.51，绝对值仍低。因此只能说“唯一通过预注册的候选”，不能说模型已经解决稀有类。</p></div></article>
+                <article><span>02</span><div><h4>STGCN 的 D97 + AUG 并未通过原门限</h4><p>它把 Acc 60.86→65.39、pooled F1 34.88→39.57，三折都升；但提升来自同一批 97 clip 的 7,195 个重叠窗（3.72×，并非独立新数据），原预注册 G5 的稀有类门失败：tumble F1 −7.43pp、climb −3.34pp、operation +1.76pp。D97 基线还是诊断性重标准化，最终视频用 9 个折最佳权重，没有 D97 全量 refit。选用它是用户按综合指标优先的取舍，不能写成“全面通过”。</p></div></article>
+                <article><span>03</span><div><h4>域差异、伪标注与没有人工真值</h4><p>CrowdPose 的日常场景不等于井下的强光、遮挡、粉尘和监控视角；RTMPose 的关键点是伪标注，误差会沿两级链路传递。数据里没有人工关键点、检测框或身份真值，所以不能报 PCK / OKS、mAP、MOTA / IDF1，更不能把逐点 confidence 当作定位正确率。矿工行为也没有更好的公开矿山替代数据，团队最终保留 DsLMF 的场景真实性。</p></div></article>
+                <article><span>04</span><div><h4>短 clip、长尾类别与持续过拟合</h4><p>153 个 clip 中只有 97 个能组成严格 T=8 连续窗口，留下 1,936 窗；operation / tumble / climb_over 的 clip 数只有 9 / 6 / 26。过采样只是重复有限样本，不能制造新的独立证据。过拟合仍在：STGCN 训练折 84.64 / 72.78 对 OOF 61.36 / 37.98；MLP 初训 train 70.24 / 61.27 对 val 61.67 / 38.83，说明高训练分不能当最终效果。</p></div></article>
+                <article><span>05</span><div><h4>度量口径与选择偏差仍有限</h4><p>多数结果来自同一批 clip 的多轮三折 CV：它们不是新的独立测试，反复按验证结果选参会带来选择偏差；MLP（帧实例）与 STGCN（窗口）的单位不同，不能拿两个 OOF 横向排名。旧 test 曾参与历史选参，已经冻结。demo 的 3 + 9 成员集成也没有独立泛化成绩，不能把这组 OOF 数字当成部署实测。</p></div></article>
+                <article><span>06</span><div><h4>工程路线的取舍：保留可替换模块，但只做演示</h4><p>开发进程过半时，我们放弃了原先的 YOLOv7 端到端两层路线，改成可替换的 RTMPose + 跟踪 + 分类链路，虽然带来返工，但接口、权重和评估口径更清楚。提示危险分是 100×Σ（行为概率×预设类别权重）的配置化启发式，没有经过安全验证；它只供课程演示，不是伤害概率、安全裁定或真实告警。</p></div></article>
               </div>
-              <div class="retro-banner"><span>RETRO</span><b>结果有边界，系统才可以被信任。</b><i>演示 ≠ 安全告警系统。所有模型卡、指标与风险提示都按此口径呈现。</i></div>
+              <div class="retro-banner"><span>RETRO</span><b>结果有边界，系统才可以被信任。</b><i>演示 ≠ 安全告警系统。下一步仍需要独立测试、更多矿山数据与人工关键点 / 跟踪真值。</i></div>
             </article>
           </div>
         </div>

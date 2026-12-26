@@ -1,25 +1,43 @@
 {
+  "version": "demo-samples-v2-quality",
+  "generated_utc": "2026-12-26T08:26:23.258402Z",
   "videos": 20,
   "photos": 20,
   "video_dominant_counts": {
-    "walking": 2,
-    "sitting": 3,
-    "standing": 7,
-    "operation": 1,
-    "stoop": 2,
-    "lean_against": 2,
-    "tumble": 2,
-    "climb_over": 1
+    "standing": 10,
+    "sitting": 4,
+    "lean_against": 4,
+    "walking": 2
   },
-  "video_clips_unique": 20,
-  "photo_clips_unique": 20,
   "photo_dominant_counts": {
-    "standing": 7,
-    "walking": 7,
+    "walking": 4,
     "sitting": 3,
-    "stoop": 1,
+    "standing": 5,
+    "operation": 2,
+    "stoop": 4,
     "lean_against": 2
   },
-  "elapsed_s": 33.0,
-  "manifest_sha256": "fd1a9e38e693ee282c0010b58a033b6903ce486c644e402ffd8b84b857dd6c73"
+  "video_clips_unique": 16,
+  "photo_clips_unique": 20,
+  "overlap_photo_video_clips": [
+    "numeric",
+    "p176",
+    "p203",
+    "p211",
+    "p213",
+    "p224"
+  ],
+  "photo_frames_inside_video_ranges": [
+    {
+      "photo_id": "photo_07",
+      "photo_frame": 398,
+      "video_id": "video_05",
+      "candidate_id": "more_p224_388"
+    }
+  ],
+  "total_video_bytes": 11219825,
+  "total_photo_bytes": 4799437,
+  "manifest_sha256": "f488fbe66343467866179c9ba56d0b605b4ca00343a7a29c8f683a420db8e5b6",
+  "elapsed_s": 1.88,
+  "selection_priority": "quality-first; not an independent test set"
 }

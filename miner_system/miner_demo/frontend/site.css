@@ -179,6 +179,20 @@ html{scroll-padding-top:84px}
 .metric-table small{display:block;color:var(--accent);font-size:9px}
 .metric-table tbody tr:last-child th,.metric-table tbody tr:last-child td{border-bottom:0}
 .metric-foot{margin:5px 0 0;color:var(--faint);font-size:9.8px;line-height:1.55}
+
+/* v2 dev-log additions: chapter links, positive/negative comparison tables */
+.journey-link{display:inline-block;margin-left:4px;color:var(--accent);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(95,226,193,.4)}
+.journey-link:hover{border-bottom-color:currentColor}
+.model-why a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(95,226,193,.28)}
+.model-why a:hover{border-bottom-color:currentColor}
+.subhead{margin:15px 0 2px;color:var(--text);font-size:12.5px;line-height:1.5;letter-spacing:-.01em}
+.metric-table small.negative{color:var(--warn)}
+.metric-pair{display:block;white-space:nowrap;color:var(--faint);font:10.8px/1.5 var(--mono)}
+.metric-table .metric-pair strong{display:inline;color:var(--text);font-size:14.5px;line-height:1.2}
+.metric-table td.verdict{text-align:left;font-size:9.8px;line-height:1.55;color:var(--muted)}
+.metric-table td.verdict b{display:block;font-size:10.6px;line-height:1.45;white-space:nowrap}
+.metric-table.ablation-table td{text-align:left;font-size:10px;line-height:1.6;color:var(--muted)}
+.metric-table.ablation-table td:last-child{color:var(--warn);font-weight:600;white-space:nowrap;font-size:10.3px}
 .rare-line{display:flex;flex-wrap:wrap;gap:4px 13px;align-items:baseline;margin:7px 0 0;color:var(--muted);font-size:10px;line-height:1.5}
 .rare-line span{font-family:var(--mono);color:var(--faint);font-size:9px}
 .rare-line b{font-family:var(--mono);font-weight:500;color:var(--accent);font-size:10px}
