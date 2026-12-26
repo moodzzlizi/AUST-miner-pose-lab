@@ -1,0 +1,69 @@
+{
+  "schema": "miner-portable-v2-verification-v1",
+  "generated_at": "2026-12-26T09:37:34.625Z",
+  "version": "2.0.0",
+  "zip": {
+    "name": "MinerPoseLab_Portable_v2.0.0_Windows_x64.zip",
+    "bytes": 3761198267,
+    "sha256": "f1aa301d79e2266f05e3e2863f062eb8c1715089d8331cce2f43bf20aa848518",
+    "entries": 46752,
+    "files": 42101,
+    "dirs": 4650,
+    "uncompressed_bytes": 5928078082,
+    "top_level": "MinerPoseLab_Portable_v2.0.0",
+    "testzip_bad": null
+  },
+  "parts": [
+    {
+      "name": "MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part001",
+      "size": 1900000000,
+      "sha256": "2abcff2a18a0fa6988bab2ba596e862c02b528e79d4cbae244b25dcbe10eb529"
+    },
+    {
+      "name": "MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part002",
+      "size": 1861198267,
+      "sha256": "34c6a0005907a8ec8d159795149bab124c5dce8cf1e929111777725d6640f8f0"
+    }
+  ],
+  "extracted_copy": {
+    "path": "D:/kuangshan/portable_verify/解压 测试目录/MinerPoseLab_Portable_v2.0.0",
+    "seconds": 44.4,
+    "files": 42101,
+    "dirs": 4650,
+    "bytes": 5928078082,
+    "exe_exists": true,
+    "uploads_exists": true,
+    "import_test_exit": 0,
+    "torch": "2.13.0+cu126",
+    "cuda": true,
+    "imports_ok": true,
+    "launch_health": {
+      "status": 200,
+      "model_loaded": true,
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 4070 Laptop GPU"
+    },
+    "photo": {
+      "file": "photo_01_0005075.jpg",
+      "http": 200,
+      "status": "completed",
+      "persons": 1,
+      "top1": "walking",
+      "probability": 0.8902566432952881,
+      "ms": 1256
+    },
+    "video": {
+      "file": "video_01_p214_210-233.mp4",
+      "http": 200,
+      "status": "completed",
+      "frames": 24,
+      "windows": 17,
+      "top1": "standing",
+      "probability": 0.9536380171775818,
+      "ms": 3136
+    },
+    "stop_test": {
+      "listener_after_stop": 0
+    }
+  }
+}

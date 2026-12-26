@@ -13,3 +13,4 @@
 注意：这些快照中的脚本保留原机绝对路径约定（D:/kuangshan），是复现记录而非跨机器一键安装；新机器运行方法见根 README。脚本读取的照片和视频来自 demo_samples（展示样例，不是独立测试集）。
 
 官网 11 张截图（首页、照片结果、视频结果、开发日志各章、核心代码、API 文档、下载、移动端）在 [../assets/README.md](../assets/README.md)。
+- `portable_v2_verification.json` 与 `SHA256SUMS-v2.0.0.txt`：最终 v2.0.0 ZIP 的大小/完整 SHA-256、两分卷哈希、从 ZIP 重新解压后的文件数/字节数复核与解压副本 API 验证。
