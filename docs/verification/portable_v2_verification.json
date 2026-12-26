@@ -16,13 +16,98 @@
   "parts": [
     {
       "name": "MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part001",
-      "size": 1900000000,
-      "sha256": "2abcff2a18a0fa6988bab2ba596e862c02b528e79d4cbae244b25dcbe10eb529"
+      "size": 200000000,
+      "sha256": "2ba91a6681682c4293cc914da1603fe1cac2accd1b38c35b3a50acc3bf234ce8"
     },
     {
       "name": "MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part002",
-      "size": 1861198267,
-      "sha256": "34c6a0005907a8ec8d159795149bab124c5dce8cf1e929111777725d6640f8f0"
+      "size": 200000000,
+      "sha256": "0146e79937ac5ce3e586d5b2ad490eb9f2317f75d9c63e29bc8e65514be966f5"
+    },
+    {
+      "name": "MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part003",
+      "size": 200000000,
+      "sha256": "3cee66bb2b456deee1d403a49ddbaf010baa50969ac52612b72f8cb1c9c939b7"
+    },
+    {
+      "name": "MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part004",
+      "size": 200000000,
+      "sha256": "feaa2452fcc825d0294d176c7c168c8d8cd9356a2f2a1be0e96e7e014654adbe"
+    },
+    {
+      "name": "MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part005",
+      "size": 200000000,
+      "sha256": "cfda2b0258a50019e7990c386d04372b9949a6d5d35aa350ef371b1f4c519b15"
+    },
+    {
+      "name": "MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part006",
+      "size": 200000000,
+      "sha256": "330335cf34144a5a1aed0adbb3ff808bfebbb7e54acc7bb549267c1e198412d2"
+    },
+    {
+      "name": "MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part007",
+      "size": 200000000,
+      "sha256": "fa94e59a4c1b082b7f5d285e4fa7d7ae774710d033de59eddc9d33cb0f3811ea"
+    },
+    {
+      "name": "MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part008",
+      "size": 200000000,
+      "sha256": "8ea530264e440f898dfad646c9f0e4dde763708955db2040aaec8df5ab90849f"
+    },
+    {
+      "name": "MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part009",
+      "size": 200000000,
+      "sha256": "ea276336173e31e914c9d69db6e1cba30e6ab7d67184537934cc0c12bb59db13"
+    },
+    {
+      "name": "MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part010",
+      "size": 200000000,
+      "sha256": "e61319aef6064dfe7d1aa79b1e8f348e43d3123741ca0bf14cc662656da22b53"
+    },
+    {
+      "name": "MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part011",
+      "size": 200000000,
+      "sha256": "f66f6dc9d0f9f63ab3378ba775b8ac70702506a8b85779c00370fa5e28748f15"
+    },
+    {
+      "name": "MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part012",
+      "size": 200000000,
+      "sha256": "54672ce95d845623025f3e665424b5808dce83970f1e276ded05724839b13b45"
+    },
+    {
+      "name": "MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part013",
+      "size": 200000000,
+      "sha256": "33c6be11282d01a685f5ed3315eeff64f5ce4dca6a1bc851edb22220afcc4e9e"
+    },
+    {
+      "name": "MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part014",
+      "size": 200000000,
+      "sha256": "10077db1b962a8efecdae2791eaeae6a4ec21ec1bfa69f166221ee39929b32c3"
+    },
+    {
+      "name": "MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part015",
+      "size": 200000000,
+      "sha256": "9b2123abf84fff99d6ea927d09121f4889f7f6676999915e597acfe800e9bfbe"
+    },
+    {
+      "name": "MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part016",
+      "size": 200000000,
+      "sha256": "fefa15c6c1065ec948a0d29ab0abefedb5ea26e9ed4090a6c7be96ce802e5d2c"
+    },
+    {
+      "name": "MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part017",
+      "size": 200000000,
+      "sha256": "4295d0377ab909664e99507555ff6c851cde9c06d30567360f285b72c2fa8006"
+    },
+    {
+      "name": "MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part018",
+      "size": 200000000,
+      "sha256": "a2d99157cd3af2c79b7bf54903fe56f3919b8c09f28df30ecbb5a11b5fc080ee"
+    },
+    {
+      "name": "MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part019",
+      "size": 161198267,
+      "sha256": "15589c4347127fc2dd8dc100d098e969b25093468662568a519151b87948810c"
     }
   ],
   "extracted_copy": {
@@ -65,5 +150,6 @@
     "stop_test": {
       "listener_after_stop": 0
     }
-  }
+  },
+  "chunk_size": 200000000
 }
