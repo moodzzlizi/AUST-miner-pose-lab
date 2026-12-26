@@ -1,0 +1,256 @@
+{
+  "schema": "miner-github-release-v2-0-0-verification-v1",
+  "generated_at": "2026-12-26T10:22:05.919Z",
+  "repo": "https://github.com/moodzzlizi/AUST-miner-pose-lab",
+  "release": {
+    "id": 498252555,
+    "tag_name": "v2.0.0",
+    "url": "https://github.com/moodzzlizi/AUST-miner-pose-lab/releases/tag/v2.0.0",
+    "draft": false,
+    "prerelease": false,
+    "main_commit": "96a94ad77dd82d12b20569010effc03a136c1544",
+    "tag_commit": "96a94ad77dd82d12b20569010effc03a136c1544"
+  },
+  "zip": {
+    "bytes": 3761198267,
+    "sha256": "f1aa301d79e2266f05e3e2863f062eb8c1715089d8331cce2f43bf20aa848518",
+    "parts": 19,
+    "all_parts_uploaded": true,
+    "all_sizes_match": true,
+    "all_digests_match": true,
+    "checksum_asset_sha256": "sha256:1ef88aec3caa80d6084be2d83de3b0ee93e7a9706878675ebbac08210399c48d",
+    "concatenated_parts_hash_verified": true
+  },
+  "assets": [
+    {
+      "id": 945655958,
+      "name": "MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part001",
+      "size": 200000000,
+      "state": "uploaded",
+      "digest": "sha256:2ba91a6681682c4293cc914da1603fe1cac2accd1b38c35b3a50acc3bf234ce8",
+      "content_type": "application/octet-stream",
+      "url": "https://github.com/moodzzlizi/AUST-miner-pose-lab/releases/download/v2.0.0/MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part001",
+      "created_at": "2026-12-26T09:48:38Z",
+      "updated_at": "2026-12-26T09:50:18Z"
+    },
+    {
+      "id": 945662657,
+      "name": "MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part002",
+      "size": 200000000,
+      "state": "uploaded",
+      "digest": "sha256:0146e79937ac5ce3e586d5b2ad490eb9f2317f75d9c63e29bc8e65514be966f5",
+      "content_type": "application/octet-stream",
+      "url": "https://github.com/moodzzlizi/AUST-miner-pose-lab/releases/download/v2.0.0/MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part002",
+      "created_at": "2026-12-26T09:50:19Z",
+      "updated_at": "2026-12-26T09:51:44Z"
+    },
+    {
+      "id": 945669307,
+      "name": "MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part003",
+      "size": 200000000,
+      "state": "uploaded",
+      "digest": "sha256:3cee66bb2b456deee1d403a49ddbaf010baa50969ac52612b72f8cb1c9c939b7",
+      "content_type": "application/octet-stream",
+      "url": "https://github.com/moodzzlizi/AUST-miner-pose-lab/releases/download/v2.0.0/MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part003",
+      "created_at": "2026-12-26T09:51:45Z",
+      "updated_at": "2026-12-26T09:53:11Z"
+    },
+    {
+      "id": 945675524,
+      "name": "MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part004",
+      "size": 200000000,
+      "state": "uploaded",
+      "digest": "sha256:feaa2452fcc825d0294d176c7c168c8d8cd9356a2f2a1be0e96e7e014654adbe",
+      "content_type": "application/octet-stream",
+      "url": "https://github.com/moodzzlizi/AUST-miner-pose-lab/releases/download/v2.0.0/MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part004",
+      "created_at": "2026-12-26T09:53:13Z",
+      "updated_at": "2026-12-26T09:54:48Z"
+    },
+    {
+      "id": 945682111,
+      "name": "MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part005",
+      "size": 200000000,
+      "state": "uploaded",
+      "digest": "sha256:cfda2b0258a50019e7990c386d04372b9949a6d5d35aa350ef371b1f4c519b15",
+      "content_type": "application/octet-stream",
+      "url": "https://github.com/moodzzlizi/AUST-miner-pose-lab/releases/download/v2.0.0/MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part005",
+      "created_at": "2026-12-26T09:54:49Z",
+      "updated_at": "2026-12-26T09:56:14Z"
+    },
+    {
+      "id": 945688175,
+      "name": "MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part006",
+      "size": 200000000,
+      "state": "uploaded",
+      "digest": "sha256:330335cf34144a5a1aed0adbb3ff808bfebbb7e54acc7bb549267c1e198412d2",
+      "content_type": "application/octet-stream",
+      "url": "https://github.com/moodzzlizi/AUST-miner-pose-lab/releases/download/v2.0.0/MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part006",
+      "created_at": "2026-12-26T09:56:16Z",
+      "updated_at": "2026-12-26T09:57:39Z"
+    },
+    {
+      "id": 945694354,
+      "name": "MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part007",
+      "size": 200000000,
+      "state": "uploaded",
+      "digest": "sha256:fa94e59a4c1b082b7f5d285e4fa7d7ae774710d033de59eddc9d33cb0f3811ea",
+      "content_type": "application/octet-stream",
+      "url": "https://github.com/moodzzlizi/AUST-miner-pose-lab/releases/download/v2.0.0/MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part007",
+      "created_at": "2026-12-26T09:57:41Z",
+      "updated_at": "2026-12-26T09:59:05Z"
+    },
+    {
+      "id": 945700726,
+      "name": "MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part008",
+      "size": 200000000,
+      "state": "uploaded",
+      "digest": "sha256:8ea530264e440f898dfad646c9f0e4dde763708955db2040aaec8df5ab90849f",
+      "content_type": "application/octet-stream",
+      "url": "https://github.com/moodzzlizi/AUST-miner-pose-lab/releases/download/v2.0.0/MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part008",
+      "created_at": "2026-12-26T09:59:07Z",
+      "updated_at": "2026-12-26T10:00:41Z"
+    },
+    {
+      "id": 945707439,
+      "name": "MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part009",
+      "size": 200000000,
+      "state": "uploaded",
+      "digest": "sha256:ea276336173e31e914c9d69db6e1cba30e6ab7d67184537934cc0c12bb59db13",
+      "content_type": "application/octet-stream",
+      "url": "https://github.com/moodzzlizi/AUST-miner-pose-lab/releases/download/v2.0.0/MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part009",
+      "created_at": "2026-12-26T10:00:43Z",
+      "updated_at": "2026-12-26T10:02:23Z"
+    },
+    {
+      "id": 945714703,
+      "name": "MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part010",
+      "size": 200000000,
+      "state": "uploaded",
+      "digest": "sha256:e61319aef6064dfe7d1aa79b1e8f348e43d3123741ca0bf14cc662656da22b53",
+      "content_type": "application/octet-stream",
+      "url": "https://github.com/moodzzlizi/AUST-miner-pose-lab/releases/download/v2.0.0/MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part010",
+      "created_at": "2026-12-26T10:02:24Z",
+      "updated_at": "2026-12-26T10:03:49Z"
+    },
+    {
+      "id": 945720575,
+      "name": "MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part011",
+      "size": 200000000,
+      "state": "uploaded",
+      "digest": "sha256:f66f6dc9d0f9f63ab3378ba775b8ac70702506a8b85779c00370fa5e28748f15",
+      "content_type": "application/octet-stream",
+      "url": "https://github.com/moodzzlizi/AUST-miner-pose-lab/releases/download/v2.0.0/MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part011",
+      "created_at": "2026-12-26T10:03:51Z",
+      "updated_at": "2026-12-26T10:05:25Z"
+    },
+    {
+      "id": 945733484,
+      "name": "MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part012",
+      "size": 200000000,
+      "state": "uploaded",
+      "digest": "sha256:54672ce95d845623025f3e665424b5808dce83970f1e276ded05724839b13b45",
+      "content_type": "application/octet-stream",
+      "url": "https://github.com/moodzzlizi/AUST-miner-pose-lab/releases/download/v2.0.0/MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part012",
+      "created_at": "2026-12-26T10:06:58Z",
+      "updated_at": "2026-12-26T10:08:23Z"
+    },
+    {
+      "id": 945740392,
+      "name": "MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part013",
+      "size": 200000000,
+      "state": "uploaded",
+      "digest": "sha256:33c6be11282d01a685f5ed3315eeff64f5ce4dca6a1bc851edb22220afcc4e9e",
+      "content_type": "application/octet-stream",
+      "url": "https://github.com/moodzzlizi/AUST-miner-pose-lab/releases/download/v2.0.0/MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part013",
+      "created_at": "2026-12-26T10:08:24Z",
+      "updated_at": "2026-12-26T10:09:58Z"
+    },
+    {
+      "id": 945759034,
+      "name": "MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part014",
+      "size": 200000000,
+      "state": "uploaded",
+      "digest": "sha256:10077db1b962a8efecdae2791eaeae6a4ec21ec1bfa69f166221ee39929b32c3",
+      "content_type": "application/octet-stream",
+      "url": "https://github.com/moodzzlizi/AUST-miner-pose-lab/releases/download/v2.0.0/MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part014",
+      "created_at": "2026-12-26T10:12:52Z",
+      "updated_at": "2026-12-26T10:14:26Z"
+    },
+    {
+      "id": 945766074,
+      "name": "MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part015",
+      "size": 200000000,
+      "state": "uploaded",
+      "digest": "sha256:9b2123abf84fff99d6ea927d09121f4889f7f6676999915e597acfe800e9bfbe",
+      "content_type": "application/octet-stream",
+      "url": "https://github.com/moodzzlizi/AUST-miner-pose-lab/releases/download/v2.0.0/MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part015",
+      "created_at": "2026-12-26T10:14:27Z",
+      "updated_at": "2026-12-26T10:15:50Z"
+    },
+    {
+      "id": 945772014,
+      "name": "MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part016",
+      "size": 200000000,
+      "state": "uploaded",
+      "digest": "sha256:fefa15c6c1065ec948a0d29ab0abefedb5ea26e9ed4090a6c7be96ce802e5d2c",
+      "content_type": "application/octet-stream",
+      "url": "https://github.com/moodzzlizi/AUST-miner-pose-lab/releases/download/v2.0.0/MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part016",
+      "created_at": "2026-12-26T10:15:52Z",
+      "updated_at": "2026-12-26T10:17:14Z"
+    },
+    {
+      "id": 945777882,
+      "name": "MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part017",
+      "size": 200000000,
+      "state": "uploaded",
+      "digest": "sha256:4295d0377ab909664e99507555ff6c851cde9c06d30567360f285b72c2fa8006",
+      "content_type": "application/octet-stream",
+      "url": "https://github.com/moodzzlizi/AUST-miner-pose-lab/releases/download/v2.0.0/MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part017",
+      "created_at": "2026-12-26T10:17:16Z",
+      "updated_at": "2026-12-26T10:18:48Z"
+    },
+    {
+      "id": 945783968,
+      "name": "MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part018",
+      "size": 200000000,
+      "state": "uploaded",
+      "digest": "sha256:a2d99157cd3af2c79b7bf54903fe56f3919b8c09f28df30ecbb5a11b5fc080ee",
+      "content_type": "application/octet-stream",
+      "url": "https://github.com/moodzzlizi/AUST-miner-pose-lab/releases/download/v2.0.0/MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part018",
+      "created_at": "2026-12-26T10:18:50Z",
+      "updated_at": "2026-12-26T10:20:27Z"
+    },
+    {
+      "id": 945790892,
+      "name": "MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part019",
+      "size": 161198267,
+      "state": "uploaded",
+      "digest": "sha256:15589c4347127fc2dd8dc100d098e969b25093468662568a519151b87948810c",
+      "content_type": "application/octet-stream",
+      "url": "https://github.com/moodzzlizi/AUST-miner-pose-lab/releases/download/v2.0.0/MinerPoseLab_Portable_v2.0.0_Windows_x64.zip.part019",
+      "created_at": "2026-12-26T10:20:29Z",
+      "updated_at": "2026-12-26T10:21:44Z"
+    },
+    {
+      "id": 945669190,
+      "name": "SHA256SUMS-v2.0.0.txt",
+      "size": 2372,
+      "state": "uploaded",
+      "digest": "sha256:1ef88aec3caa80d6084be2d83de3b0ee93e7a9706878675ebbac08210399c48d",
+      "content_type": "text/plain",
+      "url": "https://github.com/moodzzlizi/AUST-miner-pose-lab/releases/download/v2.0.0/SHA256SUMS-v2.0.0.txt",
+      "created_at": "2026-12-26T09:51:44Z",
+      "updated_at": "2026-12-26T09:51:44Z"
+    }
+  ],
+  "checks": {
+    "asset_count": 20,
+    "uploaded_assets": 20,
+    "part_count": 19,
+    "digest_mismatches": 0
+  },
+  "upload_log": {
+    "path": "D:/kuangshan/miner_system/runtime/release_v2_0_0/upload_v2_parts.log",
+    "note": "19x200MB parts uploaded via curl and retried; one 1.9GB attempt reset and was replaced."
+  }
+}

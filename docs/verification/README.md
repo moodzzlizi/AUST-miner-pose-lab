@@ -14,3 +14,5 @@
 
 官网 11 张截图（首页、照片结果、视频结果、开发日志各章、核心代码、API 文档、下载、移动端）在 [../assets/README.md](../assets/README.md)。
 - `portable_v2_verification.json` 与 `SHA256SUMS-v2.0.0.txt`：最终 v2.0.0 ZIP 的大小/完整 SHA-256、19 个分卷哈希、从 ZIP 重新解压后的文件数/字节数复核与解压副本 API 验证。
+
+- `github_release_v2_0_0_assets.json`：v2.0.0 Release id 498252555 的 20 个附件（19 分卷 + SHA256SUMS）远端 state/size/digest 核验；均 uploaded，与本地分卷 SHA-256 全部一致。
